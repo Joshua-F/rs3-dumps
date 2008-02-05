@@ -2,31 +2,31 @@
 [proc,script621]
 def_int $int0 = 0;
 def_string $string0 = null;
-~sm_hideall;
+~script622;
 if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %varplayer_1113 = -1) {
-    ~deltooltip_action(interface_105:com_213);
+    ~script41(interface_105:com_213);
     if_sethide(false, interface_105:com_16);
-    ~sm_drawallboxes;
+    ~script628;
     if_setoninvtransmit(null, interface_105:com_200);
     %varclient_83 = 0;
     %varclient_82 = 0;
 } else {
     while ($int0 < 6) {
-        ~deltooltip_action(~sm_getofferboxtooltip($int0));
+        ~script41(~script626($int0));
         $int0 = calc($int0 + 1);
     }
     if (stockmarket_isofferempty(%varplayer_1112) = false) {
         if_sethide(false, interface_105:com_126);
         if_sethide(false, interface_105:com_200);
-        ~sm_updateofferlayer(stockmarket_getoffertype(%varplayer_1112), stockmarket_getofferitem(%varplayer_1112), stockmarket_getoffercount(%varplayer_1112), stockmarket_getofferprice(%varplayer_1112));
-        ~sm_updaterunninglayer(%varplayer_1112);
+        ~script594(stockmarket_getoffertype(%varplayer_1112), stockmarket_getofferitem(%varplayer_1112), stockmarket_getoffercount(%varplayer_1112), stockmarket_getofferprice(%varplayer_1112));
+        ~script593(%varplayer_1112);
         if (stockmarket_getoffertype(%varplayer_1112) = 0) {
             $string0 = "Maximum total cost of purchase";
         } else {
             $string0 = "Minimum total value of sale";
         }
-        if_setonmouserepeat("sm_offer_addtooltip(interface_105:com_189, interface_105:com_213, $string0, 25, 300)", interface_105:com_189);
-        $string0 = ~tostring_spacer(calc(stockmarket_getoffercount(%varplayer_1112) * stockmarket_getofferprice(%varplayer_1112)), ",");
+        if_setonmouserepeat("script649(interface_105:com_189, interface_105:com_213, $string0, 25, 300)", interface_105:com_189);
+        $string0 = ~script46(calc(stockmarket_getoffercount(%varplayer_1112) * stockmarket_getofferprice(%varplayer_1112)), ",");
         if_settext("<$string0> gp", interface_105:com_189);
     } else {
         if_sethide(false, interface_105:com_126);
@@ -50,17 +50,17 @@ if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %v
             }
             $string0 = "Minimum total value of sale";
         }
-        if_setonmouserepeat("sm_offer_addtooltip(interface_105:com_189, interface_105:com_213, $string0, 25, 300)", interface_105:com_189);
+        if_setonmouserepeat("script649(interface_105:com_189, interface_105:com_213, $string0, 25, 300)", interface_105:com_189);
         if (%varplayer_1111 > 0) {
             if (%varplayer_1110 > calc(^max_32bit_int / %varplayer_1111)) {
                 if_settext("Too high!", interface_105:com_189);
             } else {
-                $string0 = ~tostring_spacer(calc(%varplayer_1110 * %varplayer_1111), ",");
+                $string0 = ~script46(calc(%varplayer_1110 * %varplayer_1111), ",");
                 if_settext("<$string0> gp", interface_105:com_189);
             }
         } else {
             if_settext("0 gp", interface_105:com_189);
         }
-        ~sm_updateofferlayer(%varplayer_1113, %varplayer_1109, %varplayer_1110, %varplayer_1111);
+        ~script594(%varplayer_1113, %varplayer_1109, %varplayer_1110, %varplayer_1111);
     }
 }
