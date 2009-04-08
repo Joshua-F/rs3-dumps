@@ -2049,41 +2049,80 @@ readyanim=seq_11486,seq_819
 [bas_404]
 readyanim=seq_11488,seq_8959
 
-// 405
-[bas_405]
-crawlanim=seq_11491
-crawlanim_b=seq_11491
-crawlanim_l=seq_11491
-crawlanim_r=seq_11491
-crawlturn_l=seq_11491
-crawlturn_r=seq_11491
-walkanim_b=seq_11491
-walkanim_l=seq_11491
-walkanim_r=seq_11491
-walkturn_l=seq_11491
-walkturn_r=seq_11491
-runanim=seq_11491
-runanim_b=seq_11491
-runanim_l=seq_11491
-runanim_r=seq_11491
-runturn_l=seq_11491
-runturn_r=seq_11491
-hillrotate=16,16
-readyanim=seq_11489,seq_11491
+// 408
+[bas_408]
+readyanim_l=seq_11502
+readyanim_r=seq_11502
+walkanim_b=seq_11503
+walkanim_l=seq_11503
+walkanim_r=seq_11503
+readyanim=seq_11502,seq_11503
 
-// 406
-[bas_406]
-readyanim=seq_11490,seq_11491
+// 409
+[bas_409]
+readyanim_l=seq_11502
+readyanim_r=seq_11502
+walkanim_b=seq_11503
+walkanim_l=seq_11503
+walkanim_r=seq_11503
+readyanim=seq_11505,seq_11503
 
-// 407
-[bas_407]
-readyanim_l=seq_11498
-readyanim_r=seq_11498
-walkanim_b=seq_11500
-walkanim_l=seq_11500
-walkanim_r=seq_11500
-runanim=seq_11499
-readyanim=seq_11498,seq_11500
+// 410
+[bas_410]
+readyanim_l=seq_11501
+readyanim_r=seq_11501
+walkanim_b=seq_11503
+walkanim_l=seq_11503
+walkanim_r=seq_11503
+readyanim=seq_11501,seq_11503
+
+// 411
+[bas_411]
+readyanim_l=seq_11502
+readyanim_r=seq_11502
+crawlanim=seq_11504
+crawlanim_b=seq_11504
+crawlanim_l=seq_11504
+crawlanim_r=seq_11504
+walkanim_b=seq_11503
+walkanim_l=seq_11503
+walkanim_r=seq_11503
+readyanim=seq_11502,seq_11503
+
+// 412
+[bas_412]
+readyanim_l=seq_11510
+readyanim_r=seq_11510
+walkanim_b=seq_11510
+walkanim_l=seq_11510
+walkanim_r=seq_11510
+readyanim=seq_11510,seq_11510
+
+// 413
+[bas_413]
+readyanim=seq_11511,seq_11511
+
+// 414
+[bas_414]
+readyanim=seq_11515,seq_11515
+
+// 415
+[bas_415]
+readyanim_l=seq_823
+readyanim_r=seq_823
+walkanim_b=seq_9052
+walkanim_l=seq_9053
+walkanim_r=seq_9054
+runanim=seq_11544
+readyanim=seq_11543,seq_11545
+
+// 416
+[bas_416]
+readyanim=seq_6518,seq_11546
+
+// 417
+[bas_417]
+readyanim=seq_11550,seq_11551
 
 // 435
 [bas_435]
