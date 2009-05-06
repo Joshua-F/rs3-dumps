@@ -1,0 +1,38 @@
+// 2274
+[proc,create_email_u13_focus](int $int0)
+def_int $int1 = %varclient_174;
+%varclient_174 = $int0;
+%varclient_175 = clientclock;
+~create_email_u13_side($int0, $int1);
+if_sethide(false, interface_744:com_363);
+if_sethide(false, interface_744:com_372);
+~script2269;
+switch_int ($int0) {
+    case 12 :
+        if (if_getgraphic(interface_744:com_363) = login_cross) {
+            if_sethide(true, interface_744:com_363);
+        }
+        if_setontimer("create_email_u13_cursor_timer", interface_744:com_350);
+    case 13 :
+        if (if_getgraphic(interface_744:com_372) = login_cross) {
+            if_sethide(true, interface_744:com_372);
+        }
+        if_setontimer("create_email_u13_cursor_timer", interface_744:com_350);
+    case 19 :
+        if_sethide(false, interface_744:com_404);
+        ~create_email_u13_stop_cursor_timer;
+    case 20 :
+        if_sethide(false, interface_744:com_407);
+        ~create_email_u13_stop_cursor_timer;
+    case default :
+        ~create_email_u13_stop_cursor_timer;
+}
+if ($int1 = 12 & $int0 ! 12) {
+    ~create_validate_email1(interface_744:com_373, interface_744:com_363);
+    if ($int0 = 13 & compare(%varclientstring_128, %varclientstring_129) ! 0) {
+        %varclientstring_129 = "";
+        ~create_email_settext(%varclientstring_129, interface_744:com_371, 13, 0);
+    }
+} else if ($int1 = 13 & $int0 ! 13) {
+    ~create_validate_email2(interface_744:com_373, interface_744:com_372);
+}
