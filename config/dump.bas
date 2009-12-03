@@ -1881,10 +1881,7 @@ readyanim=seq_2071,seq_2069
 
 // 375
 [bas_375]
-walkanim_b=seq_1206
-walkanim_l=seq_1207
-walkanim_r=seq_1208
-readyanim=seq_1728,seq_1205
+readyanim=seq_12543,seq_12542
 
 // 376
 [bas_376]
@@ -8091,4 +8088,24 @@ readyanim=seq_195,seq_189
 [bas_1648]
 runanim=seq_12525
 readyanim=seq_12523,seq_12524
+
+// 1649
+[bas_1649]
+readyanim=seq_2978,seq_2979
+
+// 1650
+[bas_1650]
+readyanim=seq_7536,seq_7536
+
+// 1651
+[bas_1651]
+readyanim=seq_1728,seq_12542
+
+// 1652
+[bas_1652]
+readyanim=seq_12547,seq_12547
+
+// 1653
+[bas_1653]
+readyanim=seq_12591,seq_12592
 
