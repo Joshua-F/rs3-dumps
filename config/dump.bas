@@ -2298,7 +2298,7 @@ readyanim=seq_2867,seq_2863
 
 // 456
 [bas_456]
-readyanim=seq_2774,seq_2775
+readyanim=seq_1577,seq_1578
 
 // 457
 [bas_457]
@@ -3016,7 +3016,7 @@ walkanim_b=seq_820
 walkanim_l=seq_821
 walkanim_r=seq_822
 runanim=seq_824
-readyanim=seq_3332,seq_3334
+readyanim=seq_2985,seq_2987
 
 // 619
 [bas_619]
@@ -3113,22 +3113,22 @@ readyanim=seq_9509,seq_9511
 
 // 638
 [bas_638]
-readyanim=seq_3108,seq_3108
+readyanim=seq_1582,seq_1582
 
 // 639
 [bas_639]
 hillrotate=80,80
-readyanim=seq_2774,seq_2775
+readyanim=seq_1577,seq_1578
 
 // 640
 [bas_640]
 hillrotate=64,64
-readyanim=seq_2774,seq_2775
+readyanim=seq_1577,seq_1578
 
 // 641
 [bas_641]
 hillrotate=32,32
-readyanim=seq_2774,seq_2775
+readyanim=seq_1577,seq_1578
 
 // 642
 [bas_642]
@@ -3147,19 +3147,19 @@ readyanim=seq_9479,seq_9480
 
 // 645
 [bas_645]
-readyanim=seq_2984,seq_2982
+readyanim=seq_1588,seq_1586
 
 // 646
 [bas_646]
-readyanim=seq_3324,seq_3323
+readyanim=seq_2774,seq_2310
 
 // 647
 [bas_647]
-readyanim=seq_3324,seq_3322
+readyanim=seq_2774,seq_1597
 
 // 648
 [bas_648]
-readyanim=seq_3328,seq_3328
+readyanim=seq_2778,seq_2778
 
 // 649
 [bas_649]
