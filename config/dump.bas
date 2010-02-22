@@ -8382,3 +8382,12 @@ readyanim=seq_12810,null
 [bas_1699]
 readyanim=seq_12815,null
 
+// 1700
+[bas_1700]
+readyanim=seq_12834,seq_12833
+
+// 1701
+[bas_1701]
+runanim=seq_11481
+readyanim=seq_11482,seq_12314
+
