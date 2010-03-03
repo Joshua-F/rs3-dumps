@@ -1,0 +1,15 @@
+// 3185
+[clientscript,lobbyscreen_report_abuse_stage1_keyboard](int $key0, char $char1, component $component2)
+switch_int ($key0) {
+    case ^key_return :
+        ~lobbyscreen_report_abuse_stage1_next;
+        return;
+    case ^key_escape :
+        ~lobbyscreen_report_abuse_stage1_close;
+        return;
+    case null, ^key_backspace, ^key_del :
+        if (char_isprintable($char1) = true | $key0 = ^key_backspace | $key0 = ^key_del) {
+            %varclientstring_277 = removetags(~add_to_inputstring(%varclientstring_277, 2, $key0, $char1));
+            if_settext(%varclientstring_277, $component2);
+        }
+}
