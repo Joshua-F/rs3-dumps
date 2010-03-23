@@ -7,9 +7,17 @@ switch_int ($key0) {
     case ^key_escape :
         ~lobbyscreen_report_abuse_stage1_close;
         return;
+    case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
+        %varclient_1097 = ~caret_movecaret_key($key0, %varclient_1097, %varclientstring_277);
+        ~lobbyscreen_report_abuse_movecaret(interface_914:com_29, interface_914:com_30, %varclientstring_277);
+        return;
     case null, ^key_backspace, ^key_del :
         if (char_isprintable($char1) = true | $key0 = ^key_backspace | $key0 = ^key_del) {
-            %varclientstring_277 = removetags(~add_to_inputstring(%varclientstring_277, 2, $key0, $char1));
+            if ($key0 = null & string_length(removetags(append_char("", $char1))) = 0) {
+                return;
+            }
+            %varclientstring_277, %varclient_1097 = ~add_to_inputstring_for_caret(%varclient_1097, %varclientstring_277, 2, $key0, $char1);
             if_settext(%varclientstring_277, $component2);
+            ~lobbyscreen_report_abuse_movecaret(interface_914:com_29, interface_914:com_30, %varclientstring_277);
         }
 }

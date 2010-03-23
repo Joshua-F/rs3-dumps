@@ -1,28 +1,20 @@
 // 2283
-[proc,create_validate_username]
-if (compare(%varclientstring_122, "") = 0) {
-    if_setgraphic(null, interface_673:com_418);
-    if_settext("", interface_673:com_412);
-    ~create_error_rect(interface_673:com_412, interface_673:com_408);
-    return;
-}
-if (compare(%varclientstring_122, %varclientstring_123) = 0) {
-    return;
-}
+[proc,create_validate_username](boolean $boolean0)
 %varclientstring_123 = %varclientstring_122;
-if_settext("", interface_673:com_412);
-~create_error_rect(interface_673:com_412, interface_673:com_408);
-if_setgraphic(null, interface_673:com_418);
-%varclient_734 = -1;
-if (~create_check_username(%varclientstring_122) = false) {
-    if_setgraphic(login_cross, interface_673:com_418);
-    if_settext("Please supply a valid username.", interface_673:com_412);
-    ~create_error_rect(interface_673:com_412, interface_673:com_408);
-    %varclient_734 = 1;
-    ~create_main_focus(%varclient_174);
+if (string_length(%varclientstring_122) <= 0) {
+    if_setgraphic(null, interface_673:com_117);
+    ~create_error("", interface_673:com_106, interface_673:com_105);
+    ~create_suggestions_close(0);
     return;
 }
-~create_main_please_wait(1);
-~create_main_stop_cursor_timer;
+~create_error("", interface_673:com_106, interface_673:com_105);
+if_setgraphic(null, interface_673:com_117);
+if (~create_check_username(%varclientstring_122) = false) {
+    if_setgraphic(login_cross, interface_673:com_117);
+    ~create_error("Please supply a valid username.", interface_673:com_106, interface_673:com_105);
+    ~create_suggestions_close(0);
+    return;
+}
+~create_please_wait(1);
 unknown_command_5604(%varclientstring_122);
-if_setontimer("create_validate_username_timer", interface_673:com_283);
+if_setontimer("create_validate_username_timer($boolean0)", interface_673:com_5);
