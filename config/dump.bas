@@ -9341,3 +9341,15 @@ walkanim_l=seq_13295
 walkanim_r=seq_13295
 readyanim=seq_13295,seq_13295
 
+// 1856
+[bas_1856]
+runanim=seq_14313
+readyanim=null,seq_14312
+randomreadyanim=seq_14311,90
+randomreadyanim=seq_14315,30
+
+// 1857
+[bas_1857]
+crawlanim=seq_14351
+readyanim=seq_14350,seq_14351
+
