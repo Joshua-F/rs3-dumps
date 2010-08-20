@@ -4,7 +4,10 @@ def_int $int3 = 0;
 if ($int0 > 20000000) {
     $int0 = 0;
 }
-if (~inzone(0_53_74_13_28, 0_53_74_48_55, coord) = true | ~inzone(0_33_79_0_0, 0_33_80_63_63, coord) = true) {
+if (coordz(coord) > 6400 | coordz(coord) > coordz(0_46_69_0_63)) {
+    if_setmodelangle(0, 0, 512, calc((if_getmodelangle_y($component1) - 30) % 2047), 40, 275, $component1);
+    if_sethide(true, $component2);
+} else if (~inzone(0_32_39_0_0, 3_60_64_63_63, coord) = false) {
     if (calc($int0 % 68) > 34) {
         if_setmodelangle(0, 0, 512, calc((if_getmodelangle_y($component1) - 30) % 2047), 40, 275, $component1);
     } else {
@@ -13,9 +16,6 @@ if (~inzone(0_53_74_13_28, 0_53_74_48_55, coord) = true | ~inzone(0_33_79_0_0, 0
     if_sethide(true, $component2);
 } else if (calc(coordy(coord) - coordy(%varclient_1323)) > 0) {
     if_setmodelangle(0, 0, 512, calc((if_getmodelangle_y($component1) + 30) % 2047), 40, 275, $component1);
-    if_sethide(true, $component2);
-} else if (coordz(coord) > 6400 | coordz(coord) > coordz(0_46_69_0_63)) {
-    if_setmodelangle(0, 0, 512, calc((if_getmodelangle_y($component1) - 30) % 2047), 40, 275, $component1);
     if_sethide(true, $component2);
 } else {
     $int3 = ~rough_angle(coordx(coord), coordz(coord), coordx(%varclient_1323), coordz(%varclient_1323));
