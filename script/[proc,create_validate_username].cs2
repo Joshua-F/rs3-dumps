@@ -1,20 +1,14 @@
 // 2283
-[proc,create_validate_username](boolean $boolean0)
+[proc,create_validate_username](boolean $boolean0, boolean $boolean1)
 %varclientstring_123 = %varclientstring_122;
 if (string_length(%varclientstring_122) <= 0) {
-    if_setgraphic(null, interface_673:com_84);
-    ~create_error("", interface_673:com_73, interface_673:com_72);
-    ~create_suggestions_close(0);
+    ~create_error("Please enter your Email address here.", interface_673:com_81);
     return;
 }
-~create_error("", interface_673:com_73, interface_673:com_72);
-if_setgraphic(null, interface_673:com_84);
-if (~create_check_username(%varclientstring_122) = false) {
-    if_setgraphic(login_cross, interface_673:com_84);
-    ~create_error("Please supply a valid username.", interface_673:com_73, interface_673:com_72);
-    ~create_suggestions_close(0);
+if (~create_check_email(%varclientstring_122) = false) {
+    ~create_error("Please enter a valid Email address.", interface_673:com_81);
     return;
 }
 ~create_please_wait(1);
 unknown_command_5604(%varclientstring_122);
-if_setontimer("create_validate_username_timer($boolean0)", interface_673:com_5);
+if_setontimer("create_validate_username_timer($boolean0, $boolean1)", interface_673:com_11);

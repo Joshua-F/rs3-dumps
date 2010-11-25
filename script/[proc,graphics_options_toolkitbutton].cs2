@@ -6,16 +6,7 @@ if ($int1 = $int0) {
     if_setsize(106, 27, ^setsize_abs, ^setsize_abs, $component3);
     switch_int ($int0) {
         case 0 :
-            switch_int (map_lang) {
-                case default :
-                    $graphic6 = "graphic_opt_but,2";
-                case 1 :
-                    $graphic6 = "graphic_opt_but,8";
-                case 2 :
-                    $graphic6 = "graphic_opt_but,14";
-                case 3 :
-                    $graphic6 = "graphic_opt_but,20";
-            }
+            $graphic6 = graphic_options_safemode;
         case 2 :
             switch_int (map_lang) {
                 case default :
@@ -37,13 +28,13 @@ if ($int1 = $int0) {
     if_setonmouseleave(null, $component3);
     if_setonclick(null, $component3);
 } else {
-    if_setsize(102, 23, ^setsize_abs, ^setsize_abs, $component3);
+    if_setsize(106, 27, ^setsize_abs, ^setsize_abs, $component3);
     switch_int ($int0) {
         case 0 :
             switch_int (map_lang) {
                 case default :
-                    $graphic6 = "graphic_opt_but,0";
-                    $graphic7 = "graphic_opt_but,1";
+                    $graphic6 = graphic_options_safemode;
+                    $graphic7 = graphic_options_safemode;
                 case 1 :
                     $graphic6 = "graphic_opt_but,6";
                     $graphic7 = "graphic_opt_but,7";
@@ -77,7 +68,9 @@ if ($int1 = $int0) {
             $graphic7 = "graphic_opt_but,28";
     }
     if_setgraphic($graphic6, $component4);
-    if_setonmouseover("script1148($int0, $component4, $graphic6, $graphic7, true)", $component3);
-    if_setonmouseleave("script1148($int0, $component4, $graphic6, $graphic7, false)", $component3);
-    if_setonclick("graphics_options_settoolkit($int0, $int5)", $component3);
+    if ($int0 ! 0) {
+        if_setonmouseover("script1148($int0, $component4, $graphic6, $graphic7, true)", $component3);
+        if_setonmouseleave("script1148($int0, $component4, $graphic6, $graphic7, false)", $component3);
+        if_setonclick("graphics_options_settoolkit($int0, $int5)", $component3);
+    }
 }
