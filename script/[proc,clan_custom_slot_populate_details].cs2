@@ -1,0 +1,77 @@
+// 4804
+[proc,clan_custom_slot_populate_details]
+def_boolean $boolean0 = ~clan_custom_slot_disabled(%varplayerbit_9558);
+if ($boolean0 = true) {
+    ~clan_custom_details_tab_disable(1);
+    ~clan_custom_details_tab_disable(2);
+    ~clan_custom_details_tab_disable(3);
+    switch_int (%varplayerbit_9558) {
+        case 1 :
+            ~clan_custom_details_tab_update(%varplayerbit_9563);
+        case 2 :
+            ~clan_custom_details_tab_update(%varplayerbit_9572);
+        case 3 :
+            ~clan_custom_details_tab_update(%varplayerbit_9581);
+    }
+} else {
+    ~clan_custom_details_tab_enable(1);
+    ~clan_custom_details_tab_enable(2);
+    ~clan_custom_details_tab_enable(3);
+}
+~clan_custom_details_clear_all;
+def_enum $enum1 = null;
+def_enum $enum2 = null;
+def_enum $enum3 = null;
+def_int $int4 = -1;
+def_int $int5 = 0;
+def_int $int6 = 1;
+def_int $int7 = 1;
+switch_int (%varplayerbit_9558) {
+    case 1 :
+        $int5 = %varplayerbit_9562;
+    case 2 :
+        $int5 = %varplayerbit_9571;
+    case 3 :
+        $int5 = %varplayerbit_9580;
+}
+if ($int5 = 0) {
+    ~clan_stronghold_main_hide_custom_panel;
+    return;
+} else {
+    ~clan_stronghold_main_show_custom_panel;
+}
+def_enum $enum8 = ~clan_custom_picker_list_gfxenum(%varplayerbit_9558);
+def_enum $enum9 = ~clan_custom_picker_list_stringenum(%varplayerbit_9558);
+if ($enum8 ! null) {
+    if_setgraphic(enum(int, graphic, $enum8, $int5), interface_1092:com_981);
+}
+if ($enum9 ! null) {
+    if_settext(enum(int, string, $enum9, $int5), interface_1092:com_982);
+}
+$enum1 = enum(int, enum, enum_4043, $int5);
+if ($enum1 = null) {
+    return;
+}
+while ($int6 <= 3) {
+    $enum2 = enum(int, enum, $enum1, $int6);
+    if ($enum2 ! null) {
+        while ($int7 <= 3) {
+            $enum3 = enum(int, enum, $enum2, $int7);
+            if ($enum3 ! null) {
+                ~clan_custom_details_populate_section($enum3, $int6, $int7, $boolean0, $int5);
+            } else {
+                ~clan_custom_details_clear_section($int6, $int7);
+            }
+            $enum3 = null;
+            $int7 = calc($int7 + 1);
+        }
+    } else {
+        ~clan_custom_details_tab_disable($int6);
+    }
+    $int7 = 1;
+    $int6 = calc($int6 + 1);
+}
+~clan_custom_section_resizer;
+~clan_custom_details_position_sections;
+~clan_custom_bottom_section;
+~clan_custom_buy_buttonstate_update;
