@@ -1,0 +1,30 @@
+// 7121
+[clientscript,makex2012_update_active_recipe](obj $obj0, int $int1, graphic $graphic2)
+def_int $int3 = 0;
+def_vorbis $vorbis4 = null;
+if (%varplayer_1170 ! $obj0 & %varplayer_1170 ! null) {
+    %varplayer_1170 = $obj0;
+    ~makex2012_redraw_active_recipe;
+    ~makex2012_toggle_button_active($int1, $graphic2);
+    if (~makex2012_recipe_requirements_met($obj0) = true) {
+        %varplayerbit_1002 = ~makex2012_recipe_ingredients_max($obj0);
+    } else {
+        %varplayerbit_1002 = 0;
+    }
+    %varplayerbit_1003 = %varplayerbit_1002;
+    ~makex2012_update_button_state;
+    ~makex2012_update_amount;
+    ~deltooltip(interface_1371:com_23);
+    ~makex2012_activate_blocker(interface_1371:com_2, 30);
+    ~makex2012_activate_blocker(interface_1371:com_5, 15);
+    ~makex2012_activate_blocker(interface_1371:com_3, 15);
+    switch_int (random(3)) {
+        case 0 :
+            $vorbis4 = vorbis_21243;
+        case 1 :
+            $vorbis4 = vorbis_21245;
+        case 2 :
+            $vorbis4 = vorbis_21251;
+    }
+    sound_vorbis_rate($vorbis4, 1, 0, 80, random_sound_pitch(5, 10));
+}

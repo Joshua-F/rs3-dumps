@@ -1,0 +1,20 @@
+// 7149
+[clientscript,makex2012_change_amount_from_slider](component $component0, component $component1, component $component2, component $component3)
+def_int $int4 = %varplayerbit_1003;
+def_vorbis $vorbis5 = null;
+%varplayerbit_1003 = max(1, min(calc(1 + ~aif_slider_current_value($component0, $component2, $component3)), %varplayerbit_1002));
+if (%varplayerbit_1003 ! $int4) {
+    if_setontimer("makex2012_slider_dragabort($component0, $component1)", $component0);
+    ~makex2012_update_button_state;
+    ~makex2012_update_amount;
+    ~makex2012_activate_blocker(interface_1371:com_5, 30);
+    switch_int (random(3)) {
+        case 0 :
+            $vorbis5 = vorbis_21248;
+        case 1 :
+            $vorbis5 = vorbis_21256;
+        case 2 :
+            $vorbis5 = vorbis_21256;
+    }
+    sound_vorbis_rate($vorbis5, 1, 0, 20, random_sound_pitch(5, 10));
+}

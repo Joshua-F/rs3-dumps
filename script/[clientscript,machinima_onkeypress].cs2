@@ -1,240 +1,114 @@
 // 2851
 [clientscript,machinima_onkeypress](component $component0, int $key1, int $int2)
-if (if_gethide(interface_475:com_55) = false) {
-    if ($key1 = ^key_f2) {
-        ~machinima_togglechathide(true);
-    }
+switch_int ($key1) {
+    case ^key_f2 :
+        if (if_gethide(interface_475:com_112) = false) {
+            ~machinima_togglechathide(true);
+        } else {
+            ~machinima_togglechathide(false);
+        }
+        return;
+    case ^key_escape :
+        ~closemodals;
+        return;
+    case ^key_f1 :
+        ~machinima_clear_all_states;
+        %varclient_1074 = calc((%varclient_1074 + 1) % 4);
+        ~machinima_setupmode;
+        return;
+    case ^key_space :
+        if (if_gethide(interface_475:com_5) = true) {
+            if_sethide(false, interface_475:com_5);
+        } else {
+            if_sethide(true, interface_475:com_5);
+        }
+        return;
+}
+if (%varclient_1074 = 3) {
     return;
 }
-if (clientclock > calc($int2 + 5) | %varclient_1074 = 2) {
-    switch_int (map_lang) {
-        case 2 :
-            switch_int ($key1) {
-                case ^key_f2 :
-                    ~machinima_togglechathide(false);
-                case ^key_f6 :
-                    ~machinima_clear_all_states;
-                case ^key_f7 :
-                    ~machinima_store_current_state;
-                case ^key_f8 :
-                    ~machinima_run_all_states;
-                case ^key_e :
-                    ~machinima_camera_up;
-                case ^key_r :
-                    ~machinima_camera_north;
-                case ^key_t :
-                    ~machinima_camera_down;
-                case ^key_d :
-                    ~machinima_camera_west;
-                case ^key_f :
-                    ~machinima_camera_south;
-                case ^key_g :
-                    ~machinima_camera_east;
-                case ^key_up :
-                    ~machinima_target_north;
-                case ^key_down :
-                    ~machinima_target_south;
-                case ^key_left :
-                    ~machinima_target_west;
-                case ^key_right :
-                    ~machinima_target_east;
-                case ^key_escape :
-                    ~closemodals;
-                case ^key_f1 :
-                    ~machinima_clear_all_states;
-                    if (%varclient_1074 = 0) {
-                        %varclient_1074 = 1;
-                        if_setgraphic("catcon_catapult_icons,9", interface_475:com_28);
-                        if_settext("You are now in Focus Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_54) = false) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 2) {
-                        %varclient_1074 = 0;
-                        if_setgraphic("catcon_catapult_icons,8", interface_475:com_28);
-                        if_settext("You are now in Aim Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_100) = false) {
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(false, interface_475:com_54);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_58);
-                        }
-                    } else {
-                        %varclient_1074 = 2;
-                        if_setgraphic("catcon_catapult_icons,7", interface_475:com_28);
-                        if_settext("You are now in Fine Control Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_33) = false) {
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_100);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    }
-                    if_setontimer("script2853($component0, clientclock)", $component0);
-                case ^key_space :
-                    if (%varclient_1074 = 0) {
-                        if (if_gethide(interface_475:com_54) = true) {
-                            if_sethide(false, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(false, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 1) {
-                        if (if_gethide(interface_475:com_33) = true) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(false, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 2) {
-                        if (if_gethide(interface_475:com_100) = true) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(false, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    }
-                case default :
-                    return;
-            }
-        case default :
-            switch_int ($key1) {
-                case ^key_f2 :
-                    ~machinima_togglechathide(false);
-                case ^key_f6 :
-                    ~machinima_clear_all_states;
-                case ^key_f7 :
-                    ~machinima_store_current_state;
-                case ^key_f8 :
-                    ~machinima_run_all_states;
-                case ^key_q :
-                    ~machinima_camera_up;
-                case ^key_w :
-                    ~machinima_camera_north;
-                case ^key_e :
-                    ~machinima_camera_down;
-                case ^key_a :
-                    ~machinima_camera_west;
-                case ^key_s :
-                    ~machinima_camera_south;
-                case ^key_d :
-                    ~machinima_camera_east;
-                case ^key_up :
-                    ~machinima_target_north;
-                case ^key_down :
-                    ~machinima_target_south;
-                case ^key_left :
-                    ~machinima_target_west;
-                case ^key_right :
-                    ~machinima_target_east;
-                case ^key_escape :
-                    ~closemodals;
-                case ^key_f1 :
-                    ~machinima_clear_all_states;
-                    if (%varclient_1074 = 0) {
-                        %varclient_1074 = 1;
-                        if_setgraphic("catcon_catapult_icons,9", interface_475:com_28);
-                        if_settext("You are now in Focus Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_54) = false) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 2) {
-                        %varclient_1074 = 0;
-                        if_setgraphic("catcon_catapult_icons,8", interface_475:com_28);
-                        if_settext("You are now in Aim Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_100) = false) {
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(false, interface_475:com_54);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_58);
-                        }
-                    } else {
-                        %varclient_1074 = 2;
-                        if_setgraphic("catcon_catapult_icons,7", interface_475:com_28);
-                        if_settext("You are now in Fine Control Mode", interface_475:com_29);
-                        if (if_gethide(interface_475:com_33) = false) {
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_100);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    }
-                    if_setontimer("script2853($component0, clientclock)", $component0);
-                case ^key_space :
-                    if (%varclient_1074 = 0) {
-                        if (if_gethide(interface_475:com_54) = true) {
-                            if_sethide(false, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(false, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 1) {
-                        if (if_gethide(interface_475:com_33) = true) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(false, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(false, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    } else if (%varclient_1074 = 2) {
-                        if (if_gethide(interface_475:com_100) = true) {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(false, interface_475:com_100);
-                            if_sethide(false, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        } else {
-                            if_sethide(true, interface_475:com_54);
-                            if_sethide(true, interface_475:com_33);
-                            if_sethide(true, interface_475:com_100);
-                            if_sethide(true, interface_475:com_7);
-                            if_sethide(true, interface_475:com_58);
-                        }
-                    }
-                case default :
-                    return;
-            }
-    }
-    ~machinima_cameramove;
-    if_setonkey("machinima_onkeypress($component0, event_keycode, clientclock)", $component0);
+if (clientclock < calc($int2 + 5) & %varclient_1074 ! 2) {
+    return;
 }
+switch_int ($key1) {
+    case ^key_w :
+        if (map_lang ! 2) {
+            ~machinima_camera_north;
+        } else {
+            return;
+        }
+    case ^key_a :
+        if (map_lang ! 2) {
+            ~machinima_camera_west;
+        } else {
+            return;
+        }
+    case ^key_s :
+        if (map_lang ! 2) {
+            ~machinima_camera_south;
+        } else {
+            return;
+        }
+    case ^key_d :
+        if (map_lang ! 2) {
+            ~machinima_camera_east;
+        } else {
+            ~machinima_camera_west;
+        }
+    case ^key_q :
+        if (map_lang ! 2) {
+            ~machinima_camera_up;
+        } else {
+            return;
+        }
+    case ^key_e :
+        if (map_lang ! 2) {
+            ~machinima_camera_down;
+        } else {
+            ~machinima_camera_up;
+        }
+    case ^key_r :
+        if (map_lang ! 2) {
+            return;
+        } else {
+            ~machinima_camera_north;
+        }
+    case ^key_f :
+        if (map_lang ! 2) {
+            return;
+        } else {
+            ~machinima_camera_south;
+        }
+    case ^key_g :
+        if (map_lang ! 2) {
+            return;
+        } else {
+            ~machinima_camera_east;
+        }
+    case ^key_t :
+        if (map_lang ! 2) {
+            return;
+        } else {
+            ~machinima_camera_down;
+        }
+    case ^key_up :
+        ~machinima_target_north;
+    case ^key_down :
+        ~machinima_target_south;
+    case ^key_left :
+        ~machinima_target_west;
+    case ^key_right :
+        ~machinima_target_east;
+    case ^key_f2 :
+        ~machinima_togglechathide(false);
+    case ^key_f6 :
+        ~machinima_clear_all_states;
+    case ^key_f7 :
+        ~machinima_store_current_state;
+    case ^key_f8 :
+        ~machinima_run_all_states;
+    case default :
+        return;
+}
+~machinima_cameramove;
+if_setonkey("machinima_onkeypress($component0, event_keycode, clientclock)", $component0);
