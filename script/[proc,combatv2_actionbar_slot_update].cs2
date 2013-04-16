@@ -223,10 +223,23 @@ if (if_find($component0) = true) {
         cc_setopbase("<~coltag_obj($obj6)><$string0>");
         ~combatv2_wipe_op_keys;
         if ($int2 = 0 & ~combatv2_prevent_keybinds = false) {
-            if (enum(int, char, enum_15, $key16) ! null) {
-                cc_setopchar(~combatv2_get_objects_first_op($obj6), enum(int, char, enum_15, $key16));
-            } else {
-                cc_setopkey(~combatv2_get_objects_first_op($obj6), $key16, 8, null, 0, null, 0, null, 0, null, 0);
+            switch_obj ($obj6) {
+                case obj_4045 :
+                    if (enum(int, char, enum_15, $key16) ! null) {
+                        cc_setoptchar(enum(int, char, enum_15, $key16));
+                    } else {
+                        cc_setoptkey($key16, 8);
+                    }
+                    cc_settargetverb("Use");
+                    cc_setontargetenter("combatv2_actionbar_ontargetenter(event_com)");
+                    cc_setontargetleave("combatv2_actionbar_ontargetleave(event_com)");
+                    cc_settargetcursors(cursor_157, cursor_158);
+                case default :
+                    if (enum(int, char, enum_15, $key16) ! null) {
+                        cc_setopchar(~combatv2_get_objects_first_op($obj6), enum(int, char, enum_15, $key16));
+                    } else {
+                        cc_setopkey(~combatv2_get_objects_first_op($obj6), $key16, 8, null, 0, null, 0, null, 0, null, 0);
+                    }
             }
         }
         cc_sethide(false);
