@@ -1,0 +1,44 @@
+// 7717
+[clientscript,clantool_p_dialog_onkey](int $key0, char $char1, component $component2, component $component3, component $component4, int $int5, component $component6)
+if (if_gethide($component3) = true) {
+    return;
+}
+if (cc_find(interface_1411:com_0, $int5) = true) {
+    switch_int ($key0) {
+        case ^key_return :
+            if (string_length(%varclient_2250) > 0) {
+                if (%varclient_2236 = 7) {
+                    %varclient_2250 = ~find_and_replace(%varclient_2250, "K", "000");
+                    %varclient_2250 = ~find_and_replace(%varclient_2250, "k", "000");
+                    %varclient_2250 = ~find_and_replace(%varclient_2250, "M", "000000");
+                    %varclient_2250 = ~find_and_replace(%varclient_2250, "m", "000000");
+                    if (map_lang = 1) {
+                        %varclient_2250 = ~find_and_replace(%varclient_2250, "T", "000");
+                        %varclient_2250 = ~find_and_replace(%varclient_2250, "t", "000");
+                    }
+                }
+                ~clantool_dialog_close_text_input($component3, $component4, $int5, $component6, %varclient_2250);
+                ~script7208(%varclient_2250);
+                return;
+            } else if (%varclient_2236 = 7) {
+                ~clantool_dialog_abort_text_input($component2, $component3, $component4, $int5, $component6);
+                return;
+            }
+        case ^key_escape :
+            if (%varclient_2236 = 7) {
+                ~clantool_dialog_abort_text_input($component2, $component3, $component4, $int5, $component6);
+            }
+            return;
+        case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
+            if (keyheld_shift = false) {
+                return;
+            }
+            %varclient_1029 = ~caret_movecaret_key($key0, %varclient_1029, %varclient_2250);
+        case default :
+            if (%varclient_2236 = 7) {
+                %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 6, $key0, $char1, %varclient_2237);
+            }
+    }
+    if_settext(escape(%varclient_2250), $component3);
+    ~p_dialog_movecaret($component3, $component4);
+}

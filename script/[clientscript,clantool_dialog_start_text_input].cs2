@@ -1,0 +1,22 @@
+// 7711
+[clientscript,clantool_dialog_start_text_input](component $component0, component $component1, component $component2, int $int3, component $component4)
+if ($component0 = null | %varclient_2235 = null) {
+    return;
+}
+if (cc_find(interface_1411:com_0, $int3) = true) {
+    if ($component0 ! %varclient_2235) {
+        ~clantool_dialog_close_text_input($component1, $component2, $int3, $component4, cc_gettext);
+        return;
+    }
+    %varclient_2250 = "";
+    cc_sethide(true);
+    if_sethide(false, $component1);
+    if_sethide(false, interface_1411:com_57);
+    if_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top, interface_1411:com_57);
+    if_setonkey("clantool_p_dialog_onkey(event_keycode, event_keychar, $component0, $component1, $component2, $int3, $component4)", $component1);
+    if_setonclick("p_dialog_movecaret_click(event_mousex, $component1, $component2)", $component1);
+    ~p_dialog_movecaret($component1, $component2);
+    if_setondialogabort("clantool_dialog_abort_text_input($component0, $component1, $component2, $int3, $component4)", $component1);
+    if_sethide(false, $component4);
+    if_setonclick("clantool_dialog_abort_text_input($component0, $component1, $component2, $int3, $component4)", $component4);
+}
