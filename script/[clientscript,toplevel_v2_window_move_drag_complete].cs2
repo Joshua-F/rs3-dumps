@@ -1,0 +1,56 @@
+// 8304
+[clientscript,toplevel_v2_window_move_drag_complete](int $int0, boolean $boolean1)
+if (~toplevel_v2_customization_is_enabled = false & $int0 ! 1009) {
+    ~toplevel_v2_window_drag_abort;
+    return;
+}
+def_struct $struct2 = enum(int, struct, enum_7716, $int0);
+def_struct $struct3 = struct_param($struct2, param_3494);
+def_component $component4 = struct_param($struct2, param_3503);
+def_component $component5 = struct_param($struct2, param_3506);
+if ($boolean1 = false) {
+    if_sethide($boolean1, struct_param(struct_21301, param_3503));
+}
+def_int $int6 = if_getx($component4);
+def_int $int7 = if_gety($component4);
+def_int $int8 = if_getwidth($component4);
+def_int $int9 = if_getheight($component4);
+def_struct $struct10 = enum(int, struct, enum_7716, %varclient_3466);
+def_struct $struct11 = struct_param($struct10, param_3494);
+def_component $component12 = null;
+def_int $int13 = -1;
+def_boolean $boolean14 = true;
+switch_int (~toplevel_v2_window_move_action_type($int0)) {
+    case 3 :
+        ~toplevel_v2_close_window($int0, 1);
+    case 1 :
+        $component12 = struct_param($struct10, param_3509);
+        $int13 = ~toplevel_v2_get_tab_id_for_mouse($component12);
+        ~toplevel_v2_window_merge_tabs(%varclient_3466, $int0, $int13, 1);
+        if_sendtofront($component4);
+    case 2 :
+        $int6, $int7, $int8, $int9 = ~toplevel_v2_visible_layout_window_pos_and_size(%varclient_3466);
+        if_sethide(false, struct_param($struct2, param_3503));
+        if_sethide(false, struct_param($struct10, param_3503));
+        ~toplevel_v2_window_set_pos_and_size(~toplevel_v2_visible_layout_window_pos_and_size($int0), %varclient_3466);
+        ~toplevel_v2_window_set_pos_and_size($int6, $int7, $int8, $int9, $int0);
+        ~toplevel_v2_save_visible_layout_for_window(%varclient_3466);
+        ~toplevel_v2_audio_event(7);
+    case -1 :
+        ~toplevel_v2_move_fail_revert($int0, 1);
+    case default :
+        $int6, $int7, $int8, $int9, $boolean14 = ~script8382($int6, $int7, $int8, $int9, $int0, 1, 1);
+        if ($boolean14 = false) {
+            ~toplevel_v2_move_fail_revert($int0, 1);
+        } else {
+            ~toplevel_v2_window_set_pos_and_size($int6, $int7, $int8, $int9, $int0);
+            ~script8388($int0);
+        }
+}
+~toplevel_v2_window_move_drag_finish($int0);
+if ($boolean14 = true) {
+    ~toplevel_v2_edit_mode_changed_layout;
+}
+if (~if3_component_is_open(struct_param($struct2, param_3514)) = true) {
+    ~toplevel_v2_init_titled_panel($int0, true);
+}

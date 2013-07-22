@@ -1,0 +1,22 @@
+// 8000
+[proc,cutscene_viewport_change]
+if (if_get_gamescreen = null | ~if3_component_is_open(if_get_gamescreen) = false) {
+    if_setontimer("cutscene_viewport_change", interface_1477:com_77);
+    return;
+} else {
+    if_setontimer(null, interface_1477:com_77);
+}
+switch_int (%varplayer_1114) {
+    case 1 :
+        ~cutscene_viewport_legacy;
+        ~toplevel_v2_overlay_all_setsize_fov(1);
+    case 2 :
+        ~cutscene_viewport_letterbox;
+        ~toplevel_v2_overlay_all_setsize_fov(1);
+    case 3 :
+        ~cutscene_viewport_qbd;
+        ~toplevel_v2_overlay_all_setsize_fov(1);
+    case default :
+        ~cutscene_viewport_default;
+        ~toplevel_v2_overlay_all_setsize_fov(0);
+}

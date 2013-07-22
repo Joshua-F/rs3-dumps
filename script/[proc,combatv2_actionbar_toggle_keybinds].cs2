@@ -1,197 +1,208 @@
 // 6999
-[proc,combatv2_actionbar_toggle_keybinds](int $int0, int $int1)
-if ($int0 = 1 & $int1 = 0 & (string_length(%varclient_2483) > 0 | %varclient_2231 = 1)) {
+[proc,combatv2_actionbar_toggle_keybinds](int $int0)
+if ($int0 = 1 & ~combatv2_prevent_keybinds = true) {
     return;
 }
+def_enum $enum1 = null;
 def_struct $struct2 = null;
 def_component $component3 = null;
-def_int $int4 = 0;
+def_int $int4 = 1;
 def_obj $obj5 = null;
 def_int $int6 = 0;
 def_int $int7 = 0;
 def_component $component8 = null;
-def_int $key9 = 0;
+def_int $int9 = 0;
 def_int $int10 = 0;
+def_int $int11 = 0;
 if ($int0 = 1) {
-    while ($int4 < 12) {
+    while ($int4 <= 12) {
+        $component3 = ~toplevel_v2_actionbar_button_graphic(interface_1430, $int4);
+        $component8 = ~toplevel_v2_actionbar_button_text(interface_1430, $int4);
         switch_int ($int4) {
-            case 0 :
-                $component3 = interface_640:com_32;
+            case 1 :
                 $obj5 = %varplayer_811;
                 $int6 = %varplayerbit_1723;
                 $int7 = %varplayerbit_1724;
-                $component8 = interface_640:com_70;
-                $key9 = ~combatv2_validate_keybind(%varclient_2066, $component8);
-            case 1 :
-                $component3 = interface_640:com_72;
+            case 2 :
                 $obj5 = %varplayer_812;
                 $int6 = %varplayerbit_1725;
                 $int7 = %varplayerbit_1726;
-                $component8 = interface_640:com_75;
-                $key9 = ~combatv2_validate_keybind(%varclient_2067, $component8);
-            case 2 :
-                $component3 = interface_640:com_76;
+            case 3 :
                 $obj5 = %varplayer_813;
                 $int6 = %varplayerbit_1727;
                 $int7 = %varplayerbit_1728;
-                $component8 = interface_640:com_79;
-                $key9 = ~combatv2_validate_keybind(%varclient_2068, $component8);
-            case 3 :
-                $component3 = interface_640:com_80;
+            case 4 :
                 $obj5 = %varplayer_814;
                 $int6 = %varplayerbit_1729;
                 $int7 = %varplayerbit_1730;
-                $component8 = interface_640:com_83;
-                $key9 = ~combatv2_validate_keybind(%varclient_2069, $component8);
-            case 4 :
-                $component3 = interface_640:com_84;
+            case 5 :
                 $obj5 = %varplayer_815;
                 $int6 = %varplayerbit_1731;
                 $int7 = %varplayerbit_1732;
-                $component8 = interface_640:com_87;
-                $key9 = ~combatv2_validate_keybind(%varclient_2070, $component8);
-            case 5 :
-                $component3 = interface_640:com_88;
+            case 6 :
                 $obj5 = %varplayer_816;
                 $int6 = %varplayerbit_1733;
                 $int7 = %varplayerbit_1734;
-                $component8 = interface_640:com_91;
-                $key9 = ~combatv2_validate_keybind(%varclient_2071, $component8);
-            case 6 :
-                $component3 = interface_640:com_92;
+            case 7 :
                 $obj5 = %varplayer_817;
                 $int6 = %varplayerbit_1735;
                 $int7 = %varplayerbit_1736;
-                $component8 = interface_640:com_95;
-                $key9 = ~combatv2_validate_keybind(%varclient_2072, $component8);
-            case 7 :
-                $component3 = interface_640:com_96;
+            case 8 :
                 $obj5 = %varplayer_818;
                 $int6 = %varplayerbit_1737;
                 $int7 = %varplayerbit_1738;
-                $component8 = interface_640:com_99;
-                $key9 = ~combatv2_validate_keybind(%varclient_2073, $component8);
-            case 8 :
-                $component3 = interface_640:com_100;
+            case 9 :
                 $obj5 = %varplayer_819;
                 $int6 = %varplayerbit_1739;
                 $int7 = %varplayerbit_1740;
-                $component8 = interface_640:com_103;
-                $key9 = ~combatv2_validate_keybind(%varclient_2074, $component8);
-            case 9 :
-                $component3 = interface_640:com_104;
+            case 10 :
                 $obj5 = %varplayer_820;
                 $int6 = %varplayerbit_1741;
                 $int7 = %varplayerbit_1742;
-                $component8 = interface_640:com_107;
-                $key9 = ~combatv2_validate_keybind(%varclient_2075, $component8);
-            case 10 :
-                $component3 = interface_640:com_108;
+            case 11 :
                 $obj5 = %varplayer_821;
                 $int6 = %varplayerbit_1743;
                 $int7 = %varplayerbit_1744;
-                $component8 = interface_640:com_111;
-                $key9 = ~combatv2_validate_keybind(%varclient_2076, $component8);
-            case 11 :
-                $component3 = interface_640:com_112;
+            case 12 :
                 $obj5 = %varplayer_822;
                 $int6 = %varplayerbit_1745;
                 $int7 = %varplayerbit_1746;
-                $component8 = interface_640:com_115;
-                $key9 = ~combatv2_validate_keybind(%varclient_2077, $component8);
         }
+        $int9, $int10 = ~keyboard_manager_keybind_values(5, $int4);
         if (if_find($component3) = true) {
             ~combatv2_wipe_op_keys;
-            $int10 = 0;
-            if ($int6 = 6 & $int7 > 0) {
-                $struct2 = enum(int, struct, enum_6740, $int7);
-                if (struct_param($struct2, param_2875) = 1) {
-                    $int10 = 1;
-                }
+            switch_int ($int6) {
+                case 1 :
+                    $enum1 = enum_6734;
+                case 2 :
+                    $enum1 = enum_6735;
+                case 3 :
+                    $enum1 = enum_6736;
+                case 5 :
+                    $enum1 = enum_6738;
+                case 4 :
+                    $enum1 = enum_6737;
+                case 6 :
+                    $enum1 = enum_6740;
+            }
+            if ($enum1 ! null) {
+                $struct2 = enum(int, struct, $enum1, $int7);
+            }
+            $int11 = 0;
+            if ($struct2 ! null & (struct_param($struct2, param_2875) = 1 | ~combatv2_target_ability_check($struct2) = true)) {
+                $int11 = 1;
             }
             if (~combatv2_prevent_keybinds = false) {
                 switch_obj ($obj5) {
                     case obj_4045 :
-                        if (enum(int, char, enum_15, $key9) ! null) {
-                            cc_setoptchar(enum(int, char, enum_15, $key9));
-                        } else {
-                            cc_setoptkey($key9, 8);
-                        }
+                        cc_setoptkey($int9, $int10);
                         cc_settargetverb("Use");
                         cc_setontargetenter("combatv2_actionbar_ontargetenter(event_com)");
                         cc_setontargetleave("combatv2_actionbar_ontargetleave(event_com)");
                         cc_settargetcursors(cursor_157, cursor_158);
                     case default :
-                        if (enum(int, char, enum_15, $key9) ! null) {
-                            if ($int10 = 0) {
-                                cc_setopchar(~combatv2_get_objects_first_op($obj5), enum(int, char, enum_15, $key9));
-                            } else {
-                                cc_setoptchar(enum(int, char, enum_15, $key9));
-                            }
-                        } else if ($int10 = 0) {
-                            cc_setopkey(~combatv2_get_objects_first_op($obj5), $key9, 8, null, 0, null, 0, null, 0, null, 0);
+                        if ($int11 = 0) {
+                            ~keyboard_manager_set_opkey(~combatv2_get_objects_first_op($obj5), $int9, $int10, $component3, -1);
                         } else {
-                            cc_setoptkey($key9, 8);
+                            ~keyboard_manager_set_optkey($int9, $int10, $component3, -1);
                         }
                 }
+                ~combatv2_actionbar_format_keybind_text($component8, 1);
+            } else {
+                ~combatv2_actionbar_format_keybind_text($component8, 0);
             }
         }
         $int4 = calc($int4 + 1);
     }
-    if (%varclient_2079 < 1) {
-        %varclient_2079 = 4;
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 21), interface_1430:com_171, -1);
+    ~keyboard_manager_set_opkey(2, ~keyboard_manager_keybind_values(5, 22), interface_1430:com_171, -1);
+    ~keyboard_manager_set_opkey(3, ~keyboard_manager_keybind_values(5, 23), interface_1430:com_171, -1);
+    ~keyboard_manager_set_opkey(4, ~keyboard_manager_keybind_values(5, 24), interface_1430:com_171, -1);
+    ~keyboard_manager_set_opkey(5, ~keyboard_manager_keybind_values(5, 25), interface_1430:com_171, -1);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 41), interface_1430:com_170, -1);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 42), interface_1430:com_169, -1);
+    ~keyboard_manager_set_opkey(max(1, ~script8687(interface_1430:com_175)), ~keyboard_manager_keybind_values(5, 31), interface_1430:com_175, -1);
+    ~keyboard_manager_set_opkey(max(1, ~script8687(interface_1430:com_182)), ~keyboard_manager_keybind_values(5, 32), interface_1430:com_182, -1);
+    ~combatv2_actionbar_format_keybind_text(interface_1430:com_178, 1);
+    ~combatv2_actionbar_format_keybind_text(interface_1430:com_185, 1);
+    if (cc_find(interface_1477:com_70, 1) = true) {
+        ~keyboard_manager_set_opkey(2, ~keyboard_manager_keybind_values(5, 43), interface_1477:com_70, 1);
+    } else {
+        if_setontimer("combatv2_enable_sheathing_keybind(interface_1477:com_70, 1, event_com)", interface_1430:com_171);
     }
-    if_setopkey(1, ^key_1, %varclient_2079, interface_640:com_25);
-    if_setopkey(2, ^key_2, %varclient_2079, interface_640:com_25);
-    if_setopkey(3, ^key_3, %varclient_2079, interface_640:com_25);
-    if_setopkey(4, ^key_4, %varclient_2079, interface_640:com_25);
-    if_setopkey(5, ^key_5, %varclient_2079, interface_640:com_25);
-    if_setopkey(2, ^key_numpad_multiply, 8, interface_640:com_30);
-    if_setopkey(2, ^key_numpad_multiply, 8, interface_640:com_3);
-    if_setoptkey(~combatv2_validate_keybind(%varclient_2078, interface_640:com_31), 8, interface_640:com_31);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 45), interface_1430:com_83, -1);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 44), interface_1430:com_168, -1);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 47), interface_1430:com_6, -1);
+    ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(5, 46), ~lore_get_op1_layer, -1);
 } else {
-    if (if_find(interface_640:com_32) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 1)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_72) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 2)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_76) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 3)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_80) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 4)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_84) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 5)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_88) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 6)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_92) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 7)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_96) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 8)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_100) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 9)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_104) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 10)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_108) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 11)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if (if_find(interface_640:com_112) = true) {
+    if (if_find(~toplevel_v2_actionbar_button_graphic(interface_1430, 12)) = true) {
         ~combatv2_wipe_op_keys;
     }
-    if_setopkey(1, 0, 0, interface_640:com_25);
-    if_setopkey(2, 0, 0, interface_640:com_25);
-    if_setopkey(3, 0, 0, interface_640:com_25);
-    if_setopkey(4, 0, 0, interface_640:com_25);
-    if_setopkey(5, 0, 0, interface_640:com_25);
-    if_setopkey(2, 0, 0, interface_640:com_30);
-    if_setopkey(2, 0, 0, interface_640:com_3);
-    if_setoptkey(0, 0, interface_640:com_31);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 1), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 2), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 3), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 4), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 5), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 6), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 7), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 8), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 9), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 10), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 11), 0);
+    ~combatv2_actionbar_format_keybind_text(~toplevel_v2_actionbar_button_text(interface_1430, 12), 0);
+    if (if_find(interface_1430:com_175) = true) {
+        ~combatv2_wipe_op_keys;
+    }
+    if (if_find(interface_1430:com_182) = true) {
+        ~combatv2_wipe_op_keys;
+    }
+    ~combatv2_actionbar_format_keybind_text(interface_1430:com_178, 0);
+    ~combatv2_actionbar_format_keybind_text(interface_1430:com_185, 0);
+    if_setopkey(1, 0, 0, interface_1430:com_171);
+    if_setopkey(2, 0, 0, interface_1430:com_171);
+    if_setopkey(3, 0, 0, interface_1430:com_171);
+    if_setopkey(4, 0, 0, interface_1430:com_171);
+    if_setopkey(5, 0, 0, interface_1430:com_171);
+    if_setopkey(1, 0, 0, interface_1430:com_170);
+    if_setopkey(1, 0, 0, interface_1430:com_169);
+    if (cc_find(interface_1477:com_70, 1) = true) {
+        cc_setopkey(2, 0, 0, null, 0, null, 0, null, 0, null, 0);
+    }
+    if_setopkey(1, 0, 0, interface_1430:com_83);
+    if_setopkey(1, 0, 0, interface_1430:com_168);
+    if_setopkey(1, 0, 0, interface_1430:com_6);
+    if_setopkey(1, 0, 0, ~lore_get_op1_layer);
 }

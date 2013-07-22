@@ -1,0 +1,25 @@
+// 8773
+[clientscript,toplevel_v2_camera_liveplus_mousemove](component $component0, int $int1, int $int2, int $int3, int $int4, int $int5)
+if (~machinima_camera_open = true) {
+    return;
+}
+if (keyheld_shift = true | cam2_getcontrolmode ! 1) {
+    return;
+}
+if (~worldmap_v2_is_open = true) {
+    return;
+}
+def_boolean $boolean6 = false;
+def_boolean $boolean7 = false;
+def_boolean $boolean8 = false;
+$boolean6, $boolean7, $boolean8 = get_mousebuttons;
+if ($boolean7 = false | %varclient_173 = 1 | %varplayerbit_3028 = 1 & %varplayerbit_3031 ! 1) {
+    return;
+}
+if (calc(clientclock - $int5) > 1) {
+    $int3, $int4 = $int1, $int2;
+}
+def_int $int9 = max(min(calc(%varclient_2830 * ($int2 - $int4)), 3500), calc(0 - 3500));
+def_int $int10 = max(min(calc(%varclient_2829 * ($int1 - $int3)), 16284), calc(0 - 16284));
+~toplevel_v2_camera_liveplus_reorient($int9, $int10);
+if_setonmouserepeat("toplevel_v2_camera_liveplus_mousemove(event_com, event_mousex, event_mousey, $int1, $int2, clientclock)", $component0);

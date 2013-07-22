@@ -1,0 +1,18 @@
+// 8414
+[proc,toplevel_v2_window_redraw_set_resize_trigger](int $int0, cursor $cursor1, int $int2)
+if (~script1186 = true) {
+    cc_setmouseovercursor(null);
+} else if ($int2 ! -1) {
+    cc_setmouseovercursor($cursor1);
+    cc_setdraggable(interface_1477:com_57, -1);
+    cc_setdragdeadtime(1);
+    cc_setdragdeadzone(1);
+    if (~toplevel_v2_is_bespoke_window($int0) = true) {
+        cc_setondrag("toplevel_v2_bespoke_window_scale($int0, $int2, event_mousex, event_mousey)");
+        cc_setondragcomplete("toplevel_v2_bespoke_window_scale_complete($int0, $int2)");
+    } else {
+        cc_setondrag("toplevel_v2_window_scale_drag($int0, $int2, event_mousex, event_mousey)");
+        cc_setondragcomplete("toplevel_v2_window_scale_drag_complete($int0, $int2)");
+    }
+}
+cc_setdragrenderbehaviour(3);

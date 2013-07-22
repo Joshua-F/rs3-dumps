@@ -2,14 +2,11 @@
 [clientscript,machinima_onkeypress](component $component0, int $key1, int $int2)
 switch_int ($key1) {
     case ^key_f2 :
-        if (if_gethide(interface_475:com_112) = false) {
-            ~machinima_togglechathide(true);
-        } else {
-            ~machinima_togglechathide(false);
-        }
+        ~machinima_togglechathide;
         return;
     case ^key_escape :
-        ~closemodals;
+        if_close;
+        ~machinima_close(interface_1477:com_78);
         return;
     case ^key_f1 :
         ~machinima_clear_all_states;
@@ -17,10 +14,16 @@ switch_int ($key1) {
         ~machinima_setupmode;
         return;
     case ^key_space :
-        if (if_gethide(interface_475:com_5) = true) {
-            if_sethide(false, interface_475:com_5);
+        if (if_gethide(interface_475:com_4) = true) {
+            if_sethide(false, interface_475:com_4);
+            if_sethide(false, interface_475:com_6);
+            if (%varclient_1074 = 2 | %varclient_1074 = 3) {
+                if_sethide(false, interface_475:com_47);
+            }
         } else {
-            if_sethide(true, interface_475:com_5);
+            if_sethide(true, interface_475:com_4);
+            if_sethide(true, interface_475:com_6);
+            if_sethide(true, interface_475:com_47);
         }
         return;
 }
@@ -100,7 +103,7 @@ switch_int ($key1) {
     case ^key_right :
         ~machinima_target_east;
     case ^key_f2 :
-        ~machinima_togglechathide(false);
+        ~machinima_togglechathide;
     case ^key_f6 :
         ~machinima_clear_all_states;
     case ^key_f7 :

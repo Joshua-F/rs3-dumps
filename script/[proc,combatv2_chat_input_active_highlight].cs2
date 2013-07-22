@@ -1,18 +1,27 @@
 // 7172
-[proc,combatv2_chat_input_active_highlight]
-if (%varclient_2231 = 1) {
-    if_sethide(false, interface_137:com_54);
-    if (getwindowmode >= 2) {
-        if_setcolour(^white, interface_137:com_54);
-        if_setsize(0, 17, ^setsize_minus, ^setsize_abs, interface_137:com_54);
-        if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, interface_137:com_54);
-        return;
-    } else {
-        if_setcolour(0xc9c9c9, interface_137:com_54);
-        if_setsize(2, 14, ^setsize_minus, ^setsize_abs, interface_137:com_54);
-        if_setposition(1, 2, ^setpos_abs_left, ^setpos_abs_bottom, interface_137:com_54);
-        return;
-    }
-} else {
-    if_sethide(true, interface_137:com_54);
+[proc,combatv2_chat_input_active_highlight](int $int0)
+def_component $component1 = ~toplevel_v2_chat_highlight_rect_layer($int0);
+def_component $component2 = ~toplevel_v2_quickchat_highlight_rect_layer($int0);
+if_sethide(true, interface_137:com_83);
+if_sethide(true, interface_1467:com_56);
+if_sethide(true, interface_1472:com_56);
+if_sethide(true, interface_1471:com_56);
+if_sethide(true, interface_1470:com_56);
+if ($component1 ! null) {
+    if_sethide(true, interface_137:com_70);
+    if_sethide(true, interface_1467:com_50);
+    if_sethide(true, interface_1472:com_50);
+    if_sethide(true, interface_1471:com_50);
+    if_sethide(true, interface_1470:com_50);
+}
+if (~keyboard_manager_active_secondary_system = 8 & $component1 ! null & %varclient_2231 = $int0) {
+    if_sethide(false, $component1);
+    if_setcolour(^white, $component1);
+    if_setsize(0, 17, ^setsize_minus, ^setsize_abs, $component1);
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, $component1);
+} else if (~keyboard_manager_active_secondary_system = 9 & $component2 ! null & %varclient_2231 = $int0) {
+    if_sethide(false, $component2);
+    if_setcolour(^white, $component2);
+    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, $component2);
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component2);
 }

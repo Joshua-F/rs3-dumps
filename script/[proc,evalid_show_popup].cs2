@@ -1,0 +1,28 @@
+// 8889
+[proc,evalid_show_popup]
+if (compare(substring(chat_playername_unfiltered, 0, 1), "#") = 0 & userdetail_lobby_playage < 1) {
+    ~script1208;
+    return;
+}
+if (%varplayerbit_16467 ! 0) {
+    if_setonvartransmit(null, interface_906:com_238);
+    return;
+}
+switch_int (%varplayer_3185) {
+    case 0 :
+        return;
+    case 1 :
+        ~evalid_give_email;
+    case 2 :
+        ~evalid_ignore;
+    case 3, 6 :
+        if_setonvartransmit("evalid_check_email_input{varplayer_3184}", interface_906:com_238);
+        ~evalid_give_email;
+    case 4 :
+        if_setonvarctransmit(null, interface_906:com_238);
+        ~evalid_rewards;
+    case 5 :
+        ~evalid_give_email;
+    case default :
+        ~evalid_ignore;
+}

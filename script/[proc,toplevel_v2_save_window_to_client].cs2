@@ -1,0 +1,27 @@
+// 8707
+[proc,toplevel_v2_save_window_to_client](int $int0)
+def_component $component1 = struct_param(enum(int, struct, enum_7716, $int0), param_3503);
+if ($component1 = null) {
+    return;
+}
+def_int $int2 = if_getwidth($component1);
+def_int $int3 = if_getheight($component1);
+def_int $int4 = if_getx($component1);
+def_int $int5 = if_gety($component1);
+def_int $int6 = -1;
+def_int $int7 = -1;
+def_int $int8 = -1;
+if (~toplevel_v2_is_bespoke_window($int0) = true) {
+    $int7, $int8 = ~toplevel_v2_window_get_bespoke_data($int0);
+    $int7 = max(0, $int7);
+    $int8 = max(0, $int8);
+} else if (struct_param(enum(int, struct, enum_7716, $int0), param_3509) ! null) {
+    $int6 = ~toplevel_v2_window_get_tab_id_for_window(struct_param(enum(int, struct, enum_7716, $int0), param_3509), $int0);
+    $int7 = ~toplevel_v2_window_get_window_id_for_tab(struct_param(enum(int, struct, enum_7716, $int0), param_3509), calc($int6 - 1));
+    $int8 = ~toplevel_v2_window_get_window_id_for_tab(struct_param(enum(int, struct, enum_7716, $int0), param_3509), calc($int6 + 1));
+}
+def_int $int9 = 0;
+if (if_gethide($component1) = false) {
+    $int9 = 1;
+}
+~toplevel_v2_save_window(8, $int0, $int4, $int5, $int2, $int3, $int7, $int8, $int9);

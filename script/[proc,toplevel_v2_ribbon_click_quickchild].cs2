@@ -1,0 +1,38 @@
+// 8159
+[proc,toplevel_v2_ribbon_click_quickchild](int $int0, int $int1)
+def_struct $struct2 = enum(int, struct, enum_7716, $int0);
+if ($struct2 = null) {
+    return;
+}
+def_component $component3 = struct_param($struct2, param_3503);
+def_component $component4 = struct_param($struct2, param_3506);
+if ($component3 = null | $component4 = null) {
+    return;
+}
+~toplevel_v2_window_drag_abort;
+if (if_gethide($component3) = false) {
+    if (struct_param($struct2, param_3522) = true) {
+        ~toplevel_v2_close_window($int0, 0);
+        ~toplevel_v2_ribbon_quick_child_update;
+    }
+    return;
+}
+if (~toplevel_v2_child_bring_to_front($int0) = true) {
+    ~toplevel_v2_window_change_notification($int0);
+    ~toplevel_v2_ribbon_quick_child_update;
+    return;
+}
+if ($int1 = 1 & %varplayerbit_19925 = 0) {
+    if_sethide(false, $component3);
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component3);
+    if_setsize(1, 1, ^setsize_abs, ^setsize_abs, $component3);
+    if (cc_find($component4, 0) = true) {
+        cc_setondrag("toplevel_v2_ribbon_drag_quickchild($int0, get_mousex, get_mousey)");
+        cc_setondragcomplete("toplevel_v2_child_quickchild_force_open($int0)");
+        cc_dragpickup(0, 0);
+        force_interface_drag;
+        ~toplevel_v2_child_window_onshow($int0);
+    }
+} else {
+    ~toplevel_v2_child_quickchild_force_open($int0);
+}

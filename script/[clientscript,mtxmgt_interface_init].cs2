@@ -1,21 +1,41 @@
 // 6455
 [clientscript,mtxmgt_interface_init](int $int0)
-if (%varclient_1963 ! %varplayerbit_673) {
-    ~mtxmgt_interface_set_category_tabs(%varplayerbit_673);
-    ~mtxmgt_clear_all_layers;
-    ~mtxmgt_interface_initial_setup(%varplayerbit_673);
-    ~mtxmgt_build_category(%varplayerbit_673);
-    if_sethide(true, interface_1311:com_81);
-    if_sethide(true, interface_1311:com_82);
+if (%varclient_1963 = %varplayerbit_673 & %varplayerbit_673 > 0 & $int0 = 0) {
+    return;
 }
+~mtxmgt_clear_all_layers;
+if (%varplayerbit_673 < 1) {
+    if (~toplevel_v2_is_parent_open(1, 2) = true) {
+        %varplayerbit_673 = 2;
+    }
+    if (~toplevel_v2_is_parent_open(1, 3) = true) {
+        %varplayerbit_673 = 3;
+    }
+    if (~toplevel_v2_is_parent_open(1, 4) = true) {
+        %varplayerbit_673 = 4;
+    }
+    if (~toplevel_v2_is_parent_open(1, 5) = true) {
+        %varplayerbit_673 = 1;
+    }
+    if (~toplevel_v2_is_parent_open(0, 3) = true) {
+        %varplayerbit_673 = 5;
+    }
+}
+~mtxmgt_interface_initial_setup(%varplayerbit_673);
+~mtxmgt_build_category(%varplayerbit_673);
+~mtxmgt_player_preview(0, 0, 1, 1);
+~mtxmgt_set_up_player_prefix("", -1);
+if_sethide(true, interface_1311:com_55);
+if_sethide(true, interface_1311:com_56);
 if ($int0 = 1) {
     %varclient_1969 = false;
     ~mtxmgt_player_preview(0, 0, 1, 1);
-    ~mtxrecol_build_recolour_background(0, interface_1311:com_190);
-    ~aif_dropdown_set_selected(interface_1311:com_146, enum(int, string, enum_5957, %varplayerbit_682));
+    ~mtxrecol_build_recolour_background(0, interface_1311:com_403);
+    ~aif_dropdown_set_selected(interface_1311:com_115, enum(int, string, enum_5957, %varplayerbit_682));
     ~script7412;
 }
 ~mtxmgt_adjust_positioning(%varplayerbit_673);
 ~mtxmgt_avatar_colour_selection_init;
 ~mtxmgt_toggle_secondary_colour_selection;
 ~mtxmgt_activate_colour_selection_button;
+if_setmouseovercursor(cursor_194, interface_1311:com_64);

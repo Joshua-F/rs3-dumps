@@ -1,0 +1,53 @@
+// 8146
+[clientscript,toplevel_v2_ribbon_button_op](component $component0)
+~toplevel_v2_contextwindow_close;
+def_int $int1 = -1;
+def_int $int2 = 1;
+def_int $int3 = -1;
+def_int $int4 = -1;
+switch_component ($component0) {
+    case interface_1431:com_8 :
+        $int4 = 0;
+    case interface_1431:com_9 :
+        $int4 = 1;
+    case interface_1431:com_10 :
+        $int4 = 3;
+    case interface_1431:com_11 :
+        $int4 = 2;
+    case interface_1431:com_12 :
+        $int4 = 4;
+    case interface_1431:com_14 :
+        if (~if_hasmainmodal_specific(interface_1139) = false) {
+            ~toplevel_v2_close_parent(1);
+            if (~if_hasmainmodal_specific(interface_1405) = true) {
+                ~closemodals;
+            }
+            if (if_gethide(interface_1477:com_156) = false) {
+                ~toplevel_v2_closeescapemenu;
+            }
+        }
+        return;
+    case interface_1431:com_13 :
+        if (if_gethide(interface_1477:com_156) = true) {
+            ~toplevel_v2_close_parent(1);
+            if (~if_hasmainmodal_specific(interface_1139) = true | ~if_hasmainmodal_specific(interface_1405) = true) {
+                ~closemodals;
+            }
+        }
+        ~toplevel_v2_escapemenu_toggle;
+        return;
+    case interface_1431:com_15 :
+        return;
+    case default :
+        return;
+}
+if (~if_hasmainmodal_specific(interface_1139) = true | ~if_hasmainmodal_specific(interface_1405) = true) {
+    ~closemodals;
+}
+if (if_gethide(interface_1477:com_156) = false) {
+    ~toplevel_v2_closeescapemenu;
+}
+if ($int4 = -1) {
+    return;
+}
+~script8287($int4, -1);

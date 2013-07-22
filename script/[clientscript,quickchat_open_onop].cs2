@@ -1,71 +1,76 @@
 // 1049
-[clientscript,quickchat_open_onop](int $int0)
-def_int $int1 = -1;
+[clientscript,quickchat_open_onop](int $int0, int $int1)
 def_int $int2 = -1;
 def_int $int3 = -1;
 def_int $int4 = -1;
 def_int $int5 = -1;
 def_int $int6 = -1;
-$int1, $int2, $int3, $int4, $int5, $int6 = ~chatdefault_clan_channel_get_details;
+def_int $int7 = -1;
+$int2, $int3, $int4, $int5, $int6, $int7 = ~chatdefault_clan_channel_get_details;
+def_int $int8 = $int1;
 if ($int0 = 1) {
-    %varclient_1651 = 0;
-    chat_setmode(0);
-    ~chatdefault_init_inputline(false);
-    %varclient_2231 = 1;
-    ~combatv2_actionbar_toggle_keybinds(0, 0);
+    ~chat_v2_set_chat_window(18);
+    ~chat_v2_start_message(18);
     return;
 } else if ($int0 = 2) {
-    ~quickchat_open(0, "");
+    $int8 = 18;
+    ~quickchat_open(0, "", $int8);
 } else if ($int0 = 3) {
-    %varclient_1651 = 1;
-    chat_setmode(1);
-    ~chatdefault_init_inputline(false);
-    %varclient_2231 = 1;
-    ~combatv2_actionbar_toggle_keybinds(0, 0);
+    ~chat_v2_set_chat_window(20);
+    ~chat_v2_start_message(20);
     return;
 } else if ($int0 = 4) {
-    if (clan_getchatcount > 0) {
-        ~quickchat_open(2, "");
+    if ($int1 = 18) {
+        $int8 = 18;
     } else {
-        ~chatdefault_not_in_clan_channel("You aren't in a Friends Chat channel.");
+        $int8 = 20;
+    }
+    if (clan_getchatcount > 0) {
+        ~quickchat_open(2, "", $int8);
+    } else {
+        ~chatdefault_not_in_clan_channel(18, "You aren't in a Friends Chat channel.");
         return;
     }
 } else if ($int0 = 5) {
-    %varclient_1651 = 2;
-    chat_setmode(2);
-    ~chatdefault_init_inputline(false);
-    %varclient_2231 = 1;
-    ~combatv2_actionbar_toggle_keybinds(0, 0);
+    ~chat_v2_set_chat_window(21);
+    ~chat_v2_start_message(21);
     return;
 } else if ($int0 = 6) {
-    if ($int1 >= 0) {
-        if ($int2 >= $int3) {
-            ~quickchat_open(8, "");
+    if ($int1 = 18) {
+        $int8 = 18;
+    } else {
+        $int8 = 21;
+    }
+    if ($int2 >= 0) {
+        if ($int3 >= $int4) {
+            ~quickchat_open(8, "", $int8);
         } else {
             mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to chat in the Clan Chat.");
             return;
         }
     } else {
-        ~chatdefault_not_in_clan_channel("You aren't in a Clan Chat channel.");
+        ~chatdefault_not_in_clan_channel(18, "You aren't in a Clan Chat channel.");
         return;
     }
 } else if ($int0 = 7) {
-    %varclient_1651 = 3;
-    chat_setmode(3);
-    ~chatdefault_init_inputline(false);
-    %varclient_2231 = 1;
-    ~combatv2_actionbar_toggle_keybinds(0, 0);
+    ~chat_v2_set_chat_window(22);
+    ~chat_v2_start_message(22);
     return;
 } else if ($int0 = 8) {
-    if ($int4 >= 0) {
-        if ($int5 >= $int6) {
-            ~quickchat_open(10, "");
+    if ($int1 = 18) {
+        $int8 = 18;
+    } else {
+        $int8 = 22;
+    }
+    if ($int5 >= 0) {
+        if ($int6 >= $int7) {
+            ~quickchat_open(10, "", $int8);
         } else {
             mes_typed(^chattype_clanmessage, 0, "Guests cannot chat in this visited Clan channel.");
             return;
         }
     } else {
-        ~chatdefault_not_in_clan_channel("You aren't a guest in a Clan Chat channel.");
+        ~chatdefault_not_in_clan_channel(18, "You aren't a guest in a Clan Chat channel.");
         return;
     }
 }
