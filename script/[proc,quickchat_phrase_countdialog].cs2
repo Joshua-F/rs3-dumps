@@ -1,5 +1,6 @@
 // 1047
 [proc,quickchat_phrase_countdialog](chatphrase $chatphrase0, int $int1)
+~quickchat_focus($int1);
 ~toplevel_v2_set_quickchat_phrase_temp_int($int1, 0);
 def_string $string0 = chatphrase_gettext($chatphrase0);
 if (~toplevel_v2_get_quickchat_mode($int1) = 1) {
@@ -35,4 +36,9 @@ cc_deleteall(~toplevel_v2_chat_quickchat_countdialog_layer($int1));
 if_setcolour(0xf01010, ~toplevel_v2_chat_quickchat_countdialog_input_layer($int1));
 if_settext("Please enter a value: *", ~toplevel_v2_chat_quickchat_countdialog_input_layer($int1));
 if_settextshadow(true, ~toplevel_v2_chat_quickchat_countdialog_input_layer($int1));
-if_setonkey("quickchat_phrase_countdialog_onkey(event_keycode, event_keychar, ~toplevel_v2_chat_quickchat_path_layer($int1), ~toplevel_v2_chat_quickchat_countdialog_input_layer($int1), $chatphrase0, $int1)", ~toplevel_v2_chat_quickchat_countdialog_layer($int1));
+if (if_find(~toplevel_v2_chat_quickchat_countdialog_input_layer($int1)) = true) {
+    cc_setparam(param_3648, $chatphrase0);
+}
+if (if_find(~toplevel_v2_chat_quickchat_layer($int1)) = true) {
+    cc_setparam(param_3651, 1);
+}

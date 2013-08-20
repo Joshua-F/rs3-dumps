@@ -1,0 +1,49 @@
+// 811
+[clientscript,owen1_reward_setupobject](int $int0)
+def_component $component1 = null;
+def_component $component2 = null;
+def_component $component3 = null;
+def_component $component4 = null;
+def_component $component5 = null;
+def_graphic $graphic6 = null;
+$component1, $component2, $component3, $component4, $component5 = ~owen1_reward_get_button_components($int0);
+def_struct $struct7 = enum(int, struct, enum_7751, $int0);
+if_settext(struct_param($struct7, param_3656), $component1);
+if (struct_param($struct7, param_3658) ! null) {
+    if_setobject(struct_param($struct7, param_3658), -1, $component3);
+} else {
+    if_setgraphic(struct_param($struct7, param_3659), $component3);
+    if_setsize(if_getgraphicdimensions($component3), ^setsize_abs, ^setsize_abs, $component3);
+}
+if (~owen1_check_owned_cs($struct7) = 1) {
+    if_settext("Claimed", $component2);
+    if_setgraphic("aif_shop_buttons_1,3", $component4);
+    $graphic6 = "aif_buy_button_group_3,2";
+    if_setgraphic($graphic6, $component5);
+    if_setonhold("graphic_swapper(event_com, $graphic6)", $component5);
+    if_setonrelease("graphic_swapper(event_com, $graphic6)", $component5);
+    if_setonmouseover("graphic_swapper(event_com, $graphic6)", $component5);
+    if_setonmouseleave("graphic_swapper(event_com, $graphic6)", $component5);
+    ~owen1_reward_claimall_check;
+} else if (struct_param($struct7, param_3657) > 0) {
+    if_settext("<~tostring_spacer(struct_param($struct7, param_3657), ",")> GP", $component2);
+    if_setgraphic("aif_shop_buttons_1,0", $component4);
+    $graphic6 = "aif_buy_button_group_3,0";
+    if_setgraphic($graphic6, $component5);
+    if_setonrelease("graphic_swapper(event_com, $graphic6)", $component5);
+    if_setonmouseleave("graphic_swapper(event_com, $graphic6)", $component5);
+    $graphic6 = "aif_buy_button_group_3,6";
+    if_setonhold("graphic_swapper(event_com, $graphic6)", $component5);
+    $graphic6 = "aif_buy_button_group_3,3";
+    if_setonmouseover("graphic_swapper(event_com, $graphic6)", $component5);
+} else {
+    if_setgraphic("aif_shop_buttons_1,0", $component4);
+    $graphic6 = "aif_buy_button_group_3,0";
+    if_setgraphic($graphic6, $component5);
+    if_setonrelease("graphic_swapper(event_com, $graphic6)", $component5);
+    if_setonmouseleave("graphic_swapper(event_com, $graphic6)", $component5);
+    $graphic6 = "aif_buy_button_group_3,6";
+    if_setonhold("graphic_swapper(event_com, $graphic6)", $component5);
+    $graphic6 = "aif_buy_button_group_3,3";
+    if_setonmouseover("graphic_swapper(event_com, $graphic6)", $component5);
+}

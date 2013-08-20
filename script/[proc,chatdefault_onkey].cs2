@@ -48,7 +48,7 @@ switch_int ($key0) {
         if (~quickchat_getcontextmenu ! null) {
             ~quickchat_open_context(0, "", $int2);
         }
-    case ^key_f11 :
+    case ^key_f12 :
         $int3 = 150;
         $int4 = calc(clientclock - ~toplevel_v2_get_quickchat_phraserepeat_lastclock($int2));
         if ($int4 > 1500) {
@@ -90,6 +90,7 @@ switch_int ($key0) {
     case ^key_tab :
         ~chat_v2_reply_pm($int2);
     case ^key_return :
+        %varclient_1028 = string_length(escape(~get_chatinput_for_window($int2)));
         if (%varclient_2873 ! 8) {
             ~chat_v2_start_message($int2);
             return;
@@ -127,6 +128,7 @@ switch_int ($key0) {
             }
             $int5 = ~chat_v2_switch_chat_window_check(~get_chatinput_for_window($int2));
             if ($int5 ! -1) {
+                %varclient_1028 = string_length(~get_chatinput_for_window($int2));
                 ~set_chatinput_for_window($int2, "");
                 ~chat_v2_switch_chat_window($int2, $int5);
                 if ($int5 = 18) {
