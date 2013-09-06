@@ -1,5 +1,21 @@
 // 8512
 [proc,chat_v2_start_pm](int $int0, string $string0)
-%varclient_1650 = true;
+if (string_length($string0) <= 0 & string_length(%varclient_2367) <= 0) {
+    mes_typed(~chat_v2_find_mes_type(19), 0, "Right-click a friend's name and select the Message option to start a private chat.");
+    return;
+}
+if ($int0 = -1 | ~toplevel_v2_child_is_open($int0) ! $int0 | ~toplevel_v2_chat_input_layer($int0) = null) {
+    if (%varclient_2231 ! -1 & %varclient_2231 ! $int0 & ~toplevel_v2_child_is_open(%varclient_2231) = %varclient_2231) {
+        ~chat_v2_set_chat_window(%varclient_2231);
+        $int0 = %varclient_2231;
+    } else if (%varplayerbit_20187 ! 1) {
+        ~chat_v2_set_chat_window(19);
+        $int0 = 19;
+    } else {
+        ~chat_v2_set_chat_window(18);
+        $int0 = 18;
+    }
+}
+~toplevel_v2_set_chat_input_channel($int0, 4);
 %varclient_2367 = $string0;
 ~chat_v2_start_message($int0);

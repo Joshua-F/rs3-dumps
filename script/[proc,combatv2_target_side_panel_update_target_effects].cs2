@@ -39,13 +39,14 @@ if_sethide(true, $component32);
 if_sethide(true, $component33);
 if_sethide(true, $component34);
 if_sethide(true, $component35);
-~combatv2_target_side_panel_clear_tooltip;
+~toplevel_v2_window_drag_abort_specific(1010);
+~toplevel_v2_clear_tooltips;
 def_int $int39 = 0;
 def_int $int40 = 0;
 def_struct $struct41 = null;
 def_int $int42 = 0;
 def_int $int43 = 0;
-while ($int39 < 95 & $int42 < 12) {
+while ($int39 < 96 & $int42 < 12) {
     switch_int ($int39) {
         case default :
             return;
@@ -722,6 +723,14 @@ while ($int39 < 95 & $int42 < 12) {
             $int43 = 1;
             $int40 = %varplayerbit_18549;
             $struct41 = struct_19828;
+        case 95 :
+            if (%varplayerbit_20383 = 1) {
+                $int40 = 1;
+                $struct41 = struct_23129;
+                $int43 = 1;
+            } else {
+                $int40 = 0;
+            }
     }
     if ($int40 = 1) {
         $component36, $component37, $component38 = ~combatv2_target_side_panel_get_next_target_icon($component0, $component1, $component2, $component3, $component4, $component5, $component6, $component7, $component8, $component9, $component10, $component11, $component12, $component13, $component14, $component15, $component16, $component17, $component18, $component19, $component20, $component21, $component22, $component23, $component24, $component25, $component26, $component27, $component28, $component29, $component30, $component31, $component32, $component33, $component34, $component35);
@@ -730,11 +739,7 @@ while ($int39 < 95 & $int42 < 12) {
         }
         if_sethide(false, $component36);
         if_setgraphic(struct_param($struct41, param_2802), $component36);
-        if (if_getlayer($component36) = interface_464:com_96) {
-            if_setonmouseover("combatv2_target_side_panel_effect_mouseover($component36, struct_param($struct41, param_2794))", $component36);
-        } else {
-            if_setonmouserepeat("toplevel_v2_target_info_tooltip(struct_param($struct41, param_2794))", $component36);
-        }
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default(struct_param($struct41, param_2794), event_com, event_comsubid)", $component36);
         if ($struct41 = struct_14718 & %varplayerbit_1901 > 0) {
             if_settext(tostring(%varplayerbit_1901), $component37);
         } else {
