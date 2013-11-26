@@ -1,0 +1,21 @@
+// 9241
+[proc,rs3_setup_interface_inv_dragevents](component $component0, component $component1, int $int2)
+if ($int2 ! 0) {
+    cc_setdragrenderbehaviour(2);
+    cc_setdragdeadzone(5);
+    cc_setdragdeadtime(5);
+    if ($component1 ! null) {
+        cc_setondrag("rs3_setup_interface_inv_ondrag(event_com, event_comsubid, $component1)");
+    }
+    if ($int2 = 1) {
+        cc_setondragcomplete("rs3_setup_interface_inv_dragswap(event_com, event_comsubid, event_com2, event_comsubid2)");
+    } else {
+        cc_setondragcomplete("rs3_setup_interface_inv_dragshuffle(event_com, event_comsubid, event_com2, event_comsubid2)");
+    }
+} else {
+    cc_setdragrenderbehaviour(0);
+    cc_setdragdeadzone(0);
+    cc_setdragdeadtime(0);
+    cc_setondrag(null);
+    cc_setondragcomplete(null);
+}
