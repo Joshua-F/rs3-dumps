@@ -15,6 +15,7 @@ def_int $int9 = 0;
 def_int $int10 = 0;
 def_int $int11 = 0;
 def_int $int12 = 0;
+def_int $int13 = 0;
 if ($int0 = 1) {
     while ($int4 <= 12) {
         $component3 = ~toplevel_v2_actionbar_button_graphic(interface_1430, $int4);
@@ -49,20 +50,15 @@ if ($int0 = 1) {
             if ($int6 = 13 & %varplayerbit_6068 ! 1) {
                 $int11 = 0;
             }
+            $int13 = ~combatv2_get_objects_first_op($obj5);
+            if ($obj5 ! null & oc_param($obj5, param_3921) = 1 & $int13 > 3) {
+                $int11 = 1;
+            }
             if (~combatv2_prevent_keybinds = false) {
-                switch_obj ($obj5) {
-                    case obj_4045 :
-                        cc_setoptkey($int9, $int10);
-                        cc_settargetverb("Use");
-                        cc_setontargetenter("combatv2_actionbar_ontargetenter(event_com)");
-                        cc_setontargetleave("combatv2_actionbar_ontargetleave(event_com)");
-                        cc_settargetcursors(cursor_157, cursor_158);
-                    case default :
-                        if ($int11 = 0) {
-                            ~keyboard_manager_set_opkey(~combatv2_get_objects_first_op($obj5), $int9, $int10, $component3, -1);
-                        } else {
-                            ~keyboard_manager_set_optkey($int9, $int10, $component3, -1);
-                        }
+                if ($int11 = 0) {
+                    ~keyboard_manager_set_opkey($int13, $int9, $int10, $component3, -1);
+                } else {
+                    ~keyboard_manager_set_optkey($int9, $int10, $component3, -1);
                 }
                 ~combatv2_actionbar_format_keybind_text($component8, 1);
             } else {
