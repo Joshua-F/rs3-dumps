@@ -92,11 +92,16 @@ if ($int3 = 1) {
     if_sethide(true, $component12);
 }
 ~toplevel_v2_window_set_pos_and_size(if_getx($component11), if_gety($component11), if_getwidth($component11), if_getheight($component11), $int1);
+def_int $int21 = 0;
 if ($int3 = 0) {
-    ~toplevel_v2_window_tab_scroller_check($int0, $int15, $int2);
-    ~toplevel_v2_window_tab_set_active($int0, ~toplevel_v2_window_get_tab_id_for_window($component9, $int0));
+    $int21 = ~toplevel_v2_window_get_tab_id_for_window($component9, $int0);
+    ~toplevel_v2_window_tab_scroller_check($int0, $int15, $int21);
+    ~toplevel_v2_window_tab_set_active($int0, $int21);
 } else {
-    ~toplevel_v2_window_tab_scroller_check($int1, $int15, $int2);
-    ~toplevel_v2_window_tab_set_active($int1, ~toplevel_v2_window_get_tab_id_for_window($component10, $int1));
+    $int21 = ~toplevel_v2_window_get_tab_id_for_window($component10, $int1);
+    if_setscrollsize(if_getscrollwidth($component9), if_getscrollheight($component9), $component10);
+    if_setscrollpos(if_getscrollx($component9), if_getscrolly($component9), $component10);
+    ~toplevel_v2_window_tab_scroller_check($int1, $int15, $int21);
+    ~toplevel_v2_window_tab_set_active($int1, $int21);
 }
 ~toplevel_v2_sound_event(8);

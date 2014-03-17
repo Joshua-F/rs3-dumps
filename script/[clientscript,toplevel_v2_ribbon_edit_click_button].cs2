@@ -1,0 +1,21 @@
+// 2396
+[clientscript,toplevel_v2_ribbon_edit_click_button](int $int0, component $component1)
+def_int $int2 = ~toplevel_v2_ribbon_edit_get_button_id_by_data($int0, 1);
+def_int $int3 = -1;
+if ($int2 = -1) {
+    $int3 = ~toplevel_v2_ribbon_edit_get_button_id_by_data(-1, 1);
+    if ($int3 = -1) {
+        mes("There are no free slots on the bar.");
+        return;
+    }
+} else if ($int0 = ~toplevel_v2_ribbon_get_ribbon_parent_window_id(7)) {
+    ~info_box_component_draw("The Extras button must be within the first eight slots.", $component1, -1, 0);
+    mes("The Extras button must be within the first eight slots.");
+    return;
+}
+~toplevel_v2_ribbon_edit_change_button_data($int0, $int3);
+if ($int3 < 0 & $int2 >= 0 | $int2 < 0 & $int3 >= 0) {
+    ~script2958($int0);
+}
+~toplevel_v2_ribbon_redraw;
+~toplevel_v2_ribbon_edit_redraw;

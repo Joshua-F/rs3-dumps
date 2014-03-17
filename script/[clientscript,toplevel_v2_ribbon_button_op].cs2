@@ -1,57 +1,42 @@
 // 8146
-[clientscript,toplevel_v2_ribbon_button_op](component $component0)
-~toplevel_v2_contextwindow_close;
+[clientscript,toplevel_v2_ribbon_button_op](int $int0)
 def_int $int1 = -1;
 def_int $int2 = 1;
 def_int $int3 = -1;
 def_int $int4 = -1;
-sound_vorbis_volume(sound_36969, 1, 0, 100);
-switch_component ($component0) {
-    case interface_1431:com_8 :
-        $int4 = 0;
-    case interface_1431:com_9 :
-        $int4 = 1;
-    case interface_1431:com_10 :
-        $int4 = 3;
-    case interface_1431:com_11 :
-        $int4 = 2;
-    case interface_1431:com_12 :
-        $int4 = 4;
-    case interface_1431:com_14 :
-        if (~if_hasmainmodal_specific(interface_1139) = false) {
-            ~toplevel_v2_close_parent(1);
-            if (~if_hasmainmodal_specific(interface_1405) = true) {
-                ~closemodals;
+if (~toplevel_v2_ribbon_is_parent_id($int0) = true) {
+    ~toplevel_v2_contextwindow_close;
+    $int0 = ~toplevel_v2_ribbon_get_parent_id($int0);
+    switch_int ($int0) {
+        case 7 :
+            if (~if_hasmainmodal_specific(interface_1139) = false) {
+                ~toplevel_v2_close_parent(1);
+                if (~if_hasmainmodal_specific(interface_1405) = true) {
+                    ~closemodals;
+                }
+                if (if_gethide(interface_1477:com_169) = false) {
+                    ~toplevel_v2_closeescapemenu;
+                }
             }
-            if (if_gethide(interface_1477:com_168) = false) {
-                ~toplevel_v2_closeescapemenu;
+        case 8 :
+            if (if_gethide(interface_1477:com_169) = true) {
+                ~toplevel_v2_close_parent(1);
+                if (~if_hasmainmodal_specific(interface_1139) = true | ~if_hasmainmodal_specific(interface_1405) = true) {
+                    ~closemodals;
+                }
             }
-        }
-        return;
-    case interface_1431:com_13 :
-        if (if_gethide(interface_1477:com_168) = true) {
-            ~toplevel_v2_close_parent(1);
+            ~toplevel_v2_escapemenu_toggle;
+        case 6 :
+            return;
+        case default :
             if (~if_hasmainmodal_specific(interface_1139) = true | ~if_hasmainmodal_specific(interface_1405) = true) {
                 ~closemodals;
             }
-        }
-        ~toplevel_v2_escapemenu_toggle;
-        return;
-    case interface_1431:com_15 :
-        return;
-    case default :
-        return;
+            if (if_gethide(interface_1477:com_169) = false) {
+                ~toplevel_v2_closeescapemenu;
+            }
+            ~script8287($int0, -1);
+    }
+} else {
+    ~toplevel_v2_ribbon_click_quickchild($int0, 0);
 }
-if (~if_hasmainmodal_specific(interface_1139) = true | ~if_hasmainmodal_specific(interface_1405) = true) {
-    ~closemodals;
-}
-if (if_gethide(interface_1477:com_168) = false) {
-    ~toplevel_v2_closeescapemenu;
-}
-if ($int4 = -1) {
-    return;
-}
-if (~toplevel_v2_parent_unlocked($int4) = 0) {
-    return;
-}
-~script8287($int4, -1);
