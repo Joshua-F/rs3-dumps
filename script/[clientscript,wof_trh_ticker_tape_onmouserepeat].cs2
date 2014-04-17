@@ -1,3 +1,13 @@
 // 9711
-[clientscript,wof_trh_ticker_tape_onmouserepeat]
-return;
+[clientscript,wof_trh_ticker_tape_onmouserepeat](component $component0, int $int1, int $int2)
+def_int $int3 = 0;
+def_int $int4 = calc(if_getwidth($component0) - $int1);
+if ($int1 < 75) {
+    $int3 = calc(6 - $int1 / 15);
+    if_setontimer("wof_trh_ticker_tape_animation($int3)", interface_1253:com_97);
+} else if ($int4 < 75) {
+    $int3 = calc($int4 / 15 - 6);
+    if_setontimer("wof_trh_ticker_tape_animation($int3)", interface_1253:com_97);
+} else {
+    if_setontimer(null, interface_1253:com_97);
+}

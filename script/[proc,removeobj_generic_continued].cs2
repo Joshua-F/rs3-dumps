@@ -1,14 +1,12 @@
 // 9220
-[proc,removeobj_generic_continued](inv $inv0, int $int1, obj $obj2, int $int3, int $int4, int $int5)
+[proc,removeobj_generic_continued](inv $inv0, int $int1, obj $obj2, int $int3, int $int4, int $int5, component $component6, component $component7)
 if ($inv0 ! inv_93 & $inv0 ! inv_95) {
     return;
 }
 if (~unwearprevent($obj2, null) = 1) {
     return;
 }
-if ($inv0 = inv_95) {
-    return;
-} else if (inv_freespace($inv0) = 0 & (oc_stackable($obj2) = false | inv_total($inv0, $obj2) > 0 & calc(^max_32bit_int - inv_getnum(inv_94, $int3)) < inv_getnum($inv0, ~rs3_setup_interface_inv_first_containing_slot($inv0, $obj2)))) {
+if (inv_freespace($inv0) = 0 & (oc_stackable($obj2) = false | inv_total($inv0, $obj2) > 0 & calc(^max_32bit_int - inv_getnum(inv_94, $int3)) < inv_getnum($inv0, ~rs3_setup_interface_inv_first_containing_slot($inv0, $obj2)))) {
     if ($int1 = 1) {
         mes("You don't have enough space in your inventory to do that.");
     }
@@ -16,12 +14,19 @@ if ($inv0 = inv_95) {
 }
 if ($inv0 = inv_93) {
     if ($int4 = -1) {
-        ~inventory_itemspace_objswap($int3, ~rs3_setup_interface_inv_first_empty_slot(inv_93));
+        ~inventory_itemspace_objswap($int3, ~rs3_setup_interface_inv_first_empty_slot(inv_93), $component6, $component7);
     } else if ($int4 >= 0 & $int4 < inv_size($inv0)) {
         if (inv_getobj($inv0, $int4) = null) {
-            ~inventory_itemspace_objswap($int3, $int4);
+            ~inventory_itemspace_objswap($int3, $int4, $component6, $component7);
         }
     } else {
         return;
     }
+} else if ($inv0 = inv_95) {
+    if ($int4 ! -1) {
+        ~bank_v2_deposit_generic_toslot($obj2, inv_getnum(inv_94, $int3), $int4, inv_94, $int3, 1, 1, ~bank_v2_get_usedslots, $component7, $component6);
+    } else {
+        ~bank_v2_deposit_generic($obj2, inv_getnum(inv_94, $int3), inv_94, $int3, 1, 1, $component7, $component6);
+    }
+    return;
 }

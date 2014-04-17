@@ -1,29 +1,37 @@
 // 9223
 [clientscript,toplevel_v2_worn_dragcomplete](component $component0, int $int1, component $component2, int $int3)
-~inventory_slot_highlight_clearall;
-if ($component0 ! interface_1464:com_14 & $component0 ! interface_1462:com_13) {
+~script3843;
+if ($component0 ! interface_1464:com_14 & $component0 ! interface_1462:com_13 & $component0 ! interface_762:com_158) {
     return;
 }
 if (~toplevel_v2_actionbar_button_id($component2) ! -1) {
     ~combatv2_actionbar_dragcomplete($component0, $int1, $component2);
     return;
 }
-def_obj $obj4 = null;
+def_inv $inv4 = null;
+switch_component ($component2) {
+    case interface_1473:com_8, interface_1474:com_13, interface_762:com_120 :
+        $inv4 = inv_93;
+    case default :
+        ~bank_v2_drag_complete_side($component2, $int3, $component0, $int1, inv_94);
+        return;
+}
 def_obj $obj5 = null;
-if (($component2 = interface_1473:com_8 | $component2 = interface_1474:com_13) & cc_find($component0, $int1) = true) {
+def_obj $obj6 = null;
+if ($inv4 ! null & cc_find($component0, $int1) = true) {
     if ($int3 = -1) {
-        ~removeobj(cc_getinvobject, $int1);
+        ~removeobj_generic($inv4, 0, cc_getinvobject, $int1, $component0, $component2);
     } else if (.cc_find($component2, $int3) = true) {
-        $obj4 = cc_getinvobject;
+        $obj6 = cc_getinvobject;
         $obj5 = .cc_getinvobject;
         if ($obj5 = null) {
-            ~removeobj_generic_to_target_slot(inv_93, 1, $obj4, $int1, $int3);
-        } else if (oc_wearpos($obj4) = oc_wearpos($obj5)) {
-            ~wearobj($obj5, $int3);
-        } else if (oc_wearpos($obj5) ! -1 & (oc_wearpos($obj4) = 5 & oc_wearpos2($obj5) = 5 | oc_wearpos($obj4) = 3 & oc_wearpos2($obj5) = 3 | oc_wearpos2($obj4) = 5 & oc_wearpos($obj5) = 5 | oc_wearpos2($obj4) = 3 & oc_wearpos($obj5) = 3)) {
-            ~wearobj($obj5, $int3);
+            ~removeobj_generic_to_target_slot($inv4, 0, $obj6, $int1, $int3, $component0, $component2);
+        } else if (oc_wearpos($obj6) = oc_wearpos($obj5)) {
+            ~wearobj($obj5, $inv4, $int3, $component0, $component2);
+        } else if (oc_wearpos($obj5) ! -1 & (oc_wearpos($obj6) = 5 & oc_wearpos2($obj5) = 5 | oc_wearpos($obj6) = 3 & oc_wearpos2($obj5) = 3 | oc_wearpos2($obj6) = 5 & oc_wearpos($obj5) = 5 | oc_wearpos2($obj6) = 3 & oc_wearpos($obj5) = 3)) {
+            ~wearobj($obj5, $inv4, $int3, $component0, $component2);
         } else {
-            ~removeobj($obj4, $int1);
+            ~removeobj_generic($inv4, 0, cc_getinvobject, $int1, $component0, $component2);
         }
     }
 }

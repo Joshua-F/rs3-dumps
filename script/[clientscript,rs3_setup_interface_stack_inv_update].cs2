@@ -1,6 +1,15 @@
 // 9235
 [clientscript,rs3_setup_interface_stack_inv_update](component $component0, component $component1, inv $inv2, int $int3, int $int4, int $int5, string $string0)
+if (~bank_v2_resync_delay = true) {
+    if_setontimer("rs3_setup_interface_stack_inv_update($component0, $component1, $inv2, $int3, $int4, $int5, $string0)", $component1);
+    return;
+} else {
+    if_setontimer(null, $component1);
+}
 if ($component1 = null | $inv2 = null) {
     return;
+}
+if ($int3 = -1 | $int4 = -1) {
+    $int3, $int4 = ~rs3_setup_interface_inv_all_slots($inv2);
 }
 ~rs3_setup_interface_stack_inv_draw($component1, $inv2, $int3, $int4, $int5, $string0);
