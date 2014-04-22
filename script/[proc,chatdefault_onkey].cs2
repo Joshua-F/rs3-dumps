@@ -83,7 +83,11 @@ switch_int ($key0) {
             return;
         }
         if (string_length(~get_chatinput_for_window($int2)) < 1) {
-            ~toplevel_v2_stop_chat;
+            if (~chat_v2_allways_on_mode_active = false) {
+                ~toplevel_v2_stop_chat;
+            } else {
+                ~toplevel_v2_escapemenu_toggle;
+            }
         } else {
             ~set_chatinput_for_window($int2, "");
             %varclient_1028 = 0;
@@ -92,12 +96,7 @@ switch_int ($key0) {
         ~chat_v2_reply_pm($int2);
     case ^key_return :
         %varclient_1028 = string_length(escape(~get_chatinput_for_window($int2)));
-        if (%varclient_2873 ! 8) {
-            if ($int2 ! 19) {
-                ~chat_v2_start_message($int2);
-            } else {
-                ~chat_v2_start_pm($int2, %varclient_2367);
-            }
+        if (~chat_v2_try_start_message($int2) = true) {
             return;
         }
         $int9, $int10, $int11, $int12, $int13, $int14 = ~chatdefault_clan_channel_get_details;
