@@ -2,13 +2,17 @@
 [proc,bank_v2_sideinv_replace](component $component0, inv $inv1, int $int2, obj $obj3, obj $obj4, int $int5)
 def_int $int6 = $int2;
 if ($int6 = -1) {
-    ~rs3_setup_interface_inv_first_containing_slot($inv1, $obj3);
+    if ($obj3 ! null) {
+        $int6 = ~find_object_in_interface($component0, $obj3);
+    } else {
+        $int6 = ~find_space_in_interface($component0);
+    }
 }
 def_int $int7 = 0;
 if ($obj4 ! null) {
     $int7 = 1;
 }
-while ($int5 >= 0) {
+while ($int5 > 0) {
     if (cc_find($component0, $int6) = true) {
         if ($inv1 = inv_93) {
             ~rs3_setup_interface_inv_draw_obj($component0, cc_param(param_3819), inv_93, $obj4, $int7, 1, "Deposit-1", "Deposit-5", "Deposit-10", "Deposit-<tostring(%varplayer_3922)>", "Deposit-X", "Deposit-All", "", "", "", "Examine");
@@ -17,9 +21,17 @@ while ($int5 >= 0) {
         }
     }
     $int5 = calc($int5 - 1);
-    $int6 = ~rs3_setup_interface_inv_find_containing_slot($inv1, $obj3, $int6);
+    if ($obj3 ! null) {
+        $int6 = ~find_object_in_interface_fromslot($component0, $obj3, $int6);
+    } else {
+        $int6 = ~find_space_in_interface_fromslot($component0, $int6);
+    }
     if ($int6 = -1) {
-        $int6 = ~rs3_setup_interface_inv_first_containing_slot($inv1, $obj3);
+        if ($obj3 ! null) {
+            $int6 = ~find_object_in_interface($component0, $obj3);
+        } else {
+            $int6 = ~find_space_in_interface($component0);
+        }
         if ($int6 = -1) {
             $int5 = 0;
         }
