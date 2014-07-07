@@ -1,0 +1,19 @@
+// 9833
+[proc,dialog_start_text_input](component $component0, component $component1, component $component2, component $component3, component $component4)
+if ($component0 = null | %varclient_2235 = null) {
+    return;
+}
+if ($component0 ! %varclient_2235) {
+    ~dialog_close_text_input($component1, $component2, $component3, $component4, if_gettext($component3));
+    return;
+}
+~keyboard_manager_request_control(11, 1);
+%varclient_2250 = "";
+if_sethide(true, $component3);
+if_sethide(false, $component1);
+if_setonkey("p_dialog_onkey(event_keycode, event_keychar, $component0, $component1, $component2, $component3, $component4)", $component1);
+if_setonclick("p_dialog_movecaret_click(event_mousex, $component1, $component2)", $component1);
+~p_dialog_movecaret($component1, $component2);
+if_setondialogabort("dialog_abort_text_input($component0, $component1, $component2, $component3, $component4)", $component1);
+if_sethide(false, $component4);
+if_setonclick("dialog_abort_text_input($component0, $component1, $component2, $component3, $component4)", $component4);
