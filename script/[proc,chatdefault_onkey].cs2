@@ -1,8 +1,5 @@
 // 8509
 [proc,chatdefault_onkey](int $key0, char $char1)
-if (%varplayerbit_4921 > 0) {
-    return;
-}
 if (%varclient_2235 ! null) {
     if (if_gethide(%varclient_2235) = true) {
         ~script7208("");
@@ -85,12 +82,17 @@ switch_int ($key0) {
         if (string_length(~get_chatinput_for_window($int2)) < 1) {
             if (~chat_v2_allways_on_mode_active = false) {
                 ~toplevel_v2_stop_chat;
-            } else {
+            } else if (~keyboard_manager_stack_top > 1) {
+                ~script9958(8, 0);
+            } else if (~script8846(1) = true) {
                 ~toplevel_v2_escapemenu_toggle;
             }
         } else {
             ~set_chatinput_for_window($int2, "");
             %varclient_1028 = 0;
+            if (~keyboard_manager_stack_top > 1) {
+                ~script9958(8, 0);
+            }
         }
     case ^key_tab :
         ~chat_v2_reply_pm($int2);
@@ -137,7 +139,7 @@ switch_int ($key0) {
                 %varclient_1028 = string_length(~get_chatinput_for_window($int2));
                 ~set_chatinput_for_window($int2, "");
                 ~chat_v2_switch_chat_window($int2, $int5);
-                if ($int5 = 18) {
+                if ($int5 = 18 & %varplayerbit_22872 = 0) {
                     ~toplevel_v2_set_chat_input_channel($int5, 0);
                     ~chatdefault_init_inputline($int5, false);
                 }

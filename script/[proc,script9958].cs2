@@ -1,0 +1,18 @@
+// 9958
+[proc,script9958](int $int0, int $int1)
+def_int $int2 = ~script8847($int0);
+if ($int2 ! -1) {
+    if ($int1 = -1) {
+        ~keyboard_manager_request_control($int0, 0);
+    } else if ($int1 < $int2) {
+        if (~keyboard_manager_active_secondary_system = $int0) {
+            ~keyboard_manager_request_control(~keyboard_manager_fetch_stack_entry(calc($int2 - 1)), 1);
+            if (--$int2 = $int1) {
+                return;
+            }
+        }
+        ~keyboard_manager_set_stack_entry($int2, 0);
+        ~keyboard_manager_shuffle_up_stack_from_index($int1);
+        ~keyboard_manager_set_stack_entry($int1, $int0);
+    }
+}
