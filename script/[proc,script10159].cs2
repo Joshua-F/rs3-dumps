@@ -1,0 +1,37 @@
+// 10159
+[proc,script10159]
+if (%varplayerbit_22872 = 0) {
+    if (%varclientbit_23064 = 1) {
+        if (~toplevel_v2_child_is_open(25) = -1) {
+            ~toplevel_v2_child_force_open_bring_to_front(25, 1);
+            ~chat_v2_rebuildchatbox(25);
+        } else {
+            ~toplevel_v2_child_bring_to_front(25);
+            ~chat_v2_rebuildchatbox(25);
+        }
+        if (~toplevel_v2_child_is_open(24) = -1) {
+            ~toplevel_v2_child_force_open_bring_to_front(24, 1);
+            ~twitch_stream_redraw;
+        } else {
+            ~toplevel_v2_child_bring_to_front(24);
+            ~twitch_stream_redraw;
+        }
+    } else {
+        if (~toplevel_v2_child_is_open(25) ! -1) {
+            ~toplevel_v2_close_window(25, 0);
+        }
+        if (~toplevel_v2_child_is_open(24) ! -1) {
+            ~toplevel_v2_close_window(24, 0);
+        }
+    }
+} else {
+    if (%varclientbit_23064 = 1) {
+        if (~toplevel_v2_child_is_open(24) = -1) {
+            ~toplevel_v2_child_force_open_bring_to_front(24, 1);
+            ~twitch_stream_redraw;
+        }
+    } else if (~toplevel_v2_child_is_open(24) ! -1) {
+        ~toplevel_v2_close_window(24, 0);
+    }
+    ~chat_v2_rebuildchatbox(25);
+}

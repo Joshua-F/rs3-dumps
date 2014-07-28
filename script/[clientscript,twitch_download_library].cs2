@@ -1,0 +1,14 @@
+// 3106
+[clientscript,twitch_download_library]
+def_int $int0 = ttv_library_request;
+def_int $int1 = 0;
+if ($int0 = 3) {
+    if_settext("Oops! Something went wrong. Please close the interface and try again in 5 minutes.", interface_232:com_69);
+    ~twitch_clear_all;
+} else if ($int0 = 100) {
+    if_setontimer(null, interface_232:com_37);
+    ~twitch_update_loginlayer;
+} else {
+    if_settext("Fetching streaming updates...", interface_232:com_69);
+    ~spinner_set_progress(interface_232:com_66, $int0);
+}
