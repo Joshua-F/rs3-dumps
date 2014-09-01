@@ -1,0 +1,76 @@
+// 10327
+[proc,group_child_position_buttons](component $component0, component $component1)
+def_component $component2 = ~group_get_build_area($component0);
+def_component $component3 = ~group_get_size_text($component0);
+def_component $component4 = ~group_get_button_layer($component0);
+def_component $component5 = ~group_get_invite_layer($component0);
+def_component $component6 = ~group_get_status_layer($component0);
+def_component $component7 = ~group_get_setting_layer($component0);
+def_component $component8 = ~group_get_start_layer($component0);
+def_component $component9 = ~group_get_leave_layer($component0);
+def_component $component10 = ~group_get_create_layer($component0);
+def_component $component11 = ~group_get_members_layer($component0);
+def_component $component12 = ~group_get_find_layer($component0);
+if_sethide(true, $component5);
+if_sethide(true, $component6);
+if_sethide(true, $component7);
+if_sethide(true, $component8);
+if_sethide(true, $component9);
+if_sethide(true, $component10);
+if_sethide(true, $component11);
+if_sethide(true, $component12);
+def_int $int13 = 3;
+def_int $int14 = ~group_get_my_slot;
+def_int $int15 = if_getwidth($component4);
+def_int $int16 = if_getwidth($component3);
+def_struct $struct17 = ~group_get_struct_from_real_id(%varplayergroup_16);
+if ($int14 ! -1) {
+    if ($int14 = player_group_get_owner_slot) {
+        $int13 = ~group_child_button_pos($int13, $component0, $component7);
+        $int13 = ~group_child_button_pos($int13, $component0, $component6);
+        $int13 = ~group_child_button_pos($int13, $component0, $component5);
+        if ($component0 = interface_1528:com_5) {
+            if (%varplayergroup_16 ! 999999) {
+                $int13 = ~group_child_button_pos($int13, $component0, $component11);
+            }
+        } else {
+            $int13 = ~group_child_button_pos($int13, $component0, $component11);
+        }
+        if (player_group_get_overall_status = playergroupstatus_1 & $struct17 ! null & player_group_member_count >= struct_param($struct17, param_4500) & struct_param($struct17, param_4506) ! null & %varplayergroup_16 ! 999999) {
+            $int13 = ~group_child_button_pos($int13, $component0, $component8);
+        }
+    } else if (~group_is_recruiter($int14) = true) {
+        $int13 = ~group_child_button_pos($int13, $component0, $component7);
+        $int13 = ~group_child_button_pos($int13, $component0, $component6);
+        $int13 = ~group_child_button_pos($int13, $component0, $component5);
+    } else {
+        $int13 = ~group_child_button_pos($int13, $component0, $component7);
+        $int13 = ~group_child_button_pos($int13, $component0, $component6);
+    }
+    if ($component0 = interface_1520:com_10) {
+        $int13 = ~group_child_button_pos($int13, $component0, $component9);
+    } else if (calc($int13 + 27 + 40 + $int16) < $int15) {
+        ~group_child_button_pos(calc($int15 - 40 - $int16 - 27), $component0, $component9);
+    } else if (calc($int13 + 27 + 30) < $int15) {
+        $int13 = ~group_child_button_pos($int13, $component0, $component9);
+    } else {
+        $int13 = ~group_child_button_pos($int13, $component0, $component9);
+    }
+}
+$int13 = calc($int13 + 3);
+if ($component0 = interface_1520:com_10) {
+    if ($component1 ! null) {
+        ~toplevel_v2_context_menu_init(calc($int13 + 10), 40, $component1, -1, 2, -24, -6);
+    }
+} else {
+    if ($int15 < calc($int13 + 40 + $int16)) {
+        if_sethide(true, $component3);
+    } else {
+        if_sethide(false, $component3);
+    }
+    if ($int15 < calc($int13 + 30)) {
+        if_sethide(true, $component4);
+    } else {
+        if_sethide(false, $component4);
+    }
+}

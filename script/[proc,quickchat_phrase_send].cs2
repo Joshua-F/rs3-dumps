@@ -25,32 +25,40 @@ while ($int3 < $int4 & $int3 < 10) {
     }
     $int3 = calc($int3 + 1);
 }
-if (~toplevel_v2_get_quickchat_mode($int1) = 0 | ~toplevel_v2_get_quickchat_mode($int1) = 4) {
-    activechatphrase_send(0);
-} else if (~toplevel_v2_get_quickchat_mode($int1) = 1) {
-    $int5 = ~quickchat_friend_status(~toplevel_v2_get_quickchat_name($int1));
-    if ($int5 = 1) {
+switch_int (~toplevel_v2_get_quickchat_mode($int1)) {
+    case 0, 4 :
+        activechatphrase_send(0);
+    case 1 :
+        $int5 = ~quickchat_friend_status(~toplevel_v2_get_quickchat_name($int1));
+        if ($int5 = 1) {
+            activechatphrase_sendprivate(removetags(~toplevel_v2_get_quickchat_name($int1)));
+            ~quickchat_setprivatetofriends;
+        } else if ($int5 = -1) {
+            mes("Sorry, this user is not on your Friends List.");
+        } else {
+            mes("Sorry, your friend is no longer playing RuneScape.");
+        }
+    case 5, 3, 7 :
         activechatphrase_sendprivate(removetags(~toplevel_v2_get_quickchat_name($int1)));
         ~quickchat_setprivatetofriends;
-    } else if ($int5 = -1) {
-        mes("Sorry, this user is not on your Friends List.");
-    } else {
-        mes("Sorry, your friend is no longer playing RuneScape.");
-    }
-} else if (~toplevel_v2_get_quickchat_mode($int1) = 5) {
-    activechatphrase_sendprivate(removetags(~toplevel_v2_get_quickchat_name($int1)));
-    ~quickchat_setprivatetofriends;
-} else if (~toplevel_v2_get_quickchat_mode($int1) = 3 | ~toplevel_v2_get_quickchat_mode($int1) = 7) {
-    activechatphrase_sendprivate(removetags(~toplevel_v2_get_quickchat_name($int1)));
-    ~quickchat_setprivatetofriends;
-} else if (~toplevel_v2_get_quickchat_mode($int1) = 2 | ~toplevel_v2_get_quickchat_mode($int1) = 6) {
-    activechatphrase_send(1);
-} else if (~toplevel_v2_get_quickchat_mode($int1) = 8 | ~toplevel_v2_get_quickchat_mode($int1) = 9) {
-    if (activeclanchannel_find_affined = true) {
-        activechatphrase_send(2);
-    }
-} else if ((~toplevel_v2_get_quickchat_mode($int1) = 10 | ~toplevel_v2_get_quickchat_mode($int1) = 11) & activeclanchannel_find_listened = true) {
-    activechatphrase_send(3);
+    case 2, 6 :
+        activechatphrase_send(1);
+    case 8, 9 :
+        if (activeclanchannel_find_affined = true) {
+            activechatphrase_send(2);
+        }
+    case 10, 11 :
+        if (activeclanchannel_find_listened = true) {
+            activechatphrase_send(3);
+        }
+    case 13, 14 :
+        if (player_group_find = true) {
+            activechatphrase_send(4);
+        }
+    case 15, 16 :
+        if (player_group_find = true) {
+            activechatphrase_send(5);
+        }
 }
 ~toplevel_v2_set_quickchat_last_phrase($int1, $chatphrase2);
 ~toplevel_v2_set_quickchat_last_mode($int1, ~toplevel_v2_get_quickchat_mode($int1));
