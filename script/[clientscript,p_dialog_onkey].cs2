@@ -12,18 +12,7 @@ switch_int ($key0) {
             return;
         }
         if (string_length(%varclient_2250) > 0) {
-            if (%varclient_2236 = 7) {
-                %varclient_2250 = ~find_and_replace(%varclient_2250, "K", "000");
-                %varclient_2250 = ~find_and_replace(%varclient_2250, "k", "000");
-                %varclient_2250 = ~find_and_replace(%varclient_2250, "M", "000000");
-                %varclient_2250 = ~find_and_replace(%varclient_2250, "m", "000000");
-                if (map_lang = 1) {
-                    %varclient_2250 = ~find_and_replace(%varclient_2250, "T", "000");
-                    %varclient_2250 = ~find_and_replace(%varclient_2250, "t", "000");
-                }
-            }
-            ~dialog_close_text_input($component3, $component4, $component5, $component6, %varclient_2250);
-            ~script7208(%varclient_2250);
+            ~dialog_confirm_text_input($component3, $component4, $component5, $component6, %varclient_2250);
             return;
         } else if (%varclient_2236 = 7) {
             ~dialog_abort_text_input($component2, $component3, $component4, $component5, $component6);
@@ -41,6 +30,7 @@ switch_int ($key0) {
         }
         %varclient_1029 = ~caret_movecaret_key($key0, %varclient_1029, %varclient_2250);
     case default :
+        $char1 = ~dialog_text_enter_custom($component3, $char1);
         if (%varclient_2236 = 7) {
             %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 6, $key0, $char1, %varclient_2237);
         }
@@ -48,18 +38,7 @@ switch_int ($key0) {
             %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 0, $key0, $char1, %varclient_2237);
         }
         if (%varclient_2236 = 9) {
-            if ($component2 = interface_1487:com_9) {
-                if (string_indexof_char("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789  _-", $char1, 0) ! -1 | $key0 = ^key_backspace | $key0 = ^key_del) {
-                    %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 8, $key0, $char1, %varclient_2237);
-                    if (string_length(%varclient_2250) <= 0) {
-                        ~bonds_namechange_lock;
-                    } else {
-                        ~bonds_namechange_release;
-                    }
-                }
-            } else {
-                %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 8, $key0, $char1, %varclient_2237);
-            }
+            %varclient_2250, %varclient_1029 = ~add_to_inputstring_for_caret_charlimit(%varclient_1029, %varclient_2250, 8, $key0, $char1, %varclient_2237);
         }
 }
 if_settext(escape(%varclient_2250), $component3);
