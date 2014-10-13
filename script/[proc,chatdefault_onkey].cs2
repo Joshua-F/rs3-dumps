@@ -75,6 +75,10 @@ switch_int ($key0) {
         if (%varclient_1652 = true) {
             %varclient_1652 = false;
             ~cancel_targetmode;
+            if (~chat_v2_allways_on_mode_active = false) {
+                ~chat_v2_finish_message($int2);
+                ~toplevel_v2_stop_chat;
+            }
             return;
         }
         if (~cancel_targetmode = true) {
@@ -82,6 +86,7 @@ switch_int ($key0) {
         }
         if (string_length(~get_chatinput_for_window($int2)) < 1) {
             if (~chat_v2_allways_on_mode_active = false) {
+                ~chat_v2_finish_message($int2);
                 ~toplevel_v2_stop_chat;
             } else if (~keyboard_manager_stack_top > 1) {
                 ~script9958(8, 0);
