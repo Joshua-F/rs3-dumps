@@ -9,7 +9,11 @@ def_component $component6 = ~group_get_ignore_select($component0);
 def_string $string0 = "";
 if (player_group_find = true) {
     if (%varclient_4497 = 0) {
-        ~group_build_child($component0);
+        if (compare(%varclient_4626, "") = 0) {
+            ~group_build_child($component0);
+        } else {
+            ~group_build_stats($component0);
+        }
         $string0 = "<tostring(player_group_member_count)>/<tostring(player_group_get_max_size)>";
         if_setsize(parawidth($string0, 48, if_getfontmetrics($component4)), if_getheight($component4), ^setsize_abs, ^setsize_abs, $component4);
         if_settext($string0, $component4);
@@ -17,7 +21,6 @@ if (player_group_find = true) {
         if_sethide(true, $component6);
     } else {
         ~group_build_ignore($component0);
-        $string0 = "<tostring(player_group_banned_count)>/100";
         if_setsize(parawidth($string0, 48, if_getfontmetrics($component4)), if_getheight($component4), ^setsize_abs, ^setsize_abs, $component4);
         if_settext($string0, $component4);
         if_sethide(true, $component5);
