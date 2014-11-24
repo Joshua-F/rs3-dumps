@@ -1,0 +1,36 @@
+// 6979
+[proc,elfcity_meilyrshop_info_build](int $int0)
+if ($int0 = -1) {
+    ~elfcity_meilyrshop_info_reset("Select a potion from the list to view boosts.");
+    return;
+}
+def_obj $obj1 = enum(int, obj, enum_9448, $int0);
+if ($obj1 = null) {
+    ~elfcity_meilyrshop_info_reset("Select a potion from the list to view boosts.");
+    return;
+}
+def_int $int2 = oc_param($obj1, param_2646);
+if ($int2 = -1) {
+    ~elfcity_meilyrshop_info_reset("Select a potion from the list to view boosts.");
+    return;
+}
+if (~elfcity_recipe_found($int2) = 0) {
+    ~elfcity_meilyrshop_info_reset("The Meilyr clan are still working on perfecting this recipe. You can help them by finding lost journal pages within Daemonheim.");
+    if_settext("Unknown recipe", interface_1555:com_15);
+    if_settext("Cost to unlock:<br>Unknown", interface_1555:com_14);
+    return;
+}
+def_string $string0 = oc_name($obj1);
+$string0 = substring($string0, 0, calc(string_length($string0) - 3));
+if_settext($string0, interface_1555:com_15);
+~makex2012_draw_use_bonus_data(interface_1555:com_6, $obj1, 0);
+def_int $int3 = oc_param($obj1, param_4665);
+if_sethide(false, interface_1555:com_23);
+if (~elfcity_recipe_unlocked($int2) = 1) {
+    if_settext("Unlocked!", interface_1555:com_14);
+} else if ($int3 ! -1) {
+    if_settext("Cost to unlock:<br><~tostring_spacer_local($int3)>", interface_1555:com_14);
+    if_sethide(true, interface_1555:com_23);
+} else {
+    if_settext("-", interface_1555:com_14);
+}

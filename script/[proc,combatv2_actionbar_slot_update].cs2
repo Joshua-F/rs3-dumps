@@ -1,5 +1,5 @@
 // 6995
-[proc,combatv2_actionbar_slot_update](overlayinterface $overlayinterface0, int $int1, int $int2, int $int3, int $int4, int $int5)
+[proc,combatv2_actionbar_slot_update](int $int0, int $int1, int $int2, int $int3, int $int4, int $int5)
 def_obj $obj6 = null;
 def_int $int7 = 0;
 def_int $int8 = 0;
@@ -22,13 +22,13 @@ def_int $int22 = 0;
 def_int $int23 = 0;
 def_string $string2 = "";
 def_int $int24 = 0;
-def_component $component25 = ~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1);
-def_component $component26 = ~toplevel_v2_actionbar_target_spell_button($overlayinterface0, $int1);
+def_component $component25 = ~toplevel_v2_actionbar_button_graphic($int0, $int1);
+def_component $component26 = ~toplevel_v2_actionbar_target_spell_button($int0, $int1);
 if_sethide(true, $component26);
-$component21 = ~toplevel_v2_actionbar_button_highlight($overlayinterface0, $int1);
-$component15 = ~toplevel_v2_actionbar_button_text($overlayinterface0, $int1);
-$component18 = ~toplevel_v2_actionbar_button_cooldown($overlayinterface0, $int1);
-$component20 = ~toplevel_v2_actionbar_button_prayer_bg($overlayinterface0, $int1);
+$component21 = ~toplevel_v2_actionbar_button_highlight($int0, $int1);
+$component15 = ~toplevel_v2_actionbar_button_text($int0, $int1);
+$component18 = ~toplevel_v2_actionbar_button_cooldown($int0, $int1);
+$component20 = ~toplevel_v2_actionbar_button_prayer_bg($int0, $int1);
 ~script349($int1, 1);
 if ($int1 < 1 | $int1 > 14) {
     return;
@@ -52,7 +52,7 @@ if ($int2 = 0) {
 } else {
     $int27 = 1;
 }
-if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = true) {
+if (if_find(~toplevel_v2_actionbar_button_graphic($int0, $int1)) = true) {
     if ($int27 = 1) {
         cc_setgraphic(combatv2_blank_ability);
         cc_setobject(null, -1);
@@ -102,9 +102,9 @@ if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = 
         if ($int3 = 0 & ~combatv2_prevent_keybinds = false) {
             $int24 = ~combatv2_get_objects_first_op($obj6);
             if (oc_param($obj6, param_3921) = 1 & $int24 > 3) {
-                ~keyboard_manager_set_optkey($int16, $int17, ~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1), -1);
+                ~keyboard_manager_set_optkey($int16, $int17, ~toplevel_v2_actionbar_button_graphic($int0, $int1), -1);
             } else {
-                ~keyboard_manager_set_opkey(~combatv2_get_objects_first_op($obj6), $int16, $int17, ~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1), -1);
+                ~keyboard_manager_set_opkey(~combatv2_get_objects_first_op($obj6), $int16, $int17, ~toplevel_v2_actionbar_button_graphic($int0, $int1), -1);
                 cc_setopkeyrate(~combatv2_get_objects_first_op($obj6), 6, 50);
             }
         }
@@ -151,9 +151,9 @@ if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = 
                     $int11 = 20;
                     $int12 = 20;
                 }
-                if_setonvartransmit("combatv2_actionbar_prayer_highlight($overlayinterface0, $int1, $struct9, false){varplayer_1028, varplayer_3272, varplayer_3275}", $component20);
+                if_setonvartransmit("combatv2_actionbar_prayer_highlight($int0, $int1, $struct9, 0){varplayer_1028, varplayer_3272, varplayer_3275}", $component20);
                 ~script349($int1, 0);
-                ~combatv2_actionbar_prayer_highlight($overlayinterface0, $int1, $struct9, true);
+                ~combatv2_actionbar_prayer_highlight($int0, $int1, $struct9, 1);
             case 6, 11 :
                 $struct9 = enum(int, struct, enum_6740, $int8);
                 $graphic10 = struct_param($struct9, param_2802);
@@ -212,7 +212,7 @@ if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = 
             cc_setonop("combatv2_customise_keybind(event_com, event_op)");
             ~combatv2_wipe_op_keys;
             if ($int3 = 0 & ~combatv2_prevent_keybinds = false) {
-                ~keyboard_manager_set_optkey($int16, $int17, ~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1), -1);
+                ~keyboard_manager_set_optkey($int16, $int17, ~toplevel_v2_actionbar_button_graphic($int0, $int1), -1);
             }
             cc_settargetverb("Cast");
             cc_setontargetenter("combatv2_actionbar_ontargetenter(event_com)");
@@ -304,7 +304,7 @@ if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = 
             if ($int23 = 0) {
                 ~combatv2_wipe_op_keys;
                 if ($int3 = 0 & ~combatv2_prevent_keybinds = false) {
-                    ~keyboard_manager_set_opkey(1, $int16, $int17, ~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1), -1);
+                    ~keyboard_manager_set_opkey(1, $int16, $int17, ~toplevel_v2_actionbar_button_graphic($int0, $int1), -1);
                 }
                 cc_setontargetenter(null);
                 cc_setontargetleave(null);
@@ -314,7 +314,7 @@ if (if_find(~toplevel_v2_actionbar_button_graphic($overlayinterface0, $int1)) = 
             cc_setop(9, "Auto-cast");
             if_settrans(255, $component21);
             if_setontimer(null, $component21);
-            if ($overlayinterface0 = interface_1430) {
+            if ($int0 = 1430) {
                 if_setonvartransmit("script7052($int1, $struct9){varplayer_0}", $component21);
             }
         } else {

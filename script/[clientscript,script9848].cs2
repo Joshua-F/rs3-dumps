@@ -2,7 +2,6 @@
 [clientscript,script9848](component $component0, int $int1)
 def_obj $obj2 = null;
 def_int $int3 = 0;
-def_string $string0 = "";
 if (cc_find($component0, $int1) = true) {
     cc_setontimer(null);
     $obj2 = cc_getinvobject;
@@ -36,12 +35,13 @@ if (cc_find($component0, $int1) = true) {
         cc_setondrag("bank_v2_bankitemdrag(event_com, event_comsubid, event_mousey)");
         cc_setondragcomplete("bank_v2_drag_complete_bank(event_com, event_comsubid, event_com2, event_comsubid2)");
         if (%varclient_188 = false) {
-            cc_setonmouseover("bank_v2_set_target_highlight(event_com, event_comsubid, true)");
+            cc_setonmouseover("bank_v2_set_target_highlight(event_com, event_comsubid, 1)");
             cc_setonmouserepeat("tli_info_text_object($obj2)");
             cc_setonmouseleave("bank_v2_item_mouseout(event_com, event_comsubid)");
         } else {
-            $string0 = "Item is in tab <tostring(~bank_v2_get_tab($int1))>";
-            cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, $component0, $int1)");
+            cc_setonmouseover("bank_v2_set_target_highlight(event_com, event_comsubid, 1)");
+            cc_setonmouserepeat("bank_v2_search_mouserepeat($obj2, ~bank_v2_get_tab($int1))");
+            cc_setonmouseleave("bank_v2_item_mouseout(event_com, event_comsubid)");
         }
     }
 }
