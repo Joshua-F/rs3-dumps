@@ -1,0 +1,12 @@
+// 11265
+[clientscript,jmod_custom_button_update](component $component0, int $int1)
+def_string $string0 = "Link this button to any scenario in the Scenario tool by selecting it as a favourite.";
+if (%varplayer_5210 = 0) {
+    if_settext("Fave Scenario", $component0);
+    if_sethide(true, interface_1610:com_1);
+} else {
+    if_settext(~comscenario_get_scenario_title(%varplayer_5210), $component0);
+    $string0 = "Click to run scenario : <~comscenario_get_scenario_title(%varplayer_5210)>.";
+    if_sethide(false, interface_1610:com_1);
+}
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, -1)", $component0);

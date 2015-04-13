@@ -1,5 +1,5 @@
 // 1500
-[proc,bank_v2_tab_click](int $int0, int $int1)
+[proc,bank_v2_tab_click](int $int0, int $int1, int $int2)
 if (~bank_v2_get_tab_size($int1) > 0) {
     if ($int0 = 1) {
         if (%varclient_188 = true) {
@@ -7,12 +7,12 @@ if (~bank_v2_get_tab_size($int1) > 0) {
         }
         ~bank_v2_hide_all;
         ~bank_v2_show_tab($int1);
-        ~bank_v2_tab_highlight($int1);
+        ~bank_v2_tab_highlight($int2);
         if ($int1 ! %varplayerbit_288) {
             sound_vorbis_volume(sound_36972, 1, 0, 120);
         }
-        if_setscrollpos(0, ~bank_v2_get_tab_scrollpos($int1), interface_762:com_215);
-        ~scrollbar_ondrag_doscroll(interface_762:com_210, interface_762:com_215, if_getscrolly(interface_762:com_215), 1);
+        if_setscrollpos(0, ~bank_v2_get_tab_scrollpos($int1), interface_762:com_231);
+        ~scrollbar_ondrag_doscroll(interface_762:com_226, interface_762:com_231, if_getscrolly(interface_762:com_231), 1);
         %varplayerbit_288 = $int1;
     } else if ($int0 = 2) {
         if ($int1 = 2) {
@@ -39,5 +39,6 @@ if (~bank_v2_get_tab_size($int1) > 0) {
         if ($int1 <= 9) {
             %varclient_211 = 0;
         }
+        if_setonclick("script11282($int2, $int1)", interface_762:com_302);
     }
 }
