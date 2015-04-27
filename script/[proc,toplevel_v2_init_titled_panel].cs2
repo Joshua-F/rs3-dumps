@@ -72,7 +72,7 @@ def_int $int31 = struct_param($struct3, param_3550);
 def_int $int32 = $int24;
 def_boolean $boolean33 = true;
 def_boolean $boolean34 = false;
-if (struct_param($struct2, param_3734) = 0 | $int0 = 1000 & if_hassuboverlay(interface_1477:com_12, interface_1421) = true | $int0 = 1004 & %varplayerbit_22872 = 1) {
+if (struct_param($struct2, param_3734) = 0 | $int0 = 1000 & if_hassuboverlay(interface_1477:com_12, interface_1421) = true | $int0 = 1004 & %varplayerbit_27169 = 1) {
     $boolean33 = false;
 } else if (struct_param($struct2, param_3734) = 1 & %varplayerbit_20188 = 1) {
     $boolean33 = false;
@@ -535,10 +535,20 @@ if ($component14 ! null) {
     ~toplevel_v2_automatic_scrollbar_build($int0);
 }
 ~toplevel_v2_window_resize_content_layers_specific($int0, $int1);
-if (~toplevel_v2_is_bespoke_window($int0) = true) {
-    ~toplevel_v2_bespoke_window_change_mode_and_orientation($int0, ~toplevel_v2_visible_layout_window_bespoke_data($int0));
+def_int $int38 = 0;
+def_int $int39 = 0;
+if ($int0 = 1003) {
+    $int38, $int39 = ~toplevel_v2_visible_layout_window_bespoke_data($int0);
+    $int38, $int39 = ~toplevel_v2_any_layout_window_bespoke_data(%varclient_4108, $int0);
 }
-if ($int0 = 18 & %varplayerbit_22872 = 1 & cc_find($component7, 9) = true) {
+if (~toplevel_v2_is_bespoke_window($int0) = true) {
+    if ($int0 = 1003 & %varplayerbit_27169 = 1) {
+        ~toplevel_v2_bespoke_window_change_mode_and_orientation($int0, 0, 0);
+    } else {
+        ~toplevel_v2_bespoke_window_change_mode_and_orientation($int0, ~toplevel_v2_visible_layout_window_bespoke_data($int0));
+    }
+}
+if ($int0 = 18 & %varplayerbit_27169 = 1 & cc_find($component7, 9) = true) {
     if (detailget_maxscreensize ! 2) {
         cc_setdragrenderbehaviour(3);
         cc_setmouseovercursor(cursor_190);
