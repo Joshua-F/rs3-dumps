@@ -1,6 +1,14 @@
 // 10996
 [proc,mtxmgt_get_preview_custom_anim](struct $struct0, int $int1)(seq)
-if ($struct0 = struct_30394) {
-    return(~mtx83_get_preview_anim($int1));
+switch_struct ($struct0) {
+    case struct_30394 :
+        return(~mtx83_get_preview_anim($int1));
+    case struct_32202 :
+        return(~mtx93_barbarian_get_preview_anim($int1));
+    case default :
+        if (struct_param($struct0, param_2535) ! null) {
+            return(struct_param($struct0, param_2535));
+        } else {
+            return(bas_getanim_ready(bas_1426));
+        }
 }
-return(struct_param($struct0, param_2535));
