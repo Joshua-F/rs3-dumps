@@ -1,0 +1,26 @@
+// 7987
+[proc,toplevel_v2_keyboard_settings_reposition](component $component0)
+if ($component0 = null) {
+    $component0 = enum(int, component, enum_10364, 0);
+}
+if ($component0 = null) {
+    return;
+}
+def_component $component1 = if_getlayer($component0);
+if ($component1 = null) {
+    return;
+}
+def_int $int2 = -1;
+def_int $int3 = 0;
+if (enum_getreversecount(component, enum_10364, $component0) = 1) {
+    $int2 = enum_getreverseindex(component, int, enum_10364, $component0, 0);
+    $int3 = calc(if_gety($component0) + if_getheight($component0));
+    while (++$int2 < enum_getoutputcount(enum_10364)) {
+        $component0 = enum(int, component, enum_10364, $int2);
+        if ($component0 ! null) {
+            if_setposition(0, $int3, ^setpos_abs_left, ^setpos_abs_top, $component0);
+            $int3 = calc($int3 + if_getheight($component0));
+        }
+    }
+    if_callonresize($component1);
+}

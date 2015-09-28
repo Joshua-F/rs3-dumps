@@ -1,22 +1,27 @@
 // 8110
-[proc,toplevel_v2_combat_bar_redraw]
-def_int $int0 = 0;
+[proc,toplevel_v2_combat_bar_redraw](int $int0)
 def_int $int1 = 0;
-$int0, $int1 = ~toplevel_v2_window_get_bespoke_data(1003);
-if ($int0 = -1 | $int1 = -1) {
+def_int $int2 = 0;
+$int1, $int2 = ~toplevel_v2_window_get_bespoke_data($int0);
+if ($int1 = -1 | $int2 = -1) {
     return;
 }
-~toplevel_v2_combat_bar_rearrange_buttons($int0, $int1);
-~toplevel_v2_combat_bar_redraw_revs_highlight($int0, $int1);
-~toplevel_v2_combat_bar_rearrange_bars($int0, $int1);
-~toplevel_v2_combat_bar_rearrange_actionbar($int0, $int1);
-def_int $int2 = 0;
-if ($int1 = 1 | $int1 = 3) {
-    $int2 = 1;
+def_int $int3 = 0;
+if ($int2 = 1 | $int2 = 3) {
+    $int3 = 1;
 }
-~toplevel_v2_combat_bar_draw_buttons($int0, $int2);
-~toplevel_v2_combat_bar_draw_stats($int2);
-~toplevel_v2_update_combat_bar_hitpoints(interface_1430:com_4, 0);
-~toplevel_v2_update_combat_bar_prayer(interface_1430:com_11, 0);
-~toplevel_v2_update_combat_bar_summoning(interface_1430:com_17, 0);
-~toplevel_v2_update_combat_bar_adrenaline(interface_1430:com_48, 0);
+if ($int0 = 1003) {
+    ~toplevel_v2_combat_bar_rearrange_buttons($int1, $int2);
+    ~toplevel_v2_combat_bar_redraw_revs_highlight($int1, $int2);
+    ~toplevel_v2_combat_bar_rearrange_bars($int1, $int2);
+    ~toplevel_v2_combat_bar_rearrange_actionbar($int0, $int1, $int2);
+    ~toplevel_v2_combat_bar_draw_buttons($int1, $int3);
+    ~toplevel_v2_combat_bar_draw_stats($int3);
+    ~toplevel_v2_update_combat_bar_hitpoints(interface_1430:com_4, 0);
+    ~toplevel_v2_update_combat_bar_prayer(interface_1430:com_11, 0);
+    ~toplevel_v2_update_combat_bar_summoning(interface_1430:com_17, 0);
+    ~toplevel_v2_update_combat_bar_adrenaline(interface_1430:com_48, 0);
+} else {
+    ~script11807($int0, $int1, $int2);
+    ~toplevel_v2_combat_bar_rearrange_actionbar($int0, $int1, $int2);
+}

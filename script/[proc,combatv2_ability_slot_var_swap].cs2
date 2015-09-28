@@ -1,12 +1,30 @@
 // 7972
-[proc,combatv2_ability_slot_var_swap](int $int0, int $int1)
-def_obj $obj2 = null;
-def_obj $obj3 = null;
-def_int $int4 = 0;
-def_int $int5 = 0;
-def_int $int6 = 0;
-def_int $int7 = 0;
-$obj2, $int4, $int6 = ~script355($int0);
-$obj3, $int5, $int7 = ~script355($int1);
-~script350($int1, $obj2, $int4, $int6);
-~script350($int0, $obj3, $int5, $int7);
+[proc,combatv2_ability_slot_var_swap](int $int0, int $int1, int $int2, int $int3, int $int4, int $int5)
+def_obj $obj6 = null;
+def_obj $obj7 = null;
+def_int $int8 = -1;
+def_int $int9 = -1;
+$obj6, $int8 = ~combat_v2_get_actionbar_slot_obj_and_int($int2, $int3);
+$obj7, $int9 = ~combat_v2_get_actionbar_slot_obj_and_int($int4, $int5);
+~combat_v2_set_actionbar_slot_obj_and_int($int2, $int3, $obj7, $int9);
+~combat_v2_set_actionbar_slot_obj_and_int($int4, $int5, $obj6, $int8);
+def_component $component10 = ~toplevel_v2_actionbar_button_graphic($int0, $int3);
+def_component $component11 = ~toplevel_v2_actionbar_button_graphic($int1, $int5);
+def_boolean $boolean12 = false;
+def_boolean $boolean13 = false;
+def_struct $struct14 = null;
+def_struct $struct15 = null;
+if (if_find($component10) = true & .if_find($component11) = true) {
+    $boolean12 = cc_param(param_5313);
+    $boolean13 = cc_param(param_5314);
+    $struct14 = cc_param(param_3438);
+    $struct15 = .cc_param(param_3438);
+    cc_setparam(param_5313, .cc_param(param_5313));
+    cc_setparam(param_5314, .cc_param(param_5314));
+    cc_setparam(param_3438, $struct15);
+    .cc_setparam(param_5313, $boolean12);
+    .cc_setparam(param_5314, $boolean13);
+    .cc_setparam(param_3438, $struct14);
+}
+~combat_v2_start_actionbar_cooldowns($int0, $struct15);
+~combat_v2_start_actionbar_cooldowns($int1, $struct14);
