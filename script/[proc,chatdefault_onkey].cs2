@@ -196,13 +196,16 @@ switch_int ($key0) {
                         }
                 }
                 if ($int6 ! -1 & string_length(~get_chatinput_for_window($int2)) > 0) {
-                    if ($int6 = 100) {
-                        chat_sendprivate(%varclient_2367, ~get_chatinput_for_window($int2));
-                    } else if ($int6 = 6) {
-                        $int15 = ttv_chat_sendmessage(~get_chatinput_for_window($int2));
-                    } else {
-                        chat_setmode($int6);
-                        chat_sendpublic(~get_chatinput_for_window($int2));
+                    switch_int ($int6) {
+                        case 101 :
+                            return;
+                        case 100 :
+                            chat_sendprivate(%varclient_2367, ~get_chatinput_for_window($int2));
+                        case 6 :
+                            $int15 = ttv_chat_sendmessage(~get_chatinput_for_window($int2));
+                        case default :
+                            chat_setmode($int6);
+                            chat_sendpublic(~get_chatinput_for_window($int2));
                     }
                 }
                 ~chat_v2_finish_message($int2);

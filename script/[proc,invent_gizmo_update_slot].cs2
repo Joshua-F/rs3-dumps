@@ -1,0 +1,27 @@
+// 12176
+[proc,invent_gizmo_update_slot](dbrow $dbrow0, int $int1)
+def_int $int2 = 0;
+if ($dbrow0 ! null) {
+    cc_setgraphic(db_getfield($dbrow0, dbtable_4:col4, 0));
+    $int2 = ~invent_gizmo_material_batch_size($dbrow0);
+} else {
+    cc_setgraphic(null);
+}
+cc_setontimer(null);
+if (.cc_find(interface_1712:com_3, cc_param(param_5531)) = true) {
+    if ($int2 > 1) {
+        .cc_settext(tostring($int2));
+        .cc_sethide(false);
+    } else {
+        .cc_settext("");
+        .cc_sethide(true);
+    }
+}
+if ($int1 = 1) {
+    if ($dbrow0 = null) {
+        ~invent_gizmo_play_material_sound(cc_param(param_5529));
+    } else {
+        ~invent_gizmo_play_material_sound($dbrow0);
+    }
+}
+cc_setparam(param_5529, $dbrow0);
