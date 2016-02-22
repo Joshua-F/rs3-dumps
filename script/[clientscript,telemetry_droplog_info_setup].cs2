@@ -1,0 +1,52 @@
+// 12337
+[clientscript,telemetry_droplog_info_setup](component $component0, component $component1, component $component2, component $component3, int $int4)
+if ($component0 = null) {
+    return;
+}
+cc_deleteall($component0);
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_component $component7 = null;
+def_int $int8 = 0;
+def_int $int9 = 0;
+$component7, $int8, $int8, $int9, $int8 = ~toplevel_v2_parent_get_suboverlay_sizing_data(struct_33124, ~toplevel_v2_parent_get_index_for_shown_suboverlay(interface_1734));
+cc_create($component0, ^iftype_text, $int6++);
+cc_settextfont(graphic_18943);
+cc_settext("Tips");
+cc_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_top);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setsize(0, ~toplevel_v2_paraheight(cc_gettext, $int9, cc_getfontmetrics, 0), ^setsize_minus, ^setsize_abs);
+cc_setcolour(~toplevel_v2_grab_colour_data(0x000009));
+$int5 = calc($int5 + (cc_getheight + 8));
+def_string $string0 = "- ";
+cc_create($component0, ^iftype_text, $int6++);
+cc_settextfont(museo_sans_11pt_regular);
+cc_settext("<$string0>You can switch between loot mode and drops mode. Drops are anything dropped by a monster. Loot only counts drops you picked up from the ground.");
+cc_setsize(0, ~toplevel_v2_paraheight(cc_gettext, $int9, cc_getfontmetrics, 0), ^setsize_minus, ^setsize_abs);
+cc_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_top);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setcolour(~toplevel_v2_grab_colour_data(0x00000c));
+$int5 = calc($int5 + (cc_getheight + 8));
+cc_create($component0, ^iftype_text, $int6++);
+cc_settextfont(museo_sans_11pt_regular);
+cc_settext("<$string0>To view your historical data visit the RuneMetrics web app by clicking on the image below.");
+cc_setsize(0, ~toplevel_v2_paraheight(cc_gettext, $int9, cc_getfontmetrics, 0), ^setsize_minus, ^setsize_abs);
+cc_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_top);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setcolour(~toplevel_v2_grab_colour_data(0x00000c));
+$int5 = calc($int5 + (cc_getheight + 8));
+if (if_find($component1) = true) {
+    cc_setsize(0, $int5, ^setsize_minus, ^setsize_minus);
+}
+def_string $string1 = "";
+if (if_find($component2) = true) {
+    $string1 = "Click here to view your historical data in the RuneMetrics web app";
+    cc_setgraphic(rs3_runemetrics_drops_display);
+    cc_setsize(0, 404, ^setsize_minus, ^setsize_abs);
+    cc_setop(1, "Open link");
+    cc_setonop("telemetry_open_historical_drops(event_com, event_comsubid)");
+}
+if ($component3 ! null) {
+    cc_deleteall($component3);
+    ~telemetry_external_link_icon_create($component3);
+}

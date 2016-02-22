@@ -31,41 +31,55 @@ cc_setfill(true);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top);
 cc_setsize(0, 20, ^setsize_minus, ^setsize_abs);
 ~rs3_setup_dynamic_rect(struct_28680);
+def_int $int9 = parawidth("888W", 1000, museo_sans_11pt_regular);
+def_int $int10 = 0;
+def_int $int11 = %varplayerbit_28120;
+if ($int11 = 1) {
+    $int10 = parawidth("2,088,888,888", 1000, museo_sans_11pt_regular);
+    if (if_getwidth($component1) < calc($int10 + 5 + 5 + 5 + parawidth("...", 1000, museo_sans_11pt_regular))) {
+        $int11 = 0;
+    } else {
+        $int9 = $int10;
+    }
+}
 cc_create($component1, ^iftype_text, if_getnextsubid($component1));
 cc_settextfont(museo_sans_11pt_regular);
-cc_setsize(10, 20, ^setsize_minus, ^setsize_abs);
+cc_setsize(calc(15 + $int9), 20, ^setsize_minus, ^setsize_abs);
 cc_setposition(5, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setcolour(~toplevel_v2_grab_colour_data(0x00000c));
 cc_setonvartransmit("droplog_change_title(event_com, event_comsubid){varplayer_5091}");
 ~droplog_change_title($component1, cc_getid);
 cc_create($component1, ^iftype_text, if_getnextsubid($component1));
-cc_settext("Quantity");
-cc_settextfont(museo_sans_11pt_regular);
-def_int $int9 = 90;
-if (%varplayerbit_28120 = 0) {
-    $int9 = stringwidth(cc_gettext, cc_getfontmetrics);
-}
 cc_setsize($int9, 20, ^setsize_abs, ^setsize_abs);
+cc_settextfont(museo_sans_11pt_regular);
+cc_settext("Quantity");
+if (cc_getwidth < parawidth(cc_gettext, 1000, cc_getfontmetrics)) {
+    cc_setonmouserepeat("toplevel_v2_text_tooltip_narrow(cc_gettext, event_com, event_comsubid)");
+    cc_settext(~crop_text(cc_gettext, cc_getwidth, 1, cc_getfontmetrics));
+}
 cc_setposition(5, 0, ^setpos_abs_right, ^setpos_abs_top);
-def_int $int10 = cc_getx;
+def_int $int12 = cc_getx;
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setcolour(~toplevel_v2_grab_colour_data(0x00000c));
-def_int $int11 = 0;
-def_int $int12 = 0;
+def_int $int13 = 0;
+def_int $int14 = 0;
 def_string $string0 = "";
 while ($int7 >= 0) {
     $obj6 = inv_getobj(inv_787, $int7);
     if ($obj6 ! null) {
-        ~droplog_draw_info($component1, oc_name($obj6), 5, $int5);
-        $int12 = inv_getnum(inv_787, $int7);
-        if (%varplayerbit_28120 = 1) {
-            $string0 = tostring_localised($int12, true);
-        } else {
-            $string0 = ~tostring_shortform_precise($int12);
+        ~droplog_draw_info($component1, ~crop_text(oc_name($obj6), max(0, calc($int12 - 10)), 1, museo_sans_11pt_regular), 5, $int5, max(0, calc($int12 - 10)));
+        if (compare(oc_name($obj6), cc_gettext) ! 0) {
+            cc_setonmouserepeat("toplevel_v2_text_tooltip_narrow(oc_name($obj6), event_com, event_comsubid)");
         }
-        ~droplog_draw_info($component1, $string0, $int10, $int5);
-        $int11 = calc($int11 + 1);
+        $int14 = inv_getnum(inv_787, $int7);
+        if ($int11 = 1) {
+            $string0 = tostring_localised($int14, true);
+        } else {
+            $string0 = ~tostring_shortform_precise($int14);
+        }
+        ~droplog_draw_info($component1, $string0, $int12, $int5, $int9);
+        $int13 = calc($int13 + 1);
         $int5 = calc($int5 + 20 + 1);
     }
     $int7 = calc($int7 - 1);
