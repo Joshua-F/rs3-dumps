@@ -1,25 +1,27 @@
 // 3805
 [proc,bank_v2_deposit_generic](obj $obj0, int $int1, inv $inv2, int $int3, int $int4, int $int5, component $component6, component $component7)(int)
+if ($obj0 = null) {
+    return(0);
+}
 def_int $int8 = -1;
 def_int $int9 = -1;
 def_int $int10 = -1;
 def_int $int11 = -1;
-if ($obj0 ! null) {
-    if (~oc_stack_never(oc_uncert($obj0)) = false) {
-        $int11 = ~find_object_in_interface($component6, oc_uncert($obj0));
+def_obj $obj12 = oc_uncert($obj0);
+if (~oc_stack_never($obj12) = false) {
+    $int11 = ~find_object_in_interface($component6, $obj12);
+} else {
+    $int5 = 1;
+}
+if ($int11 = -1) {
+    $int8 = ~script11290(%varplayerbit_288);
+    if (%varplayerbit_288 > 1) {
+        $int9, $int10 = ~bank_v2_get_tab_range(%varplayerbit_288);
     } else {
-        $int5 = 1;
-    }
-    if ($int11 = -1) {
-        $int8 = ~script11290(%varplayerbit_288);
-        if (%varplayerbit_288 > 1) {
-            $int9, $int10 = ~bank_v2_get_tab_range(%varplayerbit_288);
-        } else {
-            $int10 = ~bank_v2_get_usedslots;
-        }
+        $int10 = ~bank_v2_get_usedslots;
     }
 }
-if (~bank_v2_deposit_generic_toslot($obj0, $int1, $int11, $inv2, $int3, $int4, $int5, ~bank_v2_get_usedslots, $component6, $component7) = 1) {
+if (~bank_v2_deposit_generic_toslot($obj0, $obj12, $int1, $int11, $inv2, $int3, $int4, $int5, ~bank_v2_get_usedslots, $component6, $component7) = 1) {
     if ($int8 ! -1) {
         ~bank_v2_move_specific_item_to_tab(%varplayerbit_288, $int10, $component6);
     }
