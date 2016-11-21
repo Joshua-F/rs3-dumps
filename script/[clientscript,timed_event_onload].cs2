@@ -1,0 +1,23 @@
+// 12873
+[clientscript,timed_event_onload](struct $struct0, int $int1, int $int2, int $int3, int $int4)
+if ($struct0 = null) {
+    return;
+}
+%varclient_5879 = $int2;
+%varclient_5880 = calc(date_minutes_fromruneday(calc(struct_param($struct0, param_6133) + 1)) - ($int3 + 1));
+%varclient_5881 = $int4;
+if (%varclient_5879 < struct_param($struct0, param_6132)) {
+    return;
+}
+if ($int1 = 2) {
+    if_sethide(true, interface_1802:com_19);
+    if_sethide(false, interface_1802:com_20);
+} else {
+    if_sethide(false, interface_1802:com_19);
+    if_sethide(false, interface_1802:com_31);
+    ~timed_event_countdown;
+    if_setontimer("timed_event_countdown_update", interface_1802:com_12);
+}
+~timed_event_setup_summary($struct0);
+~timed_event_setup_shop($struct0);
+~timed_event_setup_information($struct0);
