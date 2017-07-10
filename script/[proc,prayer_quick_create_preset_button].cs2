@@ -1,0 +1,30 @@
+// 8572
+[proc,prayer_quick_create_preset_button](int $int0)
+def_string $string0 = enum(int, string, enum_8657, ~prayer_quick_preset_lookup($int0));
+def_graphic $graphic1 = "rs3_content_container,13";
+def_graphic $graphic2 = "rs3_content_container,4";
+cc_create(interface_1890:com_5, ^iftype_graphic, $int0);
+cc_setsize(200, 24, ^setsize_abs, ^setsize_abs);
+cc_setposition(30, calc(29 * $int0 + 5), ^setpos_abs_left, ^setpos_abs_top);
+cc_setop(1, "View preset");
+cc_setonop("prayer_quick_view_preset($int0)");
+if (%varplayerbit_36830 = $int0) {
+    cc_setgraphic("rs3_content_container,22");
+} else {
+    cc_setgraphic("rs3_content_container,4");
+    cc_setonmouseover("graphic_swapper_dynamic(event_com, event_comsubid, $graphic1)");
+    cc_setonmouseleave("graphic_swapper_dynamic(event_com, event_comsubid, $graphic2)");
+}
+cc_create(interface_1890:com_6, ^iftype_text, $int0);
+cc_settext($string0);
+cc_settextfont(museo_sans_13pt_bold);
+cc_setcolour(^white);
+cc_settextshadow(true);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setsize(200, 25, ^setsize_abs, ^setsize_abs);
+cc_setposition(35, calc(29 * $int0 + 4), ^setpos_abs_left, ^setpos_abs_top);
+cc_create(interface_1890:com_7, ^iftype_graphic, $int0);
+cc_setgraphic(hud_combat_btn_bin);
+cc_setsize(16, 16, ^setsize_abs, ^setsize_abs);
+cc_setposition(209, calc(29 * $int0 + 8), ^setpos_abs_left, ^setpos_abs_top);
+cc_setop(1, "Remove preset");

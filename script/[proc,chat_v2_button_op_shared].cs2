@@ -1,0 +1,52 @@
+// 373
+[proc,chat_v2_button_op_shared](int $int0, int $int1, struct $struct2)
+def_int $int3 = 0;
+def_int $int4 = 0;
+switch_int ($int0) {
+    case default :
+        $int3, $int4 = ~toplevel_v2_chat_display_stream_and_filter_specific($int1, $struct2);
+        if ($int3 = 0) {
+            $int3 = 1;
+        } else if ($int4 = 1) {
+            $int3 = 0;
+            $int4 = 0;
+        } else {
+            $int4 = 1;
+        }
+    case 2 :
+        $int3 = 1;
+        $int4 = 0;
+    case 3 :
+        $int3 = 1;
+        $int4 = 1;
+    case 4 :
+        $int3 = 0;
+        $int4 = 0;
+}
+if ($int3 = 0 & testbit(struct_param($struct2, param_6652), ~chat_v2_window_to_bit($int1)) = ^true) {
+    $int3 = 1;
+}
+switch_struct ($struct2) {
+    case struct_37631 :
+        ~chat_v2_set_game_messages_state($int1, $int3, $int4);
+    case struct_37632 :
+        ~chat_v2_set_local_messages_state($int1, $int3, $int4);
+    case struct_37633 :
+        ~chat_v2_set_private_messages_state($int1, $int3, $int4);
+    case struct_37634 :
+        ~chat_v2_set_friends_messages_state($int1, $int3, $int4);
+    case struct_37635 :
+        ~chat_v2_set_clan_messages_state($int1, $int3, $int4);
+    case struct_37636 :
+        ~chat_v2_set_otherclan_messages_state($int1, $int3, $int4);
+    case struct_37637 :
+        ~chat_v2_set_group_messages_state($int1, $int3, $int4);
+    case struct_37638 :
+        ~chat_v2_set_trade_messages_state($int1, $int3, $int4);
+    case struct_37639 :
+        ~chat_v2_set_assist_messages_state($int1, $int3, $int4);
+    case struct_37641 :
+        ~chat_v2_set_broadcast_state($int1, calc(1 - %varplayerbit_20828));
+    case default :
+        return;
+}
