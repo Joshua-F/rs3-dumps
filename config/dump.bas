@@ -24339,3 +24339,46 @@ readyanim_r=seq_31003
 runanim=seq_31003
 readyanim=seq_31031,seq_31003
 
+// 4109
+[bas_4109]
+readyanim_l=seq_31035
+readyanim_r=seq_31035
+walkturn_l=seq_31036
+walkturn_r=seq_31036
+walkanim_b=seq_31036
+runanim=seq_31037
+runanim_b=seq_31037
+runanim_l=seq_31037
+runanim_r=seq_31037
+runturn_l=seq_31037
+runturn_r=seq_31037
+readyanim=seq_31035,seq_31036
+
+// 4110
+[bas_4110]
+readyanim=seq_31045,null
+
+// 4111
+[bas_4111]
+readyanim=seq_31046,null
+
+// 4112
+[bas_4112]
+hillrotate=8,8
+readyanim=seq_31047,seq_2703
+
+// 4113
+[bas_4113]
+readyanim=null,seq_31048
+randomreadyanim=seq_3824,80
+randomreadyanim=seq_3817,20
+
+// 4114
+[bas_4114]
+readyanim_l=seq_31056
+readyanim_r=seq_31056
+walkanim_l=seq_31056
+walkanim_r=seq_31056
+runanim=seq_31058
+readyanim=seq_31057,seq_31056
+

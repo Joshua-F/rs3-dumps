@@ -1,0 +1,33 @@
+// 12431
+[proc,chat_v2_toplayer_draw](int $int0)
+def_component $component1 = ~toplevel_v2_chat_top_layer($int0);
+def_component $component2 = ~toplevel_v2_chat_filters_layer($int0);
+def_component $component3 = ~toplevel_v2_chat_actions_layer($int0);
+def_component $component4 = ~toplevel_v2_chat_dropdown_click($int0);
+def_component $component5 = ~toplevel_v2_chat_dropdown_build($int0);
+def_component $component6 = ~toplevel_v2_chat_top_divider($int0);
+def_int $int7 = 0;
+def_int $int8 = 0;
+if (%varplayerbit_36975 = 1) {
+    ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
+    ~chat_v2_toplayer_hide_dropdown($component4, $component5, false, false, true);
+} else if (~chat_v2_get_top_state($int0) = 1) {
+    ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
+    ~chat_v2_toplayer_hide_dropdown($component4, $component5, true, true, false);
+} else if (calc(if_getwidth($component3) + if_getwidth($component2) + 16) > if_getwidth(if_getparentlayer($component1))) {
+    ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
+    ~chat_v2_toplayer_hide_dropdown($component4, $component5, false, false, true);
+} else {
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component1);
+    if_setsize(0, 22, ^setsize_minus, ^setsize_abs, $component1);
+    if_setposition(16, 0, ^setpos_abs_right, ^setpos_abs_top, $component3);
+    if_sethide(false, $component2);
+    if_sethide(false, $component3);
+    if_sethide(false, $component6);
+    $int7, $int8 = ~chat_v2_redraw_filter_buttons($int0, enum_12874, 0, ~toplevel_v2_chat_filters_build($int0), ~toplevel_v2_chat_filters_click($int0));
+    if_setsize($int7, 0, ^setsize_abs, ^setsize_minus, $component2);
+    $int7, $int8 = ~chat_v2_redraw_filter_buttons($int0, enum_12986, 0, ~toplevel_v2_chat_actions_build($int0), ~toplevel_v2_chat_actions_click($int0));
+    if_setsize($int7, 0, ^setsize_abs, ^setsize_minus, $component3);
+    ~chat_v2_toplayer_hide_dropdown($component4, $component5, true, true, false);
+}
+~chat_v2_set_scrollarea_size($int0);
