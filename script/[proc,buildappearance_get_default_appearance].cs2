@@ -1,14 +1,36 @@
 // 13427
-[proc,buildappearance_get_default_appearance](obj $obj0)(obj)
-def_obj $obj1 = $obj0;
+[proc,buildappearance_get_default_appearance](obj $obj0, inv $inv1, struct $struct2)(obj)
+def_obj $obj3 = $obj0;
 if (oc_param($obj0, param_4949) = 1) {
-    $obj1 = enum(obj, obj, enum_9905, $obj0);
+    $obj3 = enum(obj, obj, enum_9905, $obj0);
 }
-def_obj $obj2 = null;
-if (oc_param($obj0, param_5551) ! null & %varplayerbit_37571 = 1) {
-    $obj2 = inv_getobj(inv_94, oc_wearpos($obj0));
-    if ($obj2 ! null & oc_param($obj2, param_5525) = $obj0) {
-        $obj1 = $obj2;
+def_obj $obj4 = null;
+def_obj $obj5 = null;
+def_int $int6 = -1;
+def_int $int7 = inv_size(inv_675);
+if (oc_param($obj0, param_5551) ! null & %varplayerbit_37571 = 1 & $inv1 ! null) {
+    $obj4 = inv_getobj($inv1, oc_wearpos($obj0));
+    if ($obj4 ! null & oc_param($obj4, param_5525) = $obj0) {
+        return($obj4);
+    }
+    if ($struct2 ! null) {
+        if (struct_param($struct2, param_4397) ! -1) {
+            $obj5 = ~mtxmgt_keepsake_struct_to_obj($struct2);
+            if ($obj5 ! null) {
+                $obj3 = $obj5;
+            }
+        }
+    } else {
+        while ($int6++ < $int7) {
+            $obj5 = inv_getobj(inv_675, $int6);
+            if ($obj5 ! null) {
+                if (oc_param($obj5, param_5525) = $obj0) {
+                    return($obj5);
+                }
+            } else {
+                $int6 = $int7;
+            }
+        }
     }
 }
-return($obj1);
+return($obj3);

@@ -474,7 +474,9 @@ readyanim=seq_166,seq_162
 
 // 89
 [bas_89]
-readyanim=seq_362,seq_362
+readyanim=null,seq_362
+randomreadyanim=seq_362,150
+randomreadyanim=seq_31117,150
 
 // 90
 [bas_90]
@@ -13632,7 +13634,7 @@ readyanim=seq_16897,seq_16899
 crawlanim=seq_16886
 unknown53=no
 hillrotate=24,24
-readyanim=seq_16885,null
+readyanim=seq_16885,seq_16887
 
 // 2525
 [bas_2525]
@@ -22193,7 +22195,9 @@ readyanim=seq_28756,null
 
 // 3750
 [bas_3750]
-readyanim=seq_28887,seq_28887
+readyanim=null,seq_28887
+randomreadyanim=seq_28887,150
+randomreadyanim=seq_31118,150
 
 // 3751
 [bas_3751]
@@ -24381,4 +24385,136 @@ walkanim_l=seq_31056
 walkanim_r=seq_31056
 runanim=seq_31058
 readyanim=seq_31057,seq_31056
+
+// 4115
+[bas_4115]
+readyanim=seq_31077,null
+
+// 4116
+[bas_4116]
+walkanim_l=seq_31082
+walkanim_r=seq_31082
+runanim=seq_31087
+readyanim=seq_31081,seq_31082
+
+// 4117
+[bas_4117]
+readyanim=seq_31093,null
+
+// 4118
+[bas_4118]
+walkanim_l=seq_31095
+walkanim_r=seq_31095
+runanim=seq_31099
+readyanim=seq_31096,seq_31095
+
+// 4119
+[bas_4119]
+walkanim_l=seq_31106
+walkanim_r=seq_31106
+runanim=seq_31106
+readyanim=seq_31105,seq_31106
+
+// 4120
+[bas_4120]
+walkturn_l=seq_31115
+walkturn_r=seq_31115
+readyanim_l=seq_31115
+readyanim_r=seq_31115
+readyanim=seq_31115,seq_31115
+
+// 4121
+[bas_4121]
+walkanim_l=seq_31084
+walkanim_r=seq_31084
+runanim=seq_31089
+readyanim=seq_31081,seq_31084
+
+// 4122
+[bas_4122]
+walkanim_l=seq_31083
+walkanim_r=seq_31083
+runanim=seq_31088
+readyanim=seq_31081,seq_31083
+
+// 4123
+[bas_4123]
+runanim=seq_31148
+walkanim_b=seq_31147
+runanim_b=seq_31148
+readyanim_l=seq_31147
+readyanim_r=seq_31147
+readyanim=seq_31146,seq_31147
+
+// 4124
+[bas_4124]
+runanim=seq_31154
+walkanim_b=seq_31125
+runanim_b=seq_31154
+readyanim_l=seq_31125
+readyanim_r=seq_31125
+readyanim=seq_31126,seq_31125
+
+// 4125
+[bas_4125]
+readyanim=seq_31119,null
+
+// 4126
+[bas_4126]
+runanim=seq_31154
+walkanim_b=seq_31125
+runanim_b=seq_31154
+readyanim_l=seq_31125
+readyanim_r=seq_31125
+readyanim=seq_31126,seq_31125
+
+// 4127
+[bas_4127]
+runanim=seq_31160
+walkanim_b=seq_31159
+runanim_b=seq_31158
+readyanim_l=seq_31159
+readyanim_r=seq_31159
+readyanim=seq_31158,seq_31159
+
+// 4128
+[bas_4128]
+readyanim=seq_31161,null
+
+// 4129
+[bas_4129]
+readyanim=seq_31165,null
+
+// 4130
+[bas_4130]
+runanim=seq_31134
+walkanim_b=seq_31133
+runanim_b=seq_31134
+readyanim_l=seq_31133
+readyanim_r=seq_31133
+readyanim=seq_31132,seq_31133
+
+// 4131
+[bas_4131]
+crawlanim=seq_16895
+readyanim=seq_31172,null
+
+// 4132
+[bas_4132]
+runanim=seq_31175
+readyanim=seq_31176,seq_31175
+
+// 4133
+[bas_4133]
+crawlanim=seq_31128
+readyanim=seq_31128,null
+
+// 4134
+[bas_4134]
+readyanim=seq_31128,seq_31128
+
+// 4135
+[bas_4135]
+runanim=seq_31128
+readyanim=seq_31128,null
 
