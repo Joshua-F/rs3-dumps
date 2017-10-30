@@ -24518,3 +24518,21 @@ readyanim=seq_31128,seq_31128
 runanim=seq_31128
 readyanim=seq_31128,null
 
+// 4136
+[bas_4136]
+readyanim=seq_31189,null
+
+// 4137
+[bas_4137]
+readyanim=seq_31190,null
+
+// 4138
+[bas_4138]
+readyanim=seq_31193,null
+
+// 4139
+[bas_4139]
+readyanim=null,null
+randomreadyanim=seq_31191,90
+randomreadyanim=seq_31192,10
+
