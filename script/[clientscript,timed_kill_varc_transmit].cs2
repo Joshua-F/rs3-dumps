@@ -1,8 +1,9 @@
 // 801
 [clientscript,timed_kill_varc_transmit]
 ~timed_kill_time_update(%varclient_4258);
-if (%varclient_5129 ! 999) {
-    if_setontimer("timed_kill_timer(clientclock)", interface_1508:com_3);
-} else {
-    if_setontimer("timed_kill_timer_countdown(clientclock, %varclient_5130)", interface_1508:com_3);
+switch_int (%varclient_5129) {
+    case 999, 2017, 1000 :
+        if_setontimer("timed_kill_timer_countdown(clientclock, %varclient_5130)", interface_1508:com_3);
+    case default :
+        if_setontimer("timed_kill_timer(clientclock)", interface_1508:com_3);
 }

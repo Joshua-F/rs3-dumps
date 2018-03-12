@@ -1,44 +1,43 @@
 // 1500
-[proc,bank_v2_tab_click](int $int0, int $int1, int $int2)
-if (~bank_v2_get_tab_size($int1) > 0) {
-    if ($int0 = 1) {
-        if (%varclient_188 = true) {
-            ~bank_v2_searchmode_off;
-        }
-        ~bank_v2_hide_all;
-        ~bank_v2_show_tab($int1);
-        ~bank_v2_tab_highlight($int2);
-        if ($int1 ! %varplayerbit_288) {
-            sound_vorbis_volume(sound_36972, 1, 0, 120);
-        }
-        if_setscrollpos(0, ~bank_v2_get_tab_scrollpos($int1), interface_762:com_243);
-        ~scrollbar_ondrag_doscroll(interface_762:com_238, interface_762:com_243, if_getscrolly(interface_762:com_243), 1);
-        %varplayerbit_288 = $int1;
-    } else if ($int0 = 2) {
-        if ($int1 = 2) {
-            %varclient_204 = %varclient_205;
-        }
-        if ($int1 <= 3) {
-            %varclient_205 = %varclient_206;
-        }
-        if ($int1 <= 4) {
-            %varclient_206 = %varclient_207;
-        }
-        if ($int1 <= 5) {
-            %varclient_207 = %varclient_208;
-        }
-        if ($int1 <= 6) {
-            %varclient_208 = %varclient_209;
-        }
-        if ($int1 <= 7) {
-            %varclient_209 = %varclient_210;
-        }
-        if ($int1 <= 8) {
-            %varclient_210 = %varclient_211;
-        }
-        if ($int1 <= 9) {
-            %varclient_211 = 0;
-        }
-        if_setonclick("script11282($int2, $int1)", interface_762:com_314);
+[proc,bank_v2_tab_click](int $int0, int $int1)
+def_int $int2 = ~script11290($int1);
+if (~bank_v2_get_tab_size($int2) <= 0) {
+    return;
+}
+if ($int0 = 1) {
+    if (%varplayerbit_288 = $int2) {
+        ~bank_v2_set_tab_scrollpos(%varplayerbit_288, 0);
+        ~scrollbar_ondrag_doscroll(interface_762:com_218, interface_762:com_224, 0, 1);
+    } else {
+        %varplayerbit_288 = $int2;
+        ~bank_v2_tab_hide_separator;
+        ~bank_v2_build_positions(1);
+        ~bank_v2_tab_highlight($int1);
     }
+} else if ($int0 = 2) {
+    if ($int2 = 2) {
+        %varclient_204 = %varclient_205;
+    }
+    if ($int2 <= 3) {
+        %varclient_205 = %varclient_206;
+    }
+    if ($int2 <= 4) {
+        %varclient_206 = %varclient_207;
+    }
+    if ($int2 <= 5) {
+        %varclient_207 = %varclient_208;
+    }
+    if ($int2 <= 6) {
+        %varclient_208 = %varclient_209;
+    }
+    if ($int2 <= 7) {
+        %varclient_209 = %varclient_210;
+    }
+    if ($int2 <= 8) {
+        %varclient_210 = %varclient_211;
+    }
+    if ($int2 <= 9) {
+        %varclient_211 = 0;
+    }
+    if_setonclick("script11282($int1, $int2)", interface_762:com_510);
 }

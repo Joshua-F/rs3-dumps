@@ -1,0 +1,26 @@
+// 10548
+[proc,slide_puzzle_click](int $int0)
+def_int $int1 = ~slide_puzzle_find_empty;
+def_int $int2 = 0;
+if ($int0 = $int1) {
+    return;
+}
+if ($int0 < 0 | $int0 > 24) {
+    return;
+}
+if ($int0 > $int1) {
+    $int2 = 1;
+} else {
+    $int2 = -1;
+}
+if (calc($int0 / 5) = calc($int1 / 5)) {
+    while ($int1 ! $int0) {
+        ~slide_puzzle_swap($int1, calc($int1 + $int2));
+        $int1 = calc($int1 + $int2);
+    }
+} else if (calc($int0 % 5) = calc($int1 % 5)) {
+    while ($int1 ! $int0) {
+        ~slide_puzzle_swap($int1, calc($int1 + $int2 * 5));
+        $int1 = calc($int1 + $int2 * 5);
+    }
+}
