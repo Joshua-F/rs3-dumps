@@ -1,32 +1,24 @@
 // 13406
 [proc,aura_bag_update_vis_wax](obj $obj0)
 ~script13773;
-if (%varplayer_7648 = 1) {
-    ~aura_bag_disable_viswax;
-    return;
-}
 def_int $int1 = ~aura_get_time($obj0);
 def_int $int2 = ~aura_get_state($obj0);
+def_struct $struct3 = enum(obj, struct, enum_13430, $obj0);
 if (~aura_bag_get_aura_status($obj0, 0) = 2) {
-    if (~runemach_allowed_reset($obj0) = 1) {
-        ~aura_bag_display_reset_viswax($obj0);
-        return;
-    } else {
-        ~script13725($obj0);
-        ~aura_bag_vis_wax_message("");
-        return;
-    }
+    ~aura_bag_vis_wax_message("");
+    ~aura_bag_disable_viswax;
+    ~script13725($obj0);
 } else if (~aura_bag_get_aura_status($obj0, 0) = 3) {
     if (~runemach_allowed_aura($obj0) = 1) {
         if (~runemach_aura_getvar($obj0) > 0) {
-            ~aura_bag_vis_wax_message("That aura has already been extended with vis wax.");
+            ~aura_bag_vis_wax_message("This aura has already been extended with vis wax.");
             return;
         } else {
             ~aura_bag_display_viswax($obj0);
             return;
         }
     } else {
-        ~aura_bag_vis_wax_message("That aura cannot be extended with vis wax.");
+        ~aura_bag_vis_wax_message("This aura cannot be extended with vis wax.");
         return;
     }
 } else {
