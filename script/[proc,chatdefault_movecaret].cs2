@@ -1,28 +1,29 @@
 // 1555
 [proc,chatdefault_movecaret](int $int0, int $int1)
-if_setposition(~script1551(%varclient_1028, ~get_chatinput_for_window($int0), museo_sans_11pt_regular_multiline, $int1), if_gety(~toplevel_v2_chat_caret_layer($int0)), ^setpos_abs_left, ^setpos_abs_top, ~toplevel_v2_chat_caret_layer($int0));
-def_int $int2 = if_getwidth(~toplevel_v2_chat_input_layer($int0));
-def_int $int3 = string_length(~get_chatinput_for_window($int0));
+def_component $component2 = ~toplevel_v2_chat_caret_layer($int0);
+if_setposition(~script1551(%varclient_1028, ~get_chatinput_for_window($int0), museo_sans_11pt_regular_multiline, $int1), if_gety($component2), ^setpos_abs_left, ^setpos_abs_top, $component2);
+def_int $int3 = if_getwidth(~toplevel_v2_chat_input_layer($int0));
+def_int $int4 = string_length(~get_chatinput_for_window($int0));
 def_string $string0 = "";
 if (%varclient_1028 > 0) {
-    $string0 = substring(~get_chatinput_for_window($int0), 0, min(%varclient_1028, $int3));
+    $string0 = substring(~get_chatinput_for_window($int0), 0, min(%varclient_1028, $int4));
 }
-def_int $int4 = calc(stringwidth($string0, museo_sans_11pt_regular_multiline) - $int2);
-if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, ~toplevel_v2_chat_input_text_layer($int0));
-if_setsize(max(stringwidth(if_gettext(~toplevel_v2_chat_input_text_layer($int0)), museo_sans_11pt_regular_multiline), $int2), if_getheight(~toplevel_v2_chat_input_text_layer($int0)), ^setsize_abs, ^setsize_abs, ~toplevel_v2_chat_input_text_layer($int0));
-if ($int4 > 0) {
-    if_setposition(calc(if_getx(~toplevel_v2_chat_input_text_layer($int0)) - $int4), 0, ^setpos_abs_left, ^setpos_abs_bottom, ~toplevel_v2_chat_input_text_layer($int0));
-    if_setposition(calc(if_getx(~toplevel_v2_chat_caret_layer($int0)) - $int4), 0, ^setpos_abs_left, ^setpos_abs_centre, ~toplevel_v2_chat_caret_layer($int0));
+def_int $int5 = calc(stringwidth($string0, museo_sans_11pt_regular_multiline) - $int3);
+def_component $component6 = ~toplevel_v2_chat_input_text_layer($int0);
+if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, $component6);
+if ($int5 > 0) {
+    if_setposition(calc(if_getx($component6) - $int5), 0, ^setpos_abs_left, ^setpos_abs_bottom, $component6);
+    if_setposition(calc(if_getx($component2) - $int5), 0, ^setpos_abs_left, ^setpos_abs_centre, $component2);
 }
 if (string_length(~get_chatinput_for_window($int0)) <= 0 | %varclient_2873 ! 8 | %varclient_2231 ! $int0) {
-    if_sethide(true, ~toplevel_v2_chat_caret_layer($int0));
+    if_sethide(true, $component2);
     if_setontimer(null, ~toplevel_v2_chat_input_text_layer($int0));
 } else {
     if (applet_hasfocus = true) {
-        if_sethide(false, ~toplevel_v2_chat_caret_layer($int0));
+        if_sethide(false, $component2);
     } else {
-        if_sethide(true, ~toplevel_v2_chat_caret_layer($int0));
+        if_sethide(true, $component2);
     }
     ~set_chatinput_for_window($int0, ~get_chatinput_for_window($int0));
-    if_setontimer("caret_flash(clientclock, ~toplevel_v2_chat_caret_layer($int0))", ~toplevel_v2_chat_input_text_layer($int0));
+    if_setontimer("caret_flash(clientclock, $component2)", ~toplevel_v2_chat_input_text_layer($int0));
 }

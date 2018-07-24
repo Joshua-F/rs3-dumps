@@ -1,0 +1,37 @@
+// 9789
+[clientscript,bank_v2_quick_preset_init]
+def_int $int0 = 237;
+def_int $int1 = 22;
+def_int $int2 = 20;
+def_int $int3 = 20;
+def_string $string0 = "";
+def_string $string1 = "";
+def_boolean $boolean4 = false;
+if (%varplayerbit_38842 = 1) {
+    $int0 = 105;
+    $int1 = 34;
+    $int2 = 32;
+    $int3 = 28;
+    ~dynamic_3x3_button(interface_762:com_0, interface_762:com_1, struct_28557, 2, 0, $int2, $int3, 0, false, "");
+    ~cc_add_graphic_noflip(interface_762:com_0, 28, 28, 4, 0, rs3_parent_title_icon_settings);
+    ~cc_add_desc_text(interface_762:com_0, 66, 28, 32, 0, museo_sans_11pt_regular, "Load Preset:");
+    cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+} else {
+    ~dynamic_3x3_button(interface_762:com_0, interface_762:com_1, struct_28557, 2, 0, 150, 20, 0, false, "Manage Presets");
+    ~cc_add_desc_text(interface_762:com_0, 81, 20, 154, 0, museo_sans_11pt_regular, "Load Preset:");
+    cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+}
+if (cc_find(interface_762:com_1, 0) = true) {
+    cc_setonop("share_preset_settings_onop");
+}
+def_int $int5 = 1;
+while ($int5 <= 11) {
+    $string1, $string0, $boolean4 = ~share_preset_quick_button($int5);
+    ~dynamic_3x3_button(interface_762:com_0, interface_762:com_1, struct_28557, $int0, 0, $int2, $int3, $int5, $boolean4, $string1);
+    if ($boolean4 = false & cc_find(interface_762:com_1, $int5) = true) {
+        cc_setop(1, "Load");
+        cc_setonmouserepeat("toplevel_tooltip_keybind_default($string0, event_com, event_comsubid)");
+    }
+    $int0 = calc($int0 + $int1);
+    $int5 = calc($int5 + 1);
+}
