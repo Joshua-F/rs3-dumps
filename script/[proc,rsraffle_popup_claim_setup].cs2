@@ -1,0 +1,16 @@
+// 990
+[proc,rsraffle_popup_claim_setup](struct $struct0, int $int1, int $int2)
+def_enum $enum3 = struct_param($struct0, param_7425);
+def_struct $struct4 = enum(int, struct, $enum3, $int1);
+def_string $string0 = "";
+def_string $string1 = "";
+if ($int2 > 0) {
+    $string0, $string1 = "Congratulations!", "You've won the main prize!";
+    if_setontimer("rsraffle_popup_claim_firework_timer(calc(clientclock + 108))", interface_204:com_112);
+} else {
+    $string0, $string1 = "Commiserations!", "Better luck next time!";
+}
+if_settext("<$string1><br><br>Your prizes are shown below, and must be claimed before entering another raffle.", interface_204:com_124);
+~static_3x1_button_text(interface_204:com_121, null, struct_41028, $string0);
+~static_3x1_button_text(interface_204:com_126, interface_204:com_127, struct_28553, "Claim");
+if_setonvartransmit("rsraffle_popup_claim_update_onvar($struct0, $struct4){varplayer_8043, varplayer_8043}", interface_204:com_112);
