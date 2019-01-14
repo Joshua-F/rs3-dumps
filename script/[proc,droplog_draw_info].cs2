@@ -2,7 +2,17 @@
 [proc,droplog_draw_info](component $component0, string $string0, int $int1, int $int2, int $int3)(int)
 cc_create($component0, ^iftype_text, if_getnextsubid($component0));
 cc_settext($string0);
-cc_settextfont(museo_sans_11pt_regular);
+def_int $int4 = 0;
+if (~is_mobile_client_or_if = true) {
+    $int4 = parawidth($string0, 1000, museo_sans_13pt_regular);
+    if ($int4 >= 170) {
+        cc_settextfont(museo_sans_11pt_regular);
+    } else {
+        cc_settextfont(museo_sans_13pt_regular);
+    }
+} else {
+    cc_settextfont(museo_sans_11pt_regular);
+}
 cc_setsize($int3, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition($int1, $int2, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
