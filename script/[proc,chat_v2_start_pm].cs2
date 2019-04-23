@@ -1,7 +1,11 @@
 // 8512
 [proc,chat_v2_start_pm](int $int0, string $string0)
 if (string_length($string0) <= 0 & string_length(%varclient_2367) <= 0) {
-    mes_typed(~chat_v2_find_mes_type(19), 0, "Right-click a friend's name and select the Message option to start a private chat.");
+    if (~is_mobile_client_or_if = true) {
+        mes_typed(~chat_v2_find_mes_type(19), 0, "Tap and hold a friend's name and select the Message option to start a private chat.");
+    } else {
+        mes_typed(~chat_v2_find_mes_type(19), 0, "Right-click a friend's name and select the Message option to start a private chat.");
+    }
     return;
 }
 $int0 = ~chat_v2_valid_pm_window($int0);

@@ -1,11 +1,17 @@
 // 3148
 [clientscript,lobby_worldswitcher_choosesort](int $int0)
 def_int $int1 = ~worldswitcher_getprefs_1stsort;
+def_int $int2 = 0;
+if (calc($int0 % 2) = 0) {
+    $int2 = calc($int0 + 1);
+} else {
+    $int2 = calc($int0 - 1);
+}
 if ($int1 = $int0) {
-    ~worldswitcher_setprefs_1stsort(calc($int0 + pow(-1, calc($int0 % 2))));
+    ~worldswitcher_setprefs_1stsort($int2);
     ~lobby_worldswitcher_drawlist;
     return;
-} else if ($int1 = calc($int0 + pow(-1, calc($int0 % 2)))) {
+} else if ($int1 = $int2) {
     ~worldswitcher_setprefs_1stsort($int0);
     ~lobby_worldswitcher_drawlist;
     return;

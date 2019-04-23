@@ -1,0 +1,117 @@
+// 5452
+[clientscript,pof_farmhand_showstats](dbrow $dbrow0, int $int1, int $int2)
+if ($int2 > 1) {
+    if (compare(if_gettext(interface_90:com_159), db_getfield($dbrow0, dbtable_38:col0, 0)) = 0) {
+        if_sethide(true, interface_90:com_151);
+    }
+    return;
+}
+if_sethide(false, interface_90:com_151);
+if_setobject_nonum(db_getfield($dbrow0, dbtable_38:col18, 0), 0, interface_90:com_156);
+if_setmodelzoom(db_getfield($dbrow0, dbtable_38:col19, 0), interface_90:com_156);
+if_settext(db_getfield($dbrow0, dbtable_38:col0, 0), interface_90:com_159);
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+def_string $string0 = "";
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_inv $inv9 = null;
+def_int $int10 = 0;
+$inv9, $int10 = ~pof_farmhand_get_paddock(db_getfield($dbrow0, dbtable_38:col2, 0));
+def_dbrow $dbrow11 = ~pof_paddock_inv_to_dbrow($inv9);
+if ($inv9 ! null) {
+    if ($int1 = 1) {
+        $string0 = "Current: <col=cc0000><db_getfield($dbrow11, dbtable_39:col8, 0)>.</col><br><br>";
+    } else {
+        $string0 = "Current: <col=00cc00><db_getfield($dbrow11, dbtable_39:col8, 0)>.</col><br><br>";
+    }
+} else {
+    $string0 = "Current: <col=00cc00>none.</col><br><br>";
+}
+def_int $int12 = db_getfieldcount($dbrow0, dbtable_38:col17);
+if ($int12 = 0 & ~poh_farmhand_pen_farmhand($dbrow0) = 1) {
+    $string0 = "<$string0>Any pen.<br>";
+} else {
+    while ($int3 < $int12) {
+        $dbrow4 = db_getfield($dbrow0, dbtable_38:col17, $int3);
+        if (db_getfield($dbrow4, dbtable_39:col5, 0) = true) {
+            $int5 = 1;
+        } else {
+            switch_int (db_getfield($dbrow4, dbtable_39:col2, 0)) {
+                case 1 :
+                    $int6 = 1;
+                case 2 :
+                    $int7 = 1;
+                case 3 :
+                    $int8 = 1;
+            }
+        }
+        $int3 = calc($int3 + 1);
+    }
+}
+if ($int5 = 1) {
+    $string0 = "<$string0>Breeding pens.<br>";
+}
+if ($int6 = 1) {
+    $string0 = "<$string0>Small pens.<br>";
+}
+if ($int7 = 1) {
+    $string0 = "<$string0>Medium pens.<br>";
+}
+if ($int8 = 1) {
+    $string0 = "<$string0>Large pens.<br>";
+}
+def_int $int13 = db_getfield($dbrow0, dbtable_38:col13, 0);
+if ($int13 > 0) {
+    $string0 = "<$string0><tostring($int13)> beans per use.<br>";
+}
+$int13 = db_getfield($dbrow0, dbtable_38:col14, 0);
+if ($int13 > 0) {
+    $string0 = "<$string0><tostring($int13)> beans per day.<br>";
+}
+$int13 = db_getfield($dbrow0, dbtable_38:col15, 0);
+if ($int13 > 0) {
+    $string0 = "<$string0><tostring($int13)> beans per week.<br>";
+}
+$int13 = db_getfield($dbrow0, dbtable_38:col16, 0);
+if ($int13 > 0) {
+    $string0 = "<$string0><tostring($int13)> beans per month.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col3, 0) = true) {
+    $string0 = "<$string0>Babysitter.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col11, 0) = true) {
+    $string0 = "<$string0>Collector.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col12, 0) = true) {
+    $string0 = "<$string0>Trapper.";
+}
+if (db_getfield($dbrow0, dbtable_38:col4, 0) = 1) {
+    $string0 = "<$string0>Boosts happiness.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col5, 0) = 1) {
+    $string0 = "<$string0>Boosts health.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col6, 0) = 1) {
+    $string0 = "<$string0>Boosts breeding chance.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col8, 0) = 1) {
+    $string0 = "<$string0>Boosts xp.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col9, 0) = 1) {
+    $string0 = "<$string0>Boosts xp chance.<br>";
+}
+if (db_getfield($dbrow0, dbtable_38:col10, 0) = 1) {
+    $string0 = "<$string0>Boosts materials.<br>";
+}
+if_settext($string0, interface_90:com_158);
+if_settext(db_getfield($dbrow0, dbtable_38:col1, 0), interface_90:com_155);
+if ($int1 = 1) {
+    if_sethide(false, interface_90:com_162);
+    if_sethide(true, interface_90:com_161);
+} else {
+    if_sethide(true, interface_90:com_162);
+    if_sethide(false, interface_90:com_161);
+}
