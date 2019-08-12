@@ -3,11 +3,15 @@
 def_int $int1 = ~prayer_quick_preset_lookup($int0);
 if ($int1 = 0) {
     ~prayer_quick_update_glows;
-    cc_deleteall(interface_1890:com_37);
-    cc_deleteall(interface_1890:com_2);
-    cc_create(interface_1890:com_2, ^iftype_text, 0);
+    cc_deleteall(interface_1890:com_38);
+    cc_deleteall(interface_1890:com_1);
+    cc_create(interface_1890:com_1, ^iftype_text, 0);
     if (%varplayerbit_36829 <= 0) {
-        cc_settext("You don’t have any presets.<br><br>Click the create preset button<br>to create your first preset.");
+        if (~is_mobile_client_or_if = false) {
+            cc_settext("You don’t have any presets.<br><br>Click the create preset button<br>to create your first preset.");
+        } else {
+            cc_settext("You don't have any presets.<br><br>Tap the create preset button<br>to create your first preset.");
+        }
     } else {
         cc_settext("Select a preset to edit your<br>quick prayers.");
     }
@@ -17,8 +21,8 @@ if ($int1 = 0) {
     cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
     cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 } else {
-    cc_deleteall(interface_1890:com_2);
-    ~prayer_load_buttons_struct(interface_1890:com_37);
+    cc_deleteall(interface_1890:com_1);
+    ~prayer_load_buttons_struct(interface_1890:com_38);
     ~prayer_quick_update_glows;
     ~prayer_quick_setup_glow_transmit;
 }

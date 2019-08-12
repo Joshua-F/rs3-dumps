@@ -1,0 +1,20 @@
+// 5845
+[proc,dino_base_camp_worker_assign_validate](int $int0, int $int1, int $int2)(int)
+if ($int0 = 0) {
+    return(3);
+}
+def_int $int3 = ~dino_base_camp_get_max_workers;
+if ($int0 > 0) {
+    $int0 = min($int0, calc($int3 - $int1));
+    if ($int0 = 0) {
+        return(1);
+    }
+}
+def_int $int4 = ~dino_base_camp_get_workers_assigned_to_resource($int2);
+if ($int0 < 0) {
+    $int0 = max($int0, ~invert($int4));
+    if ($int4 = 0) {
+        return(2);
+    }
+}
+return(0);

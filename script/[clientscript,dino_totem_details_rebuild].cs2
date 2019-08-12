@@ -1,0 +1,26 @@
+// 7219
+[clientscript,dino_totem_details_rebuild]
+def_boolean $boolean0 = false;
+def_obj $obj1 = enum(int, obj, enum_15296, %varplayerbit_44490);
+def_int $int2 = 0;
+if (~dino_totem_get_owned($obj1) = true) {
+    $boolean0 = true;
+} else {
+    $boolean0 = ~dino_totem_get_owned(oc_param($obj1, param_2655));
+    if ($boolean0 = false) {
+        $boolean0 = ~dino_totem_get_owned(oc_param($obj1, param_2656));
+    }
+    if ($boolean0 = false) {
+        $boolean0 = ~dino_totem_get_owned(oc_param($obj1, param_2657));
+    }
+}
+if (~dino_totem_get_slot(calc(%varplayerbit_44490 + 1)) > 0) {
+    if (~dino_totem_is_active(calc(%varplayerbit_44490 + 1)) = true) {
+        $int2 = 2;
+    } else {
+        $int2 = 1;
+    }
+} else {
+    $int2 = 0;
+}
+~dino_totem_details($obj1, $boolean0, $int2);
