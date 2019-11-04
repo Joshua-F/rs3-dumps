@@ -1,0 +1,11 @@
+// 12243
+[proc,prayer_store_all_temporary_variables](enum $enum0)
+def_int $int1 = -1;
+while ($int1++ < enum_getoutputcount($enum0)) {
+    if (~combatv2_get_prayer_state_from_struct(~combatv2_tiered_prayer_struct_to_prayer_struct(enum(int, struct, $enum0, $int1))) = 1) {
+        ~prayer_assign_temporary_variable_value(%varclient_6674, $int1);
+        if (++%varclient_6674 >= 20) {
+            %varclient_6674 = calc(%varclient_6674 % 20);
+        }
+    }
+}

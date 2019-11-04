@@ -1,0 +1,21 @@
+// 14380
+[proc,bank_banktab_scroll_vertical]()(boolean)
+def_int $int0 = if_getheight(interface_517:com_150);
+def_int $int1 = if_getscrollheight(interface_517:com_150);
+def_int $int2 = if_getscrolly(interface_517:com_150);
+def_int $int3 = 0;
+def_int $int4 = 0;
+if ($int1 > $int0) {
+    $int3 = ~toplevel_v2_get_mouse_relative_to_layer_x(interface_517:com_150);
+    if ($int3 < 38) {
+        $int4 = ~toplevel_v2_get_mouse_relative_to_layer_y(interface_517:com_150);
+        if ($int4 >= $int0 & $int2 < calc($int1 - $int0)) {
+            ~bank_tabs_scroll_ondrag_down;
+            return(true);
+        } else if ($int4 <= calc(0 - 48) & $int2 > 0) {
+            ~bank_tabs_scroll_ondrag_up;
+            return(true);
+        }
+    }
+}
+return(false);

@@ -1,0 +1,29 @@
+// 5785
+[proc,bank_move_specific_item_to_tab](int $int0, int $int1)
+if ($int1 = -1) {
+    return;
+}
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = ~bank_get_tab($int1);
+if ($int0 > 1) {
+    $int2, $int3 = ~bank_get_tab_range(min($int0, ~bank_get_newtab));
+} else {
+    $int3 = ~bank_get_last_usedslot;
+}
+if ($int4 = $int0 & calc($int3 - $int1) = 1) {
+    return;
+}
+if ($int1 = $int3) {
+    ~bank_increment_tab($int0, 1);
+    if (~bank_increment_tab($int4, -1) = true) {
+        if ($int4 <= $int0) {
+            $int0 = calc($int0 - 1);
+        }
+        if (%varplayerbit_45141 > 1) {
+            %varplayerbit_45141 = $int0;
+        }
+    }
+    return;
+}
+~bank_insert_to_pos($int0, $int1, $int3);

@@ -1,0 +1,66 @@
+// 13353
+[clientscript,bank_build_init]
+%varclient_6681 = clientclock;
+%varclient_6683 = 0;
+def_int $int0 = 0;
+def_boolean $boolean1 = ~is_mobile_client_or_if;
+while ($int0 < 1320) {
+    cc_create(interface_517:com_184, ^iftype_graphic, $int0);
+    cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
+    cc_setoutline(1);
+    cc_setonop("bank_onop_bank(event_op, event_comsubid, event_com)");
+    cc_setdraggable(interface_517:com_0, -1);
+    if ($boolean1 = false) {
+        cc_setdragdeadzone(10);
+        cc_setdragdeadtime(10);
+    } else {
+        cc_setdragdeadzone(20);
+        cc_setdragdeadtime(8);
+    }
+    cc_setondrag("bank_bankitemdrag(event_com, event_comsubid, event_mousey)");
+    cc_setondragcomplete("bank_drag_complete_bank(event_comsubid, event_com2, event_comsubid2)");
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_item_mouseout(event_com, event_comsubid)");
+    cc_setonmouserepeat("bank_item_mouserepeat(event_com, event_comsubid)");
+    cc_sethide(true);
+    .cc_create(interface_517:com_199, ^iftype_graphic, $int0);
+    .cc_setcolour(^cyan);
+    .cc_setonmouseover("bank_set_target_highlight_insert(event_comsubid, 1)");
+    .cc_setonmouseleave("bank_set_target_highlight_insert(event_comsubid, 0)");
+    .cc_setsize(8, 32, ^setsize_abs, ^setsize_abs);
+    $int0 = calc($int0 + 1);
+}
+if_setparam_int(param_3843, -1, interface_517:com_150);
+~rs3tli_notification_create(interface_517:com_233, -1, -1, 6, null, interface_517:com_235);
+$int0 = 0;
+while ($int0 <= 15) {
+    cc_create(interface_517:com_187, ^iftype_text, $int0);
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_set_target_highlight(event_com, event_comsubid, 0)");
+    cc_create(interface_517:com_188, ^iftype_text, $int0);
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_set_target_highlight(event_com, event_comsubid, 0)");
+    cc_create(interface_517:com_153, ^iftype_text, $int0);
+    cc_create(interface_517:com_151, ^iftype_text, $int0);
+    cc_create(interface_517:com_152, ^iftype_graphic, $int0);
+    cc_create(interface_517:com_183, ^iftype_graphic, $int0);
+    cc_setsize(40, 36, ^setsize_abs, ^setsize_abs);
+    cc_setgraphic(rs3_inventory_slot);
+    ~bank_init_separator($int0);
+    $int0 = calc($int0 + 1);
+}
+while ($int0 <= 20) {
+    ~bank_init_separator($int0);
+    $int0 = calc($int0 + 1);
+}
+~bank_panel_positioning;
+~bank_searchmode_off_init;
+~rs3_scrollbar_vertical(interface_517:com_178, interface_517:com_182);
+~bank_set_resize_trigger;
+~keyboard_manager_request_control(24, 1);
+~rs3_setup_interface_stack_inv_init(interface_517:com_13, interface_517:com_14, interface_517:com_15, inv_93, false, -1, -1, 1, "Deposit");
+~rs3_setup_interface_stack_inv_init(interface_517:com_32, interface_517:com_33, interface_517:com_34, inv_530, false, 0, calc(%varclient_6709 - 1), 1, "Deposit");
+if (inv_getobj(inv_95, 0) ! null) {
+    %varclientbit_45227 = 1;
+    ~bank_rebuild(0);
+}

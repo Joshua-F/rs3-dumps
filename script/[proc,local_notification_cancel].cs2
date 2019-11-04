@@ -1,0 +1,13 @@
+// 3532
+[proc,local_notification_cancel](dbrow $dbrow0)
+if ($dbrow0 = null) {
+    return;
+}
+def_int $int1 = -1;
+def_int $int2 = -1;
+$int1, $int2 = ~local_notification_get_vars($dbrow0);
+if ($int1 = -1) {
+    return;
+}
+notifications_cancellocal($int1);
+~local_notification_set_vars($dbrow0, -1, -1);

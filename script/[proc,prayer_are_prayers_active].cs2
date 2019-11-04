@@ -1,0 +1,13 @@
+// 12015
+[proc,prayer_are_prayers_active](component $component0)(boolean)
+def_struct $struct1 = null;
+def_enum $enum2 = ~prayer_mode_enum($component0);
+def_int $int3 = 0;
+while ($int3 < enum_getoutputcount($enum2)) {
+    $struct1 = ~combatv2_tiered_prayer_struct_to_prayer_struct(enum(int, struct, $enum2, $int3));
+    if (~combatv2_get_prayer_state_from_struct($struct1) = 1) {
+        return(true);
+    }
+    $int3 = calc($int3 + 1);
+}
+return(false);

@@ -1,0 +1,37 @@
+// 3714
+[proc,bank_drag_from_bank](int $int0, component $component1, int $int2)
+~bank_close_destroyconfirm;
+def_obj $obj3 = ~bank_get_object($int0);
+if ($obj3 = null) {
+    return;
+}
+def_int $int4 = ~bank_get_num($int0);
+switch_component ($component1) {
+    case interface_517:com_184 :
+        ~bank_swap_slots($int0, $int2);
+        ~bank_swap_sound;
+        return;
+    case interface_517:com_199 :
+        ~bank_insert_to_pos(-1, $int0, $int2);
+    case interface_517:com_14 :
+        ~bank_drag_bank_to_invslot($obj3, $int4, $int0, inv_93, $int2);
+    case interface_517:com_33 :
+        ~bank_drag_bank_to_invslot($obj3, $int4, $int0, inv_530, $int2);
+    case interface_517:com_147 :
+        ~bank_move_specific_item_to_tab(1, $int0);
+    case interface_517:com_151 :
+        ~bank_move_specific_item_to_tab(~script14372($int2), $int0);
+    case interface_517:com_187, interface_517:com_188 :
+        if (%varplayerbit_45141 = 1) {
+            ~bank_move_specific_item_to_tab(~script14372($int2), $int0);
+        } else {
+            ~bank_move_specific_item_to_tab($int2, $int0);
+        }
+    case interface_517:com_27, interface_517:com_55 :
+        if ($obj3 ! null & oc_wearpos($obj3) ! -1) {
+            ~bank_drag_bank_to_invslot($obj3, $int4, $int0, inv_94, oc_wearpos($obj3));
+        }
+    case default :
+        ~bank_drag_default($component1, $int0, $obj3, $int4);
+        return;
+}

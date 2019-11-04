@@ -1,0 +1,19 @@
+// 14367
+[proc,bank_update_invslot](inv $inv0, obj $obj1, int $int2)
+switch_inv ($inv0) {
+    case inv_93, inv_530 :
+        if ($int2 <= 0) {
+            ~rs3_setup_interface_inv_draw_obj(~bank_get_inv_component($inv0), cc_param(param_3819), $inv0, null, 0, 1, "", "", "", "", "", "", "", "", "", "");
+        } else {
+            ~rs3_setup_interface_inv_draw_obj(~bank_get_inv_component($inv0), cc_param(param_3819), $inv0, $obj1, $int2, 1, ~rs3_setup_interface_get_bank_ops($inv0, $obj1, $int2, "Deposit"));
+        }
+        if (oc_stackable($obj1) = false) {
+            ~bank_update_invslot_all($inv0, $obj1, $int2);
+        }
+    case inv_94 :
+        if ($int2 <= 0) {
+            ~toplevel_v2_worn_slot_set_item(null, 0);
+        } else {
+            ~toplevel_v2_worn_slot_set_item($obj1, $int2);
+        }
+}

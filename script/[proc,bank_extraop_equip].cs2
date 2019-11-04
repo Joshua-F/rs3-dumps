@@ -1,0 +1,26 @@
+// 5730
+[proc,bank_extraop_equip](int $int0, obj $obj1, int $int2)(boolean)
+if ($obj1 = null | $obj1 = obj_31167 | $int0 ! oc_param($obj1, param_5432)) {
+    return(false);
+}
+if (oc_param($obj1, param_4076) = 1) {
+    return(true);
+}
+if (oc_wearpos($obj1) ! -1 & enum(obj, boolean, enum_15589, $obj1) = false) {
+    return(true);
+}
+switch_obj ($obj1) {
+    case obj_48056 :
+        ~dino_reward_herb_bag_empty_to_bank;
+    case obj_18338 :
+        ~rand_reward_gembag_bank($int2);
+    case obj_31455 :
+        ~rand_reward_gembag_upgraded_bank;
+    case obj_38934 :
+        ~spirit_gem_bag_upgraded_bank;
+    case default :
+        if (oc_category($obj1) = category_4448) {
+            ~mining_orebox_bank_deposit_nocheck;
+        }
+}
+return(false);
