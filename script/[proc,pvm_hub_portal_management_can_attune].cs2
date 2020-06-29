@@ -1,0 +1,19 @@
+// 236
+[proc,pvm_hub_portal_management_can_attune](int $int0, int $int1)(boolean, string)
+def_string $string0 = null;
+def_boolean $boolean2 = false;
+if ($int1 = ~pvm_portal_get_destination($int0)) {
+    return(false, "This portal is already attuned to that destination.");
+}
+if (~pvm_portal_destination_already_attuned($int0, $int1) = true) {
+    return(false, "Another portal is already attuned to that destination.");
+}
+$boolean2, $string0 = ~pvm_portal_destination_check_killcount_requirements($int0, $int1);
+if ($boolean2 = false) {
+    return(false, $string0);
+}
+$boolean2, $string0 = ~pvm_portal_destination_check_unlock_requirements($int1);
+if ($boolean2 = false) {
+    return(false, $string0);
+}
+return(true, null);

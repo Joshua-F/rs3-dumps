@@ -1,0 +1,22 @@
+// 15044
+[clientscript,sm_show_offer_client](int $int0, int $int1)
+if ($int0 ! 1) {
+    return;
+}
+if (%varplayer_139 ! -1) {
+    return;
+}
+%varplayer_138 = $int1;
+if (~stock_check_clear_offer_client($int1) = true) {
+    return;
+}
+if (stockmarket_isofferempty($int1, 0) = false) {
+    %varplayer_135 = stockmarket_getofferitem($int1, 0);
+    %varplayer_136 = stockmarket_getoffercount($int1, 0);
+    %varplayer_137 = stockmarket_getofferprice($int1, 0);
+    ~script621;
+    ~stock_refresh_total_price(%varplayer_136, %varplayer_137);
+    ~sm_set_fields_loading_specific(0, 0, 0, 1, 1);
+} else {
+    ~stockmarket_choosebuy_client(%varplayer_138);
+}

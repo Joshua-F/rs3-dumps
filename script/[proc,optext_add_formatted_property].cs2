@@ -3,7 +3,14 @@
 def_int $int5 = struct_param($struct1, param_4205);
 def_fontmetrics $fontmetrics6 = struct_param($struct1, param_4202);
 if (~is_mobile_client_or_if = true) {
-    $fontmetrics6 = struct_param(enum(int, struct, enum_14118, %varplayer_7989), param_7275);
+    switch_fontmetrics ($fontmetrics6) {
+        case museo_sans_13pt_regular :
+            $fontmetrics6 = museo_sans_15pt_regular;
+        case museo_sans_13pt_bold :
+            $fontmetrics6 = museo_sans_15pt_bold;
+        case museo_sans_11pt_regular_multiline :
+            $fontmetrics6 = museo_sans_13pt_regular;
+    }
 }
 def_int $int7 = 0;
 if ($int4 > 0 & cc_find($component3, calc($int4 - 1)) = true) {
@@ -27,7 +34,7 @@ if ($component3 = interface_1486:com_22) {
     $int8 = 270;
 } else {
     $int11 = min($int11, $int9);
-    if ($int8 < $int11) {
+    if ($int8 < calc($int11 + $int10 * 2)) {
         $int8 = calc($int11 + $int10 * 2);
     }
 }

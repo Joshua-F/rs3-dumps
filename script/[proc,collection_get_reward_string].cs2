@@ -1,0 +1,15 @@
+// 14507
+[proc,collection_get_reward_string](dbrow $dbrow0)(string)
+def_string $string0 = "";
+def_int $int1 = -1;
+def_int $int2 = 0;
+def_int $int3 = -1;
+if (~collection_get_complete_state($dbrow0) = 2 & ~collection_check_repeatable($dbrow0) = true) {
+    $string0 = ~collection_get_repeatable_reward_info($dbrow0);
+} else {
+    $string0 = ~collection_get_reward_info($dbrow0);
+}
+if (string_length($string0) > 0) {
+    return("Reward: <$string0>");
+}
+return("");

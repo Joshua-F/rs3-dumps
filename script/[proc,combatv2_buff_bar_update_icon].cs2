@@ -16,14 +16,20 @@ if (struct_param($struct1, param_8117) = true) {
         $obj4 = $obj5;
     }
 }
+def_int $int6 = 0;
 if (.cc_find($component0, 0) = true) {
     if ($graphic2 ! null & .cc_getgraphic ! $graphic2) {
         .cc_setgraphic($graphic2);
     } else if ($obj4 ! null & .cc_getinvobject ! $obj4) {
         .cc_setobject_nonum($obj4, 1);
     }
-    if (~combatv2_buff_get_priority($struct1) >= 110) {
-        .cc_settrans(~combatv2_buff_get_flash_transparency($struct1));
+    if (struct_param($struct1, param_8112) = true & struct_param($struct1, param_7216) = true) {
+        $int6 = calc(~combatv2_buff_get_ability_end($struct1) - clientclock);
+        if ($int6 <= 500) {
+            .cc_settrans(~combatv2_buff_get_flash_transparency($struct1));
+        } else {
+            .cc_settrans(0);
+        }
     } else {
         .cc_settrans(0);
     }

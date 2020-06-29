@@ -1,0 +1,58 @@
+// 13325
+[proc,mtxmgt_set_modular_pet_armour_slot_selection_buttons](struct $struct0, int $int1, int $int2)
+cc_deleteall(interface_1311:com_670);
+cc_deleteall(interface_1311:com_671);
+if_sethide(false, interface_1311:com_507);
+def_int $int3 = if_getnextsubid(interface_1311:com_507);
+def_int $int4 = 1;
+def_int $int5 = 1;
+def_int $int6 = 0;
+def_int $int7 = 1;
+def_int $int8 = 5;
+while ($int5 <= 7) {
+    if_sethide(true, ~mtxmgt_get_modular_pet_slot_arrow($int5));
+    $int5 = calc($int5 + 1);
+}
+$int5 = 1;
+while ($int5 <= struct_param($struct0, param_3850)) {
+    if ($int1 = $int5) {
+        if_sethide(false, ~mtxmgt_get_modular_pet_slot_arrow($int5));
+        $int4 = 4;
+    } else {
+        $int4 = 1;
+    }
+    $int3 = ~dynamic_1x1_button_customtext(interface_1311:com_670, interface_1311:com_671, struct_28222, 0, $int8, $int3, $int4, "Select", "Unselect", ~th_modular_pet_get_tooltop($int5, $struct0));
+    if (cc_find(interface_1311:com_671, $int5) = true) {
+        cc_setopcursor(1, cursor_46);
+    }
+    ~cc_add_graphic_noflip(interface_1311:com_670, calc(30 - 2 * 2), calc(30 - 2 * 2), 2, calc($int8 + 2), ~th_get_modular_pet_slot_icon($struct0, $int5));
+    $int7 = calc($int7 + 1);
+    $int8 = calc($int8 + (30 + 4));
+    $int5 = calc($int5 + 1);
+    $int6 = calc($int6 + 1);
+}
+cc_deleteall(interface_1311:com_672);
+cc_deleteall(interface_1311:com_673);
+if (struct_param($struct0, param_3849) > 1) {
+    if_sethide(false, interface_1311:com_518);
+    $int3 = if_getnextsubid(interface_1311:com_518);
+    $int8 = 5;
+    $int5 = 1;
+    while ($int5 <= struct_param($struct0, param_3849)) {
+        if ($int2 = $int5) {
+            $int4 = 4;
+        } else {
+            $int4 = 1;
+        }
+        ~dynamic_1x1_button_customtext(interface_1311:com_672, interface_1311:com_673, struct_28222, 0, $int8, $int3++, $int4, "Select", "Unselect", ~th_modular_pet_get_texture_tooltop($struct0, $int5));
+        if (cc_find(interface_1311:com_673, $int5) = true) {
+            cc_setopcursor(1, cursor_46);
+        }
+        ~cc_add_graphic_noflip(interface_1311:com_672, calc(30 - 8), calc(30 - 8), 4, calc($int8 + 4), ~th_get_modular_pet_texture_icon($struct0, $int5));
+        if (~th_modular_pet_get_texture_slot_unlocked($struct0, $int5) = 0) {
+            ~cc_add_graphic_noflip(interface_1311:com_672, 14, 18, 18, calc($int8 + 15), icon_padlock_new_trh_catwalk);
+        }
+        $int5 = calc($int5 + 1);
+        $int8 = calc($int8 + (30 + 4));
+    }
+}
