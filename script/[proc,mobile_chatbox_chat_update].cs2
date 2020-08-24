@@ -1,0 +1,32 @@
+// 9292
+[proc,mobile_chatbox_chat_update]
+if_sethide(true, interface_137:com_262);
+if_sethide(true, interface_137:com_70);
+if (if_find(struct_param(~toplevel_v2_window_get_data(18), param_3503)) = true) {
+    switch_int (%varclientbit_41275) {
+        case 0 :
+            if_setgraphic(graphic_1527, interface_279:com_6);
+            cc_setsize(4915, 75, ^setsize_rel, ^setsize_abs);
+            if_setparam_int(param_6839, %varclient_2835, interface_137:com_261);
+            ~dynamic_chat_fade(255);
+            %varclient_6798 = calc(clientclock + 250);
+            ~toplevel_v2_contextwindow_close;
+        case 1 :
+            if_setgraphic(graphic_1526, interface_279:com_6);
+            cc_setsize(calc(cc_getx + 300 + 90), ~mobile_chatbox_full_size_height, ^setsize_minus, ^setsize_abs);
+            if_sethide(false, interface_137:com_70);
+            if_sethide(false, interface_137:com_262);
+            %varclient_6798 = 0;
+            ~dynamic_chat_fade(0);
+        case 2 :
+            if_setgraphic(graphic_1528, interface_279:com_6);
+            cc_setsize(0, 0, ^setsize_abs, ^setsize_abs);
+            ~dynamic_chat_fade(255);
+    }
+    ~script9291;
+    ~mobile_chatbox_setup;
+    ~mobile_target_window_visibility;
+    ~mobile_makex_progress_position;
+    ~script3555;
+    ~mobile_toggle_hud_overlay;
+}
