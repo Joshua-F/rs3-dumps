@@ -1,0 +1,25 @@
+// 15306
+[proc,slayer_pod_load_npcs]
+def_int $int0 = 0;
+def_int $int1 = 15;
+def_int $int2 = -1;
+def_int $int3 = -1;
+def_npc $npc4 = null;
+def_struct $struct5 = null;
+def_obj $obj6 = null;
+while (++$int0 <= $int1) {
+    $int2 = ~slayer_pod_check_hotspot_temp($int0);
+    $int3 = ~slayer_pod_check_hotspot_sub_id_temp($int0);
+    if ($int2 > 0) {
+        $npc4 = enum(int, npc, enum_12737, $int2);
+        $struct5 = enum(npc, struct, enum_12740, $npc4);
+        $obj6 = struct_param($struct5, param_6601);
+        if_setobject_nonum($obj6, 0, ~slayer_pod_get_hotspot_graphic_npc($int0));
+        ~slayer_pod_set_hotspot_graphic_pad($int0, 1);
+        if_setopbase("<col=ff9040><struct_param($struct5, param_6600)>", ~slayer_pod_get_hotspot_click($int0));
+    } else {
+        if_setobject(null, 0, ~slayer_pod_get_hotspot_graphic_npc($int0));
+        ~slayer_pod_set_hotspot_graphic_pad($int0, 0);
+        if_setopbase("", ~slayer_pod_get_hotspot_click($int0));
+    }
+}

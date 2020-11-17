@@ -1,0 +1,24 @@
+// 11931
+[clientscript,arch_orthen_site_map_icon_onop](int $int0, int $int1)
+if ($int1 ! 1) {
+    return;
+}
+~toplevel_v2_window_skin_change_title(interface_71:com_21, interface_71:com_29, interface_71:com_22, enum(int, string, enum_10582, $int0), struct_21217);
+if_sethide(false, interface_71:com_18);
+def_string $string0 = "<enum(int, string, enum_16062, $int0)><br><br>Requires level <tostring(enum(int, int, enum_16061, $int0))> Archaeology.";
+def_string $string1 = "Fast travel";
+def_boolean $boolean2 = false;
+if (map_members = false) {
+    if (playermember = false) {
+        $string0 = "<$string0><br>Members' only location.";
+        $string1 = "Subscribe";
+    } else {
+        $string0 = "<$string0><br>This location is unavailable on free worlds.";
+        $boolean2 = true;
+    }
+} else if (~is_mobile_client_or_if = false) {
+    $string0 = "<$string0><br>Keyboard Shortcut : <~arch_orthen_site_map_get_site_keybind_string($int0)>";
+}
+if_settext($string0, interface_71:com_25);
+sound_vorbis_volume(sound_41269, 1, 0, 150);
+~static_3x1_button_text_disabled(interface_71:com_27, interface_71:com_28, struct_28553, $string1, $boolean2);
