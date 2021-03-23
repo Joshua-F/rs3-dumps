@@ -1,0 +1,12 @@
+// 15483
+[proc,trh173_open_refresh_confirmation]
+if (~trh173_get_amount_of_claimed_gems = 0) {
+    ~info_box_active_player_warning("You cannot refresh without claiming at least one gem.");
+    %varplayerbit_48870 = 0;
+    ~if_sethide(interface_770:com_190, 1);
+    return;
+}
+def_int $int0 = ~trh173_calculate_refresh_cost;
+~if_settext(interface_770:com_213, "Refreshing will generate new prizes for each gem, and new rewards for completing each line.<br>It'll cost <tostring($int0)> oddments<br><br>Do you want to continue?");
+%varplayerbit_48870 = 1;
+~if_sethide(interface_770:com_190, 0);

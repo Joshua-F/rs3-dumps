@@ -1,29 +1,16 @@
 // 14147
 [clientscript,toplevel_v2_camera_pinch](int $int0)
-if (~camera_movement_blocked = true) {
+if (~camera_movement_blocked(2) = true) {
     return;
 }
 if (%varplayerbit_19926 = 1 | ~worldmap_v2_is_open = true) {
     return;
 }
 $int0 = calc(%varclient_1971 + $int0 * 50 * -1);
-if (%varplayerbit_19949 = 1) {
-    %varclient_1971 = max(min($int0, 5725), 1860);
-} else if (%varplayerbit_19949 = 2 | %varplayerbit_19949 = 3) {
-    if (~is_mobile_client_or_if = true) {
-        %varclient_1971 = max(min($int0, 9000), 1350);
-    } else {
-        %varclient_1971 = max(min($int0, 12000), 1350);
-    }
-    if (%varplayerbit_19949 = 2) {
+%varclient_1971 = ~toplevel_v2_camera_sanitise_zoom($int0);
+switch_int (%varplayerbit_19949) {
+    case 1, 3 :
+    case default :
         ~toplevel_v2_camera_adjust_spring_settings;
-    }
-} else {
-    if (~is_mobile_client_or_if = true) {
-        %varclient_1971 = max(min($int0, 9000), 1860);
-    } else {
-        %varclient_1971 = max(min($int0, 7600), 1860);
-    }
-    ~toplevel_v2_camera_adjust_spring_settings;
 }
 ~toplevel_v2_camera_liveplus_reorient(0, 0);

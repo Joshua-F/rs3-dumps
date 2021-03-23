@@ -1,0 +1,13 @@
+// 15638
+[clientscript,lobby_worldswitch_toggle_sort](component $component0)
+def_int $int1 = ~whop_get_increase_id($component0);
+def_int $int2 = ~whop_get_decrease_id($component0);
+def_int $int3 = ~worldswitcher_getprefs_1stsort;
+def_int $int4 = ~worldswitcher_getprefs_2ndsort;
+if ($int3 = $int1 | $int3 = $int2) {
+    ~worldswitcher_setprefs_1stsort(calc($int3 + pow(-1, $int3)));
+} else {
+    ~worldswitcher_setprefs_2ndsort($int3);
+    ~worldswitcher_setprefs_1stsort($int1);
+}
+~lobby_worldswitcher_drawlist;

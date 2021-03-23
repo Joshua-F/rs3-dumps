@@ -2,9 +2,9 @@
 [proc,rewardshop_buildslot_full](struct $struct0, struct $struct1, component $component2, component $component3, struct $struct4, int $int5, int $int6, int $int7, int $int8, int $int9)
 ~dynamic_3x3_button($component2, null, $struct4, $int5, $int6, $int7, $int8, $int9, false, "");
 ~dynamic_3x3_button($component2, null, struct_28575, calc($int5 + 5), calc($int6 + 35), 40, 40, 0, false, "");
-def_int $int10 = struct_param($struct1, param_4850);
-def_int $int11 = ~rewardshop_check_reduced($struct1);
-if ($int11 = 0) {
+def_int $int10 = 0;
+def_boolean $boolean11 = ~rewardshop_check_reduced($struct1);
+if ($boolean11 = false) {
     ~dynamic_3x1_button($component2, $component3, struct_28553, calc($int5 + 5), calc($int6 + 81), 103, $int9, false, "Buy");
 } else {
     ~dynamic_3x1_button($component2, $component3, struct_28554, calc($int5 + 5), calc($int6 + 81), 103, $int9, false, "Buy");
@@ -13,20 +13,15 @@ def_int $int12 = if_getnextsubid($component2);
 cc_create($component2, ^iftype_text, $int12++);
 cc_setsize(calc($int7 - 6), 24, ^setsize_abs, ^setsize_abs);
 cc_setposition(calc($int5 + 3), calc($int6 + 6), ^setpos_abs_left, ^setpos_abs_top);
-if ($int11 = 0) {
+if ($boolean11 = false) {
     cc_settext(~rewardshop_item_name($struct1));
 } else {
-    cc_settext("<col=ffcb05><~rewardshop_item_name($struct1)></col>");
+    cc_settext("<col=FFCB05><~rewardshop_item_name($struct1)></col>");
 }
 cc_settextfont(museo_sans_11pt_regular);
 cc_setcolour(~toplevel_v2_grab_colour_data(3));
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 11);
-if ($int11 = 1) {
-    if (struct_param($struct1, param_6613) ! -1) {
-        $int10 = struct_param($struct1, param_6613);
-    }
-    $int10 = ~rewardshop_get_reduced_price($struct1, $int10);
-}
+$int10 = ~rewardshop_item_get_cost($struct1, $boolean11);
 cc_create($component2, ^iftype_text, $int12++);
 cc_setsize(60, 50, ^setsize_abs, ^setsize_abs);
 cc_setposition(calc($int5 + $int7 - 65), calc($int6 + 30), ^setpos_abs_left, ^setpos_abs_top);

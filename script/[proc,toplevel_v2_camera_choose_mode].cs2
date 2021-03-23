@@ -1,17 +1,20 @@
 // 724
 [proc,toplevel_v2_camera_choose_mode]
 def_int $int0 = 0;
-if (%varclient_4677 = %varplayerbit_19949) {
+if (%varclient_4677 = %varplayerbit_19949 | %varclient_4677 = 4) {
     $int0 = 1;
 }
-if (%varplayerbit_19949 = 1) {
-    ~toplevel_v2_camera_setup_cam_old_school;
-} else if (%varplayerbit_19949 = 2) {
-    ~toplevel_v2_camera_setup_cam_freedom;
-} else if (%varplayerbit_19949 = 3) {
-    ~toplevel_v2_camera_setup_cam_freedom_classic;
-} else {
-    ~toplevel_v2_camera_setup_cam_rs3;
+switch_int (%varplayerbit_19949) {
+    case 1 :
+        ~toplevel_v2_camera_setup_cam_old_school;
+    case 2 :
+        ~toplevel_v2_camera_setup_cam_freedom;
+    case 3 :
+        ~toplevel_v2_camera_setup_cam_freedom_classic;
+    case 4 :
+        ~toplevel_v2_camera_setup_cam_acc_create;
+    case default :
+        ~toplevel_v2_camera_setup_cam_rs3;
 }
 %varclient_4677 = %varplayerbit_19949;
 cam2_setcollisionmode(true, true);
