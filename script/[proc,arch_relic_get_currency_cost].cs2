@@ -4,8 +4,13 @@ if ($dbrow0 = null) {
     return(0);
 }
 def_int $int1 = db_getfield($dbrow0, dbtable_94:col0, 0);
+def_int $int2 = 0;
 if (db_getfieldcount($dbrow0, dbtable_94:col4) > 0) {
-    return(db_getfield($dbrow0, dbtable_94:col4, 0));
+    $int2 = db_getfield($dbrow0, dbtable_94:col4, 0);
+} else {
+    $int2 = calc(~arch_relic_get_monolith_cost($dbrow0) * 20);
 }
-def_int $int2 = ~arch_relic_get_monolith_cost($dbrow0);
-return(calc($int2 * 20));
+if (~weekends_arch_relic_swap_discount_active = 1) {
+    $int2 = calc($int2 / 2);
+}
+return($int2);
