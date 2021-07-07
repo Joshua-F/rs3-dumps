@@ -11,8 +11,13 @@ if ($int3 = -1) {
         mes("There are no free slots on the bar.");
         return;
     }
+    if (~is_mobile_client_or_if = true & ~toplevel_v2_ribbon_number_of_buttons(1) >= 8) {
+        ~info_box_component_draw("A maximum of <tostring(8)> icons can be visible at once. Remove an icon before adding another.", $component1, $int2, 1);
+        return;
+    }
 } else if (~ribbon_edit_move_allowed($int0, $int4, $component1, $int2) = false) {
     return;
 }
 ~toplevel_v2_ribbon_edit_change_button_data($int0, $int4);
 ~ribbon_edit_redraw;
+%varclientbit_49616 = 1;

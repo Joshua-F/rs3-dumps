@@ -1,13 +1,15 @@
 // 8120
 [clientscript,toplevel_v2_update_summoning_display](component $component0)
-def_string $string0 = "";
-if (cc_find($component0, 1) = true) {
+def_int $int1 = 0;
+if (if_getwidth($component0) < if_getheight($component0)) {
+    $int1 = 1;
+}
+if ($component0 ! interface_1506:com_4 & %varclient_6909 ! %varplayerbit_28628) {
+    %varclient_6909 = %varplayerbit_28628;
     if (%varplayerbit_28628 = 1) {
-        $string0 = "Summoning Spell Points";
+        ~toplevel_v2_draw_stat_bar($component0, 0, 0, -1, -1, 65280, $int1);
     } else {
-        $string0 = "Summoning Points";
+        ~toplevel_v2_draw_stat_bar($component0, 0, 0, -1, -1, 65535, $int1);
     }
-    cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)");
-    cc_setonmouseleave("toplevel_v2_clear_tooltips");
 }
 ~toplevel_v2_update_combat_bar_summoning($component0, 1);

@@ -1,9 +1,9 @@
 // 13816
 [proc,audio_set_volumes]
-if (%varplayerbit_38837 = 1 | ~is_mobile_client_or_if = true & %varplayerbit_46361 = 0 & unknown_command_39 = 0) {
+if (~audio_get_mute_toggle(-1) = 1 | ~is_mobile_client = true & %varplayerbit_49340 = 0 & unknown_command_39 = 0) {
     return;
 }
-~audio_set_volume_specific(^clientoption_volume_main_music, %varplayerbit_38838, %varclientbit_38833);
-~audio_set_volume_specific(^clientoption_volume_main_effects, %varplayerbit_38839, %varclientbit_38834);
-~audio_set_volume_specific(^clientoption_volume_background_effects, %varplayerbit_38840, %varclientbit_38835);
-~audio_set_volume_specific(^clientoption_volume_speech, %varplayerbit_38841, %varclientbit_38836);
+~audio_set_volume_specific(^clientoption_volume_main_music, ~audio_get_mute_toggle(0), %varclientbit_38833);
+~audio_set_volume_specific(^clientoption_volume_main_effects, ~audio_get_mute_toggle(1), %varclientbit_38834);
+~audio_set_volume_specific(^clientoption_volume_background_effects, ~audio_get_mute_toggle(2), %varclientbit_38835);
+~audio_set_volume_specific(^clientoption_volume_speech, ~audio_get_mute_toggle(3), %varclientbit_38836);

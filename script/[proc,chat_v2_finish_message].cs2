@@ -1,10 +1,18 @@
 // 8517
 [proc,chat_v2_finish_message](int $int0)
+def_int $int1 = -1;
 if (~is_mobile_client_or_if = false) {
     if (%varplayerbit_37056 = 0) {
-        if_sethide(false, interface_137:com_76);
+        if_sethide(false, interface_137:com_77);
     }
     ~chat_v2_set_default_message_channel(%varclient_2231);
+} else if (if_gethide(interface_276:com_26) = false) {
+    if_sethide(true, interface_276:com_26);
+    $int1 = enum(int, int, enum_10155, %varplayerbit_49443);
+    if (~chat_v2_window_to_bit($int1) = 31) {
+        $int1 = 18;
+    }
+    ~chat_v2_set_default_message_channel($int1);
 }
 %varclient_6858 = false;
 ~set_chatinput_for_window($int0, "");

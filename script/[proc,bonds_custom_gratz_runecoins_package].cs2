@@ -1,0 +1,38 @@
+// 14788
+[proc,bonds_custom_gratz_runecoins_package](dbrow $dbrow0, int $int1)
+if_sethide(false, interface_219:com_167);
+if_sethide(true, interface_219:com_172);
+if_sethide(false, interface_219:com_58);
+def_string $string0 = "";
+if (db_getfieldcount($dbrow0, dbtable_134:col17) > 0) {
+    $string0 = tostring(db_getfield($dbrow0, dbtable_134:col17, 0));
+}
+switch_int ($int1) {
+    case 1 :
+        ~info_box_active_player_warning("Sorry, we were unable to process your request. Please try again later.");
+    case 2 :
+        if (~is_mobile_client = true) {
+            if_sethide(true, interface_219:com_67);
+            if_setposition(0, 115, ^setpos_abs_centre, ^setpos_abs_top, interface_219:com_59);
+        }
+        if_settext("You've gained <$string0> Runecoins.", interface_219:com_55);
+        if_settext("Current Runecoins : <~tostring_spacer_local(%varclient_4659)>", interface_219:com_56);
+        if_setonvarctransmit("script6189{varclient_4659}", interface_219:com_56);
+        ~info_box_active_player("You've gained <$string0> Runecoins.");
+    case 3 :
+        if_settext("You've purchased <$string0> Runecoins.", interface_219:com_55);
+        if_settext("They will be added to your account shortly.", interface_219:com_56);
+        ~info_box_active_player("Your Runecoins will be added to your account shortly.");
+    case 4 :
+        if_sethide(true, interface_219:com_1);
+        ~toplevel_v2_window_skin_change_title(interface_219:com_159, interface_219:com_160, interface_219:com_161, "Sorry", struct_21218);
+        if_settext("We were unable to process your request.", interface_219:com_55);
+        if_settext("Please try again later.", interface_219:com_56);
+        ~info_box_active_player_warning("Sorry, we were unable to process your request. Please try again later.");
+    case 5 :
+        if_sethide(true, interface_219:com_1);
+        ~toplevel_v2_window_skin_change_title(interface_219:com_159, interface_219:com_160, interface_219:com_161, "Sorry", struct_21218);
+        if_settext("We were unable to process your request.", interface_219:com_55);
+        if_settext("Please try again later.", interface_219:com_56);
+        ~info_box_active_player_warning("Sorry, we were unable to process your request. Please try again later.");
+}

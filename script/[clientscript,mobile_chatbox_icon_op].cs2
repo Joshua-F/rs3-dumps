@@ -1,13 +1,32 @@
 // 6474
-[clientscript,mobile_chatbox_icon_op](int $int0)
-switch_int ($int0) {
-    case 1 :
-        %varclientbit_41275 = calc((%varclientbit_41275 + 1) % 3);
-    case 2 :
-        %varclientbit_41275 = 2;
-    case 3 :
-        %varclientbit_41275 = 0;
-    case 4 :
-        %varclientbit_41275 = 1;
+[clientscript,mobile_chatbox_icon_op]
+def_struct $struct0 = ~toplevel_v2_window_get_data(18);
+if ($struct0 = null) {
+    return;
 }
-~mobile_chatbox_chat_update;
+def_component $component1 = struct_param($struct0, param_3503);
+if ($component1 = null) {
+    return;
+}
+if (if_gethide(interface_276:com_25) = true) {
+    if_sethide(false, interface_276:com_25);
+    if_setposition(~if_getx_absolute(interface_857:com_27), ~if_gety_absolute(interface_857:com_27), ^setpos_abs_left, ^setpos_abs_top, $component1);
+    if_setsize(if_getwidth(interface_857:com_27), if_getheight(interface_857:com_27), ^setsize_abs, ^setsize_abs, $component1);
+    if_sethide(true, $component1);
+    %varclient_6798 = 0;
+    ~dynamic_chat_fade(0);
+    ~mobile_chat_panel_setup_opened_panel(enum(int, int, enum_10155, %varplayerbit_49443));
+} else {
+    if_sethide(true, interface_276:com_25);
+    ~mobile_chat_panel_close_current_window(enum(int, int, enum_10155, %varplayerbit_49443));
+    if_sethide(false, $component1);
+    if_setposition(0, 82, ^setpos_abs_left, ^setpos_abs_top, $component1);
+    if_setsize(300, 100, ^setsize_abs, ^setsize_abs, $component1);
+    ~mobile_chatbox_chat_update;
+}
+~mobile_chat_update_look;
+~chat_v2_rebuildchatbox(18);
+~chatdefault_init_inputline(18, 0);
+~mobile_activity_tracker_window_visibility;
+~mobile_toggle_hud_overlay;
+~mobile_toggle_hud;

@@ -1,0 +1,35 @@
+// 15858
+[proc,mobile_chat_panel_switch_tabs](dbrow $dbrow0)
+def_int $int1 = db_getfield($dbrow0, dbtable_136:col0, 0);
+def_int $int2 = db_getfield($dbrow0, dbtable_136:col2, 0);
+if ($int1 = -1 | $int2 = -1) {
+    if_sethide(true, interface_857:com_19);
+    return;
+}
+def_struct $struct3 = ~toplevel_v2_window_get_data($int1);
+def_struct $struct4 = ~toplevel_v2_window_get_data($int2);
+if ($struct3 = null | $struct4 = null) {
+    if_sethide(true, interface_857:com_19);
+    return;
+}
+if (%varclient_6910 = 0) {
+    if_sethide(true, struct_param($struct4, param_3503));
+    if (~chat_v2_window_to_bit($int1) ! 31) {
+        if_sethide(false, struct_param(~toplevel_v2_window_get_data(18), param_3503));
+    } else {
+        if_sethide(false, struct_param($struct3, param_3503));
+    }
+} else {
+    if (~chat_v2_window_to_bit($int1) ! 31) {
+        if_sethide(true, struct_param(~toplevel_v2_window_get_data(18), param_3503));
+    } else {
+        if_sethide(true, struct_param($struct3, param_3503));
+    }
+    switch_dbrow ($dbrow0) {
+        case dbrow_4333 :
+            ~clan_show_pane(interface_1110:com_0, true, false, true);
+        case dbrow_4332 :
+            ~clan_show_pane(interface_1110:com_0, false, true, true);
+    }
+    if_sethide(false, struct_param($struct4, param_3503));
+}

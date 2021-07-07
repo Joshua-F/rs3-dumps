@@ -1,12 +1,22 @@
 // 15389
 [clientscript,chatdefault_init_wiki_search_timer]
-if_setontimer(null, interface_137:com_75);
+if_setontimer(null, interface_137:com_76);
 if (%varclient_6858 = true) {
     %varclient_6858 = false;
-    ~chat_v2_finish_message(18);
-    return;
 } else {
     %varclient_6858 = true;
 }
-~set_chatinput_for_window(18, "");
-~chat_v2_start_message(18);
+if (~is_mobile_client = true) {
+    ~mobile_chat_overlay_wiki_update;
+    if (string_length(~get_chatinput_for_window(18)) = 0) {
+        ~chat_v2_start_message(18);
+    }
+    ~chatdefault_init_inputline(18, 0);
+} else {
+    if (%varclient_6858 = false) {
+        ~chat_v2_finish_message(18);
+        return;
+    }
+    ~set_chatinput_for_window(18, "");
+    ~chat_v2_start_message(18);
+}
