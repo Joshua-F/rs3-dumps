@@ -11,6 +11,7 @@ def_int $int8 = $int4;
 def_int $int9 = $int5;
 def_int $int10 = $int6;
 def_int $int11 = $int7;
+def_int $int12 = %varclientbit_34074;
 if ($int0 = 1) {
     %varclientbit_34074 = 1;
     $int1, $int2 = ~toplevel_v2_window_get_bespoke_data(1003);
@@ -29,7 +30,7 @@ if ($int0 = 1) {
         ~toplevel_v2_window_resize_content_layers(1003);
         ~keyboard_manager_request_control(1003, 0);
     } else {
-        mes("There is no room to resize this now.");
+        ~info_box_active_player_warning_spam("Your main action bar couldn't be resized since there is not enough room for it.");
         %varclientbit_34074 = 0;
         if_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top, $component3);
         ~toplevel_v2_bespoke_window_reposition_and_resize(1003, $int6, $int7);
@@ -37,4 +38,7 @@ if ($int0 = 1) {
     if (%varplayerbit_27170 = 2) {
         ~toplevel_v2_legacy_mode_resize_chat_window;
     }
+}
+if ($int12 = 0 & %varclientbit_34074 = 1) {
+    ~toplevel_v2_edit_mode_changed_layout;
 }
