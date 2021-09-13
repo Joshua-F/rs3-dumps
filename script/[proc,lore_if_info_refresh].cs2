@@ -1,0 +1,18 @@
+// 16111
+[proc,lore_if_info_refresh]
+if (~lore_if_info_is_open = false) {
+    return;
+}
+def_dbrow $dbrow0 = ~lore_if_info_get_familiar_dbrow;
+if ($dbrow0 = null) {
+    ~lore_if_enable_info_popup(0);
+    return;
+}
+def_string $string0 = ~lore_if_info($dbrow0);
+if (compare($string0, "") = 0) {
+    return;
+}
+if (cc_find(interface_662:com_48, 0) = true) {
+    cc_settext($string0);
+}
+~lore_if_info_resize;
