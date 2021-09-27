@@ -1,0 +1,43 @@
+// 16170
+[proc,trh_probabilities_get_next_valid_prize](dbrow $dbrow0, int $int1)(obj, int, int, int, int)
+def_int $int2 = db_getfieldcount($dbrow0, dbtable_101:col0);
+def_int $int3 = 0;
+def_int $int4 = -1;
+def_int $int5 = 0;
+def_obj $obj6 = null;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = -1;
+def_int $int11 = 0;
+def_int $int12 = 0;
+def_int $int13 = ~trh_get_guaranteed_rarity(~trh_subpromo_current);
+switch_dbrow ($dbrow0) {
+    case dbrow_4555 :
+        if (~trh168_get_chest_prize_obj(calc($int1 + 2)) ! null) {
+            return(~trh168_get_chest_prize_obj(calc($int1 + 2)), ~trh168_get_chest_prize_num(calc($int1 + 2)), ~trh168_get_chest_rarity(calc($int1 + 2)), 1, calc($int1 + 1));
+        }
+    case dbrow_4556 :
+        if (~trh168_get_chest_prize_obj(calc($int1 + 6)) ! null) {
+            return(~trh168_get_chest_prize_obj(calc($int1 + 6)), ~trh168_get_chest_prize_num(calc($int1 + 6)), ~trh168_get_chest_rarity(calc($int1 + 6)), 1, calc($int1 + 1));
+        }
+    case dbrow_4557 :
+        if (~trh168_get_chest_prize_obj(calc($int1 + 10)) ! null) {
+            return(~trh168_get_chest_prize_obj(calc($int1 + 10)), ~trh168_get_chest_prize_num(calc($int1 + 10)), ~trh168_get_chest_rarity(calc($int1 + 10)), 1, calc($int1 + 1));
+        }
+    case dbrow_4558 :
+        if (~trh168_get_chest_prize_obj(11) ! null) {
+            return(~trh168_get_chest_prize_obj(11), ~trh168_get_chest_prize_num(11), ~trh168_get_chest_rarity(11), 1, calc($int1 + 1));
+        }
+    case dbrow_4559 :
+        if (~trh168_get_chest_prize_obj(12) ! null) {
+            return(~trh168_get_chest_prize_obj(12), ~trh168_get_chest_prize_num(12), ~trh168_get_chest_rarity(12), 1, calc($int1 + 1));
+        }
+}
+while (++$int1 < $int2) {
+    $obj6, $int7, $int8, $int9, $int11, $int12, $int10, $int5 = db_getfield($dbrow0, dbtable_101:col0, $int1);
+    if (~trh_probabilities_valid_item($obj6, $int10, $int11, $int12, $int8, $int13) = true) {
+        return($obj6, $int7, $int8, $int9, $int1);
+    }
+}
+return(null, -1, -1, -1, $int1);

@@ -1,10 +1,15 @@
 // 15753
 [clientscript,free_trial_onload]
-shop_requestdata;
-if_setontimer("free_trial_billing_callback", interface_840:com_2);
-if_sethide(true, interface_840:com_20);
-if_sethide(true, interface_840:com_18);
-if_sethide(true, interface_840:com_6);
+if (~is_mobile_client_or_if = true) {
+    shop_requestdata;
+    if_setontimer("free_trial_billing_callback", interface_840:com_2);
+    if_sethide(true, interface_840:com_21);
+    if_sethide(true, interface_840:com_19);
+} else {
+    if_settext("Try For Free", interface_840:com_26);
+    if_settext("Then monthly recurring billing. Cancel any time.", interface_840:com_19);
+}
+if_sethide(true, interface_840:com_7);
 ~keyboard_manager_request_control(96, 1);
 def_component $component0 = interface_840:com_78;
 def_int $int1 = calc(stringwidth(if_gettext($component0), if_getfontmetrics($component0)) + 10);

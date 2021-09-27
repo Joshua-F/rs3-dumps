@@ -2,33 +2,26 @@
 [clientscript,wof_trh_ticker_tape_animation](int $int0)
 def_int $int1 = 1;
 def_int $int2 = -1;
-def_int $int3 = 0;
-def_component $component4 = null;
+def_component $component3 = null;
 while ($int1 <= 10) {
-    $component4 = ~wof_trh_box_num_to_layer($int1);
-    if_setposition(calc(if_getx($component4) + $int0), 0, ^setpos_abs_left, ^setpos_abs_centre, $component4);
-    $int3 = ~wof_trh_box_num_to_category($int1);
-    ~script4577($int3, $component4);
-    if (if_getx($component4) < -90) {
-        ~script4578($int3);
-        ~wof_trh_update_slot_contents($int1, ~wof_trh_ticker_lookup_slot(%varclient_3997));
-        $int2 = ~wof_trh_prev_box_xcoord($component4);
-        if_setposition(calc($int2 + 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component4);
-        if (%varclient_3997 = %varclient_3994) {
-            %varclient_3997 = 1;
-        } else {
-            %varclient_3997 = calc(%varclient_3997 + 1);
+    $component3 = ~wof_trh_box_num_to_layer($int1);
+    if_setposition(calc(if_getx($component3) + $int0), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
+    if (if_getx($component3) < -90) {
+        ~wof_trh_update_slot_contents($int1, %varclient_3997);
+        $int2 = ~wof_trh_prev_box_xcoord($component3);
+        if_setposition(calc($int2 + 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
+        if (++%varclient_3997 >= ~trh_get_ticker_size_promo) {
+            %varclient_3997 = 0;
         }
     }
-    if (if_getx($component4) > 810) {
-        ~script4578($int3);
+    if (if_getx($component3) > 810) {
         %varclient_3997 = ~wof_trh_ticker_subtract_slot(1);
-        ~wof_trh_update_slot_contents($int1, ~wof_trh_ticker_lookup_slot(~wof_trh_ticker_subtract_slot(10)));
-        $int2 = ~wof_trh_next_box_xcoord($component4);
-        if_setposition(calc($int2 - 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component4);
+        ~wof_trh_update_slot_contents($int1, %varclient_3997);
+        $int2 = ~wof_trh_next_box_xcoord($component3);
+        if_setposition(calc($int2 - 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
     }
-    if (if_getx($component4) <= 0) {
-        %varclient_4139 = if_getx($component4);
+    if (if_getx($component3) <= 0) {
+        %varclient_4139 = if_getx($component3);
     }
     $int1 = calc($int1 + 1);
 }

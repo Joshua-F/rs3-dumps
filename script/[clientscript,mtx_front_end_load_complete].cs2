@@ -1,16 +1,17 @@
 // 15819
 [clientscript,mtx_front_end_load_complete]
-def_int $int0 = 0;
-def_int $int1 = db_getfieldcount(dbrow_4168, dbtable_135:col0);
-if (%varplayer_9882 ! calc(pow(2, $int1) - 1)) {
+if_sethide(true, interface_855:com_7);
+def_int $int0 = ~mtx_spotlight_card_count;
+if (%varplayer_9882 ! calc(pow(2, $int0) - 1)) {
     return;
 }
-while ($int0 < $int1) {
-    ~mtx_front_end_spotlight_build_card($int0);
-    $int0 = calc($int0 + 1);
+def_int $int1 = 0;
+def_int $int2 = 0;
+while ($int1 < $int0) {
+    if (~mtx_front_end_spotlight_build_card($int1, $int2) = false) {
+        $int2 = calc($int2 + 1);
+    }
+    $int1 = calc($int1 + 1);
 }
-if (~is_mobile_client = false) {
-    ~mtx_front_end_spotlight_build_card(-1);
-}
-~mtx_front_end_spotlight_build_upsell_card(0);
-~mtx_front_end_spotlight_build_upsell_card(1);
+~mtx_front_end_spotlight_build_upsell_card($int1++, 0);
+~mtx_front_end_spotlight_build_upsell_card($int1++, 1);
