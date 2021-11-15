@@ -1,0 +1,15 @@
+// 3417
+[proc,daily_challenge_reward_verify_one](int $int0, int $int1)(int, string)
+if (~timed_event_get_progress(struct_45613) < enum(int, int, enum_3003, $int1)) {
+    return(0, "You are not yet eligible to claim this reward.");
+}
+if (~challenge_weekly_progression_state($int0, $int1) = 1) {
+    return(0, "You have already claimed this reward.");
+}
+switch_int (~script15805($int0)) {
+    case 2 :
+        if (playermember = false) {
+            return(0, "You must log into a members' world to claim this reward.");
+        }
+}
+return(1, "Collect this weekly progress reward.");
