@@ -7,5 +7,9 @@ if (~uaui_skill_available($stat0) = true) {
     } else {
         %varplayer_3238 = clearbit(%varplayer_3238, $int2);
     }
-    if_callonresize($component1);
+    ~uaui_init_skill($component1, $stat0);
+    switch_stat ($stat0) {
+        case attack, prayer, summoning :
+            ~static_checkbox(interface_631:com_7, ~uaui_skill_combat_skills_toggle_state(1), false);
+    }
 }

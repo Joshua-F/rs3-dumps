@@ -1,0 +1,23 @@
+// 3826
+[clientscript,toplevel_v2_chat_scroll_update_direction](int $int0, int $int1)
+def_component $component2 = ~toplevel_v2_chat_scroll_layer($int1);
+def_component $component3 = ~toplevel_v2_chat_scrollbar_layer($int1);
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+$int4, $int5, $int6 = ~toplevel_v2_chat_get_last_scroll($int1);
+if (calc($int4 - $int5) = $int6 & $int0 = 0) {
+    $int7 = 0;
+} else if ($int5 = 0 & $int0 = 1) {
+    $int7 = $int4;
+} else {
+    return;
+}
+if ($component3 ! null & if_gethide(interface_276:com_25) = false) {
+    if_sethide(false, $component3);
+    ~scrollbar_resize($component3, $component2, $int7);
+    if_setonscrollwheel("scrollbar_vertical_wheel($component3, $component2, event_mousey)", $component2);
+    ~scrollbar_vertical_set_swipe($component3, $component2);
+}
+~toplevel_v2_chat_set_last_scroll($int1, if_getscrollheight($component2), if_getscrolly($component2), if_getheight($component2));
