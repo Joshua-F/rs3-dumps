@@ -1,0 +1,43 @@
+// 16240
+[clientscript,trh181_draw_gemfall_prizes](int $int0)
+def_int $int1 = 0;
+def_obj $obj2 = null;
+def_int $int3 = 0;
+def_component $component4 = null;
+def_component $component5 = null;
+def_component $component6 = null;
+def_int $int7 = calc(3 - $int0);
+cc_deleteall(interface_485:com_18);
+switch_int (map_lang) {
+    case 0 :
+        if_setgraphic(trh181_gemfall_title_en, interface_485:com_9);
+    case 1 :
+        if_setgraphic(trh181_gemfall_title_de, interface_485:com_9);
+    case 2 :
+        if_setgraphic(trh181_gemfall_title_fr, interface_485:com_9);
+    case 3 :
+        if_setgraphic(trh181_gemfall_title_pt, interface_485:com_9);
+}
+~trh181_hide_all_glows;
+~trh181_show_all_text;
+if ($int7 = 0) {
+    if_sethide(true, interface_485:com_21);
+} else {
+    if_sethide(false, interface_485:com_21);
+    if_settext("You also receive : <col=FF00><tostring($int7)> gem rerolls", interface_485:com_21);
+}
+while (++$int1 < 7) {
+    $obj2, $int3 = ~trh181_get_gemfall_prizes($int1);
+    $component4 = ~trh181_get_gemfall_component($int1);
+    $component5 = ~trh181_get_gemfall_gem_component($int1);
+    $component6 = ~trh181_get_gemfall_text_component($int1);
+    if_setgraphic(~trh181_rarity_to_cracked_graphic(%varplayerbit_27092, 0), $component5);
+    if ($obj2 = null) {
+        if_sethide(true, $component4);
+    } else {
+        if_setopbase(oc_name($obj2), $component4);
+        if_settext(oc_name($obj2), $component6);
+        if_setobject($obj2, $int3, ~trh181_get_gemfall_obj_component($int1));
+        if_sethide(false, $component4);
+    }
+}
