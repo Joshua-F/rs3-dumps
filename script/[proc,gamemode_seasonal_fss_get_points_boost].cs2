@@ -1,0 +1,19 @@
+// 16843
+[proc,gamemode_seasonal_fss_get_points_boost](int $int0)(int)
+if (~gamemode_seasonal_2022_fss_world_active = false | ~gamemode_seasonal_fss_player_is_active = false) {
+    return(0);
+}
+def_int $int1 = 0;
+if (%varplayerbit_51798 = 1) {
+    $int1 = 10;
+} else if (%varplayerbit_51798 = 2) {
+    $int1 = 25;
+}
+switch_int ($int0) {
+    case 0 :
+        return(scale(~baselifepoints, 100, $int1));
+    case 1 :
+        return(scale(~basemaxprayerpoints_no_boost, 100, $int1));
+    case 2 :
+        return(scale(~basemaxlorepoints_no_boost, 100, $int1));
+}

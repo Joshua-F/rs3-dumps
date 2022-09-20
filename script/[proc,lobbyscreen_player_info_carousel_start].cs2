@@ -1,0 +1,12 @@
+// 16903
+[proc,lobbyscreen_player_info_carousel_start]
+~lobbyscreen_playerinfo_carousel_create_pagination_components;
+def_int $int0 = 1;
+if (~gamemode_seasonal_fss_player_is_active = true & ~lobbyscreen_playerinfo_carousel_page_active(2) = true) {
+    $int0 = 2;
+} else if (random(100) < 50) {
+    $int0 = 0;
+}
+if_setontimer("lobbyscreen_playerinfo_carousel_timer($int0, 0)", interface_907:com_2);
+~lobbyscreen_playerinfo_carousel_switch_page(50, -1, $int0, 1);
+~lobby_playerinfo_carousel_swipe(interface_907:com_4);

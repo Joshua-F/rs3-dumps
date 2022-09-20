@@ -1,0 +1,10 @@
+// 16869
+[proc,gamemode_seasonal_week_or_more_remaining](int $int0)(boolean)
+def_int $int1 = calc($int0 - ~date_runeday);
+if ($int1 >= 0 & ($int1 > 7 | $int1 = 7 & ~date_before_midday_of(~date_runeday) = true)) {
+    if (~gamemode_seasonal_fss_player_get_version ! 1) {
+        return(false);
+    }
+    return(true);
+}
+return(false);

@@ -1,0 +1,15 @@
+// 16863
+[clientscript,gamemode_seasonal_update_time_remaining](component $component0, int $int1, component $component2)
+~toplevel_v2_text_colour($component0, -1, 20);
+def_string $string0 = "";
+if (if_find($component0) = true) {
+    $string0 = ~gamemode_seasonal_get_time_left_short($int1);
+    cc_settext($string0);
+    if (~time_countdown_mins_to_noon($int1) = 0) {
+        cc_setontimer(null);
+        if ($component2 ! null) {
+            cc_deleteall($component2);
+            ~rs3_background_panel($component2, struct_21362);
+        }
+    }
+}
