@@ -1,10 +1,9 @@
 // 5759
 [proc,intern_notes_correct_platform](dbrow $dbrow0)(boolean)
 def_boolean $boolean1 = ~is_mobile_client_or_if;
-if ($boolean1 = false) {
-    return(false);
-}
 if ($boolean1 = false & db_getfield($dbrow0, dbtable_100:col1, 0) = 1 | $boolean1 = true & db_getfield($dbrow0, dbtable_100:col1, 0) = 2) {
+    return(false);
+} else if (~intern_notes_absystem_show_node($dbrow0) = false) {
     return(false);
 } else {
     return(true);

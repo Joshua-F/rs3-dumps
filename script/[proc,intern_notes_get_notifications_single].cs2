@@ -1,0 +1,24 @@
+// 17031
+[proc,intern_notes_get_notifications_single](dbrow $dbrow0)(int, int)
+if (~intern_notes_correct_platform($dbrow0) = false) {
+    return(0, 0);
+}
+def_int $int1 = 0;
+switch_dbrow ($dbrow0) {
+    case dbrow_3467 :
+        if (%varplayerbit_52284 > 0) {
+            $int1 = max(0, calc(%varplayerbit_52284 - %varplayerbit_52285));
+        }
+        return(calc($int1 + %varplayerbit_52285 + %varplayerbit_50444), 0);
+    case dbrow_6582 :
+        return(%varplayerbit_52285, 0);
+    case dbrow_6583 :
+        return(%varplayerbit_50444, 0);
+    case dbrow_3461 :
+        if (~ironman_mode = true | ~gamemode_seasonal_2022_fss_competitive_active = true) {
+            return(0, 0);
+        }
+        return(calc(%varplayerbit_45913 + %varplayerbit_45914), 0);
+    case default :
+        return(0, 0);
+}
