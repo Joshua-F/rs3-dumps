@@ -1,9 +1,9 @@
 // 4555
-[clientscript,lobbyscreen_pane_friendschat_keyboard](int $int0, char $char1)
+[clientscript,lobbyscreen_pane_friendschat_keyboard](component $component0, component $component1, int $int2, char $char3)
 if (clan_getchatcount <= 0 | userdetail_quickchat = true | ~lobbyscreen_report_abuse_open = true) {
     return;
 }
-switch_int ($int0) {
+switch_int ($int2) {
     case 84 :
         if (clan_getchatcount > 0) {
             if (string_length(%varclient_2480) > 0) {
@@ -15,16 +15,16 @@ switch_int ($int0) {
             mes_typed(^chattype_friendschatnotification, 0, "You are not in a Friends Chat Channel.");
         }
         %varclient_2480 = "";
-        if_settext(escape(%varclient_2480), interface_589:com_39);
+        if_settext(escape(%varclient_2480), $component0);
         %varclient_1507 = string_length(%varclient_2480);
-        ~lobbyscreen_pane_friendschat_movecaret(interface_589:com_39, interface_589:com_40, %varclient_2480);
+        ~lobbyscreen_pane_friendschat_movecaret($component0, $component1, %varclient_2480);
     case 96, 97, 98, 99, 102, 103 :
-        %varclient_1507 = ~caret_movecaret_key($int0, %varclient_1507, %varclient_2480);
-        ~lobbyscreen_pane_friendschat_movecaret(interface_589:com_39, interface_589:com_40, %varclient_2480);
+        %varclient_1507 = ~caret_movecaret_key($int2, %varclient_1507, %varclient_2480);
+        ~lobbyscreen_pane_friendschat_movecaret($component0, $component1, %varclient_2480);
     case default :
-        if (char_isprintable($char1) = true | $int0 = 85 | $int0 = 101) {
-            %varclient_2480, %varclient_1507 = ~add_to_inputstring_for_caret(%varclient_1507, %varclient_2480, 0, $int0, $char1);
-            if_settext(escape(%varclient_2480), interface_589:com_39);
-            ~lobbyscreen_pane_friendschat_movecaret(interface_589:com_39, interface_589:com_40, %varclient_2480);
+        if (char_isprintable($char3) = true | $int2 = 85 | $int2 = 101) {
+            %varclient_2480, %varclient_1507 = ~add_to_inputstring_for_caret(%varclient_1507, %varclient_2480, 0, $int2, $char3);
+            if_settext(escape(%varclient_2480), $component0);
+            ~lobbyscreen_pane_friendschat_movecaret($component0, $component1, %varclient_2480);
         }
 }

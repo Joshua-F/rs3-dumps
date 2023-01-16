@@ -15,7 +15,9 @@ if (struct_param($struct1, param_8113) = true) {
         $int2 = ~combatv2_buff_get_ability_end($struct1);
         $int3 = calc(1 + ($int2 - clientclock) / 50);
         if ($int3 > 0) {
-            if ($int3 > 14400) {
+            if ($int3 > 86400) {
+                $string2 = "<tostring(calc($int3 / 86400))>d";
+            } else if ($int3 > 14400) {
                 $string2 = "<tostring(calc($int3 / 3600))>hr";
             } else if ($int3 > 60) {
                 $string2 = "<tostring(calc($int3 / 60))>m";
@@ -63,7 +65,7 @@ if (.cc_find($component0, 1) = true) {
                 $string1 = $string3;
             }
             if (string_length($string1) > 3 & ~combatv2_buff_get_container_size ! 29) {
-                .cc_settextfont(museo_sans_15pt_bold);
+                .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_15pt_bold, museo_sans_15pt_bold, museo_sans_13pt_bold, $string1, .cc_getwidth, .cc_getheight));
             }
         }
     }
