@@ -3,5 +3,10 @@
 %varplayer_9287 = $int0;
 ~arch_research_management_build_contract_research($int0);
 ~arch_research_management_build_contract_team($int0);
+def_int $int1 = ~arch_research_contract_get_cost_modifier($int0);
 if_settext("+<tostring_localised(~arch_research_contract_get_speed_modifier($int0), true)>%", interface_693:com_37);
-if_settext("+<tostring_localised(~arch_research_contract_get_cost_modifier($int0), true)>%", interface_693:com_42);
+if ($int1 < 0) {
+    if_settext("<tostring_localised($int1, true)>%", interface_693:com_42);
+} else {
+    if_settext("+<tostring_localised($int1, true)>%", interface_693:com_42);
+}
