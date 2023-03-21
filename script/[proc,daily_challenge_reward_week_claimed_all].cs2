@@ -1,0 +1,13 @@
+// 17228
+[proc,daily_challenge_reward_week_claimed_all]()(boolean)
+def_int $int0 = 0;
+while ($int0 < 7) {
+    if (~challenge_weekly_progression_unlock_state_free($int0) = 0) {
+        return(false);
+    }
+    if (playermember = true & ~challenge_weekly_progression_unlock_state_members($int0) = 0) {
+        return(false);
+    }
+    $int0 = calc($int0 + 1);
+}
+return(true);
