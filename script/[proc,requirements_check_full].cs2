@@ -1,0 +1,65 @@
+// 17239
+[proc,requirements_check_full](dbrow $dbrow0)(boolean, string)
+if ($dbrow0 = null) {
+    return(true, "");
+}
+if (db_getrowtable($dbrow0) ! dbtable_221) {
+    ~error("Invalid dbrow, pretending requirements are not met.");
+    return(false, "");
+}
+def_string $string0 = "";
+def_string $string1 = "";
+def_int $int1 = 0;
+def_int $int2 = 0;
+if (db_getfield($dbrow0, dbtable_221:col0, 0) = true) {
+    if (map_members = false) {
+        $int2 = calc($int2 + 1);
+        $string1 = "Membership is required.";
+    } else {
+        $string1 = "<str=FFFFFE>Membership is required.";
+    }
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col1) > 0) {
+    $int1, $string1 = ~requirements_check_full_skills($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col2) > 0) {
+    $int1, $string1 = ~requirements_check_full_skills_base($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col3) > 0) {
+    $int1, $string1 = ~requirements_check_full_quest_complete($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col4) > 0) {
+    $int1, $string1 = ~requirements_check_full_quest_allreqmet($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfield($dbrow0, dbtable_221:col5, 0) ! -1) {
+    $int1, $string1 = ~requirements_check_full_quest_points($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfield($dbrow0, dbtable_221:col6, 0) ! -1) {
+    $int1, $string1 = ~requirements_check_full_combat_level($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col7) > 0) {
+    $int1, $string1 = ~requirements_check_full_achievement_complete($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if (db_getfieldcount($dbrow0, dbtable_221:col8) > 0) {
+    $int1, $string1 = ~requirements_check_full_achievement_allreqmet($dbrow0);
+    $string0 = ~requirements_append($string0, $string1);
+    $int2 = calc($int2 + $int1);
+}
+if ($int2 > 0) {
+    return(false, $string0);
+}
+return(true, $string0);
