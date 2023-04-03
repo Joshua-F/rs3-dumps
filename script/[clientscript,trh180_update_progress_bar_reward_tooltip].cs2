@@ -1,20 +1,11 @@
 // 16533
 [clientscript,trh180_update_progress_bar_reward_tooltip](obj $obj0, int $int1)
 def_string $string0 = "Open <tostring(3)> bonus eggs to receive:<br>";
-if (if_find(interface_970:com_22) = true) {
-    if (oc_param($obj0, param_4414) ! null) {
-        if (~is_mobile_client_or_if = false) {
-            ~toplevel_v2_tooltip_set_mtx_object(obj_52996, null, -1, $obj0, inv_819, 1);
-        } else {
-            $string0 = append($string0, oc_name($obj0));
-            cc_setonclick("info_box_component_draw($string0, event_com, event_comsubid, 0)");
-        }
+if (if_find(interface_970:com_25) = true) {
+    if ($int1 > 1) {
+        $string0 = append($string0, "<tostring_localised($int1, true)> x <oc_name($obj0)>");
     } else {
-        if ($int1 > 1) {
-            $string0 = append($string0, "<tostring_localised($int1, true)> x <oc_name($obj0)>");
-        } else {
-            $string0 = append($string0, oc_name($obj0));
-        }
-        ~toplevel_v2_setup_platform_tooltip_cc($string0);
+        $string0 = append($string0, oc_name($obj0));
     }
+    ~toplevel_v2_setup_platform_tooltip_cc($string0);
 }
