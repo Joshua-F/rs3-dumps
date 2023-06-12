@@ -1,0 +1,9 @@
+// 17387
+[proc,stock_offerprice_bigchange](long $long0)
+def_long $long1 = calc(long_scale($long0, 100, %varclient_85) - %varclient_85);
+if ($long1 >= 0) {
+    ~stock_offerprice_increase(long_max(1, $long1));
+} else {
+    $long1 = calc($long1 * -1);
+    ~stock_offerprice_decrease(long_max(1, $long1));
+}
