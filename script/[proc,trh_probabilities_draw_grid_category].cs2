@@ -19,6 +19,7 @@ def_int $int21 = ~trh_get_total_category_probability($dbrow0);
 def_int $int22 = ~trh_get_rarity_total($dbrow9);
 def_int $int23 = calc(~trh_probabilities_get_prize_pool_size($dbrow9) * 4);
 def_int $int24 = 0;
+def_int $int25 = 0;
 while (++$int20 < $int23) {
     $int24 = calc($int3 + $int20);
     switch_int (calc($int20 % 4)) {
@@ -48,9 +49,14 @@ while (++$int20 < $int23) {
                 ~trh_probabilities_grid_text_setup;
                 if ($int14 > 0) {
                     if (db_getfield($dbrow0, dbtable_147:col5, 0) = 1) {
-                        cc_settext("<~tostring_decimal(~trh_get_probability_single_category($int10, $int21, $int14, $int22, 100000), 3, 3, 1, 0)> %");
+                        $int25 = ~trh_get_probability_single_category($int10, $int21, $int14, $int22, 100000);
                     } else {
-                        cc_settext("<~tostring_decimal(~trh_get_probability_actual($int10, $int21, $int14, $int22, 100000), 3, 3, 1, 0)> %");
+                        $int25 = ~trh_get_probability_actual($int10, $int21, $int14, $int22, 100000);
+                    }
+                    if ($int25 > 0) {
+                        cc_settext("<~tostring_decimal($int25, 3, 3, 1, 0)> %");
+                    } else {
+                        cc_settext("<lt> 0.001 %");
                     }
                 } else {
                     cc_settext("");
