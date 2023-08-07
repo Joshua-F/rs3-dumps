@@ -1,0 +1,12 @@
+// 17485
+[proc,skill_tree_level_get_node_state](dbrow $dbrow0, dbrow $dbrow1)(int)
+if ($dbrow0 = null | $dbrow1 = null) {
+    return(-1);
+}
+if (~skill_tree_node_get_unlock_state($dbrow1) = true) {
+    return(2);
+}
+if (~skill_tree_level_check_requirements($dbrow0) = false | ~skill_tree_node_check_requirements($dbrow1) = false) {
+    return(0);
+}
+return(1);

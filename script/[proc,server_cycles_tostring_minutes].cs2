@@ -1,0 +1,21 @@
+// 15973
+[proc,server_cycles_tostring_minutes](int $int0, int $int1)(string)
+def_int $int2 = ~scale_no_overflow(6, 10, $int0);
+def_int $int3 = ~server_cycles_to_milliseconds_remainder($int0);
+def_int $int4 = calc($int2 / 60);
+if ($int4 > 0) {
+    $int2 = calc($int2 % 60);
+    if ($int2 > 0 | $int3 > 0) {
+        if ($int1 = 1 & $int3 > 0) {
+            return("<tostring($int4)>m <tostring($int2)>.<tostring($int3)>s");
+        }
+        if ($int2 > 0) {
+            return("<tostring($int4)>m <tostring($int2)>s");
+        }
+    }
+    return("<tostring($int4)>m");
+}
+if ($int1 = 1 & $int3 > 0) {
+    return("<tostring($int2)>.<tostring($int3)>s");
+}
+return("<tostring($int2)>s");

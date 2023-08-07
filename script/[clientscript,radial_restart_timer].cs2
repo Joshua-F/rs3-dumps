@@ -1,0 +1,17 @@
+// 17668
+[clientscript,radial_restart_timer](component $component0, int $int1, string $string0, boolean $boolean2)
+def_int $int3 = 0;
+if (cc_find($component0, $int1) = true) {
+    $int3 = cc_radialprogressoverlay_getprogress;
+    if ($int3 >= 10000) {
+        if ($boolean2 = false) {
+            ~cc_set_radial_auto_states(10000, 3);
+        } else {
+            ~cc_set_radial_auto_states(10000, 1);
+        }
+        $int3 = 0;
+    }
+}
+if (cc_find($component0, calc($int1 + 1)) = true) {
+    cc_settext("<$string0> (<tostring(calc($int3 / 100))>%)");
+}

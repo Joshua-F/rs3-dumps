@@ -1,0 +1,60 @@
+// 17523
+[proc,necro_ritual_recipe_display_state_get](dbrow $dbrow0)(boolean)
+if ($dbrow0 = null) {
+    return(false);
+}
+def_boolean $boolean1 = false;
+def_int $int2 = 0;
+switch_dbrow ($dbrow0) {
+    case default :
+        if (%varplayerbit_53549 < 70) {
+            return(false);
+        }
+    case dbrow_7591 :
+        if (%varplayerbit_53549 > 50) {
+            return(false);
+        }
+    case dbrow_7662 :
+        if (%varplayerbit_53496 = 15 | %varplayerbit_53549 < 70) {
+            return(false);
+        }
+    case dbrow_7584 :
+        if (%varplayerbit_53496 ! 15) {
+            return(false);
+        }
+    case dbrow_7585 :
+        if (%varplayerbit_53499 ! 45) {
+            return(false);
+        }
+    case dbrow_7583 :
+        if (%varplayerbit_53468 ! 2) {
+            return(false);
+        }
+}
+$boolean1, $int2 = ~necro_ritual_req_check_hidden($dbrow0);
+if (~necro_ritual_recipe_to_recipe_hidden_get($dbrow0) = true & $boolean1 = false) {
+    return(false);
+}
+if (%varplayerbit_53836 = 1) {
+    return(true);
+}
+def_boolean $boolean3 = true;
+def_string $string0 = "";
+$boolean3, $string0 = ~necro_ritual_req_check_site_size($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_site_location($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_levels($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_quests($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_custom($dbrow0);
+return($boolean3);

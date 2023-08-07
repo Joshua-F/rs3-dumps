@@ -1,0 +1,31 @@
+// 17749
+[proc,skill_tree_setup_window_more_information](dbrow $dbrow0, dbrow $dbrow1)
+~skill_tree_button_onop_sfx;
+if_sethide(false, interface_1222:com_5);
+if_sethide(false, interface_1222:com_57);
+def_boolean $boolean2 = false;
+def_string $string0 = "";
+if ($dbrow1 ! null) {
+    $boolean2, $string0 = ~skill_tree_node_get_requirements_info($dbrow1);
+    if ($dbrow0 ! null) {
+        if_settext("Requires:<br>- Access to tier <col=ffffff><db_getfield($dbrow0, dbtable_232:col0, 0)></col> talents", interface_1222:com_139);
+    } else {
+        if_settext("Requires:", interface_1222:com_139);
+    }
+    if_settext(~skill_tree_node_get_name($dbrow1), interface_1222:com_134);
+    if_setgraphic(~skill_tree_node_get_icon($dbrow1, 0, 1), interface_1222:com_137);
+    if_settext("<if_gettext(interface_1222:com_139)><$string0>", interface_1222:com_139);
+} else if ($dbrow0 ! null) {
+    $boolean2, $string0 = ~skill_tree_level_get_requirements_info($dbrow0);
+    if_settext("Tier <col=ffffff><db_getfield($dbrow0, dbtable_232:col0, 0)></col>", interface_1222:com_134);
+    if_setgraphic("rs3_icon_info_32px,3", interface_1222:com_137);
+    if_settext("Requires:<$string0>", interface_1222:com_139);
+} else if (%varplayer_11091 ! null) {
+    if_settext(db_getfield(%varplayer_11091, dbtable_231:col1, 0), interface_1222:com_134);
+    if_setgraphic("rs3_icon_info_32px,3", interface_1222:com_137);
+    switch_dbrow (%varplayer_11091) {
+        case dbrow_7599 :
+            $string0 = "The amount of XP required to earn a talent point will increase.";
+    }
+    if_settext($string0, interface_1222:com_139);
+}
