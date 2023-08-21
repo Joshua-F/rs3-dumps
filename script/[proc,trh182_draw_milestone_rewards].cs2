@@ -31,8 +31,13 @@ while ($int5 < $int6) {
     } else {
         $string0 = "At character level <tostring($int3)> you unlocked: <oc_name($obj1)> x <tostring($int2)>.";
     }
-    cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)");
     ~cc_add_nested_text($component8, calc($int5 + 1), $int9, 0, $int5, 5, 0, ^setpos_abs_left, ^setpos_abs_top, -5, 0, ^setsize_minus, ^setsize_minus, dbrow_2099, "<col=FFFFFF>Level <tostring($int3)></col>");
+    if (~is_mobile_client_or_if = true) {
+        cc_setonop("info_box_component_draw($string0, event_com, event_comsubid, 0)");
+        cc_setop(1, "Info");
+    } else {
+        cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)");
+    }
     $int9 = calc($int9 + 1);
     cc_settextshadow(true);
     ~cc_add_nested_graphic($component8, calc($int5 + 1), $int9, 0, $int5, 4, 0, ^setpos_abs_right, ^setpos_abs_centre, 32, 32, ^setsize_abs, ^setsize_abs, trh182_reward_object_frame);
