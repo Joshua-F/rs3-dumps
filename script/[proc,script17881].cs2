@@ -1,0 +1,15 @@
+// 17881
+[proc,script17881](boolean $boolean0)(int)
+def_int $int1 = min(~bp3_get_level(dbrow_7906), ~bp3_get_hard_level_cap_with_repeatable(%varplayer_11339));
+def_boolean $boolean2 = false;
+def_int $int3 = 0;
+while ($int1 >= 1) {
+    if (~bp3_is_level_claimed(dbrow_7906, $int1) = false) {
+        $boolean2 = ~bp3_is_reward_prem(%varplayer_11339, $int1);
+        if (~boolean_nxor($boolean2, $boolean0) = true) {
+            $int3 = calc($int3 + ~bp3_get_amount_of_rewards_at_level(%varplayer_11339, $int1));
+        }
+    }
+    $int1 = calc($int1 - 1);
+}
+return($int3);

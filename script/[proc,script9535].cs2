@@ -23,18 +23,6 @@ switch_int ($int0) {
         }
         $int7 = calc(stat_visible_xp_actual($stat6) - $int5);
         $int8 = calc($int8 - $int5);
-    case 4 :
-        $struct3 = ~challenge_get_struct_from_slot($int1);
-        if ($struct3 ! null) {
-            $int7 = ~challenge_get_progress_from_slot($int1);
-            $int8 = struct_param($struct3, param_2235);
-            if (~challenge_get_repeated_from_slot($int1) = 1) {
-                $int7 = min(calc($int8 + $int7), calc($int8 * 2));
-            }
-            if (~challenge_get_extended_from_slot($int1) = 1) {
-                $int8 = calc($int8 * 2);
-            }
-        }
     case 2 :
         $int7, $int8 = ~achievement_tally($achievement2);
         if ($int7 < 0) {
@@ -67,6 +55,9 @@ switch_int ($int0) {
     case 9 :
         $int7 = ~runepass_cur_task_get_progress_direct($int1);
         $int8 = ~runepass_cur_task_get_quantity($int1);
+    case 10 :
+        $int7 = ~bp3_missions_get_progress_from_slot($int1);
+        $int8 = db_getfield(~bp3_missions_get_dbrow_from_slot($int1), dbtable_249:col4, 0);
 }
 if ($int8 = 0) {
     return(-1);

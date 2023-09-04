@@ -1,0 +1,52 @@
+// 3542
+[clientscript,vfx_frame_sheen_anticlockwise](component $component0, int $int1, int $int2, int $int3, int $int4, int $int5, int $int6, int $int7, int $int8, int $int9, int $int10, int $int11, int $int12, int $int13, int $int14)
+def_boolean $boolean15 = false;
+def_int $int16 = 0;
+$boolean15, $int16 = ~vfx_calculate_movement_speed($int10);
+if ($boolean15 = false) {
+    return;
+}
+def_int $int17 = 0;
+if ($int13 = 1) {
+    $int17 = ~vfx_move_vertical($component0, $int1, $int8, $int16);
+    if ($int14 = 0 & ~vfx_has_sprite_hit_vertical_side($int17, $int4, $int3, 1) = true) {
+        $int14 = 1;
+    }
+    if ($int17 > $int4) {
+        ~vfx_reset_sprite_location($component0, $int1, $int8, $int4, $int3, 2, 3);
+        $int13 = 0;
+    }
+}
+if ($int14 = 1) {
+    $int17 = ~vfx_move_horizontal($component0, $int1, $int9, $int16);
+    if ($int12 = 0 & ~vfx_has_sprite_hit_horizontal_side($int17, $int5, $int3, 1) = true) {
+        $int12 = 1;
+    }
+    if ($int17 > $int5) {
+        ~vfx_reset_sprite_location($component0, $int1, $int9, $int4, $int5, 1, 2);
+        $int14 = 0;
+    }
+}
+if ($int12 = 1) {
+    $int17 = ~vfx_move_vertical($component0, $int1, $int7, calc(0 - $int16));
+    if ($int11 = 0 & ~vfx_has_sprite_hit_vertical_side($int17, $int4, $int3, 0) = true) {
+        $int11 = 1;
+    }
+    if (calc($int17 + $int3) <= 0) {
+        ~vfx_reset_sprite_location($component0, $int1, $int7, $int4, $int5, 0, 1);
+        $int12 = 0;
+    }
+}
+if ($int11 = 1) {
+    $int17 = ~vfx_move_horizontal($component0, $int1, $int6, calc(0 - $int16));
+    if ($int13 = 0 & ~vfx_has_sprite_hit_horizontal_side($int17, $int5, $int3, 0) = true) {
+        $int13 = 1;
+    }
+    if (calc($int17 + $int3) <= 0) {
+        ~vfx_reset_sprite_location($component0, $int1, $int6, $int4, $int5, 3, 0);
+        $int11 = 0;
+    }
+}
+if (cc_findbycategory($component0, $int1, $int2) = 1) {
+    cc_setontimer("vfx_frame_sheen_anticlockwise($component0, $int1, $int2, $int3, $int4, $int5, $int6, $int7, $int8, $int9, $int10, $int11, $int12, $int13, $int14)");
+}

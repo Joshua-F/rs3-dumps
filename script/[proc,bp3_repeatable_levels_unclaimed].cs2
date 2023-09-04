@@ -1,0 +1,11 @@
+// 17893
+[proc,bp3_repeatable_levels_unclaimed](dbrow $dbrow0)(int)
+if ($dbrow0 = null) {
+    ~error("Invalid Pass.");
+    return(0);
+}
+def_int $int1 = ~bp3_get_repeatable_level_claim_count_var_value($dbrow0);
+if ($int1 = -1) {
+    return(0);
+}
+return(calc(~bp3_get_level($dbrow0) - (~bp3_get_hard_level_cap($dbrow0) + $int1)));

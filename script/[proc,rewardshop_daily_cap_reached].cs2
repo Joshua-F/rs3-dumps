@@ -1,0 +1,18 @@
+// 17847
+[proc,rewardshop_daily_cap_reached](struct $struct0, int $int1)(boolean)
+def_int $int2 = struct_param($struct0, param_4166);
+if ($int2 = -1) {
+    return(false);
+}
+def_int $int3 = ~rewardshop_daily_cap_get_purchased($struct0);
+if ($int3 = -1) {
+    return(false);
+}
+if ($int3 >= $int2) {
+    ~info_box_active_player_warning("You have reached your daily purchase cap for this item.");
+    return(true);
+} else if (calc($int3 + $int1) > $int2) {
+    ~info_box_active_player_warning("The amount you are trying to purchase exceeds your daily cap. You can only purchase <tostring_localised(calc($int2 - $int3), true)> more of this item today.");
+    return(true);
+}
+return(false);

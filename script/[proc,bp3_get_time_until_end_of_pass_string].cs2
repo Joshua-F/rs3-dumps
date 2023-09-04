@@ -1,0 +1,19 @@
+// 17972
+[proc,bp3_get_time_until_end_of_pass_string]()(string)
+def_dbrow $dbrow0 = ~bp3_get_current_pass;
+def_int $int1 = db_getfield($dbrow0, dbtable_242:col1:1, 0);
+def_int $int2 = calc($int1 - date_runeday);
+def_string $string0 = "Pass ends in : ";
+switch_int ($int2) {
+    case 0 :
+        if (reboottimer > 0) {
+            $string0 = "<$string0><~reboot_timer_string>";
+        } else {
+            $string0 = "Pass ends today!";
+        }
+    case 1 :
+        $string0 = "Pass ends tomorrow!";
+    case default :
+        $string0 = "<$string0><tostring($int2)> days";
+}
+return($string0);

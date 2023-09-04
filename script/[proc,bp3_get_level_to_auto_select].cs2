@@ -1,0 +1,15 @@
+// 18014
+[proc,bp3_get_level_to_auto_select]()(int)
+if (%varplayerbit_54111 = 0) {
+    return(1);
+}
+~script17927;
+if (%varclient_7302 > 0) {
+    return(%varclient_7302);
+}
+def_int $int0 = ~bp3_get_level(dbrow_7906);
+if (~bp3_is_level_claimed(%varplayer_11339, $int0) = true) {
+    $int0 = calc($int0 + 1);
+}
+$int0 = ~clamp($int0, 1, ~bp3_get_hard_level_cap_with_repeatable(%varplayer_11339));
+return($int0);

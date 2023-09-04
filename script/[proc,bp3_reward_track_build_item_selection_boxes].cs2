@@ -1,0 +1,42 @@
+// 18025
+[proc,bp3_reward_track_build_item_selection_boxes](int $int0, int $int1, component $component2, int $int3, boolean $boolean4, int $int5, int $int6)(int, int)
+def_boolean $boolean7 = ~bp3_is_reward_prem(%varplayer_11339, $int3);
+def_int $int8 = 0;
+def_dbrow $dbrow9 = null;
+def_dbrow $dbrow10 = null;
+def_dbrow $dbrow11 = null;
+def_dbrow $dbrow12 = null;
+def_dbrow $dbrow13 = null;
+$int8, $dbrow9, $dbrow10, $dbrow11, $dbrow12, $dbrow13 = ~bp3_get_level_data(%varplayer_11339, $int3);
+def_dbrow $dbrow14 = null;
+def_int $int15 = -1;
+def_int $int16 = 0;
+def_int $int17 = 0;
+def_int $int18 = 0;
+def_int $int19 = -1;
+def_int $int20 = -1;
+def_int $int21 = ~bp3_reward_track_get_item_box_size;
+def_int $int22 = ~bp3_reward_track_get_item_box_size;
+def_int $int23 = $int21;
+def_int $int24 = ~bp3_reward_track_get_item_box_padding;
+def_int $int25 = 0;
+def_int $int26 = 0;
+~cc_add_child_panel($int0, $int1, calc($int24 / 2), 0, ^setpos_abs_left, ^setpos_abs_centre, $int24, $int22, ^setsize_minus, ^setsize_abs, false, $int24);
+def_int $int27 = $int1;
+def_int $int28 = 0;
+def_int $int29 = db_getfield(%varplayer_11339, dbtable_242:col2, 0);
+$int1 = calc($int1 + 1);
+while ($int18 < $int8) {
+    $dbrow14 = ~bp3_grab_reward_from_index($int18, $dbrow9, $dbrow10, $dbrow11, $dbrow12, $dbrow13);
+    if (cc_findbycategory($component2, $int0, $int27) = 1) {
+        ~cc_add_child_layer($int0, $int1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus);
+        $int1 = calc($int1 + 1);
+        $int25, $int26 = ~bp3_encode_reward_selection_id($int3, $int18);
+        ~cc_add_child_button($int25, $int26, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, ~bp3_get_reward_button_stylesheet($int29, $boolean7, $boolean4), "");
+        cc_setop(1, "Select reward");
+        cc_setonop("bp3_select_reward_from_showcase($dbrow14, $boolean7, $int3, event_com, event_comsubid, $int18, $int8, $int6)");
+        $int1 = ~script17965($dbrow14, $int0, $int1, $int23);
+    }
+    $int18 = calc($int18 + 1);
+}
+return($int0, $int1);
