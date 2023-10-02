@@ -1,17 +1,25 @@
 // 18017
 [proc,bp3_track_get_level_identifier](int $int0)(int)
-if ($int0 <= 99) {
-    return($int0);
-}
-if ($int0 = 100) {
-    return(~bp3_track_get_bespoke_level_identifier(1));
-}
-if ($int0 <= 121) {
-    return(calc($int0 - 1));
-}
-if ($int0 = 122) {
-    return(~bp3_track_get_bespoke_level_identifier(2));
+if (~bp3_pass_has_heroic_levels(%varplayer_11339) = true) {
+    if ($int0 <= 99) {
+        return($int0);
+    }
+    if ($int0 = 100) {
+        return(~bp3_track_get_bespoke_level_identifier(1));
+    }
+    if ($int0 <= 121) {
+        return(calc($int0 - 1));
+    }
+    if ($int0 = 122) {
+        return(~bp3_track_get_bespoke_level_identifier(2));
+    }
 } else {
-    ~error("Drawing more tiles than expected.");
-    return($int0);
+    if ($int0 <= 120) {
+        return($int0);
+    }
+    if ($int0 = 121) {
+        return(~bp3_track_get_bespoke_level_identifier(2));
+    }
 }
+~error("Drawing more tiles than expected.");
+return($int0);
