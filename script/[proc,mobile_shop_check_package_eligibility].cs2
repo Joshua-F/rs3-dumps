@@ -69,12 +69,22 @@ switch_dbrow ($dbrow1) {
         if (%varclient_7116 = 1 | %varplayerbit_52433 = 1) {
             return(0);
         }
-    case dbrow_7541, dbrow_7542 :
+    case dbrow_7541, dbrow_12787, dbrow_7542 :
         if (%varclient_7156 = 1) {
             return(0);
         }
         if (~mtx140_necro_release_bundle_available($dbrow1) = false) {
             return(0);
+        }
+        switch_dbrow ($dbrow1) {
+            case dbrow_12787 :
+                if (~necro_bundle_black_friday_sale_active = false) {
+                    return(0);
+                }
+            case dbrow_7541 :
+                if (~necro_bundle_black_friday_sale_active = true) {
+                    return(0);
+                }
         }
     case dbrow_10239 :
         if (~returner_dxp_bundle_eligible = false) {

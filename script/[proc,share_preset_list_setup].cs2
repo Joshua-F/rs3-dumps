@@ -23,7 +23,7 @@ def_string $string0 = "";
 def_string $string1 = "";
 def_string $string2 = "Displays whether this preset will load: Backpack | Worn | Beast of Burden";
 def_graphic $graphic5 = null;
-while ($int0 <= 16) {
+while ($int0 <= 19) {
     switch_int (~share_preset_get_lock_type($int0)) {
         case default :
             $string0 = ~share_preset_get_name($int0);
@@ -37,6 +37,10 @@ while ($int0 <= 16) {
             $string0 = "Locked";
             $string1 = "This preset will be unlocked on members worlds.";
             $graphic5 = "rs3_bonds_icons_medium,0";
+        case 3 :
+            $string0 = "Locked";
+            $string1 = "This preset is only available after purchase.";
+            $graphic5 = rs3_icon_child_window_lock;
     }
     $int2 = calc(1 - ~share_preset_get_inv_checkbox($int0));
     $int3 = calc(1 - ~share_preset_get_worn_checkbox($int0));
@@ -46,7 +50,7 @@ while ($int0 <= 16) {
     cc_setonmouseleave("share_preset_list_mouseover(0, event_com, event_comsubid)");
     cc_setdragdeadtime(5);
     cc_setdragdeadzone(5);
-    if ($int0 ! 16) {
+    if ($int0 ! 19) {
         ~cc_add_title_text(interface_517:com_261, 24, 30, 0, $int1, museo_sans_13pt_bold, tostring($int0), 0);
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_setdraggable(interface_517:com_258, -1);
@@ -67,7 +71,7 @@ while ($int0 <= 16) {
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     ~toplevel_v2_text_colour_focus_novar(2);
     if ($graphic5 = null) {
-        if ($int0 ! 16) {
+        if ($int0 ! 19) {
             ~cc_add_graphic_noflip_align_colour(interface_517:com_263, 24, 24, 0, calc($int1 + 3), ^setpos_abs_left, ^setpos_abs_top, ~share_preset_active_graphic(93, $int2));
             cc_setop(1, "Toggle");
             ~cc_add_graphic_noflip_align_colour(interface_517:com_264, 24, 24, 0, calc($int1 + 3), ^setpos_abs_left, ^setpos_abs_top, ~share_preset_active_graphic(94, $int3));
