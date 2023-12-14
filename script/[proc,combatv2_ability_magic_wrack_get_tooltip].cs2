@@ -1,0 +1,25 @@
+// 18330
+[proc,combatv2_ability_magic_wrack_get_tooltip](struct $struct0, string $string0, int $int1)(string)
+def_int $int2 = 80;
+def_int $int3 = 20;
+switch_struct ($struct0) {
+    case struct_44900 :
+        $int2 = 160;
+        $int3 = 40;
+}
+if (%varplayerbit_30357 > 0) {
+    $int2 = calc($int2 - scale($int2, 100, 20));
+    $int3 = calc($int3 - scale($int3, 100, 20));
+}
+switch_struct ($struct0) {
+    case struct_14725 :
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring(struct_14725, $int2, calc($int2 + $int3), 0, $int1)>.";
+        $string0 = "<$string0><br>- Damage is increased by <col=ffffff><tostring(30)>%</col> if the target is <col=ffffff>Stunned</col> or <col=ffffff>Bound</col>.";
+    case struct_44900 :
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring(struct_44900, $int2, calc($int2 + $int3), 0, $int1)>.";
+        $string0 = "<$string0><br>- Deals an additional <col=ffffff><~combatv2_ability_tooltip_damage_tostring(struct_44900, 60, 0, $int1)></col> if the target is <col=ffffff>Stunned</col> or <col=ffffff>Bound</col>.";
+        $string0 = "<$string0><br>- Your next <sprite=aif_attrib_magic_icons_1,4><nbsp><col=ffffff><struct_param(struct_14729, param_2794)></col> within <col=ffffff><~server_cycles_tostring_minutes(17, 1)></col> hits an additional <col=ffffff><tostring(2)></col> times.";
+        $string0 = "<$string0><br>- Consumes all <sprite=buff_icon_ancient_magicks_exsanguinate><nbsp><col=ffffff><struct_param(struct_44820, param_2794)></col> stacks.";
+        $string0 = "<$string0><br>- Reverts to <sprite=combat_ability_icon_magic_wrack><nbsp><col=ffffff><struct_param(struct_14725, param_2794)></col>.";
+}
+return($string0);
