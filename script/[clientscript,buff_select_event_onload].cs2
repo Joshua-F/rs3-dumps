@@ -1,0 +1,19 @@
+// 18438
+[clientscript,buff_select_event_onload]
+def_struct $struct0 = ~buff_select_event_get_event_struct;
+~buff_select_event_update_lefthand_panel($struct0);
+~buff_select_event_update_buttons;
+~buff_select_event_update_rewards_layer;
+~buff_select_event_update_time_remaining($struct0);
+~buff_select_event_buff_time_remaining;
+if (%varplayerbit_54956 = 0) {
+    ~buff_select_event_setup_tutorial($struct0);
+} else {
+    if_sethide(true, interface_1280:com_36);
+    if_sethide(true, interface_1280:com_39);
+    if_sethide(true, interface_1280:com_38);
+}
+if (%varplayerbit_54957 = 0 & %varplayerbit_54952 >= ~buff_select_event_get_reward_progress_required($struct0)) {
+    if_sethide(false, interface_1280:com_24);
+    ~buff_select_event_reward_start_popup_fireworks;
+}

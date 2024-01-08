@@ -1,5 +1,5 @@
-// 18408
-[proc,trh_header_key_tooltip]()(string)
+// 16192
+[clientscript,trh_header_key_tooltip](component $component0)
 def_string $string0 = "";
 if (%varplayerbit_52066 > 0) {
     $string0 = "Promotion Keys: <col=FFCB05><tostring(%varplayerbit_52066)></col><br>";
@@ -19,4 +19,8 @@ if (%varclient_1800 > 0) {
 } else {
     $string0 = "<$string0><br>Bought keys: 0";
 }
-return($string0);
+if (~is_mobile_client_or_if = true) {
+    ~info_box_component_draw($string0, $component0, -1, 0);
+} else {
+    ~toplevel_v2_text_tooltip_default($string0, $component0, -1);
+}
