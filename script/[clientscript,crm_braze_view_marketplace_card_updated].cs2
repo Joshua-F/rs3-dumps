@@ -1,0 +1,18 @@
+// 18475
+[clientscript,crm_braze_view_marketplace_card_updated](component $component0, int $int1)
+if_setonvartransmit("crm_braze_view_marketplace_state_tracking_onvartransmit{varplayer_11598}", interface_855:com_7);
+def_string $string0 = "";
+if (cc_find($component0, 0) = true) {
+    switch_int ($int1) {
+        case 2 :
+            if (cc_crmview_contains("title_text") = true) {
+                $string0 = cc_crmview_getstring("title_text");
+            }
+            if_sethide(false, interface_855:com_9);
+            ~crm_braze_marketplace_trigger_state_fake_op(1);
+            if_settext($string0, interface_855:com_29);
+        case 3, 4, 5, 6 :
+            ~crm_braze_marketplace_trigger_state_fake_op(2);
+            if_sethide(true, interface_855:com_9);
+    }
+}
