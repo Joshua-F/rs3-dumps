@@ -1,5 +1,11 @@
 // 17051
 [proc,trh189_left_attack]
-if_setmodelanim(seq_18148, interface_1082:com_60);
-if_setontimer("trh189_reset_anim(seqlength(seq_18148), interface_1082:com_60)", interface_1082:com_60);
-if_setontimer("trh189_defend_anim(20, interface_1082:com_47)", interface_1082:com_47);
+def_dbrow $dbrow0 = ~trh189_get_fighter(1, %varplayerbit_54973);
+def_dbrow $dbrow1 = ~trh189_get_fighter(2, %varplayerbit_54974);
+def_seq $seq2 = ~trh189_get_anim(1, $dbrow0);
+def_seq $seq3 = ~trh189_get_anim(2, $dbrow1);
+def_seq $seq4 = ~trh189_get_anim(0, $dbrow0);
+def_seq $seq5 = ~trh189_get_anim(0, $dbrow1);
+if_setmodelanim($seq2, interface_1082:com_63);
+if_setontimer("trh189_reset_anim(seqlength($seq2), $seq4, interface_1082:com_63)", interface_1082:com_63);
+if_setontimer("trh189_defend_anim(20, $seq3, $seq5, interface_1082:com_49)", interface_1082:com_49);
