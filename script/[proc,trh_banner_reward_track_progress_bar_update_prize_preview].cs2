@@ -1,0 +1,24 @@
+// 18508
+[proc,trh_banner_reward_track_progress_bar_update_prize_preview]
+def_struct $struct0 = ~trh_banner_reward_track_promo_current;
+def_obj $obj1 = null;
+def_int $int2 = 0;
+def_dbrow $dbrow3 = struct_param($struct0, param_9075);
+def_struct $struct4 = null;
+def_graphic $graphic5 = null;
+def_int $int6 = ~trh_banner_reward_track_get_keys_required($struct0);
+$obj1, $int2, $struct4, $graphic5 = ~trh_banner_reward_track_get_reward($struct0);
+if ($struct4 ! null) {
+    if_setgraphic($graphic5, interface_1253:com_337);
+} else if ($obj1 ! null) {
+    if_setobject($obj1, $int2, interface_1253:com_337);
+}
+if (%varplayerbit_55050 = 1) {
+    if_sethide(false, interface_1253:com_338);
+    if_setgraphic("aif_tick_cross_icon,0", interface_1253:com_338);
+} else if (%varplayerbit_55049 >= $int6) {
+    if_sethide(false, interface_1253:com_338);
+    if_setgraphic("aif_tick_cross_icon,1", interface_1253:com_338);
+} else {
+    if_sethide(true, interface_1253:com_338);
+}
