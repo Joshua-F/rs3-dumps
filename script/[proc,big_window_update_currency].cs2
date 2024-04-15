@@ -11,6 +11,7 @@ def_string $string0 = "<~big_window_get_currency_name($struct0)> - <~big_window_
 def_obj $obj7 = null;
 def_struct $struct8 = null;
 def_string $string1 = "";
+def_int $int9 = 0;
 if (cc_find($component1, $int3) = true) {
     switch_struct ($struct0) {
         case struct_45919 :
@@ -27,6 +28,7 @@ if (cc_find($component1, $int3) = true) {
             $long0 = ~total_coins;
             cc_setoninvtransmit("big_window_update_currency($struct0, $component1, $int2, $int3, 0){inv_623}");
         case struct_45923 :
+            $int9 = 1;
             $long0 = ~premium_currency_available_long(obj_40932, 1, 1);
             cc_setoninvtransmit("big_window_update_currency($struct0, $component1, $int2, $int3, 0){inv_93, inv_795}");
         case struct_45924, struct_46571 :
@@ -35,6 +37,7 @@ if (cc_find($component1, $int3) = true) {
                 $obj7 = struct_param($struct8, param_4866);
                 if ($obj7 ! null) {
                     $long0 = ~premium_currency_available_long($obj7, 1, 1);
+                    $int9 = 1;
                 }
             }
             cc_setoninvtransmit("big_window_update_currency($struct0, $component1, $int2, $int3, 0){inv_93, inv_795}");
@@ -60,27 +63,31 @@ if (cc_find($component1, $int3) = true) {
     cc_setsize(45, 45, ^setsize_abs, ^setsize_abs);
     ~toplevel_v2_setup_platform_tooltip_cc($string0);
 }
-def_int $int9 = 1;
-def_int $int10 = 0;
+def_int $int10 = 1;
+def_int $int11 = 0;
 if (cc_findbycategory($component1, $int2, 0) = 1 & $long0 = 0) {
-    $int10 = cc_param(param_6408);
-    if ($int4 = 1 | $int6 < $int10) {
+    $int11 = cc_param(param_6408);
+    if ($int4 = 1 | $int6 < $int11) {
         cc_setparam(param_6408, $int6);
         cc_setparam(param_6409, $int6);
         cc_setparam(param_5945, 0);
     } else if (cc_param(param_6408) < $int6) {
         ~script17927;
-        if (calc($int6 - $int10) > 15) {
-            $int9 = max(2, calc(($int6 - $int10) / 15));
+        if (calc($int6 - $int11) > 15) {
+            $int10 = max(2, calc(($int6 - $int11) / 15));
         }
         cc_setparam(param_6409, $int6);
-        cc_setontimer("big_window_update_currency_timer(event_com, event_comsubid, $graphic5, calc($int3 + 1), $int9, 0, 1)");
+        cc_setontimer("big_window_update_currency_timer(event_com, event_comsubid, $graphic5, calc($int3 + 1), $int10, 0, 1)");
         return;
     }
 }
 if (cc_find($component1, calc($int3 + 1)) = true) {
     if ($long0 > 0) {
-        cc_settext(~script17372($long0, 3, 1));
+        if ($int9 = 1) {
+            cc_settext(~tostring_long_shortform_localised_no_colour($long0));
+        } else {
+            cc_settext(~script17372($long0, 3, 1));
+        }
     } else {
         cc_settext(~tostring_compact($int6, 0));
     }
