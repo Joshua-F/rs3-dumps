@@ -1,0 +1,13 @@
+// 18847
+[proc,calendar_entry_get_desc_start_time](dbrow $dbrow0, int $int1, int $int2)(string)
+if ($int1 = -1) {
+    $int1 = ~calendar_hotfix_get_parameter_value_int($dbrow0, 0);
+}
+if ($int2 = -1) {
+    $int2 = ~calendar_hotfix_get_parameter_value_int($dbrow0, 2);
+}
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+$int3, $int4, $int5 = date_runeday_todate($int1);
+return("<~day_string($int1)> <~date_ext($int3)> <enum(int, string, enum_10037, $int4)>, <~general_use_time_tostring(calc($int2 / 100), calc($int2 % 100), 1)> UTC");

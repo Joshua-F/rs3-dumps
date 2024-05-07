@@ -1,0 +1,22 @@
+// 5590
+[clientscript,control_create_checkbox_onop](component $component0, int $int1, int $int2)
+if ($component0 ! interface_365:com_20) {
+    $int2 = calc(1 - $int2);
+}
+switch_component ($component0) {
+    case interface_365:com_20 :
+        if (~settings_checkbox_spoof($int1) = true) {
+            $int2 = calc(1 - $int2);
+        }
+        ~settings_checkbox_update(ui_getcategory($int1), ui_getdynid($int1), $int2);
+    case interface_324:com_30 :
+        ~graphics_options_set_checkbox(dbrow_1292, $int1, $int2);
+        ~graphics_options_build_mobile_layout;
+    case interface_324:com_48 :
+        ~graphics_options_set_checkbox(dbrow_1293, $int1, $int2);
+        ~graphics_options_build_mobile_layout;
+}
+if (cc_find($component0, $int1) = true) {
+    cc_setonop("control_create_checkbox_onop(event_com, event_comsubid, $int2)");
+    cc_check_set(~int_to_bool($int2));
+}

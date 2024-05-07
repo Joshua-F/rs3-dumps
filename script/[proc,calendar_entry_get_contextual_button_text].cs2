@@ -1,0 +1,32 @@
+// 18877
+[proc,calendar_entry_get_contextual_button_text](int $int0, dbrow $dbrow1)(string)
+def_string $string0 = ~calendar_hotfix_get_parameter_value_string($dbrow1, 24);
+if (string_length($string0) > 0) {
+    return($string0);
+}
+def_int $int2 = ~calendar_hotfix_get_parameter_value_int($dbrow1, 23);
+switch_int ($int2) {
+    case 1 :
+        return("Open Website");
+    case 2 :
+        return("Read News");
+    case 3 :
+        return("Open Interface");
+    case 4 :
+        return("Teleport");
+    case 5 :
+        return("Open Settings");
+}
+if (~calendar_hotfix_get_parameter_value_quest($dbrow1, 16) ! null) {
+    return("View Quest");
+}
+def_struct $struct3 = ~calendar_hotfix_get_parameter_value_struct($dbrow1, 15);
+if (struct_param($struct3, param_1346) > 0) {
+    return("View Boss");
+}
+db_find(dbtable_284:col0, $int0);
+def_dbrow $dbrow4 = db_findnext;
+if ($dbrow4 ! null) {
+    return(db_getfield($dbrow4, dbtable_284:col6, 0));
+}
+return("Continue");
