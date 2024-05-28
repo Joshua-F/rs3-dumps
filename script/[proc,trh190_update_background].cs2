@@ -1,9 +1,13 @@
 // 17715
 [proc,trh190_update_background]
+def_int $int0 = ~trh190_get_chests_in_room;
 if (~trh190_get_treasure_room = 1) {
     if_setgraphic(trh190_bg_loot_room, interface_1253:com_5);
-} else if (~trh190_get_chests_in_room = 8) {
-    if_setgraphic(trh190_bg_loot_room_ready, interface_1253:com_5);
 } else {
-    if_setgraphic(trh190_bg_default, interface_1253:com_5);
+    if_setgraphic(~trh190_get_outside_background($int0), interface_1253:com_5);
+}
+if ($int0 = 8) {
+    if_setgraphic(~trh190_get_outside_background(0), interface_1120:com_2);
+} else {
+    if_setgraphic(~trh190_get_outside_background(calc($int0 + 1)), interface_1120:com_2);
 }
