@@ -1,0 +1,52 @@
+// 19015
+[proc,trh_buried_treasure_shared_update_chest](int $int0)
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_graphic $graphic3 = null;
+def_graphic $graphic4 = null;
+def_graphic $graphic5 = null;
+def_struct $struct6 = ~trh_subpromo_current;
+if (cc_find(interface_1870:com_18, $int0) = true) {
+    switch_struct ($struct6) {
+        case struct_1515 :
+            $graphic4 = "trh119_icon_checkmarks,2";
+        case struct_40380 :
+            $graphic4 = treasurehunter_trh142_icon_crossbones;
+            $int1 = ~trh142_tile_get_prize_type($int0);
+            if ($int1 ! 0) {
+                $graphic5 = enum(int, graphic, enum_16540, $int1);
+            }
+        case struct_7229 :
+            $graphic4 = "trh119_icon_checkmarks,2";
+            $int2 = ~trh157_tile_get_powerup_type($int0);
+            if ($int2 ! 0) {
+                $graphic5 = enum(int, graphic, enum_15149, $int2);
+            }
+        case struct_44604 :
+            $graphic4 = trh172_icon_digsite_cross;
+            $int2 = ~trh172_tile_get_powerup_type($int0);
+            if ($int2 ! 0) {
+                $graphic5 = enum(int, graphic, enum_1651, $int2);
+            }
+        case struct_49941 :
+            $graphic4, $graphic3, $graphic3 = ~trh198_get_tile_sprites($int0);
+            $int2 = ~trh198_tile_get_powerup_type($int0);
+            if ($int2 ! 0) {
+                $graphic5 = enum(int, graphic, enum_1651, $int2);
+            }
+    }
+    switch_int (~trh_buried_treasure_shared_treasure_state($int0)) {
+        case 0 :
+            cc_setgraphic($graphic5);
+        case 1 :
+            cc_setgraphic($graphic4);
+            if (.cc_find(interface_1870:com_17, $int0) = true) {
+                .cc_setgraphic(null);
+                .cc_setonmouseover(null);
+                .cc_setonmouseleave(null);
+            }
+        case 2 :
+            cc_setgraphic(enum(int, graphic, enum_12585, ~trh119_buried_treasure_chest_type($int0)));
+            cc_setonmouseover(null);
+    }
+}
