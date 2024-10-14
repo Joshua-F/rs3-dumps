@@ -1,0 +1,32 @@
+// 19266
+[proc,trh_dungeon_crawl_overlay_update]
+~wof_hotkey(1);
+~trh_dungeon_crawl_update_background;
+~trh_dungeon_crawl_update_ambient_vfx;
+if (%varplayer_11901 = null) {
+    ~trh_dungeon_crawl_show_dungeon_select;
+    ~trh_dungeon_crawl_build_dungeon_select;
+    return;
+}
+~trh_dungeon_crawl_show_dungeon;
+~trh_dungeon_crawl_build_dungeon_overview;
+if_sethide(true, interface_1290:com_10);
+if_sethide(true, interface_1290:com_27);
+if_sethide(true, interface_1290:com_30);
+if_sethide(true, interface_1290:com_26);
+if (%varplayer_11876 ! null | %varplayer_11878 ! null | %varplayer_11880 ! null) {
+    ~trh_dungeon_crawl_build_map_rewards;
+    if_sethide(false, interface_1290:com_26);
+    return;
+}
+switch_dbtable (db_getrowtable(%varplayer_11902)) {
+    case dbtable_298 :
+        ~trh_dungeon_crawl_build_map;
+        if_sethide(false, interface_1290:com_10);
+    case dbtable_299 :
+        ~trh_dungeon_crawl_build_bonus_encounter;
+        if_sethide(false, interface_1290:com_27);
+    case dbtable_300 :
+        ~trh_dungeon_crawl_build_boss_encounter;
+        if_sethide(false, interface_1290:com_30);
+}

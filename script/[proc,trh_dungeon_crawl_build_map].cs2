@@ -1,0 +1,31 @@
+// 19279
+[proc,trh_dungeon_crawl_build_map]
+~trh_dungeon_crawl_build_map_critical_path;
+~trh_dungeon_crawl_build_map_bonus_path_1;
+~trh_dungeon_crawl_build_map_bonus_path_2;
+~trh_dungeon_crawl_build_dungeon_floor_button(interface_1290:com_179, interface_1290:com_181);
+if (%varplayerbit_56168 = calc(db_getfieldcount(%varplayer_11902, dbtable_298:col5) - 1)) {
+    if_settext("Next Floor", interface_1290:com_180);
+} else {
+    if_settext("<sprite=trh_ui_icon_keys><nbsp>Navigate", interface_1290:com_180);
+}
+if_sethide(true, interface_1290:com_25);
+if_sethide(true, interface_1290:com_173);
+if_sethide(true, interface_1290:com_23);
+if (%varplayerbit_56175 > 0) {
+    if (%varplayerbit_56176 > 1) {
+        if_sethide(false, interface_1290:com_25);
+        if_setgraphic(~trh_rarity_plus_graphic(%varplayerbit_56176), interface_1290:com_25);
+        ~toplevel_v2_setup_platform_tooltip("<~trh_prize_rarity_colour_tag(%varplayerbit_56176)><~trh_prize_rarity_tostring(%varplayerbit_56176)>+</col>", interface_1290:com_25, -1);
+    }
+    if (%varplayerbit_56178 ! 0) {
+        if_sethide(false, interface_1290:com_173);
+        if_setgraphic(enum(int, graphic, enum_16540, %varplayerbit_56178), interface_1290:com_173);
+        ~toplevel_v2_setup_platform_tooltip("<col=FFFF00><enum(int, string, enum_16539, %varplayerbit_56178)> category</col>", interface_1290:com_173, -1);
+    }
+    if (%varplayerbit_56177 > 1) {
+        if_sethide(false, interface_1290:com_23);
+        if_setgraphic(~trh_prize_multiplier_graphic(%varplayerbit_56177), interface_1290:com_23);
+        ~toplevel_v2_setup_platform_tooltip("<col=FF00>x<tostring(%varplayerbit_56177)> multiplier</col>", interface_1290:com_23, -1);
+    }
+}

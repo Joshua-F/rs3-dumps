@@ -6,13 +6,29 @@ switch_int ($int0) {
     case 1 :
         ~web_open_external_chat_link($int1);
     case 2, 3 :
-        openurlraw("https://www.jagex.com/<~web_page_language_jagex_com>/terms", false);
+        if (clientoption_get(^clientoption_language) = 0) {
+            openurlraw("https://legal.jagex.com/docs/terms", false);
+        } else {
+            openurlraw("https://legal.jagex.com/v/<~web_page_language_lowercase_jagex_com>/docs/terms", false);
+        }
     case 4, 5 :
-        openurlraw("https://www.jagex.com/<~web_page_language_jagex_com>/terms/privacy", false);
+        if (clientoption_get(^clientoption_language) = 0) {
+            openurlraw("https://legal.jagex.com/docs/policies", false);
+        } else {
+            openurlraw("https://legal.jagex.com/v/<~web_page_language_lowercase_jagex_com>/docs/policies", false);
+        }
     case 23 :
-        openurlraw("https://www.jagex.com/<~web_page_language_jagex_com>/terms/privacy#do-not-sell", false);
+        if (clientoption_get(^clientoption_language) = 0) {
+            openurlraw("https://legal.jagex.com/docs/policies/privacy/exercising-your-rights", false);
+        } else {
+            openurlraw("https://legal.jagex.com/v/<~web_page_language_lowercase_jagex_com>/docs/policies/privacy/exercising-your-rights", false);
+        }
     case 17 :
-        ~script15545;
+        if (clientoption_get(^clientoption_language) = 0) {
+            openurlraw("https://legal.jagex.com/docs/terms/eula", false);
+        } else {
+            openurlraw("https://legal.jagex.com/v/<~web_page_language_lowercase_jagex_com>/docs/terms/eula", false);
+        }
     case 6 :
         if (platformtype = ^platformtype_default | platformtype = ^platformtype_jagex) {
             openurlraw("https://rs.runescape.com/membership", false);
@@ -69,7 +85,11 @@ switch_int ($int0) {
     case 1500 :
         openurl("www", "game-guide/combat<~web_page_language_runescape_com>", true);
     case 1501 :
-        openurlraw("https://www.jagex.com/<~web_page_language_jagex_com>/terms/rules-of-runescape", false);
+        if (clientoption_get(^clientoption_language) = 0) {
+            openurlraw("https://legal.jagex.com/docs/rules", false);
+        } else {
+            openurlraw("https://legal.jagex.com/v/<~web_page_language_lowercase_jagex_com>/docs/rules", false);
+        }
     case 2000 :
         openurl("www", "runemetrics", true);
     case 2001 :
