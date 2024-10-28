@@ -1,0 +1,34 @@
+// 19565
+[proc,group_ironman_storage_filter_setup](int $int0)
+~group_ironman_storage_panel_positioning;
+if ($int0 = 1) {
+    ~group_ironman_storage_default_op_update_items;
+}
+if (%varplayerbit_45140 = 0) {
+    if (%varclient_6684 = false) {
+        if (cc_find(interface_1313:com_118, 14) = true) {
+            cc_settext("<%varclient_8166> Storage");
+        }
+        ~group_ironman_storage_clear_filter_results;
+        if_sethide(true, interface_1313:com_115);
+    }
+    if_sethide(true, interface_1313:com_72);
+    if ($int0 = 1) {
+        ~group_ironman_storage_hide_separator;
+        ~group_ironman_storage_build_positions(1);
+    }
+    return;
+}
+if (cc_find(interface_1313:com_118, 14) = true) {
+    cc_settext("<%varclient_8166> Storage (<enum(int, string, enum_15582, %varplayerbit_45140)>)");
+} else {
+    if_setontimer("group_ironman_storage_filter_title_timer", interface_1313:com_4);
+}
+if ($int0 = 1) {
+    ~group_ironman_storage_hide_separator;
+    ~group_ironman_storage_build_positions(1);
+}
+if_sethide(false, interface_1313:com_115);
+if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, interface_1313:com_115);
+~static_3x3_button_text(interface_1313:com_115, null, struct_28228, "Clear Filter");
+if_setonop("group_ironman_storage_filter_clear", interface_1313:com_117);

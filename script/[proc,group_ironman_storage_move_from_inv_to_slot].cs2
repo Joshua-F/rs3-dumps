@@ -1,0 +1,37 @@
+// 19603
+[proc,group_ironman_storage_move_from_inv_to_slot](inv $inv0, int $int1, obj $obj2, obj $obj3, int $int4, int $int5)
+if ($int5 = -1) {
+    $int5 = ~group_ironman_storage_find_empty_slot(0);
+    if ($int5 = -1) {
+        return;
+    }
+}
+def_component $component6 = ~group_ironman_storage_get_inv_component($inv0);
+if ($int1 = -1) {
+    $int1 = ~find_object_in_interface($component6, $obj2);
+}
+def_int $int7 = $int4;
+while ($int4 > 0) {
+    if ($int1 ! -1) {
+        if (cc_find($component6, $int1) = true) {
+            if (oc_stackable($obj2) = true | $obj2 ! $obj3) {
+                ~group_ironman_storage_update_invslot($inv0, $obj2, calc(cc_getinvcount - $int4));
+                $int4 = 0;
+            } else {
+                ~group_ironman_storage_update_invslot($inv0, $obj2, calc(cc_getinvcount - 1));
+                $int4 = calc($int4 - 1);
+            }
+            $int1 = ~find_object_in_interface_fromslot($component6, $obj2, $int1);
+            if ($int1 = -1) {
+                $int1 = ~find_object_in_interface_fromslot($component6, $obj2, 0);
+            }
+        } else {
+            $int4 = 0;
+        }
+    } else {
+        $int4 = 0;
+    }
+}
+if (cc_find(interface_1313:com_75, $int5) = true) {
+    ~group_ironman_storage_setup_object_specifics_single($obj3, calc(cc_getinvcount + $int7));
+}

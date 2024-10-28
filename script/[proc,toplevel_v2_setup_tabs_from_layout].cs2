@@ -21,9 +21,13 @@ if (struct_param($struct3, param_5770) = false | ~toplevel_v2_any_layout_window_
 def_int $intarray0(128);
 while ($int9 ! -1) {
     if ($int2 = 0 | ($int9 = $int1 | ~toplevel_v2_any_layout_window_is_showing($int0, $int9) = 0) & $intarray0($int9) ! 1) {
-        $intarray0($int9) = 1;
-        $int10 = $int9;
-        $int9 = ~toplevel_v2_any_layout_window_prev_tab($int0, $int9);
+        if (~toplevel_v2_child_window_available($int9) = false) {
+            $int9 = ~toplevel_v2_any_layout_window_prev_tab($int0, $int9);
+        } else {
+            $intarray0($int9) = 1;
+            $int10 = $int9;
+            $int9 = ~toplevel_v2_any_layout_window_prev_tab($int0, $int9);
+        }
     } else {
         $int9 = -1;
     }
@@ -31,17 +35,21 @@ while ($int9 ! -1) {
 cc_deleteall($component4);
 while ($int10 ! -1) {
     if ($int2 = 0 | ($int10 = $int1 | ~toplevel_v2_any_layout_window_is_showing($int0, $int10) = 0) & ~toplevel_v2_tab_is_dupe($int10) = false) {
-        if ($int10 = $int1) {
-            $int7 = $int6;
+        if (~toplevel_v2_child_window_available($int10) = false) {
+            $int10 = ~toplevel_v2_any_layout_window_next_tab($int0, $int10);
+        } else {
+            if ($int10 = $int1) {
+                $int7 = $int6;
+            }
+            ~toplevel_v2_window_add_tab($int1, $int10, $int6);
+            $int10 = ~toplevel_v2_any_layout_window_next_tab($int0, $int10);
+            $int6 = calc($int6 + 1);
         }
-        ~toplevel_v2_window_add_tab($int1, $int10, $int6);
-        $int10 = ~toplevel_v2_any_layout_window_next_tab($int0, $int10);
-        $int6 = calc($int6 + 1);
     } else {
         $int10 = -1;
     }
 }
-if ($int7 = -1) {
+if ($int7 = -1 & ~toplevel_v2_child_window_available($int1) = true) {
     $int7 = $int6;
     ~toplevel_v2_window_add_tab($int1, $int1, $int6);
     $int6 = calc($int6 + 1);

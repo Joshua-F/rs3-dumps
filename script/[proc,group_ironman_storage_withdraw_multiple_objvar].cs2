@@ -1,0 +1,22 @@
+// 19370
+[proc,group_ironman_storage_withdraw_multiple_objvar](int $int0, obj $obj1, inv $inv2, int $int3, boolean $boolean4)
+def_int $int5 = $int0;
+if ($int0 = -1) {
+    $int0 = ~group_ironman_storage_find_clan($obj1, 0, 0);
+}
+def_int $int6 = $int0;
+def_int $int7 = ~group_ironman_storage_get_last_usedslot;
+while ($int0 ! -1 & $int0 <= $int7) {
+    ~group_ironman_storage_move_from_slot_to_slot($int0, 1, $obj1, 1, $inv2, -1, false, $boolean4);
+    $int6 = min($int0, $int6);
+    if (--$int3 <= 0) {
+        ~group_ironman_storage_slot_emptied($int6, $obj1, $boolean4);
+        return;
+    }
+    $int0 = ~group_ironman_storage_find_clan($obj1, $int0, 0);
+    if ($int0 = -1 & $int5 ! -1) {
+        $int0 = ~group_ironman_storage_find_clan($obj1, 0, 0);
+        $int5 = -1;
+    }
+}
+~group_ironman_storage_slot_emptied($int6, $obj1, $boolean4);
