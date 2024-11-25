@@ -11,6 +11,9 @@ if (oc_stackable($obj0) = true & ~group_ironman_storage_find_inv($inv3, $obj0, 0
     ~group_ironman_storage_withdraw($obj0, $int1, $int2, $inv3, -1, $int1, false);
 } else if ($int4 ! -1 & ~group_ironman_storage_get_invnum($inv3, $int4) > 0) {
     $obj6 = ~group_ironman_storage_get_invobject($inv3, $int4);
+    if (~group_ironman_storage_prevent(oc_uncert($obj6)) = true) {
+        return;
+    }
     if ($obj6 = $obj0 & oc_stackable($obj6) = true | $obj6 = oc_cert($obj0) & $int5 = 1) {
         ~group_ironman_storage_withdraw($obj0, 1, $int2, $inv3, -1, $int1, false);
     } else if (~group_ironman_storage_swap_external($int2, $inv3, $int4, $int4, false) = true) {
