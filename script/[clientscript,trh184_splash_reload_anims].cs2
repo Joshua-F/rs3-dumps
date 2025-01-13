@@ -1,8 +1,10 @@
 // 18820
-[clientscript,trh184_splash_reload_anims](int $int0)
-if ($int0-- > 0) {
-    if_setontimer("trh184_splash_reload_anims($int0)", interface_488:com_65);
-    return;
+[clientscript,trh184_splash_reload_anims](component $component0, int $int1, int $int2, seq $seq3, seq $seq4)
+if (cc_find($component0, $int1) = true) {
+    if ($int2-- > 0) {
+        cc_setontimer("trh184_splash_reload_anims($component0, $int1, $int2, $seq3, $seq4)");
+        return;
+    }
+    cc_setontimer("trh184_splash_reload_anims($component0, $int1, calc(seqlength($seq3) + 1), $seq3, $seq4)");
+    ~trh184_splash_apply_anims($component0, $int1, $seq3, $seq4);
 }
-if_setontimer("trh184_splash_reload_anims(calc(seqlength(seq_18371) + 1))", interface_488:com_65);
-~trh184_splash_apply_anims;
