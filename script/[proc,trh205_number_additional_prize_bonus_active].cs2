@@ -1,0 +1,12 @@
+// 19753
+[proc,trh205_number_additional_prize_bonus_active]()(int)
+db_listall(dbtable_313);
+def_dbrow $dbrow0 = db_findnext;
+def_int $int1 = 0;
+while ($dbrow0 ! null) {
+    if (db_getfieldcount($dbrow0, dbtable_313:col6) > 0 & ~trh205_is_bonus_active($dbrow0) = true) {
+        $int1 = calc($int1 + 1);
+    }
+    $dbrow0 = db_findnext;
+}
+return($int1);
