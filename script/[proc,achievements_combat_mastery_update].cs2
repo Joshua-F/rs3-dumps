@@ -100,20 +100,33 @@ if ($achievement5 ! null) {
     if_settext("<if_gettext(interface_1329:com_40)><br><col=969696>(Previously <enum(achievement, string, enum_7208, $achievement5)>)</col>", interface_1329:com_40);
 }
 def_int $int6 = ~combat_mastery_get_global_completion_count($achievement4);
+def_int $int7 = ~combat_mastery_get_global_completion_count(achievement_3625);
+def_int $int8 = ~combat_mastery_get_global_completion_count(achievement_3626);
+def_int $int9 = ~combat_mastery_get_global_completion_count(achievement_3627);
+def_int $int10 = ~combat_mastery_get_global_completion_count(achievement_3628);
+def_int $int11 = ~combat_mastery_get_global_completion_count(achievement_3629);
+def_int $int12 = ~combat_mastery_get_global_completion_count(achievement_3630);
+def_string $string0 = "";
 if ($int6 > 0) {
     if_settext("Achieved by <tostring_localised($int6, true)> <~text_plural($int6, "player", "players")>", interface_1329:com_44);
-    ~toplevel_v2_setup_platform_tooltip("Note: This is the total number of players who have completed the achievement at some point in RuneScape's history.", interface_1329:com_44, -1);
+    $string0 = "<$string0><sprite=achievement_icon_combat_mastery_t1> Easy - Achieved by <tostring_localised($int7, true)> <~text_plural($int7, "player", "players")>.";
+    $string0 = "<$string0><br><sprite=achievement_icon_combat_mastery_t2> Medium - Achieved by <tostring_localised($int8, true)> <~text_plural($int8, "player", "players")>.";
+    $string0 = "<$string0><br><sprite=achievement_icon_combat_mastery_t3> Hard - Achieved by <tostring_localised($int9, true)> <~text_plural($int9, "player", "players")>.";
+    $string0 = "<$string0><br><sprite=achievement_icon_combat_mastery_t4> Elite - Achieved by <tostring_localised($int10, true)> <~text_plural($int10, "player", "players")>.";
+    $string0 = "<$string0><br><sprite=achievement_icon_combat_mastery_t5> Master - Achieved by <tostring_localised($int11, true)> <~text_plural($int11, "player", "players")>.";
+    $string0 = "<$string0><br><sprite=achievement_icon_combat_mastery_t6> Grandmaster - Achieved by <tostring_localised($int12, true)> <~text_plural($int12, "player", "players")>.";
+    ~toplevel_v2_setup_platform_tooltip_custom_width("<$string0><br><br>Note: These numbers account for all players who have completed the achievement at some point in RuneScape's history.", 400, interface_1329:com_44, -1);
 } else {
     if_settext("", interface_1329:com_44);
     if_setonclick(null, interface_1329:com_44);
     if_setonmouserepeat(null, interface_1329:com_44);
 }
-def_int $int7 = 0;
-def_int $int8 = 0;
-$int7, $int8 = ~combat_mastery_get_cumulative_task_progress;
-if_settext("<tostring_localised($int7, true)>/<tostring_localised($int8, true)>", interface_1329:com_178);
-$int7, $int8 = ~achievement_get_subcat_progress(category_4820, category_4914);
-if_settext("<tostring_localised($int7, true)>/<tostring_localised($int8, true)>", interface_1329:com_181);
-$int7, $int8 = ~achievement_get_subcat_progress(category_4820, category_4915);
-if_settext("<tostring_localised($int7, true)>/<tostring_localised($int8, true)>", interface_1329:com_194);
+def_int $int13 = 0;
+def_int $int14 = 0;
+$int13, $int14 = ~combat_mastery_get_cumulative_task_progress;
+if_settext("<tostring_localised($int13, true)>/<tostring_localised($int14, true)>", interface_1329:com_178);
+$int13, $int14 = ~achievement_get_subcat_progress(category_4820, category_4914);
+if_settext("<tostring_localised($int13, true)>/<tostring_localised($int14, true)>", interface_1329:com_181);
+$int13, $int14 = ~achievement_get_subcat_progress(category_4820, category_4915);
+if_settext("<tostring_localised($int13, true)>/<tostring_localised($int14, true)>", interface_1329:com_194);
 ~achievements_combat_mastery_close_popup_window;
