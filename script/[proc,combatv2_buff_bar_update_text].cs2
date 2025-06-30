@@ -7,7 +7,8 @@ def_int $int4 = 0;
 def_string $string1 = "";
 def_string $string2 = "";
 def_string $string3 = "";
-def_int $int5 = ~combatv2_buff_get_priority($struct1);
+def_int $int5 = 0;
+def_int $int6 = ~combatv2_buff_get_priority($struct1);
 if (struct_param($struct1, param_8113) = true) {
     $string1 = ~combatv2_buff_get_bespoke_text($struct1);
 } else {
@@ -45,28 +46,32 @@ if (struct_param($struct1, param_8113) = true) {
     }
 }
 if (.cc_find($component0, 1) = true) {
-    if (struct_param($struct1, param_8113) = false) {
-        if (struct_param($struct1, param_8112) = true & $int3 > 0 & struct_param($struct1, param_8110) = true & $int4 > 0) {
-            $string1 = "<$string2> <$string3>";
-            if (~combatv2_buff_get_container_size ! 29) {
-                $string1 = "<$string2><br><$string3>";
-                .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_17pt_bold, museo_sans_15pt_bold, museo_sans_13pt_bold, $string1, .cc_getwidth, .cc_getheight));
-                .cc_settextalign(^settextalign_centre, ^settextalign_centre, 15);
-            } else if (.cc_getheight < ~toplevel_v2_paraheight($string1, .cc_getwidth, .cc_getfontmetrics, 0)) {
-                $string1 = tostring($int4);
-                if (struct_param($struct1, param_8111) = true) {
-                    $string1 = "<tostring($int4)>%";
-                }
+    if (struct_param($struct1, param_8112) = true & $int3 > 0 & struct_param($struct1, param_8110) = true & $int4 > 0) {
+        $string1 = "<$string2> <$string3>";
+        if (~combatv2_buff_get_container_size ! 29) {
+            $string1 = "<$string2><br><$string3>";
+            .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_17pt_bold, museo_sans_15pt_bold, museo_sans_13pt_bold, $string1, .cc_getwidth, .cc_getheight));
+            .cc_settextalign(^settextalign_centre, ^settextalign_centre, 15);
+        } else if (.cc_getheight < ~toplevel_v2_paraheight($string1, .cc_getwidth, .cc_getfontmetrics, 0)) {
+            $string1 = tostring($int4);
+            if (struct_param($struct1, param_8111) = true) {
+                $string1 = "<tostring($int4)>%";
             }
-        } else {
-            if (struct_param($struct1, param_8112) = true & $int3 > 0) {
-                $string1 = $string2;
-            } else if (struct_param($struct1, param_8110) = true & $int4 > 0) {
-                $string1 = $string3;
-            }
-            if (string_length($string1) > 3 & ~combatv2_buff_get_container_size ! 29) {
-                .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_15pt_bold, museo_sans_15pt_bold, museo_sans_13pt_bold, $string1, .cc_getwidth, .cc_getheight));
-            }
+        }
+    } else {
+        if (struct_param($struct1, param_8112) = true & $int3 > 0) {
+            $string1 = $string2;
+        } else if (struct_param($struct1, param_8110) = true & $int4 > 0) {
+            $string1 = $string3;
+        }
+        switch_int (~combatv2_buff_get_container_size) {
+            case 34 :
+                $int5 = 3;
+            case 38 :
+                $int5 = 9;
+        }
+        if ($int5 ! 0 & string_length($string1) > $int5) {
+            .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_15pt_bold, museo_sans_15pt_bold, museo_sans_11pt_regular, $string1, .cc_getwidth, .cc_getheight));
         }
     }
     .cc_settext($string1);
