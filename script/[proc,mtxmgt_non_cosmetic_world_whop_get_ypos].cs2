@@ -1,38 +1,35 @@
 // 20083
-[proc,mtxmgt_non_cosmetic_world_whop_get_ypos](int $int0, int $int1)(int)
-def_int $int2 = 0;
-if (%varclient_4272 > 0) {
-    $int2 = calc($int1 * 3);
-} else if (%varclient_999 > 0) {
-    $int2 = calc($int1 * 2);
-} else if (%varclient_998 > 0) {
-    $int2 = $int1;
+[proc,mtxmgt_non_cosmetic_world_whop_get_ypos](int $int0, int $int1, int $int2)(int)
+def_int $int3 = 0;
+if (~lobbyscreen_get_favourite_world(3) > 0) {
+    $int3 = calc($int1 * 3 + $int2 * 3);
+} else if (~lobbyscreen_get_favourite_world(2) > 0) {
+    $int3 = calc($int1 * 2 + $int2 * 2);
+} else if (~lobbyscreen_get_favourite_world(1) > 0) {
+    $int3 = calc($int1 + $int2);
 }
 switch_int ($int0) {
     case 97 :
-        return($int2);
     case 139 :
         if (~lobby_worldswitch_is_fav_world(97) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
-        return($int2);
     case 249 :
         if (~lobby_worldswitch_is_fav_world(97) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
         if (~lobby_worldswitch_is_fav_world(139) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
-        return($int2);
     case 252 :
         if (~lobby_worldswitch_is_fav_world(97) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
         if (~lobby_worldswitch_is_fav_world(139) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
         if (~lobby_worldswitch_is_fav_world(249) = false) {
-            $int2 = calc($int2 + $int1);
+            $int3 = calc($int3 + $int1);
         }
-        return($int2);
 }
+return($int3);

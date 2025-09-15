@@ -1,20 +1,17 @@
 // 3137
 [proc,lobby_worldswitch_setfav](component $component0, int $int1, int $int2, int $int3)
-if (%varclient_998 > 0 & %varclient_999 > 0 & %varclient_4272 > 0) {
+if (~lobbyscreen_get_favourite_world(1) > 0 & ~lobbyscreen_get_favourite_world(2) > 0 & ~lobbyscreen_get_favourite_world(3) > 0) {
     if ($int3 = 1) {
         ~info_box_component_draw("Sorry, we couldn't contact world <tostring($int2)>.<br>Please choose a different world.", $component0, $int1, 1);
     }
     return;
-} else if (%varclient_998 < 1) {
-    ~script1857($int2);
-} else if (%varclient_999 < 1) {
-    ~script1858($int2);
-} else if (%varclient_4272 < 1) {
-    ~script10061($int2);
+} else if (~lobbyscreen_get_favourite_world(1) < 1) {
+    ~lobbyscreen_set_favourite_world(1, $int2);
+} else if (~lobbyscreen_get_favourite_world(2) < 1) {
+    ~lobbyscreen_set_favourite_world(2, $int2);
+} else if (~lobbyscreen_get_favourite_world(3) < 1) {
+    ~lobbyscreen_set_favourite_world(3, $int2);
 }
-%varclient_998 = ~script1853;
-%varclient_999 = ~script1854;
-%varclient_4272 = ~script10060;
 if ($int3 = 1) {
     ~lobby_worldswitcher_drawlist;
     ~login_main_updatefavbuttons(true);

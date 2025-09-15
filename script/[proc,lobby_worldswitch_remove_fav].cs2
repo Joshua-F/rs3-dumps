@@ -1,18 +1,15 @@
 // 3139
 [proc,lobby_worldswitch_remove_fav](int $int0, int $int1)
-if (%varclient_998 = $int0) {
-    ~script1857(~script1854);
-    ~script1858(~script10060);
-    ~script10061(0);
-} else if (%varclient_999 = $int0) {
-    ~script1858(~script10060);
-    ~script10061(0);
-} else if (%varclient_4272 = $int0) {
-    ~script10061(0);
+if (~lobbyscreen_get_favourite_world(1) = $int0) {
+    ~lobbyscreen_set_favourite_world(1, ~lobbyscreen_get_favourite_world(2));
+    ~lobbyscreen_set_favourite_world(2, ~lobbyscreen_get_favourite_world(3));
+    ~lobbyscreen_set_favourite_world(3, 0);
+} else if (~lobbyscreen_get_favourite_world(2) = $int0) {
+    ~lobbyscreen_set_favourite_world(2, ~lobbyscreen_get_favourite_world(3));
+    ~lobbyscreen_set_favourite_world(3, 0);
+} else if (~lobbyscreen_get_favourite_world(3) = $int0) {
+    ~lobbyscreen_set_favourite_world(3, 0);
 }
-%varclient_998 = ~script1853;
-%varclient_999 = ~script1854;
-%varclient_4272 = ~script10060;
 if ($int1 = 1) {
     ~lobby_worldswitcher_drawlist;
     ~login_main_updatefavbuttons(true);

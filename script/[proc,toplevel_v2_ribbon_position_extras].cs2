@@ -6,8 +6,6 @@ if (%varplayerbit_27169 = 1) {
     return;
 } else if ($boolean2 = true) {
     ~ribbon_position_hide_buttons;
-    if_sethide(true, interface_1431:com_9);
-    if_sethide(true, interface_1431:com_10);
 }
 if (~tut_in_primer(0) = true) {
     ~ribbon_position_hide_buttons;
@@ -16,6 +14,7 @@ if (~tut_in_primer(0) = true) {
 }
 def_string $string0 = "Switch layout: Edit Mode";
 def_int $int3 = 17;
+def_int $int4 = -1;
 if (%varclientbit_42113 = 1) {
     if ($boolean2 = false & ~toplevel_v2_ribbon_edit_get_data_by_button_id(0, 1) < 0) {
         if_settext("Click on the cog icon to add buttons to this panel.", interface_1431:com_7);
@@ -25,30 +24,57 @@ if (%varclientbit_42113 = 1) {
     if ($boolean2 = false) {
         if_sethide(false, interface_1431:com_9);
         if_sethide(false, interface_1431:com_10);
+        if (%varplayer_12314 > 0) {
+            if_setgraphic(~league_get_toplevel_icon_default, interface_1431:com_11);
+            if_sethide(false, interface_1431:com_11);
+        } else {
+            if_sethide(true, interface_1431:com_11);
+        }
     } else {
         if_sethide(true, interface_1431:com_9);
         if_sethide(true, interface_1431:com_10);
+        if_sethide(true, interface_1431:com_11);
         $int3 = 0;
+        $int4 = 0;
     }
     if ($int0 >= $int1) {
         ~ribbon_position_settings_button(false, 4, 3, ^setpos_abs_right, ^setpos_abs_top);
         if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_bottom, interface_1431:com_10);
         if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_centre, interface_1431:com_9);
-        if_setsize(17, 0, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if (%varplayer_12314 > 0 & $int4 = -1) {
+            $int4 = max(32, min(48, $int1));
+            if_setsize($int4, $int4, ^setsize_abs, ^setsize_abs, interface_1431:com_11);
+            if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_centre, interface_1431:com_11);
+        }
+        if_setsize(calc(17 + $int4), 0, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if_setposition($int4, 0, ^setpos_abs_left, ^setpos_abs_centre, interface_1431:com_8);
     } else {
         ~ribbon_position_settings_button(false, 2, 3, ^setpos_abs_right, ^setpos_abs_bottom);
         if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, interface_1431:com_10);
         if_setposition(2, 0, ^setpos_abs_centre, ^setpos_abs_bottom, interface_1431:com_9);
-        if_setsize(0, $int3, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if (%varplayer_12314 > 0 & $int4 = -1) {
+            $int4 = max(32, min(48, $int0));
+            if_setsize($int4, $int4, ^setsize_abs, ^setsize_abs, interface_1431:com_11);
+            if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top, interface_1431:com_11);
+        }
+        if_setsize(0, calc($int3 + $int4), ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if_setposition(0, $int4, ^setpos_abs_centre, ^setpos_abs_top, interface_1431:com_8);
     }
     if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)", interface_1431:com_10);
     return;
 } else if ($boolean2 = false) {
     if_sethide(true, interface_1431:com_9);
     if_sethide(false, interface_1431:com_10);
+    if (%varplayer_12314 > 0) {
+        if_setgraphic(~league_get_toplevel_icon_default, interface_1431:com_11);
+        if_sethide(false, interface_1431:com_11);
+    } else {
+        if_sethide(true, interface_1431:com_11);
+    }
 } else {
     if_sethide(true, interface_1431:com_9);
     if_sethide(true, interface_1431:com_10);
+    if_sethide(true, interface_1431:com_11);
 }
 $string0 = "Switch layout: Default Mode";
 if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)", interface_1431:com_10);
@@ -62,11 +88,23 @@ if (%varplayerbit_38842 = 1) {
     if_setsize(15, 15, ^setsize_abs, ^setsize_abs, interface_1431:com_9);
     if ($int0 >= $int1) {
         if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_bottom, interface_1431:com_10);
-        if_setsize(17, 0, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if (%varplayer_12314 > 0 & $int4 = -1) {
+            $int4 = max(32, min(48, $int1));
+            if_setsize($int4, $int4, ^setsize_abs, ^setsize_abs, interface_1431:com_11);
+            if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_centre, interface_1431:com_11);
+        }
+        if_setsize(calc(17 + $int4), 0, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if_setposition($int4, 0, ^setpos_abs_left, ^setpos_abs_centre, interface_1431:com_8);
         ~ribbon_position_settings_button(false, 4, 3, ^setpos_abs_right, ^setpos_abs_top);
     } else {
         if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, interface_1431:com_10);
-        if_setsize(0, 17, ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if (%varplayer_12314 > 0 & $int4 = -1) {
+            $int4 = max(32, min(48, $int0));
+            if_setsize($int4, $int4, ^setsize_abs, ^setsize_abs, interface_1431:com_11);
+            if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top, interface_1431:com_11);
+        }
+        if_setsize(0, calc(17 + $int4), ^setsize_minus, ^setsize_minus, interface_1431:com_8);
+        if_setposition(0, $int4, ^setpos_abs_centre, ^setpos_abs_top, interface_1431:com_8);
         ~ribbon_position_settings_button(false, 2, 3, ^setpos_abs_right, ^setpos_abs_bottom);
     }
 }
