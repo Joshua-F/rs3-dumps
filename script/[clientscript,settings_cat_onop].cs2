@@ -1,13 +1,19 @@
 // 2930
 [clientscript,settings_cat_onop](int $int0)
-if ($int0 = %varplayerbit_42101) {
+def_int $int1 = ~settings_get_last_category;
+def_int $int2 = ~settings_get_last_master_category;
+if ($int0 = $int1) {
     return;
 }
-if ($int0 = %varplayerbit_42102) {
+if ($int0 = $int2) {
     %varclient_6501 = calc(1 - %varclient_6501);
 } else {
     %varclient_6501 = 0;
 }
 if_settext("", interface_365:com_3);
 ~settings_select_entry($int0);
-~settings_cat_build(%varplayerbit_42102, %varplayerbit_42101, 1);
+if (~toplevel_v2_is_parent_open(9, 6) = true) {
+    ~settings_cat_build(%varplayerbit_60062, %varplayerbit_60061, 1);
+} else {
+    ~settings_cat_build(%varplayerbit_42102, %varplayerbit_42101, 1);
+}
