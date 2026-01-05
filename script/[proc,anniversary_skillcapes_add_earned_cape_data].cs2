@@ -1,0 +1,13 @@
+// 20445
+[proc,anniversary_skillcapes_add_earned_cape_data](stat $stat0, component $component1)
+db_find(dbtable_343:col1, $stat0);
+def_dbrow $dbrow2 = null;
+def_graphic $graphic3 = null;
+$dbrow2 = db_findnext;
+if ($dbrow2 = null) {
+    return;
+}
+$graphic3 = enum(int, graphic, enum_745, db_getfield($dbrow2, dbtable_343:col2, 0));
+if_setgraphic($graphic3, $component1);
+if_setonmouserepeat("toplevel_v2_text_tooltip_default(db_getfield($dbrow2, dbtable_343:col0, 0), event_com, -1)", $component1);
+if_setonmouseleave("toplevel_v2_clear_tooltips", $component1);

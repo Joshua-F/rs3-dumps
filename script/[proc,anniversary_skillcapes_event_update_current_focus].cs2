@@ -1,0 +1,20 @@
+// 20440
+[proc,anniversary_skillcapes_event_update_current_focus](int $int0)
+def_dbrow $dbrow1 = ~anniversary_skillcapes_event_get_skill_dbrow($int0);
+def_string $string0 = "";
+def_string $string1 = "";
+def_obj $obj2 = null;
+def_obj $obj3 = null;
+if (~anniversary_skillcapes_all_slots_filled_check = 1) {
+    ~anniversary_skillcapes_event_clear_focus;
+    ~anniversary_skillcapes_event_set_focus_panel_info(-1, "You have earned all the capes you can this year.", 0, null, null, obj_53699);
+    return;
+}
+if ($dbrow1 = null | ~anniversary_skillcapes_event_valid_focus($int0) = false) {
+    ~anniversary_skillcapes_event_clear_focus;
+    ~anniversary_skillcapes_event_set_focus_panel_info(-1, "Choose a skill to focus on!", 0, null, null, obj_53699);
+} else {
+    $string0 = db_getfield($dbrow1, dbtable_343:col0, 0);
+    $obj2, $obj3, $string1 = ~anniversary_skillcapes_event_get_cape_data($dbrow1);
+    ~anniversary_skillcapes_event_set_focus_panel_info($int0, $string0, 1, $string1, $obj2, $obj3);
+}
