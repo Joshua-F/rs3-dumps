@@ -1,21 +1,26 @@
 // 8754
-[proc,toplevel_v2_edit_mode_close](int $int0)
+[proc,toplevel_v2_edit_mode_close](int $int0, int $int1)
+if ($int1 = 1) {
+    ~toplevel_v2_load_into_layout(9, %varclient_8373);
+    ~toplevel_v2_load_into_layout(9, 8);
+    ~toplevel_v2_edit_mode_set_layout_custom_name(%varclient_8373, %varclient_8374);
+    %varclient_8372 = %varclient_8373;
+}
 ~toplevel_v2_revert_force_customization_on;
 ~toplevel_v2_confirm_popup_cancel;
 ~toplevel_v2_edit_mode_layers_toggle(0);
 ~toplevel_v2_edit_mode_toggle_all(0);
 if_close;
-def_int $int1 = 0;
 def_int $int2 = 0;
-if ($int0 = 1) {
-    ~toplevel_v2_load_into_layout(9, 8);
-} else {
-    $int1 = ~toplevel_v2_grab_layout_res(8);
-    $int2 = ~toplevel_v2_grab_layout_res(9);
-    if ($int1 = $int2) {
+def_int $int3 = 0;
+if ($int1 = 0) {
+    $int2 = ~toplevel_v2_grab_layout_res(8);
+    $int3 = ~toplevel_v2_grab_layout_res(9);
+    if ($int2 = $int3) {
         ~toplevel_v2_scale_game(8);
     } else {
         ~toplevel_v2_scale_viewport(8);
     }
 }
 ~keyboard_manager_request_control(19, 0);
+~toplevel_v2_ribbon_setup_lock;

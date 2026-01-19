@@ -9,29 +9,33 @@ def_component $component6 = ~toplevel_v2_chat_top_divider($int0);
 def_component $component7 = ~toplevel_v2_chat_bottom_divider($int0);
 def_int $int8 = 0;
 def_int $int9 = 0;
-if (%varplayerbit_27169 = 0) {
+if (%varplayerbit_38842 = 1 | %varplayerbit_27169 = 0 & %varplayerbit_60441 = 0) {
     if_sethide(false, $component1);
+    if_sethide(false, $component6);
+} else {
+    if_sethide(true, $component1);
+    if_sethide(true, $component6);
 }
 ~rs3_setup_divider($component6);
 ~rs3_setup_divider($component7);
 if ($int0 = 18 & %varplayerbit_38842 = 1) {
     if_sethide(true, $component1);
+    if_sethide(true, $component6);
 } else if (%varplayerbit_36975 = 1) {
     ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
     ~chat_v2_toplayer_hide_dropdown($component4, $component5, false, false, true);
 } else if (~chat_v2_get_top_state($int0) = 1) {
     ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
     ~chat_v2_toplayer_hide_dropdown($component4, $component5, true, true, false);
-} else if (calc(if_getwidth($component3) + if_getwidth($component2) + 16) > if_getwidth(if_getparentlayer($component1))) {
+} else if (calc(if_getwidth($component3) + if_getwidth($component2) + 16) > calc(if_getwidth(if_getparentlayer($component1)) - 4)) {
     ~chat_v2_toplayer_small_top(32, $component1, $component2, $component3, $component6);
     ~chat_v2_toplayer_hide_dropdown($component4, $component5, false, false, true);
 } else {
-    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component1);
-    if_setsize(0, 22, ^setsize_minus, ^setsize_abs, $component1);
-    if_setposition(16, 0, ^setpos_abs_right, ^setpos_abs_top, $component3);
+    if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top, $component1);
+    if_setsize(4, 20, ^setsize_minus, ^setsize_abs, $component1);
+    if_setposition(18, 0, ^setpos_abs_right, ^setpos_abs_top, $component3);
     if_sethide(false, $component2);
     if_sethide(false, $component3);
-    if_sethide(false, $component6);
     $int8, $int9 = ~chat_v2_redraw_filter_buttons($int0, enum_12874, 0, ~toplevel_v2_chat_filters_build($int0), ~toplevel_v2_chat_filters_click($int0));
     if_setsize($int8, 0, ^setsize_abs, ^setsize_minus, $component2);
     $int8, $int9 = ~chat_v2_redraw_filter_buttons($int0, enum_12986, 0, ~toplevel_v2_chat_actions_build($int0), ~toplevel_v2_chat_actions_click($int0));
