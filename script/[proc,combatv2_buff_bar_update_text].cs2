@@ -50,12 +50,16 @@ if (.cc_find($component0, 1) = true) {
         $string1 = "<$string2> <$string3>";
         if (~combatv2_buff_get_container_size ! 29) {
             $string1 = "<$string2><br><$string3>";
-            .cc_settextfont(~toplevel_v2_get_dynamic_text_font(museo_sans_17pt_bold, museo_sans_15pt_bold, museo_sans_13pt_bold, $string1, .cc_getwidth, .cc_getheight));
+            .cc_settextfont(~toplevel_v2_get_dynamic_text_font(notosans_semibold_17, notosans_semibold_15, notosans_semibold_13, $string1, .cc_getwidth, .cc_getheight));
             .cc_settextalign(^settextalign_centre, ^settextalign_centre, 15);
-        } else if (.cc_getheight < ~toplevel_v2_paraheight($string1, .cc_getwidth, .cc_getfontmetrics, 0)) {
-            $string1 = tostring($int4);
-            if (struct_param($struct1, param_8111) = true) {
-                $string1 = "<tostring($int4)>%";
+        } else {
+            .cc_settextfont(notosans_semibold_10);
+            .cc_settextalign(^settextalign_left, ^settextalign_bottom, 12);
+            if (.cc_getheight < ~font_predict_text_height($string1, .cc_getwidth, .cc_getfontmetrics, 12)) {
+                $string1 = tostring($int4);
+                if (struct_param($struct1, param_8111) = true) {
+                    $string1 = "<tostring($int4)>%";
+                }
             }
         }
     } else {
