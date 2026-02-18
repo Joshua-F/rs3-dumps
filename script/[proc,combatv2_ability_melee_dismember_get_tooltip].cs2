@@ -1,18 +1,37 @@
 // 18638
 [proc,combatv2_ability_melee_dismember_get_tooltip](struct $struct0, string $string0, int $int1)(string)
 def_int $int2 = 25;
-def_int $int3 = 6;
-switch_struct ($struct0) {
-    case struct_44243 :
-        $int2 = 21;
-        $int3 = 4;
-    case struct_44244 :
-        if (%varplayerbit_30982 > 0) {
-            $int2 = calc($int2 + scale($int2, 100, calc(%varplayerbit_30982 * 6)));
-            $int3 = calc($int3 + scale($int3, 100, calc(%varplayerbit_30982 * 6)));
-        }
+def_int $int3 = 10;
+if (%varplayerbit_30982 > 0) {
+    $int2 = calc($int2 + scale($int2, 100, calc(10 + %varplayerbit_30982 * 3)));
+    $int3 = calc($int3 + scale($int3, 100, calc(10 + %varplayerbit_30982 * 3)));
 }
-$string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring($struct0, $int2, calc($int2 + $int3), 0, $int1)> per hit every <col=ffffff><~server_cycles_tostring_minutes(2, 1)></col>.";
-$string0 = "<$string0><br>- <col=ffffff><tostring(5)></col> hits.";
-$string0 = "<$string0><br>- <col=ffffff>Damage over time</col>.";
+switch_struct ($struct0) {
+    case struct_44244 :
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring($struct0, $int2, calc($int2 + $int3), 0, $int1)> per hit every <col=ffffff><~server_cycles_tostring_minutes(2, 1)></col>.";
+        $string0 = "<$string0><br>- <col=ffffff><tostring(8)></col> hits.";
+        $string0 = "<$string0><br>- <col=ffffff>Damage over time</col>.";
+        $string0 = "<$string0><br>- Heals you for <col=ffffff><tostring(10)>%</col> of the damage dealt.";
+        if (~combatv2_ability_check_unlocked(struct_52790) = 1) {
+            $string0 = "<$string0><br>- Can be <col=ffffff>recast</col> within <col=ffffff><~server_cycles_tostring_seconds(40, 1)></col> of the previous cast.";
+            $string0 = "<$string0><br><br><col=ffffff>Second Cast:</col> <struct_param(struct_52790, param_2795)>";
+        }
+        if (~combatv2_ability_check_unlocked(struct_52791) = 1) {
+            $string0 = "<$string0><br><col=ffffff>Third Cast:</col> <struct_param(struct_52791, param_2795)>";
+        }
+    case struct_52790 :
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring($struct0, 90, calc(90 + 20), 0, $int1)> per hit every <col=ffffff><~server_cycles_tostring_minutes(3, 1)></col>.";
+        $string0 = "<$string0><br>- <col=ffffff><tostring(6)></col> hits.";
+        $string0 = "<$string0><br>- <col=ffffff>Damage over time</col>.";
+        $string0 = "<$string0><br>- Heals you for <col=ffffff><tostring(10)>%</col> of the damage dealt.";
+        if (~combatv2_ability_check_unlocked(struct_52791) = 1) {
+            $string0 = "<$string0><br><br><col=ffffff>Third Cast:</col> <struct_param(struct_52791, param_2795)>";
+        }
+    case struct_52791 :
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring($struct0, 110, calc(110 + 20), 0, $int1)> on first hit.";
+        $string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_tostring($struct0, 120, 0, $int1)> per hit every <col=ffffff><~server_cycles_tostring_minutes(4, 1)></col>.";
+        $string0 = "<$string0><br>- <col=ffffff><tostring(calc(6 + 1))></col> hits.";
+        $string0 = "<$string0><br>- <col=ffffff>Damage over time</col>.";
+        $string0 = "<$string0><br>- Heals you for <col=ffffff><tostring(10)>%</col> of the damage dealt.";
+}
 return($string0);
