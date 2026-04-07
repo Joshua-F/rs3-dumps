@@ -261,6 +261,8 @@ while ($int22 <= $int21) {
                         $boolean32 = true;
                     case 1 :
                         $int31 = 0;
+                    case 3 :
+                        $int31 = 0;
                 }
             }
             switch_int (struct_param($struct19, param_2806)) {
@@ -337,7 +339,7 @@ while ($int22 <= $int21) {
                 $int20 = calc($int20 + 1);
                 cc_setparam(param_4651, $boolean32);
                 cc_sethide(false);
-                if (~ability_book_get_locked_ability_setting = 1 & ~toplevel_v2_ability_state($struct19) ! 0 | ~ability_book_get_locked_lodestone_teleport_setting = 1 & struct_param($struct19, param_4652) = 1) {
+                if (~ability_book_get_locked_ability_setting = 1 & ~toplevel_v2_ability_state($struct19) ! 0 & ~toplevel_v2_ability_state($struct19) ! 3 | ~ability_book_get_locked_lodestone_teleport_setting = 1 & struct_param($struct19, param_4652) = 1) {
                     cc_sethide(true);
                 }
             } else {
@@ -503,7 +505,7 @@ while ($int20 < $int30) {
             cc_setparam(param_7540, 1);
             cc_setparam(param_7544, $struct19);
             cc_setonmouseleave("toplevel_v2_clear_tooltips");
-            if (~toplevel_v2_ability_state($struct19) ! 0) {
+            if (~toplevel_v2_ability_state($struct19) ! 0 & ~toplevel_v2_ability_state($struct19) ! 3) {
                 if (struct_param($struct19, param_2880) = 5 | struct_param($struct19, param_2806) ! 4) {
                     cc_setop(1, "Activate");
                 } else {
@@ -587,6 +589,10 @@ while ($int20 < $int30) {
                     case struct_14682 :
                         if (%varplayerbit_39926 = 1) {
                             cc_setop(10, "Toggle: Scare Tactics");
+                        }
+                    case struct_45800, struct_28927 :
+                        if (~combatv2_ability_check_unlocked($struct19) = 1) {
+                            cc_setop(10, "Toggle: Target Mode");
                         }
                     case struct_53006 :
                         cc_setop(2, "Marigold Farm");
