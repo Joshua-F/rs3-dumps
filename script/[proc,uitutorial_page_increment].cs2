@@ -1,13 +1,13 @@
 // 16386
 [proc,uitutorial_page_increment]()(int)
-def_int $int0 = calc(%varplayer_8747 + 1);
-def_boolean $boolean1 = ~uitutorial_check_skip_step(%varplayer_8745, $int0);
-def_int $int2 = ~uitutorial_step_count(%varplayer_8745);
+def_int $int0 = calc(%uitutorial_current_step_index + 1);
+def_boolean $boolean1 = ~uitutorial_check_skip_step(%uitutorial_current_parent, $int0);
+def_int $int2 = ~uitutorial_step_count(%uitutorial_current_parent);
 while ($int0 < $int2 & $boolean1 = true) {
     $int0 = calc($int0 + 1);
-    $boolean1 = ~uitutorial_check_skip_step(%varplayer_8745, $int0);
+    $boolean1 = ~uitutorial_check_skip_step(%uitutorial_current_parent, $int0);
 }
 if ($int0 < $int2) {
     return($int0);
 }
-return(%varplayer_8747);
+return(%uitutorial_current_step_index);

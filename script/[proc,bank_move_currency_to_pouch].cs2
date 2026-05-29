@@ -1,17 +1,17 @@
 // 17384
 [proc,bank_move_currency_to_pouch](int $int0, int $int1, int $int2, boolean $boolean3)
-if (cc_find(interface_517:com_201, $int0) = true) {
+if (cc_find(bank:bank_inv, $int0) = true) {
     if ($int2 >= $int1) {
         if ($boolean3 = true) {
-            ~bank_setup_object_specifics_single(obj_995, 0);
+            ~bank_setup_object_specifics_single(coins, 0);
         } else {
             ~bank_setup_object_specifics_single(null, 0);
         }
     } else {
-        ~bank_setup_object_specifics_single(obj_995, calc($int1 - $int2));
+        ~bank_setup_object_specifics_single(coins, calc($int1 - $int2));
     }
 }
 def_long $long0 = int_to_long($int2);
 def_string $string0 = ~script17372(calc(~pouch_total + $long0), 9, 1);
-if_settext("Coin Pouch: <$string0>", interface_517:com_18);
+if_settext("Coin Pouch: <$string0>", bank:coin_value);
 ~money_pouch_update_anim($long0, 1, 0);

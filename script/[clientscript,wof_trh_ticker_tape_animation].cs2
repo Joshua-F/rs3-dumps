@@ -7,21 +7,21 @@ while ($int1 <= 10) {
     $component3 = ~wof_trh_box_num_to_layer($int1);
     if_setposition(calc(if_getx($component3) + $int0), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
     if (if_getx($component3) < -90) {
-        ~wof_trh_update_slot_contents($int1, %varclient_3997);
+        ~wof_trh_update_slot_contents($int1, %wof_trh_ticker_tape_slot);
         $int2 = ~wof_trh_prev_box_xcoord($component3);
         if_setposition(calc($int2 + 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
-        if (++%varclient_3997 >= ~trh_get_ticker_size_promo) {
-            %varclient_3997 = 0;
+        if (++%wof_trh_ticker_tape_slot >= ~trh_get_ticker_size_promo) {
+            %wof_trh_ticker_tape_slot = 0;
         }
     }
     if (if_getx($component3) > 810) {
-        %varclient_3997 = ~wof_trh_ticker_subtract_slot(1);
-        ~wof_trh_update_slot_contents($int1, %varclient_3997);
+        %wof_trh_ticker_tape_slot = ~wof_trh_ticker_subtract_slot(1);
+        ~wof_trh_update_slot_contents($int1, %wof_trh_ticker_tape_slot);
         $int2 = ~wof_trh_next_box_xcoord($component3);
         if_setposition(calc($int2 - 90), 0, ^setpos_abs_left, ^setpos_abs_centre, $component3);
     }
     if (if_getx($component3) <= 0) {
-        %varclient_4139 = if_getx($component3);
+        %wof_trh_ticker_tape_offset = if_getx($component3);
     }
     $int1 = calc($int1 + 1);
 }
