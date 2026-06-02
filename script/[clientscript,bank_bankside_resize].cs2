@@ -1,22 +1,22 @@
 // 13745
 [clientscript,bank_bankside_resize](int $int0)
 if ($int0 = -1) {
-    $int0 = %varplayerbit_45139;
+    $int0 = %bank_current_inv;
 }
 def_boolean $boolean1 = false;
-if (%varclient_6709 > 0) {
-    if_settrans(0, interface_517:com_65);
+if (%bank_player_has_bob > 0) {
+    if_settrans(0, bank:bob_side_tab_icon);
 } else {
     $boolean1 = true;
-    if_settrans(128, interface_517:com_65);
+    if_settrans(128, bank:bob_side_tab_icon);
 }
-~static_3x1_button_text_disabled_selected(interface_517:com_55, interface_517:com_56, struct_28595, "", false, ~equal_int($int0, 0));
-~static_3x1_button_text_disabled_selected(interface_517:com_59, interface_517:com_60, struct_28595, "", false, ~equal_int($int0, 2));
-~static_3x1_button_text_disabled_selected(interface_517:com_63, interface_517:com_64, struct_28595, "", $boolean1, ~equal_int($int0, 1));
+~static_3x1_button_text_disabled_selected(bank:inv_tab_build, bank:inv_tab_click, struct_28595, "", false, ~equal_int($int0, 0));
+~static_3x1_button_text_disabled_selected(bank:worn_tab_build, bank:worn_tab_click, struct_28595, "", false, ~equal_int($int0, 2));
+~static_3x1_button_text_disabled_selected(bank:bob_tab_build, bank:bob_tab_click, struct_28595, "", $boolean1, ~equal_int($int0, 1));
 if (%varclientbit_45221 = $int0) {
     return;
 }
-%varplayerbit_45139 = $int0;
+%bank_current_inv = $int0;
 %varclientbit_45221 = $int0;
 ~bank_panel_positioning;
 ~bank_default_op_update_items;

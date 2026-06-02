@@ -1,30 +1,30 @@
 // 9378
 [proc,activity_tracker_parent_load_tracker]
-if_setscrollpos(0, 0, interface_209:com_4);
-if_setscrollsize(0, 0, interface_209:com_4);
-cc_deleteall(interface_209:com_6);
-if (%varplayer_8741 = 0) {
-    if_sethide(true, interface_209:com_4);
-    if_sethide(false, interface_209:com_7);
+if_setscrollpos(0, 0, activity_tracker_embedded_more_info:contents_wrapper);
+if_setscrollsize(0, 0, activity_tracker_embedded_more_info:contents_wrapper);
+cc_deleteall(activity_tracker_embedded_more_info:scrollbar_layer);
+if (%activity_tracker_parent_tracker_focus = 0) {
+    if_sethide(true, activity_tracker_embedded_more_info:contents_wrapper);
+    if_sethide(false, activity_tracker_embedded_more_info:nothing_tracked);
     return;
 }
-if_sethide(false, interface_209:com_4);
-if_sethide(true, interface_209:com_7);
-def_component $component0 = interface_209:com_5;
-def_component $component1 = interface_209:com_8;
+if_sethide(false, activity_tracker_embedded_more_info:contents_wrapper);
+if_sethide(true, activity_tracker_embedded_more_info:nothing_tracked);
+def_component $component0 = activity_tracker_embedded_more_info:contents_build_layer;
+def_component $component1 = activity_tracker_embedded_more_info:contents_click_layer;
 cc_deleteall($component0);
 cc_deleteall($component1);
 def_int $int2 = if_getwidth($component0);
 def_string $string0 = "";
 def_int $int3 = 0;
 def_int $int4 = 0;
-def_int $int5 = ~activity_tracker_get_system_by_id(calc(%varplayer_8741 - 1));
+def_int $int5 = ~activity_tracker_get_system_by_id(calc(%activity_tracker_parent_tracker_focus - 1));
 def_int $int6 = -1;
 def_achievement $achievement7 = null;
 if ($int5 ! 2) {
-    $int6 = ~activity_tracker_get_id_by_id(calc(%varplayer_8741 - 1));
+    $int6 = ~activity_tracker_get_id_by_id(calc(%activity_tracker_parent_tracker_focus - 1));
 } else {
-    $achievement7 = ~activity_tracker_get_id_by_id_achievement(calc(%varplayer_8741 - 1));
+    $achievement7 = ~activity_tracker_get_id_by_id_achievement(calc(%activity_tracker_parent_tracker_focus - 1));
 }
 cc_create($component0, ^iftype_graphic, if_getnextsubid($component0));
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
@@ -136,6 +136,6 @@ if (compare($string1, "") ! 0) {
 }
 $int3 = ~activity_tracker_draw_rewards($component0, $int3, $int5, $int6, $achievement7);
 if ($int3 > if_getheight($component0)) {
-    if_setscrollsize(0, $int3, interface_209:com_4);
-    ~rs3_scrollbar_vertical(interface_209:com_6, interface_209:com_4);
+    if_setscrollsize(0, $int3, activity_tracker_embedded_more_info:contents_wrapper);
+    ~rs3_scrollbar_vertical(activity_tracker_embedded_more_info:scrollbar_layer, activity_tracker_embedded_more_info:contents_wrapper);
 }
