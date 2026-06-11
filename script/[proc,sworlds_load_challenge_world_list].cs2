@@ -33,8 +33,8 @@ while ($int10++ < 3) {
     cc_setposition(0, $int9, ^setpos_abs_left, ^setpos_abs_top);
     cc_setfill(true);
     cc_setop(1, "Select");
-    cc_setonmouseover("sworlds_start_list_entry_mouseover(1, event_com, event_comsubid, interface_1867:com_1)");
-    cc_setonmouseleave("sworlds_start_list_entry_mouseover(0, event_com, event_comsubid, interface_1867:com_1)");
+    cc_setonmouseover("sworlds_start_list_entry_mouseover(1, event_com, event_comsubid, sworld_start:sworld_challenge_world_highlight_mouseover)");
+    cc_setonmouseleave("sworlds_start_list_entry_mouseover(0, event_com, event_comsubid, sworld_start:sworld_challenge_world_highlight_mouseover)");
     if (calc($int10 - 1) = 0) {
         cc_setcolour($int2);
     } else {
@@ -134,7 +134,7 @@ while ($int10++ < 3) {
     switch_int ($int10) {
         case 1 :
             .cc_settext("<tostring_localised(250000, true)> anima");
-            if (%varplayerbit_35817 = 1) {
+            if (%sworlds_reward_challenge_bronze_complete = 1) {
                 .cc_settext("<str><.cc_gettext></str>");
                 ~.toplevel_v2_setup_platform_tooltip_cc("You have already claimed the reward for this challenge this week.");
             } else {
@@ -142,7 +142,7 @@ while ($int10++ < 3) {
             }
         case 2 :
             .cc_settext("<tostring_localised(1000000, true)> anima");
-            if (%varplayerbit_35818 = 1) {
+            if (%sworlds_reward_challenge_silver_complete = 1) {
                 .cc_settext("<str><.cc_gettext></str>");
                 ~.toplevel_v2_setup_platform_tooltip_cc("You have already claimed the reward for this challenge this week.");
             } else {
@@ -150,7 +150,7 @@ while ($int10++ < 3) {
             }
         case 3 :
             .cc_settext("<tostring_localised(7500000, true)> anima");
-            if (%varplayerbit_35819 = 1) {
+            if (%sworlds_reward_challenge_gold_complete = 1) {
                 .cc_settext("<str><.cc_gettext></str>");
                 ~.toplevel_v2_setup_platform_tooltip_cc("You have already claimed the reward for this challenge this week.");
             } else {
@@ -178,14 +178,14 @@ while ($int10++ < 3) {
     $int18 = 0;
     $int15 = calc($int15 + 1);
 }
-~toplevel_v2_setup_platform_tooltip("Please select a challenge first", interface_1867:com_53, -1);
-if_sethide(true, interface_1867:com_52);
-if_sethide(false, interface_1867:com_53);
-if (calc($int9 - 3) > if_getheight(interface_1867:com_7)) {
-    if_setscrollsize(0, $int9, interface_1867:com_7);
-    if_setscrollpos(0, 0, interface_1867:com_7);
+~toplevel_v2_setup_platform_tooltip("Please select a challenge first", sworld_start:challenge_start_button_disabled_layer, -1);
+if_sethide(true, sworld_start:challenge_start_button_active_layer);
+if_sethide(false, sworld_start:challenge_start_button_disabled_layer);
+if (calc($int9 - 3) > if_getheight(sworld_start:sworld_select_challenge_world_list)) {
+    if_setscrollsize(0, $int9, sworld_start:sworld_select_challenge_world_list);
+    if_setscrollpos(0, 0, sworld_start:sworld_select_challenge_world_list);
 } else {
-    if_setscrollsize(0, 0, interface_1867:com_7);
-    if_setscrollpos(0, 0, interface_1867:com_7);
+    if_setscrollsize(0, 0, sworld_start:sworld_select_challenge_world_list);
+    if_setscrollpos(0, 0, sworld_start:sworld_select_challenge_world_list);
 }
-~rs3_scrollbar_vertical(interface_1867:com_3, interface_1867:com_7);
+~rs3_scrollbar_vertical(sworld_start:sworld_select_world_sb, sworld_start:sworld_select_challenge_world_list);

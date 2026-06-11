@@ -22,8 +22,8 @@ if ($int2 = 0) {
     cc_sethide(true);
     cc_setfill(false);
 }
-def_dbrow $dbrow9 = enum(int, dbrow, enum_13176, %varplayerbit_37615);
-def_dbrow $dbrow10 = enum(int, dbrow, enum_13175, %varplayerbit_37614);
+def_dbrow $dbrow9 = enum(int, dbrow, enum_13176, %invent_hotspot_id);
+def_dbrow $dbrow10 = enum(int, dbrow, enum_13175, %invent_machine_id);
 def_dbrow $dbrow11 = enum(int, dbrow, enum_13175, $int3);
 def_dbrow $dbrow12 = null;
 if ($dbrow11 ! null) {
@@ -60,7 +60,7 @@ if (calc($int2 % 2) = 0) {
 } else {
     ~rs3_setup_active_rect_over(struct_28680);
 }
-cc_setmouseovercursor(cursor_46);
+cc_setmouseovercursor(cursor_use);
 cc_create($component1, ^iftype_graphic, $int14++);
 cc_setgraphic(db_getfield($dbrow12, dbtable_5:col5, 0));
 cc_setsize($int30, $int30, ^setsize_abs, ^setsize_abs);
@@ -117,7 +117,7 @@ cc_create($component1, ^iftype_graphic, $int14++);
 cc_setposition($int19, calc($int8 + 55 / 2 + (55 / 2 - $int23) / 2), ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize($int23, $int23, ^setsize_abs, ^setsize_abs);
 cc_setgraphic("menaphos_tombs_icon_power_up,3");
-if (%varplayerbit_37615 = 1) {
+if (%invent_hotspot_id = 1) {
     cc_setonmouserepeat("invent_machine_power_req_tooltip(event_com, event_comsubid, 1, db_getfield($dbrow11, dbtable_22:col21, 0), $int13)");
 } else {
     cc_setonmouserepeat("invent_machine_power_req_tooltip(event_com, event_comsubid, 0, 0, $int13)");
@@ -129,14 +129,14 @@ cc_setsize(parawidth("9999", if_getwidth($component1), museo_sans_11pt_regular),
 cc_setposition($int19, calc($int8 + 55 / 2), ^setpos_abs_left, ^setpos_abs_top);
 cc_settext(tostring($int28));
 cc_settextshadow(true);
-if (calc(%varplayerbit_37612 - %varplayerbit_37613 + $int13) >= $int28 | %varplayerbit_37615 = 1) {
+if (calc(%invent_machine_generator_power_provided - %invent_machine_generator_power_used + $int13) >= $int28 | %invent_hotspot_id = 1) {
     cc_setcolour(^green);
 } else {
     cc_setcolour(^red);
 }
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_settextfont(museo_sans_11pt_regular);
-if (%varplayerbit_37615 = 1) {
+if (%invent_hotspot_id = 1) {
     cc_setonmouserepeat("invent_machine_power_req_tooltip(event_com, event_comsubid, 1, db_getfield($dbrow11, dbtable_22:col21, 0), $int13)");
 } else {
     cc_setonmouserepeat("invent_machine_power_req_tooltip(event_com, event_comsubid, 0, 0, $int13)");
@@ -158,7 +158,7 @@ while ($int29 > 0) {
     } else {
         cc_setposition($int18, $int8, ^setpos_abs_right, ^setpos_abs_top);
     }
-    if (~inv_total_withcerts(inv_93, $obj26) >= $int27) {
+    if (~inv_total_withcerts(inv, $obj26) >= $int27) {
         cc_setcolour(^green);
     } else {
         cc_setcolour(^red);
@@ -225,7 +225,7 @@ cc_setsize(0, calc(55 - 1), ^setsize_abs, ^setsize_abs);
 cc_setposition(calc($int7 + 5 * $int17 + 2 * $int23 + 2 * parawidth("999", if_getwidth($component1), museo_sans_11pt_regular)), $int8, ^setpos_abs_right, ^setpos_abs_top);
 cc_setcolour(^black);
 if (calc($int2 + 1) = $int6) {
-    if_settext("Upgrades & downgrades available for this machine:", interface_1901:com_3);
+    if_settext("Upgrades & downgrades available for this machine:", invent_machine_build:button_window_main_text);
     if ($int6 ! $int5) {
         cc_create($component1, ^iftype_text, $int14++);
         cc_settextfont(museo_sans_11pt_regular);

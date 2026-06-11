@@ -1,11 +1,11 @@
 // 11701
 [proc,embedded_objdialog_dosearch](string $string0, obj $obj0, component $component1, component $component2, int $int3, int $int4)
 def_component $component5 = null;
-switch_int (%varplayerbit_19000) {
+switch_int (%toplevel_v2_parent_last_parent_tab_id_grand_exchange) {
     case 1 :
-        $component5 = interface_105:com_340;
+        $component5 = stockmarket:search_scrolling;
     case 4 :
-        $component5 = interface_707:com_20;
+        $component5 = stock_favourites:search_scrolling;
 }
 def_int $int6 = oc_find($string0, true);
 def_int $int7 = if_getwidth($component5);
@@ -25,8 +25,8 @@ if ($int6 < 1) {
     cc_settextshadow(false);
     if_setscrollsize(0, 0, $component5);
     ~embedded_objdialog_scrollbar(0, 0);
-    %varclient_6789 = 0;
-    %varclient_6790 = 0;
+    %stock_search_height = 0;
+    %stock_search_scroll_pos = 0;
     return;
 }
 def_int $int8 = 0;
@@ -56,7 +56,7 @@ while ($obj9 ! null) {
     } else {
         $int21 = oc_param($obj9, param_4742);
     }
-    if (%varplayer_3079 < $int21) {
+    if (%atlum_day_tracker < $int21) {
         $obj9 = oc_findnext;
         $int8 = 1;
     }
@@ -74,7 +74,7 @@ while ($obj9 ! null) {
         cc_setonmouserepeat("toplevel_v2_item_tooltip($obj9, event_com, event_comsubid)");
         if ($obj0 = $obj9) {
             cc_setcolour(0xf0be79);
-            %varclient_6790 = $int20;
+            %stock_search_scroll_pos = $int20;
         } else {
             cc_settrans(255);
         }
@@ -92,7 +92,7 @@ while ($obj9 ! null) {
         cc_setonmouseover("toplevel_v2_text_colour(event_com, event_comsubid, 4)");
         cc_setonmouseleave("toplevel_v2_text_colour(event_com, event_comsubid, 3)");
         cc_setmaxlines(3);
-        if (inv_total(inv_890, $obj9) > 0) {
+        if (inv_total(stock_favourites, $obj9) > 0) {
             ~cc_add_graphic_deprecated($component1, if_getnextsubid($component1), $int23, $int24, calc($int19 + $int10 / 2), calc($int20 + $int10 / 2), "rs3_icon_lobby_favorite_small,1", false, false, false, 0);
         }
         $obj9 = oc_findnext;
@@ -106,9 +106,9 @@ while (--$int22 >= 0) {
     }
 }
 $int20 = calc($int20 + $int12);
-%varclient_6789 = $int20;
+%stock_search_height = $int20;
 if ($int3 = 1) {
-    ~embedded_objdialog_scrollbar($int20, %varclient_6790);
+    ~embedded_objdialog_scrollbar($int20, %stock_search_scroll_pos);
 } else {
     ~embedded_objdialog_scrollbar($int20, $int4);
 }

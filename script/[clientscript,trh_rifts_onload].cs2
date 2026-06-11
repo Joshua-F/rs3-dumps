@@ -2,7 +2,7 @@
 [clientscript,trh_rifts_onload]
 def_int $int0 = ~stat_to_int(struct_param(struct_37695, param_6685));
 def_int $int1 = ~stat_to_int(struct_param(struct_37695, param_6686));
-def_component $component2 = interface_1891:com_25;
+def_component $component2 = trh_rifts:progress_layer;
 def_string $string0 = "";
 def_int $int3 = 35;
 def_int $int4 = 3;
@@ -11,31 +11,31 @@ def_int $int6 = 0;
 def_boolean $boolean7 = false;
 def_boolean $boolean8 = false;
 def_int $int9 = struct_param(struct_37698, param_6674);
-~rs3tli_progress_bar_init(interface_1891:com_8, interface_1891:com_33, 27, 4000);
-~rs3tli_progress_bar_init(interface_1891:com_26, interface_1891:com_34, 28, 4000);
-if_settext("<tostring(~trh_rifts_get_progress(1))>/<tostring($int9)>", interface_1891:com_30);
-if_settext("<tostring(~trh_rifts_get_progress(2))>/<tostring($int9)>", interface_1891:com_55);
-if_setgraphic(struct_param(struct_37695, param_6703), interface_1891:com_40);
-if_setgraphic(struct_param(struct_37695, param_6704), interface_1891:com_20);
-if (%varplayerbit_36876 = $int9) {
+~rs3tli_progress_bar_init(trh_rifts:skill1_progress, trh_rifts:skill1_progress_mask, 27, 4000);
+~rs3tli_progress_bar_init(trh_rifts:skill2_progress, trh_rifts:skill2_progress_mask, 28, 4000);
+if_settext("<tostring(~trh_rifts_get_progress(1))>/<tostring($int9)>", trh_rifts:skill1_progress_text);
+if_settext("<tostring(~trh_rifts_get_progress(2))>/<tostring($int9)>", trh_rifts:skill2_progress_text);
+if_setgraphic(struct_param(struct_37695, param_6703), trh_rifts:skill1_prize_graphic);
+if_setgraphic(struct_param(struct_37695, param_6704), trh_rifts:skill2_prize_graphic);
+if (%trh123_skill1_total = $int9) {
     $boolean7 = true;
-    if_setgraphic(struct_param(struct_37695, param_6705), interface_1891:com_40);
+    if_setgraphic(struct_param(struct_37695, param_6705), trh_rifts:skill1_prize_graphic);
 }
-if (%varplayerbit_36877 = $int9) {
+if (%trh123_skill2_total = $int9) {
     $boolean8 = true;
-    if_setgraphic(struct_param(struct_37695, param_6706), interface_1891:com_20);
+    if_setgraphic(struct_param(struct_37695, param_6706), trh_rifts:skill2_prize_graphic);
 }
-~toplevel_v2_graphic_swapper_init(interface_1891:com_40, -1);
-~toplevel_v2_graphic_swapper_init(interface_1891:com_20, -1);
-if_sethide($boolean7, interface_1891:com_41);
-if_sethide($boolean8, interface_1891:com_42);
+~toplevel_v2_graphic_swapper_init(trh_rifts:skill1_prize_graphic, -1);
+~toplevel_v2_graphic_swapper_init(trh_rifts:skill2_prize_graphic, -1);
+if_sethide($boolean7, trh_rifts:skill1_prize_lock);
+if_sethide($boolean8, trh_rifts:skill2_prize_lock);
 def_string $string1 = struct_param(struct_37695, param_6707);
 def_string $string2 = struct_param(struct_37695, param_6708);
 if (string_length($string1) > 0) {
-    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string1, event_com, -1)", interface_1891:com_40);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string1, event_com, -1)", trh_rifts:skill1_prize_graphic);
 }
 if (string_length($string2) > 0) {
-    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string2, event_com, -1)", interface_1891:com_20);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string2, event_com, -1)", trh_rifts:skill2_prize_graphic);
 }
 cc_create($component2, ^iftype_graphic, $int6++);
 cc_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top);
