@@ -6,7 +6,7 @@ if ($boolean3 = true) {
     $string0 = "<col=00FF00>You've already claimed this reward.";
     $boolean8 = false;
 } else {
-    if ($boolean4 = true & ~bp3_is_premium(dbrow_7906) = false) {
+    if ($boolean4 = true & ~bp3_is_premium(bp3_viewed_pass) = false) {
         if (string_length($string0) > 0) {
             $string0 = "<$string0><br>";
         }
@@ -27,7 +27,7 @@ def_int $int9 = 0;
 if ($boolean8 = true & if_find($component0) = true) {
     switch_int ($int7) {
         case 2 :
-            $int9 = ~bp3_repeatable_levels_unclaimed(%varplayer_11339);
+            $int9 = ~bp3_repeatable_levels_unclaimed(%bp3_current_viewed_pass);
             if ($int9 > 1) {
                 $string1 = append($string1, " (x<tostring_localised($int9, true)>)");
             }
@@ -41,6 +41,6 @@ if ($boolean8 = true & if_find($component0) = true) {
     }
 }
 if_sethide(~not_bool($boolean8), $component0);
-def_component $component10 = interface_1227:com_13;
+def_component $component10 = bp3_track_tab:reward_requirement_text;
 if_sethide($boolean8, $component10);
 if_settext($string0, $component10);

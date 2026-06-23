@@ -3,7 +3,7 @@
 cc_deleteall($component2);
 cc_deleteall($component3);
 def_int $int5 = 0;
-def_int $int6 = min(~bp3_get_level(dbrow_7906), ~bp3_get_hard_level_cap_with_repeatable($dbrow0));
+def_int $int6 = min(~bp3_get_level(bp3_viewed_pass), ~bp3_get_hard_level_cap_with_repeatable($dbrow0));
 def_int $int7 = 1;
 def_int $int8 = 100;
 def_int $int9 = 100;
@@ -23,11 +23,11 @@ if ($boolean1 = true) {
     }
     if (~bp3_is_premium($dbrow0) = true) {
         $string0 = "You've got the Premier Hero Pass, you're able to claim Premier Rewards.";
-        if_sethide(true, interface_1227:com_65);
+        if_sethide(true, bp3_track_tab:claim_all_upgrade_button);
     } else {
-        if_sethide(false, interface_1227:com_65);
+        if_sethide(false, bp3_track_tab:claim_all_upgrade_button);
     }
-    if_settext($string0, interface_1227:com_84);
+    if_settext($string0, bp3_track_tab:claim_premium_upsell);
 } else {
     $int8 = 65;
     $int9 = 65;
@@ -71,7 +71,7 @@ if ($boolean1 = false) {
     $int36 = 1;
 }
 while ($int7 <= $int6) {
-    if (~bp3_is_level_claimed(dbrow_7906, $int7) = false) {
+    if (~bp3_is_level_claimed(bp3_viewed_pass, $int7) = false) {
         $boolean28 = ~bp3_is_reward_prem($dbrow0, $int7);
         if (~boolean_nxor($boolean1, $boolean28) = true) {
             $int29, $dbrow30, $dbrow31, $dbrow32, $dbrow33, $dbrow34 = ~bp3_get_level_data($dbrow0, $int7);
