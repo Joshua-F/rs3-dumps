@@ -1,6 +1,6 @@
 // 8818
 [clientscript,keyboard_manager_finish_keybind_customization](int $int0, char $char1)
-if (%varclient_2850 <= 0) {
+if (%keyboard_manager_keybind_system_in_progress <= 0) {
     return;
 }
 if (~keyboard_manager_key_is_customisable($int0) = false) {
@@ -11,7 +11,7 @@ if (~keyboard_manager_key_is_customisable($int0) = false) {
             if (~cancel_targetmode = true) {
                 return;
             }
-            ~toplevel_v2_keyboard_settings_active_entry_finish(%varclient_2850, %varclient_2851, -1, -1);
+            ~toplevel_v2_keyboard_settings_active_entry_finish(%keyboard_manager_keybind_system_in_progress, %keyboard_manager_keybind_action_in_progress, -1, -1);
             ~keyboard_manager_keybind_customization_end(0);
         case 82, 86, 81 :
         case -1 :
@@ -33,9 +33,9 @@ def_boolean $boolean3 = false;
 def_int $int4 = 0;
 def_int $int5 = -1;
 def_int $int6 = 0;
-def_int $int7 = enum_getoutputcount(enum_7691);
+def_int $int7 = enum_getoutputcount(keyboard_manager_customisable_systems);
 while ($int6 < $int7) {
-    $int4 = enum(int, int, enum_7691, $int6);
+    $int4 = enum(int, int, keyboard_manager_customisable_systems, $int6);
     $int5 = ~keyboard_manager_find_key_action($int4, $int0, $int2);
     if ($int5 ! -1) {
         $int6 = $int7;
@@ -44,7 +44,7 @@ while ($int6 < $int7) {
     }
 }
 def_string $string0 = "";
-$boolean3, $string0 = ~keyboard_manager_bind_key(%varclient_2850, %varclient_2851, $int0, $int2);
+$boolean3, $string0 = ~keyboard_manager_bind_key(%keyboard_manager_keybind_system_in_progress, %keyboard_manager_keybind_action_in_progress, $int0, $int2);
 if ($boolean3 = false) {
     if (compare($string0, "") = 0) {
         $string0 = "Key bind failed. Please try again later.";
@@ -52,12 +52,12 @@ if ($boolean3 = false) {
     ~toplevel_v2_keyboard_settings_entry_error($string0, -1, -1);
     return;
 } else if ($int5 ! -1) {
-    if (%varclient_2850 ! $int4 | %varclient_2851 ! $int5) {
+    if (%keyboard_manager_keybind_system_in_progress ! $int4 | %keyboard_manager_keybind_action_in_progress ! $int5) {
         ~keyboard_manager_bind_key($int4, $int5, 255, 0);
     } else {
         $int4 = -1;
         $int5 = -1;
     }
 }
-~toplevel_v2_keyboard_settings_active_entry_finish(%varclient_2850, %varclient_2851, $int4, $int5);
+~toplevel_v2_keyboard_settings_active_entry_finish(%keyboard_manager_keybind_system_in_progress, %keyboard_manager_keybind_action_in_progress, $int4, $int5);
 ~keyboard_manager_keybind_customization_end(0);

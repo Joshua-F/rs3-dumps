@@ -3,29 +3,29 @@
 ~trh_dungeon_crawl_build_map_critical_path;
 ~trh_dungeon_crawl_build_map_bonus_path_1;
 ~trh_dungeon_crawl_build_map_bonus_path_2;
-~trh_dungeon_crawl_build_dungeon_floor_button(interface_1290:com_197, interface_1290:com_199);
-if (%varplayerbit_56168 = calc(db_getfieldcount(%varplayer_11902, dbtable_298:col5) - 1)) {
-    if_settext("Next Floor", interface_1290:com_198);
+~trh_dungeon_crawl_build_dungeon_floor_button(trh_dungeon_crawl_overlay:map_button_graphic, trh_dungeon_crawl_overlay:map_button_layer);
+if (%trh_dungeon_crawl_map_critical_path_index = calc(db_getfieldcount(%trh_dungeon_crawl_dungeon_floor_dbrow, trh_dungeon_crawl_map:col5) - 1)) {
+    if_settext("Next Floor", trh_dungeon_crawl_overlay:map_button_text);
 } else {
-    if_settext("<sprite=trh_ui_icon_keys><nbsp>Navigate", interface_1290:com_198);
+    if_settext("<sprite=trh_ui_icon_keys><nbsp>Navigate", trh_dungeon_crawl_overlay:map_button_text);
 }
-if_sethide(true, interface_1290:com_25);
-if_sethide(true, interface_1290:com_191);
-if_sethide(true, interface_1290:com_23);
-if (%varplayerbit_56175 > 0) {
-    if (%varplayerbit_56176 > 1) {
-        if_sethide(false, interface_1290:com_25);
-        if_setgraphic(~trh_rarity_plus_graphic(%varplayerbit_56176), interface_1290:com_25);
-        ~toplevel_v2_setup_platform_tooltip("<~trh_prize_rarity_colour_tag(%varplayerbit_56176)><~trh_prize_rarity_tostring(%varplayerbit_56176)>+</col>", interface_1290:com_25, -1);
+if_sethide(true, trh_dungeon_crawl_overlay:map_prize_rarity_graphic);
+if_sethide(true, trh_dungeon_crawl_overlay:map_prize_category_graphic);
+if_sethide(true, trh_dungeon_crawl_overlay:map_prize_multiplier_graphic);
+if (%trh_dungeon_crawl_prize_modifier_floor_count > 0) {
+    if (%trh_dungeon_crawl_prize_rarity > 1) {
+        if_sethide(false, trh_dungeon_crawl_overlay:map_prize_rarity_graphic);
+        if_setgraphic(~trh_rarity_plus_graphic(%trh_dungeon_crawl_prize_rarity), trh_dungeon_crawl_overlay:map_prize_rarity_graphic);
+        ~toplevel_v2_setup_platform_tooltip("<~trh_prize_rarity_colour_tag(%trh_dungeon_crawl_prize_rarity)><~trh_prize_rarity_tostring(%trh_dungeon_crawl_prize_rarity)>+</col>", trh_dungeon_crawl_overlay:map_prize_rarity_graphic, -1);
     }
-    if (%varplayerbit_56178 ! 0) {
-        if_sethide(false, interface_1290:com_191);
-        if_setgraphic(enum(int, graphic, enum_16540, %varplayerbit_56178), interface_1290:com_191);
-        ~toplevel_v2_setup_platform_tooltip("<col=FFFF00><enum(int, string, enum_16539, %varplayerbit_56178)> category</col>", interface_1290:com_191, -1);
+    if (%trh_dungeon_crawl_prize_category ! 0) {
+        if_sethide(false, trh_dungeon_crawl_overlay:map_prize_category_graphic);
+        if_setgraphic(enum(int, graphic, trh_category_icon, %trh_dungeon_crawl_prize_category), trh_dungeon_crawl_overlay:map_prize_category_graphic);
+        ~toplevel_v2_setup_platform_tooltip("<col=FFFF00><enum(int, string, trh_category_name, %trh_dungeon_crawl_prize_category)> category</col>", trh_dungeon_crawl_overlay:map_prize_category_graphic, -1);
     }
-    if (%varplayerbit_56177 > 1) {
-        if_sethide(false, interface_1290:com_23);
-        if_setgraphic(~trh_prize_multiplier_graphic(%varplayerbit_56177), interface_1290:com_23);
-        ~toplevel_v2_setup_platform_tooltip("<col=FF00>x<tostring(%varplayerbit_56177)> multiplier</col>", interface_1290:com_23, -1);
+    if (%trh_dungeon_crawl_prize_multiplier > 1) {
+        if_sethide(false, trh_dungeon_crawl_overlay:map_prize_multiplier_graphic);
+        if_setgraphic(~trh_prize_multiplier_graphic(%trh_dungeon_crawl_prize_multiplier), trh_dungeon_crawl_overlay:map_prize_multiplier_graphic);
+        ~toplevel_v2_setup_platform_tooltip("<col=FF00>x<tostring(%trh_dungeon_crawl_prize_multiplier)> multiplier</col>", trh_dungeon_crawl_overlay:map_prize_multiplier_graphic, -1);
     }
 }
