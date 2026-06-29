@@ -3,14 +3,14 @@
 ~toplevel_v2_switch_open_tab($int0, $int1);
 ~toplevel_v2_ribbon_quick_child_update($int1);
 def_struct $struct2 = ~toplevel_v2_window_get_data($int1);
-def_component $component3 = struct_param($struct2, param_3506);
-if ((~toplevel_v2_active_layout_customisation_enabled = true | %varclient_3477 = true) & cc_find($component3, 0) = true) {
+def_component $component3 = struct_param($struct2, toplevel_v2_window_border_layer);
+if ((~toplevel_v2_active_layout_customisation_enabled = true | %toplevel_v2_edit_mode = true) & cc_find($component3, 0) = true) {
     cc_setondrag("toplevel_v2_window_remove_tab_start($int1, get_mousex, get_mousey, 1)");
     cc_setondragcomplete("toplevel_v2_window_revert_tab_remove_trigger($int1, event_com, event_comsubid)");
     cc_dragpickup(calc(cc_getwidth / 2), calc(cc_getheight / 2));
     force_interface_drag;
     ~toplevel_v2_sound_event(6);
 }
-if (%varplayerbit_38842 = 1) {
+if (%toplevel_v2_mobile_interface = 1) {
     ~mobile_child_window_opened($struct2, $int1);
 }

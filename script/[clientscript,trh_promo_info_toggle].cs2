@@ -1,23 +1,23 @@
 // 11188
 [clientscript,trh_promo_info_toggle]
-if (if_hassubmodal(~toplevel_v2_fullmodal_layer, interface_1253) = false | ~trh_controls_disabled(82116677) = true | ~trh_info_icon_get_enabled = false) {
+if (if_hassubmodal(~toplevel_v2_fullmodal_layer, wheel_of_fortune) = false | ~trh_controls_disabled(82116677) = true | ~trh_info_icon_get_enabled = false) {
     return;
 }
-if (~trh_choosedays_active = true & %varplayerbit_58043 = 0) {
-    ~info_box_component_warning("Please select a promotion before viewing promotion information.", interface_1253:com_69);
+if (~trh_choosedays_active = true & %trh208_choosedays_current_promo = 0) {
+    ~info_box_component_warning("Please select a promotion before viewing promotion information.", wheel_of_fortune:info_icon);
     return;
 }
-sound_vorbis_volume(sound_36961, 1, 0, 100);
+sound_vorbis_volume(tli_click_01, 1, 0, 100);
 if (~trh_promo_info_is_open_specific = false) {
     ~trh_promo_info_close_specific;
     ~trh_enable_header_controls(true, 82116677);
     ~wof_hotkey(1);
 } else {
     if (~trh_reward_to_claim = true) {
-        ~info_box_component_warning("Please claim your reward before viewing promotion information.", interface_1253:com_69);
+        ~info_box_component_warning("Please claim your reward before viewing promotion information.", wheel_of_fortune:info_icon);
         return;
     }
-    if (struct_param(~trh_subpromo_current, param_8676) = true & %varclient_7075 = true) {
+    if (struct_param(~trh_subpromo_current, trh_promo_uses_custom_reward_delay) = true & %trh_custom_reward_delay_in_progress = true) {
         return;
     }
     ~trh_promo_info_open;

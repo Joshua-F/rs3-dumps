@@ -2,29 +2,29 @@
 [proc,lobbyscreen_report_abuse_stage1_entername](string $string0, int $int0, int $int1)
 ~lobbyscreen_report_abuse_stage1_clear;
 if (string_length($string0) > 0) {
-    %varclient_2478 = removetags($string0);
+    %lobbyscreen_input = removetags($string0);
 } else {
-    %varclient_2478 = "";
+    %lobbyscreen_input = "";
 }
-if_settext(%varclient_2478, interface_914:com_3);
+if_settext(%lobbyscreen_input, lobbyscreen_report_abuse_stage1:name);
 if (if_gethide(enum(int, component, ~lobby_get_panel_enum, 4)) = false) {
     ~lobbyscreen_pane_clanchat_inputonoff(0);
 }
-if_setonkey("lobbyscreen_report_abuse_stage1_keyboard(event_keycode, event_keychar, event_com)", interface_914:com_3);
-%varclient_1097 = string_length(%varclient_2478);
-~keyboard_manager_show_keyboard(0, %varclient_2478, 12);
-if_setonclick("lobbyscreen_report_abuse_movecaret_click(event_mousex, interface_914:com_3, interface_914:com_4)", interface_914:com_3);
-~lobbyscreen_report_abuse_movecaret(interface_914:com_3, interface_914:com_4, %varclient_2478);
-if_sethide(true, interface_914:com_4);
+if_setonkey("lobbyscreen_report_abuse_stage1_keyboard(event_keycode, event_keychar, event_com)", lobbyscreen_report_abuse_stage1:name);
+%lobby_caret = string_length(%lobbyscreen_input);
+~keyboard_manager_show_keyboard(0, %lobbyscreen_input, 12);
+if_setonclick("lobbyscreen_report_abuse_movecaret_click(event_mousex, lobbyscreen_report_abuse_stage1:name, lobbyscreen_report_abuse_stage1:name_caret)", lobbyscreen_report_abuse_stage1:name);
+~lobbyscreen_report_abuse_movecaret(lobbyscreen_report_abuse_stage1:name, lobbyscreen_report_abuse_stage1:name_caret, %lobbyscreen_input);
+if_sethide(true, lobbyscreen_report_abuse_stage1:name_caret);
 if ($int0 = 1) {
-    ~if_set_checkbox_states(interface_914:com_12, true, true, %varclient_6);
+    ~if_set_checkbox_states(lobbyscreen_report_abuse_stage1:mute_checkbox, true, true, %snapshot_mute);
     if ($int1 = 5 | $int1 = 6) {
-        if_settext("Suggest to temporarily mute this player", interface_914:com_12);
+        if_settext("Suggest to temporarily mute this player", lobbyscreen_report_abuse_stage1:mute_checkbox);
     } else {
-        if_settext("Temporarily mute this player", interface_914:com_12);
+        if_settext("Temporarily mute this player", lobbyscreen_report_abuse_stage1:mute_checkbox);
     }
-    if_sethide(false, interface_914:com_12);
+    if_sethide(false, lobbyscreen_report_abuse_stage1:mute_checkbox);
 } else {
-    if_sethide(true, interface_914:com_12);
+    if_sethide(true, lobbyscreen_report_abuse_stage1:mute_checkbox);
 }
-if_sethide(false, interface_906:com_144);
+if_sethide(false, lobbyscreen:report_abuse_stage1);

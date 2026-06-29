@@ -1,26 +1,26 @@
 // 17125
 [proc,lobby_playerop_select](int $int0)
-if (%varclient_7113 = $int0) {
-    ~.if_set_button_states(interface_1044:com_50, false, true, false, false);
-    if (cc_find(interface_1044:com_43, $int0) = true) {
+if (%lobbyscreen_friendlist_selected_friend = $int0) {
+    ~.if_set_button_states(lobbyscreen_pane_mobile_social:join_player_button, false, true, false, false);
+    if (cc_find(lobbyscreen_pane_mobile_social:player_list_content_bg, $int0) = true) {
         if (calc($int0 % 2) = 0) {
-            ~rs3tli_rect_colour_focus(struct_28679);
+            ~rs3tli_rect_colour_focus(rs3_rect_light);
         } else {
-            ~rs3tli_rect_colour_focus(struct_28680);
+            ~rs3tli_rect_colour_focus(rs3_rect_dark);
         }
     }
-    %varclient_7113 = -1;
+    %lobbyscreen_friendlist_selected_friend = -1;
 } else {
-    ~.if_set_button_states(interface_1044:com_50, true, true, false, false);
-    if (%varclient_7113 ! -1 & cc_find(interface_1044:com_43, %varclient_7113) = true) {
-        if (calc(%varclient_7113 % 2) = 0) {
-            ~rs3tli_rect_colour_focus(struct_28679);
+    ~.if_set_button_states(lobbyscreen_pane_mobile_social:join_player_button, true, true, false, false);
+    if (%lobbyscreen_friendlist_selected_friend ! -1 & cc_find(lobbyscreen_pane_mobile_social:player_list_content_bg, %lobbyscreen_friendlist_selected_friend) = true) {
+        if (calc(%lobbyscreen_friendlist_selected_friend % 2) = 0) {
+            ~rs3tli_rect_colour_focus(rs3_rect_light);
         } else {
-            ~rs3tli_rect_colour_focus(struct_28680);
+            ~rs3tli_rect_colour_focus(rs3_rect_dark);
         }
     }
-    if (cc_find(interface_1044:com_43, $int0) = true) {
-        ~rs3tli_rect_colour_focus(struct_28682);
+    if (cc_find(lobbyscreen_pane_mobile_social:player_list_content_bg, $int0) = true) {
+        ~rs3tli_rect_colour_focus(rs3_rect_selected);
     }
-    %varclient_7113 = $int0;
+    %lobbyscreen_friendlist_selected_friend = $int0;
 }
