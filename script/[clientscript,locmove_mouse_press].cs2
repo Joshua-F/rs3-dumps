@@ -1,0 +1,22 @@
+// 20780
+[clientscript,locmove_mouse_press](component $component0)
+if (~keyheld_modifier(2) = true) {
+    return;
+}
+if (~is_mobile_client_or_if = true) {
+    if (%varplayerbit_61207 = 1) {
+        if (~locmove_coord_valid(%varplayer_12920) = true) {
+            ~locmove_forcecoord(%varplayer_12920);
+            ~locmove_mobile_toggle_click(0);
+        }
+        return;
+    }
+    if (~locmove_coord_valid(%varplayer_12919) = false) {
+        return;
+    }
+    %varplayer_12920 = %varplayer_12919;
+    ~locmove_forcecoord(%varplayer_12920);
+    ~locmove_mobile_toggle_click(0);
+} else {
+    ~locmove_commit;
+}

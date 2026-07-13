@@ -1,0 +1,28 @@
+// 20805
+[clientscript,construction_house_furniture_selection_build_categories_onop](component $component0, int $int1, component $component2, component $component3, component $component4, component $component5, component $component6, int $int7)
+~construction_house_furniture_selection_sound_back;
+if (~construction_house_tutorial_check_complete = 0) {
+    switch_int (%varplayerbit_61434) {
+        case 40, 45, 30 :
+            return;
+    }
+}
+def_int $int8 = 0;
+def_int $int9 = 0;
+$int8, $int9 = ~construction_house_furniture_select_category($int1, %varclientbit_61226, %varclientbit_61227);
+if ($int8 = %varclientbit_61226 & $int9 = %varclientbit_61227) {
+    ~construction_house_furniture_selection_build_categories($component0, %varclientbit_61226, %varclientbit_61227, $component2, $component3, $component4, $component5, $component6, $int7);
+    return;
+}
+%varclientbit_61226 = $int8;
+%varclientbit_61227 = $int9;
+~construction_house_furniture_selection_build_categories($component0, %varclientbit_61226, %varclientbit_61227, $component2, $component3, $component4, $component5, $component6, $int7);
+switch_component ($component0) {
+    case interface_1516:com_10 :
+        ~construction_house_furniture_makex_set_default_recipe_dbrow;
+    case interface_1512:com_11 :
+    case interface_1518:com_9 :
+    case default :
+        ~error("No plug-in for custom updates on category select.");
+}
+~construction_house_furniture_selection_build_list($component2, $component3, $component4, $component5, $component6, %varclientbit_61228, $int7, 1);

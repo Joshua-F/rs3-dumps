@@ -1,0 +1,43 @@
+// 20708
+[clientscript,construction_house_furniture_portal_nexus_ondragcomplete](component $component0, int $int1, component $component2, int $int3)
+if (~is_mobile_client_or_if = true) {
+    unknown_command_26(false);
+}
+if_sethide(true, interface_1499:com_28);
+if (%varclient_8440 = null) {
+    return;
+}
+def_int $int4 = 1;
+switch_component ($component2) {
+    case interface_1499:com_28 :
+        ~construction_house_furniture_portal_nexus_remove_active(ui_getcategory($int1));
+    case interface_1499:com_26 :
+        if ($component0 = interface_1499:com_26) {
+            $int4 = 0;
+        } else {
+            ~construction_house_furniture_portal_nexus_remove_active(ui_getcategory($int1));
+        }
+    case interface_1499:com_36 :
+        if ($component0 = interface_1499:com_26) {
+            if (~construction_house_furniture_portal_nexus_get_next_free_slot ! -1) {
+                ~construction_house_furniture_portal_nexus_insert_active(ui_getcategory($int1), ui_getcategory($int3));
+            }
+        } else {
+            ~construction_house_furniture_portal_nexus_move_active(ui_getcategory($int1), ui_getcategory($int3));
+            %varplayerbit_61265 = 1;
+        }
+    case interface_1499:com_8 :
+        if ($component0 = interface_1499:com_36) {
+            %varplayerbit_61311 = ~construction_house_furniture_portal_nexus_get_entry(ui_getcategory($int1));
+            ~construction_house_furniture_portal_nexus_configure_update_default;
+        }
+    case default :
+        $int4 = 0;
+}
+~construction_house_furniture_portal_nexus_reset_last_drag_over;
+%varclient_8440 = null;
+%varclient_8441 = -1;
+if ($int4 = 1) {
+    ~construction_house_furniture_portal_nexus_configure_rebuild;
+    ~construction_house_furniture_portal_nexus_configure_change_active;
+}

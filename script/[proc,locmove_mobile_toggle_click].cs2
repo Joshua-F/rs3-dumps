@@ -1,0 +1,37 @@
+// 20778
+[proc,locmove_mobile_toggle_click](int $int0)
+if (~is_mobile_client_or_if = false) {
+    return;
+}
+def_boolean $boolean1 = true;
+def_boolean $boolean2 = true;
+if ($int0 = 1) {
+    if (%varplayerbit_61207 = 0) {
+        if_setonclick("locmove_mouse_press(event_com)", interface_1477:com_30);
+        $boolean1 = false;
+        $boolean2 = false;
+    } else {
+        if_setonclick(null, interface_1477:com_30);
+        $boolean2 = true;
+        $boolean1 = false;
+    }
+} else {
+    if_setonclick(null, interface_1477:com_30);
+    if (%varplayerbit_61207 = 1) {
+        $boolean1 = false;
+        $boolean2 = true;
+    } else if (~locmove_coord_valid(%varplayer_12920) = true) {
+        ~locmove_forcecoord(%varplayer_12920);
+        $boolean1 = true;
+        $boolean2 = true;
+    } else {
+        $boolean1 = true;
+        $boolean2 = false;
+    }
+}
+if (cc_findbycategory(interface_1665:com_4, 0, 0) = 1) {
+    cc_setenabled($boolean2);
+}
+if (cc_findbycategory(interface_1665:com_4, 1, 0) = 1) {
+    cc_setenabled($boolean1);
+}
