@@ -11,15 +11,29 @@ if ($int1 <= 0) {
 def_int $int2 = -1;
 def_int $int3 = -1;
 def_string $string0 = "";
+def_int $int4 = 0;
 while (++$int2 < $int1) {
     $int3, $string0 = db_getfield(dbrow_17540, dbtable_347:col0, $int2);
     if (~marketplace_store_side_tab_available($int3) = true) {
         if ($int0 = 1) {
-            ~marketplace_draw_side_tab_button(interface_1498:com_1, $int3, $string0);
+            ~marketplace_draw_side_tab_button_y_pos(interface_1498:com_1, $int3, ~marketplace_store_get_side_tab_name($int3), $int4);
             cc_setonop("marketplace_store_side_tab_selected($int3)");
             ~marketplace_store_update_side_tab_button($int3);
+            $int4 = calc($int4 + 28);
+            if ($int3 = 1) {
+                $int4 = calc($int4 + 2);
+                ~cc_add_line(interface_1498:com_1, 500, 0, $int4, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_abs, ~toplevel_v2_grab_colour_data(7));
+                $int4 = calc($int4 + 6);
+            }
         } else if (cc_find(interface_1498:com_1, $int3) = true) {
             ~marketplace_store_update_side_tab_button($int3);
         }
     }
+}
+if (~marketplace_store_sale_active = true & $int0 = 1) {
+    $int4 = calc($int4 + 4);
+    ~cc_add_line(interface_1498:com_1, if_getnextsubid(interface_1498:com_1), 0, $int4, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_abs, ~toplevel_v2_grab_colour_data(7));
+    $int4 = calc($int4 + 4);
+    ~cc_add_checkbox_full(interface_1498:com_1, 1000, 0, $int4, ^setpos_abs_left, ^setpos_abs_top, 0, 24, ^setsize_minus, ^setsize_abs, dbrow_2550, "Sale Only", true, true, %varclient_8472);
+    cc_setonbuttonpressed("marketplace_store_filter_sale");
 }
