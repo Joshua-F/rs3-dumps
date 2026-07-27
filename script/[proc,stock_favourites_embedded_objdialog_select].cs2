@@ -1,12 +1,9 @@
 // 15014
 [proc,stock_favourites_embedded_objdialog_select](obj $obj0)
-def_string $string0 = "You already have this item stored as a favourite.";
-if (inv_total(inv_890, $obj0) > 0) {
-    ~info_box_active_player_warning($string0);
-    return;
+if (~stock_favourites_search_input_in_focus = false) {
+    if_triggerop(interface_707:com_17, -1, 1);
+    %varclient_6787 = 10;
+    if_setontimer("embedded_objdialog_resend_server($obj0)", interface_707:com_0);
 }
-~dialog_close_text_input(interface_707:com_13, interface_707:com_14, interface_707:com_15, interface_707:com_16, %varclient_2250, 2);
-~script7208(%varclient_2250, interface_707:com_13);
-if_sethide(false, interface_707:com_25);
-if_sethide(true, interface_707:com_17);
-~embedded_objdialog_close;
+~stock_favourites_search_reset_size;
+~stock_favourites_search_close;

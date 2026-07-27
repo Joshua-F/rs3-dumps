@@ -1,18 +1,24 @@
 // 15052
-[proc,stock_embedded_objdialog_select](obj $obj0)
-if (%varclient_2235 ! interface_105:com_332) {
-    if_triggerop(interface_105:com_341, -1, 1);
+[proc,stock_embedded_objdialog_select](obj $obj0, int $int1)
+def_boolean $boolean2 = ~stock_search_input_in_focus;
+if ($boolean2 = false) {
+    if_triggerop(interface_105:com_228, -1, 1);
     %varclient_6787 = 10;
-    if_setontimer("embedded_objdialog_resend_server($obj0)", interface_105:com_323);
+    if_setontimer("embedded_objdialog_resend_server($obj0)", interface_105:com_212);
 }
 ~stockmarket_search_reset_size;
-if (%varclient_2235 ! interface_105:com_332) {
-    ~embedded_objdialog_refreshsearch_select(%varclient_6788, $obj0, 0);
-} else {
-    ~embedded_objdialog_refreshsearch_select(%varclient_2250, $obj0, 0);
+if ($int1 <= 0) {
+    if ($boolean2 = false & string_length(%varclient_6788) > 0) {
+        ~embedded_objdialog_refreshsearch_select(%varclient_6788, $obj0, 0);
+    } else if (if_find(interface_105:com_225) = true) {
+        ~embedded_objdialog_refreshsearch_select(cc_gettext, $obj0, 0);
+    }
 }
 if (%varplayer_135 ! $obj0) {
     %varplayer_135 = $obj0;
     ~script621;
-    ~sm_set_fields_loading_specific(0, 1, 1, 1, 1);
+    ~sm_set_fields_loading_specific(0, 1, 1, 1, 1, 1);
+    if ($int1 = 1 | $int1 = 2) {
+        ~stockmarket_search_build_recommendations(0);
+    }
 }
