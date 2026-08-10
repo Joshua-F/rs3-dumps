@@ -1,3 +1,6 @@
 // 2915
 [proc,maxlifepoints]()(int)
-return(~lifepoints_no_overflow(max(calc(max(0, ~get_worn_health_increase(inv_94)) + ~lifepoints + max(0, calc(%varplayerbit_16463 + %varplayerbit_29064 + %varplayer_6524 + %varplayerbit_45364 + %varplayerbit_46758 + ~gamemode_seasonal_fss_get_points_boost(0) + %varplayerbit_58266))), 1)));
+def_int $int0 = ~lifepoints;
+def_int $int1 = ~lifepoints_get_bonuses;
+def_int $int2 = scale(calc($int0 + $int1), 1000, ~lifepoints_get_multipliers);
+return(~lifepoints_no_overflow(max(1, $int2)));
