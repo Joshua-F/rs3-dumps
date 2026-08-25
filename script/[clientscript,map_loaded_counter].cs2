@@ -1,17 +1,17 @@
 // 13879
 [clientscript,map_loaded_counter]
-if (%varclient_6344++ >= 20) {
-    if (map_loadedpercent < 60 & map_loadingscreen_isopen = true & %varclient_6564 <= clientclock) {
+if (%loading_screen_cycles++ >= 20) {
+    if (map_loadedpercent < 60 & map_loadingscreen_isopen = true & %loading_screen_disabled_override_until <= clientclock) {
         if (~zoom_enabled = true) {
             ~interface_zoom_reset;
         }
         ~enable_gamescreen(false);
-        if_opensubclient(interface_1477:com_921, interface_1921);
-        if_setonkey("loadingscreen_onkey(event_keycode, event_keychar)", interface_1921:com_1);
-        if_setontimer("map_loadedpercent(0)", interface_1477:com_921);
+        if_opensubclient(toplevel_v2:map_loaded_tracker, loading_screen);
+        if_setonkey("loadingscreen_onkey(event_keycode, event_keychar)", loading_screen:loading_rect);
+        if_setontimer("map_loadedpercent(0)", toplevel_v2:map_loaded_tracker);
         ~loadingscreen_set_logo;
     } else {
-        if_setontimer("map_loaded", interface_1477:com_921);
+        if_setontimer("map_loaded", toplevel_v2:map_loaded_tracker);
         ~map_load_disabled_duration(5);
     }
 }
