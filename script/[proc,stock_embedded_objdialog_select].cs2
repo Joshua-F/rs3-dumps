@@ -2,20 +2,20 @@
 [proc,stock_embedded_objdialog_select](obj $obj0, int $int1)
 def_boolean $boolean2 = ~stock_search_input_in_focus;
 if ($boolean2 = false) {
-    if_triggerop(interface_105:com_228, -1, 1);
-    %varclient_6787 = 10;
-    if_setontimer("embedded_objdialog_resend_server($obj0)", interface_105:com_212);
+    if_triggerop(stockmarket:offeritem_pulsate, -1, 1);
+    %stock_resend_obj_server_timer = 10;
+    if_setontimer("embedded_objdialog_resend_server($obj0)", stockmarket:box1);
 }
 ~stockmarket_search_reset_size;
 if ($int1 <= 0) {
-    if ($boolean2 = false & string_length(%varclient_6788) > 0) {
-        ~embedded_objdialog_refreshsearch_select(%varclient_6788, $obj0, 0);
-    } else if (if_find(interface_105:com_225) = true) {
+    if ($boolean2 = false & string_length(%stock_search_save) > 0) {
+        ~embedded_objdialog_refreshsearch_select(%stock_search_save, $obj0, 0);
+    } else if (if_find(stockmarket:offertype_icon) = true) {
         ~embedded_objdialog_refreshsearch_select(cc_gettext, $obj0, 0);
     }
 }
-if (%varplayer_135 ! $obj0) {
-    %varplayer_135 = $obj0;
+if (%stock_offeritem ! $obj0) {
+    %stock_offeritem = $obj0;
     ~script621;
     ~sm_set_fields_loading_specific(0, 1, 1, 1, 1, 1);
     if ($int1 = 1 | $int1 = 2) {
