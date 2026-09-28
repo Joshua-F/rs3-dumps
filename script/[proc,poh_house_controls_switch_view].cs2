@@ -1,31 +1,31 @@
 // 20722
 [proc,poh_house_controls_switch_view](int $int0)
-if ($int0 = 1 & %varplayerbit_61203 = 1) {
-    if_settext("House Controls", interface_1665:com_1);
-    if_sethide(false, interface_1665:com_3);
-    if_sethide(true, interface_1665:com_5);
+if ($int0 = 1 & %construction_house_plot_owner = 1) {
+    if_settext("House Controls", poh_house_controls:house_settings_title);
+    if_sethide(false, poh_house_controls:instructions_layer);
+    if_sethide(true, poh_house_controls:controls_layer);
     ~construction_house_furniture_instructions_controls_build;
-    ~keyboard_manager_set_opkey_cat(1, ^key_del, 8, interface_1665:com_4, 5, 0);
+    ~keyboard_manager_set_opkey_cat(1, ^key_del, 8, poh_house_controls:instructions_build, 5, 0);
     if (~locmove_coord_valid(%varplayer_12920) = true) {
         ~locmove_mobile_toggle_click(0);
     } else {
         ~locmove_mobile_toggle_click(1);
     }
 } else {
-    if_sethide(true, interface_1665:com_3);
-    if_sethide(false, interface_1665:com_5);
-    cc_deleteall(interface_1665:com_4);
-    if (%varplayerbit_61203 = 0) {
-        if_sethide(true, interface_1665:com_7);
-        if_sethide(true, interface_1665:com_8);
-        if_sethide(true, interface_1665:com_2);
-        if_sethide(false, interface_1665:com_6);
+    if_sethide(true, poh_house_controls:instructions_layer);
+    if_sethide(false, poh_house_controls:controls_layer);
+    cc_deleteall(poh_house_controls:instructions_build);
+    if (%construction_house_plot_owner = 0) {
+        if_sethide(true, poh_house_controls:information_pane);
+        if_sethide(true, poh_house_controls:content_button_layer);
+        if_sethide(true, poh_house_controls:neighbourhood_info_tooltip);
+        if_sethide(false, poh_house_controls:neighbourhood_info);
         ~construction_house_furniture_instructions_neighbourhood_build;
     } else {
-        if_settext("House Controls", interface_1665:com_1);
-        if_sethide(false, interface_1665:com_7);
-        if_sethide(false, interface_1665:com_8);
-        if_sethide(false, interface_1665:com_2);
-        if_sethide(true, interface_1665:com_6);
+        if_settext("House Controls", poh_house_controls:house_settings_title);
+        if_sethide(false, poh_house_controls:information_pane);
+        if_sethide(false, poh_house_controls:content_button_layer);
+        if_sethide(false, poh_house_controls:neighbourhood_info_tooltip);
+        if_sethide(true, poh_house_controls:neighbourhood_info);
     }
 }

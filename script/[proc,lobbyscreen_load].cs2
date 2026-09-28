@@ -1,69 +1,69 @@
 // 1299
 [proc,lobbyscreen_load]
-%varclient_2835 = -1;
+%toplevel_v2_chat_last_uid = -1;
 if (~is_mobile_client = true) {
     ~appsflyer_track_login;
 }
-if_sendtoback(interface_906:com_23);
-if_setonvartransmit("lobbyscreen_email_validation_timer{varplayer_3184}", interface_906:com_0);
-if_setonvartransmit("lobbyscreen_launch_billing{varplayer_1745}", interface_906:com_16);
-if_setonvartransmit("loginscreen_rebilling_message{varplayer_1305}", interface_906:com_19);
-if_setonvarctransmit("lobbyscreen_preload_map{varclient_2771}", interface_906:com_15);
-if_setonvartransmit("lobbyscreen_muted_message{varplayer_3184}", interface_906:com_9);
-if_setonvartransmit("lobbyscreen_bonds_available{varplayer_6679}", interface_906:com_17);
-if_setonvartransmit("lobbyscreen_coins_available{varplayer_6681}", interface_906:com_18);
-if (%varplayerbit_16467 < 1 & userdetail_quickchat = false & %varclient_3708 = 0) {
-    if_setonvartransmit("evalid_show_popup{varplayer_3185}", interface_906:com_14);
+if_sendtoback(lobbyscreen:fader);
+if_setonvartransmit("lobbyscreen_email_validation_timer{email_validation}", lobbyscreen:base);
+if_setonvartransmit("lobbyscreen_launch_billing{lobbyscreen_lightbox_flag}", lobbyscreen:subscribe_timer);
+if_setonvartransmit("loginscreen_rebilling_message{login_once_checks}", lobbyscreen:rebilling_listener);
+if_setonvarctransmit("lobbyscreen_preload_map{player_coord}", lobbyscreen:player_coord_preload_listener);
+if_setonvartransmit("lobbyscreen_muted_message{email_validation}", lobbyscreen:mute_message_listener);
+if_setonvartransmit("lobbyscreen_bonds_available{lobbyscreen_bonds_count}", lobbyscreen:bonds_listener);
+if_setonvartransmit("lobbyscreen_coins_available{lobbyscreen_coins_count}", lobbyscreen:wealth_listener);
+if (%evalid_rewards < 1 & userdetail_quickchat = false & %login_via_social = 0) {
+    if_setonvartransmit("evalid_show_popup{evalid_existing_account_validation_state}", lobbyscreen:email_validation_listener);
 }
-if_settrans(0, interface_906:com_173);
+if_settrans(0, lobbyscreen:black_out_rect);
 if (~dob_is_set = 0) {
-    if_sethide(false, interface_906:com_149);
+    if_sethide(false, lobbyscreen:under_13);
 } else {
-    if_sethide(true, interface_906:com_149);
+    if_sethide(true, lobbyscreen:under_13);
 }
-if_sethide(false, interface_906:com_24);
-if_setonresize("lobby_resize", interface_906:com_0);
-def_int $int0 = string_indexof_string(%varclient_2576, "@", 0);
+if_sethide(false, lobbyscreen:main_bg);
+if_setonresize("lobby_resize", lobbyscreen:base);
+def_int $int0 = string_indexof_string(%loginscreen_username, "@", 0);
 if ($int0 = -1) {
-    %varclient_1414 = 1;
+    %loginscreen_previous_login_type = 1;
 } else {
-    %varclient_1414 = 2;
+    %loginscreen_previous_login_type = 2;
 }
 ~lobby_popup_close;
-%varclient_4270 = -1;
+%lobby_current_tab = -1;
 ~lobbyscreen_build_tab_buttons;
 if (~is_mobile_client = false) {
     ~lobbyscreen_chat_notify_setup_highlight(2);
     ~lobbyscreen_chat_notify_setup_highlight(3);
     ~lobbyscreen_chat_notify_setup_highlight(4);
-    if_setonchattransmit("lobbyscreen_chat_handler(interface_909:com_39, interface_912:com_25, interface_589:com_32)", interface_906:com_0);
+    if_setonchattransmit("lobbyscreen_chat_handler(lobbyscreen_pane_friendslist:chat, lobbyscreen_pane_clanchat:chat, lobbyscreen_pane_friendschat:chat)", lobbyscreen:base);
 } else {
-    if_setonchattransmit("lobbyscreen_chat_handler(interface_1044:com_8, null, null)", interface_906:com_0);
+    if_setonchattransmit("lobbyscreen_chat_handler(lobbyscreen_pane_mobile_social:chat, null, null)", lobbyscreen:base);
 }
-%varclient_1275, %varclient_1276, %varclient_1510 = ~lobbyscreen_chat_count;
+%lobby_pmchat_lastcount, %lobby_clanchat_lastcount, %lobby_friendschat_lastcount = ~lobbyscreen_chat_count;
 ~lobbyscreen_tabswitch(0);
 ~lobbyscreen_loginbutton_text(true);
 if (~is_mobile_client = true) {
-    if_setgraphic(rs3_icon_lobby_mobile_favouriteworlds, interface_906:com_94);
+    if_setgraphic(rs3_icon_lobby_mobile_favouriteworlds, lobbyscreen:login_favs_icon);
 }
-%varclient_2478 = "";
-%varclient_547 = 0;
+%lobbyscreen_input = "";
+%loginscreen_pvp_warned = 0;
 mes("Welcome to RuneScape.");
 if (userdetail_quickchat = true) {
     mes("Users restricted to quick-chat cannot send messages from the Lobby.");
 }
 ~toplevel_minimenu_setup;
-if_setonkey("lobbyscreen_panels_keyboard(event_keycode)", interface_906:com_0);
-if_setontimer("event_job(interface_906:com_7)", interface_906:com_7);
-if_setonmisctransmit("lobbyscreen_reboot_check(interface_906:com_56)", interface_906:com_22);
+if_setonkey("lobbyscreen_panels_keyboard(event_keycode)", lobbyscreen:base);
+if_setontimer("event_job(lobbyscreen:entry_checks_timer)", lobbyscreen:entry_checks_timer);
+if_setonmisctransmit("lobbyscreen_reboot_check(lobbyscreen:update_timer)", lobbyscreen:update_listener);
 ~lobby_resize;
-if_setontimer("lobbyscreen_blackout_timer(interface_906:com_173)", interface_906:com_21);
+if_setontimer("lobbyscreen_blackout_timer(lobbyscreen:black_out_rect)", lobbyscreen:blackout_timer);
 if (login_reply ! 0 & login_reply ! 2 & login_reply ! 15) {
-    ~lobbyscreen_entergame_checkresult(interface_906:com_81, map_world, clientoption_get(^clientoption_volume_main_effects), clientoption_get(^clientoption_volume_main_music), clientoption_get(^clientoption_volume_background_effects), clientoption_get(^clientoption_volume_speech), clientoption_get(^clientoption_volume_login_music), login_reply, 2);
+    ~lobbyscreen_entergame_checkresult(lobbyscreen:login_button, map_world, clientoption_get(^clientoption_volume_main_effects), clientoption_get(^clientoption_volume_main_music), clientoption_get(^clientoption_volume_background_effects), clientoption_get(^clientoption_volume_speech), clientoption_get(^clientoption_volume_login_music), login_reply, 2);
 }
 if (lobby_entergamereply ! -2) {
-    if_sendtoback(interface_906:com_23);
-    ~lobbyscreen_entergame_checkresult(interface_906:com_167, map_world, clientoption_get(^clientoption_volume_main_effects), clientoption_get(^clientoption_volume_main_music), clientoption_get(^clientoption_volume_background_effects), clientoption_get(^clientoption_volume_speech), clientoption_get(^clientoption_volume_login_music), lobby_entergamereply, 1);
+    if_sendtoback(lobbyscreen:fader);
+    ~lobbyscreen_entergame_checkresult(lobbyscreen:tooltips_layer, map_world, clientoption_get(^clientoption_volume_main_effects), clientoption_get(^clientoption_volume_main_music), clientoption_get(^clientoption_volume_background_effects), clientoption_get(^clientoption_volume_speech), clientoption_get(^clientoption_volume_login_music), lobby_entergamereply, 1);
     login_resetreply;
     return;
 }
