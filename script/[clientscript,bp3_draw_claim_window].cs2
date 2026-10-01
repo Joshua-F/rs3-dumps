@@ -3,33 +3,33 @@
 if (~bp3_has_unclaimed_reward(dbrow_7906) = false) {
     return;
 }
-if_sethide(false, interface_1227:com_46);
-if_setonvartransmit("bp3_draw_claim_window_box($dbrow0){varplayer_11341, varplayer_11342, varplayer_11343, varplayer_11344, varplayer_11345, varplayer_11340, varplayer_11347}", interface_1227:com_62);
+if_sethide(false, bp3_track_tab:claim_all_layer);
+if_setonvartransmit("bp3_draw_claim_window_box($dbrow0){bp3_viewed_pass_xp, bp3_viewed_pass_bitset_0, bp3_viewed_pass_bitset_1, bp3_viewed_pass_bitset_2, bp3_viewed_pass_bitset_3, bp3_viewed_pass_purchased_prem, bp3_viewed_pass_repeatable_level_claim_count}", bp3_track_tab:claim_all_window);
 ~bp3_setup_background(100);
-~cc_add_background_groupbox(interface_1227:com_71, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_7930);
-~cc_add_background_groupbox(interface_1227:com_79, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_7929);
-cc_deleteall(interface_1227:com_64);
-~cc_add_button(interface_1227:com_64, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, ~bp3_get_stylesheet(26), "<col=E0D471>Claim All</col>");
+~cc_add_background_groupbox(bp3_track_tab:claim_free_frame_background, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, bp3_info_panel);
+~cc_add_background_groupbox(bp3_track_tab:claim_premium_frame_background, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, bp3_info_panel_prem);
+cc_deleteall(bp3_track_tab:claim_all_button);
+~cc_add_button(bp3_track_tab:claim_all_button, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, ~bp3_get_stylesheet(26), "<col=E0D471>Claim All</col>");
 cc_settextfont(cinzel_15pt_bold);
 cc_setop(1, "Claim All");
-cc_deleteall(interface_1227:com_66);
+cc_deleteall(bp3_track_tab:claim_all_back_button);
 def_string $string0 = "Back";
 if (map_lang = 0) {
     $string0 = "Back to Track";
 }
-~cc_add_button(interface_1227:com_66, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, ~bp3_get_stylesheet(24), "<col=E0D471><$string0></col>");
+~cc_add_button(bp3_track_tab:claim_all_back_button, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, ~bp3_get_stylesheet(24), "<col=E0D471><$string0></col>");
 cc_setop(1, $string0);
 cc_setonop("mtx_bp3_close_claim_all");
 cc_settextfont(cinzel_15pt_bold);
-cc_deleteall(interface_1227:com_65);
+cc_deleteall(bp3_track_tab:claim_all_upgrade_button);
 def_dbrow $dbrow1 = ~bp3_get_stylesheet(27);
-if (%varplayer_11339 = ~bp3_get_previous_pass) {
-    $dbrow1 = dbrow_8376;
+if (%bp3_current_viewed_pass = ~bp3_get_previous_pass) {
+    $dbrow1 = bp3_purchase_button_desat;
 }
 if (~bp3_is_premium($dbrow0) = false) {
-    ~cc_add_button(interface_1227:com_65, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, $dbrow1, "");
+    ~cc_add_button(bp3_track_tab:claim_all_upgrade_button, 1, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, $dbrow1, "");
     cc_setop(1, "Purchase Premier Hero Pass");
-    ~cc_add_text(interface_1227:com_65, 2, 0, 0, ^setpos_abs_left, ^setpos_abs_bottom, 0, 80, ^setsize_minus, ^setsize_abs, dbrow_2195, "Purchase Premier Hero Pass");
+    ~cc_add_text(bp3_track_tab:claim_all_upgrade_button, 2, 0, 0, ^setpos_abs_left, ^setpos_abs_bottom, 0, 80, ^setsize_minus, ^setsize_abs, text_title_section, "Purchase Premier Hero Pass");
     cc_settextfont(cinzel_15pt_bold);
     cc_setcolour(0xe0d471);
     cc_settextalign(^settextalign_centre, ^settextalign_top, 0);
