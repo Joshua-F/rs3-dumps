@@ -1,17 +1,17 @@
 // 4804
 [proc,clan_custom_slot_populate_details]
-def_boolean $boolean0 = ~clan_custom_slot_disabled(%varplayerbit_6981);
+def_boolean $boolean0 = ~clan_custom_slot_disabled(%clan_custom_stronghold_current_slot_varp);
 if ($boolean0 = true) {
     ~clan_custom_details_tab_disable(1);
     ~clan_custom_details_tab_disable(2);
     ~clan_custom_details_tab_disable(3);
-    switch_int (%varplayerbit_6981) {
+    switch_int (%clan_custom_stronghold_current_slot_varp) {
         case 1 :
-            ~clan_custom_details_tab_update(%varplayerbit_6986);
+            ~clan_custom_details_tab_update(%clan_custom_slot_1_tier_varp);
         case 2 :
-            ~clan_custom_details_tab_update(%varplayerbit_6995);
+            ~clan_custom_details_tab_update(%clan_custom_slot_2_tier_varp);
         case 3 :
-            ~clan_custom_details_tab_update(%varplayerbit_7004);
+            ~clan_custom_details_tab_update(%clan_custom_slot_3_tier_varp);
     }
 } else {
     ~clan_custom_details_tab_enable(1);
@@ -27,16 +27,16 @@ def_int $int5 = 0;
 def_int $int6 = 1;
 def_int $int7 = 1;
 def_int $int8 = 0;
-switch_int (%varplayerbit_6981) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        $int5 = %varplayerbit_6985;
-        $int8 = %varplayerbit_6989;
+        $int5 = %clan_custom_slot_1_type_varp;
+        $int8 = %clan_custom_slot_1_resource_id_varp;
     case 2 :
-        $int5 = %varplayerbit_6994;
-        $int8 = %varplayerbit_6998;
+        $int5 = %clan_custom_slot_2_type_varp;
+        $int8 = %clan_custom_slot_2_resource_id_varp;
     case 3 :
-        $int5 = %varplayerbit_7003;
-        $int8 = %varplayerbit_7007;
+        $int5 = %clan_custom_slot_3_type_varp;
+        $int8 = %clan_custom_slot_3_resource_id_varp;
 }
 if ($int5 = 0 & $int8 = 0) {
     ~clan_stronghold_main_hide_custom_panel;
@@ -44,21 +44,21 @@ if ($int5 = 0 & $int8 = 0) {
 } else {
     ~clan_stronghold_main_show_custom_panel;
 }
-def_enum $enum9 = ~clan_custom_picker_list_gfxenum(%varplayerbit_6981);
-def_enum $enum10 = ~clan_custom_picker_list_stringenum(%varplayerbit_6981);
+def_enum $enum9 = ~clan_custom_picker_list_gfxenum(%clan_custom_stronghold_current_slot_varp);
+def_enum $enum10 = ~clan_custom_picker_list_stringenum(%clan_custom_stronghold_current_slot_varp);
 if ($int8 = 1) {
     ~clan_custom_details_tab_update(1);
-    if_setgraphic(null, interface_1258:com_251);
-    if_settext("Reset Hotspot to its default state", interface_1258:com_252);
-    if_settext("", interface_1258:com_426);
-    if_settext("", interface_1258:com_427);
-    if_settext("", interface_1258:com_428);
-    if_settext("", interface_1258:com_345);
-    if_settext("", interface_1258:com_346);
-    if_settext("", interface_1258:com_347);
-    if_settext("", interface_1258:com_258);
-    if_settext("", interface_1258:com_259);
-    if_settext("", interface_1258:com_260);
+    if_setgraphic(null, clan_stronghold_main_decor:custom_slot_icon);
+    if_settext("Reset Hotspot to its default state", clan_stronghold_main_decor:custom_slot_text);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_3);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_3);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_3);
     ~clan_custom_details_clear_section(1, 1);
     ~clan_custom_details_clear_section(2, 1);
     ~clan_custom_details_clear_section(3, 1);
@@ -70,12 +70,12 @@ if ($int8 = 1) {
     ~clan_custom_details_clear_section(3, 3);
 } else {
     if ($enum9 ! null) {
-        if_setgraphic(enum(int, graphic, $enum9, $int5), interface_1258:com_251);
+        if_setgraphic(enum(int, graphic, $enum9, $int5), clan_stronghold_main_decor:custom_slot_icon);
     }
     if ($enum10 ! null) {
-        if_settext(enum(int, string, $enum10, $int5), interface_1258:com_252);
+        if_settext(enum(int, string, $enum10, $int5), clan_stronghold_main_decor:custom_slot_text);
     }
-    $enum1 = enum(int, enum, enum_4043, $int5);
+    $enum1 = enum(int, enum, clan_custom_category_enums, $int5);
     if ($enum1 = null & $int8 = 0) {
         return;
     }
