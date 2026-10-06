@@ -4,31 +4,31 @@
 if ($int0 = 1) {
     ~group_ironman_storage_default_op_update_items;
 }
-if (%varplayerbit_45140 = 0) {
-    if (%varclient_6684 = false) {
-        if (cc_find(interface_1313:com_118, 14) = true) {
-            cc_settext("<%varclient_8166> Storage");
+if (%bank_filter = 0) {
+    if (%bank_searchmode_client = false) {
+        if (cc_find(group_ironman_storage:border_layer, 14) = true) {
+            cc_settext("<%group_ironman_cache_clan_name_client> Storage");
         }
         ~group_ironman_storage_clear_filter_results;
-        if_sethide(true, interface_1313:com_115);
+        if_sethide(true, group_ironman_storage:bottom_panel_cancel);
     }
-    if_sethide(true, interface_1313:com_72);
+    if_sethide(true, group_ironman_storage:message_nofilter);
     if ($int0 = 1) {
         ~group_ironman_storage_hide_separator;
         ~group_ironman_storage_build_positions(1);
     }
     return;
 }
-if (cc_find(interface_1313:com_118, 14) = true) {
-    cc_settext("<%varclient_8166> Storage (<enum(int, string, enum_15582, %varplayerbit_45140)>)");
+if (cc_find(group_ironman_storage:border_layer, 14) = true) {
+    cc_settext("<%group_ironman_cache_clan_name_client> Storage (<enum(int, string, bank_filter_title, %bank_filter)>)");
 } else {
-    if_setontimer("group_ironman_storage_filter_title_timer", interface_1313:com_4);
+    if_setontimer("group_ironman_storage_filter_title_timer", group_ironman_storage:content);
 }
 if ($int0 = 1) {
     ~group_ironman_storage_hide_separator;
     ~group_ironman_storage_build_positions(1);
 }
-if_sethide(false, interface_1313:com_115);
-if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, interface_1313:com_115);
-~static_3x3_button_text(interface_1313:com_115, null, struct_28228, "Clear Filter");
-if_setonop("group_ironman_storage_filter_clear", interface_1313:com_117);
+if_sethide(false, group_ironman_storage:bottom_panel_cancel);
+if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, group_ironman_storage:bottom_panel_cancel);
+~static_3x3_button_text(group_ironman_storage:bottom_panel_cancel, null, rs3tli_30px_button_3x3, "Clear Filter");
+if_setonop("group_ironman_storage_filter_clear", group_ironman_storage:bottom_panel_cancel_button);
