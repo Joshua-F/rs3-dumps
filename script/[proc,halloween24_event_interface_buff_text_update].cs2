@@ -1,0 +1,23 @@
+// 20693
+[proc,halloween24_event_interface_buff_text_update]
+def_int $int0 = ~toplevel_v2_grab_colour_data(2);
+def_int $int1 = ~toplevel_v2_grab_colour_data(0);
+def_int $int2 = ~toplevel_v2_grab_colour_data(21);
+def_string $string0 = ~halloween_hub_team_leader_name;
+def_string $string1 = "<col=<tostring($int0, 16)>>You are on team:</col> <col=<tostring($int1, 16)>><$string0></col>";
+if (%varplayerbit_56136 = 0 | ~quest_completed(quest_515) = false) {
+    $string1 = "<col=<tostring($int0, 16)>>Complete the 'Field of Screams' quest to join The Horsemen.</col>";
+}
+def_int $int3 = 0;
+def_int $int4 = 0;
+if (%varclient_8346 = 0) {
+    $int3 = %varplayerbit_56120;
+} else if (%varclient_8347 = 0) {
+    $int3 = %varplayerbit_56121;
+} else if (%varclient_8348 = 0) {
+    $int3 = %varplayerbit_56122;
+} else if (%varclient_8349 = 0) {
+    $int3 = %varplayerbit_59980;
+}
+$int4 = calc(%varplayerbit_56120 + %varplayerbit_56121 + %varplayerbit_56122);
+if_settext("<$string1><br><col=<tostring($int0, 16)>>Confections this week:</col> <col=<tostring($int2, 16)>><tostring_localised($int3, true)></col><br><col=<tostring($int0, 16)>>Confections this event:</col> <col=<tostring($int2, 16)>><tostring_localised($int4, true)></col>", interface_1289:com_44);
