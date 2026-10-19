@@ -1,26 +1,26 @@
 // 9316
 [proc,bank_resize]
-if (if_hassubmodal(interface_1477:com_694, interface_1387) = true) {
+if (if_hassubmodal(toplevel_v2:bank_window, diango_items) = true) {
     ~diango_resize(0);
     return;
-} else if (if_hassubmodal(interface_1477:com_694, interface_1621) = true) {
+} else if (if_hassubmodal(toplevel_v2:bank_window, poh_costume_room) = true) {
     ~poh_costume_room_resize(0);
     return;
-} else if (if_hassubmodal(interface_1477:com_694, interface_1313) = true) {
+} else if (if_hassubmodal(toplevel_v2:bank_window, group_ironman_storage) = true) {
     ~group_ironman_storage_resize;
     return;
 }
-if (%varclient_6681 = clientclock | %varclient_6681 = -1) {
+if (%bank_init_cycle = clientclock | %bank_init_cycle = -1) {
     return;
 }
 if (~if_hasbank = true) {
     ~bank_panel_positioning;
     ~script13889;
-    if (%varclient_6682 <= clientclock) {
-        ~bank_button_tabs_rebuild(%varplayerbit_45191);
+    if (%bank_resize_cycle <= clientclock) {
+        ~bank_button_tabs_rebuild(%bank_side_tab_selected);
         ~bank_tab_hide_inner_bank(0, 20);
         ~bank_build_positions(1);
         ~bank_diango_build_positions;
-        %varclient_6682 = calc(clientclock + 5);
+        %bank_resize_cycle = calc(clientclock + 5);
     }
 }
