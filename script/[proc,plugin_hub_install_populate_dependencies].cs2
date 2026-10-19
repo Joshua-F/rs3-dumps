@@ -1,0 +1,82 @@
+// 21199
+[proc,plugin_hub_install_populate_dependencies](int $int0, int $int1)
+def_int $int2 = 0;
+def_int $int3 = 0;
+$int2, $int3 = plugin_install_status;
+if (%varclient_8507 = $int3) {
+    return;
+}
+if (%varclient_8507 >= 3 & $int3 = 0) {
+    if_setontimer(null, interface_1589:com_1);
+    $int3 = 4;
+}
+def_int $int4 = %varclient_8507;
+%varclient_8507 = $int3;
+switch_int ($int3) {
+    case 0 :
+        if_sethide(false, interface_1589:com_9);
+        if_settext("Load dependencies for installation", interface_1589:com_14);
+        if_sethide(true, interface_1589:com_15);
+        if_sethide(true, interface_1589:com_13);
+        if_setenabled(true, interface_1589:com_14);
+        if_sethide(true, interface_1589:com_10);
+        if_setenabled(false, interface_1589:com_11);
+        if_setenabled(false, interface_1589:com_12);
+        if_setonbuttonpressed("plugin_hub_install_prepare($int0)", interface_1589:com_14);
+        if_setonbuttonpressed(null, interface_1589:com_11);
+        if_setonbuttonpressed(null, interface_1589:com_12);
+        if ($int4 = -1) {
+            plugin_install_begin($int0);
+        }
+    case 1 :
+        if_sethide(false, interface_1589:com_9);
+        if_settext("Loading dependencies...", interface_1589:com_14);
+        if_sethide(false, interface_1589:com_15);
+        if_sethide(true, interface_1589:com_13);
+        if_setenabled(false, interface_1589:com_14);
+        if_sethide(true, interface_1589:com_10);
+        if_setenabled(false, interface_1589:com_11);
+        if_setenabled(false, interface_1589:com_12);
+        if_setonbuttonpressed(null, interface_1589:com_14);
+        if_setonbuttonpressed(null, interface_1589:com_11);
+        if_setonbuttonpressed(null, interface_1589:com_12);
+    case 2 :
+        if_sethide(true, interface_1589:com_9);
+        if_settext("", interface_1589:com_14);
+        if_sethide(true, interface_1589:com_15);
+        if_sethide(true, interface_1589:com_13);
+        if_setenabled(false, interface_1589:com_14);
+        if_sethide(false, interface_1589:com_10);
+        if_setenabled(true, interface_1589:com_11);
+        if_setenabled(true, interface_1589:com_12);
+        if_setonbuttonpressed(null, interface_1589:com_14);
+        if_setonbuttonpressed("plugin_hub_install_start($int0, $int1)", interface_1589:com_11);
+        if_setonbuttonpressed("plugin_hub_install_cancel($int0, $int1)", interface_1589:com_12);
+        ~plugin_hub_install_populate_dependency_list($int0);
+    case 3 :
+        if_sethide(true, interface_1589:com_9);
+        if_settext("", interface_1589:com_14);
+        if_sethide(true, interface_1589:com_15);
+        if_sethide(false, interface_1589:com_13);
+        if_setenabled(false, interface_1589:com_14);
+        if_sethide(false, interface_1589:com_10);
+        if_setenabled(false, interface_1589:com_11);
+        if_setenabled(true, interface_1589:com_12);
+        if_setonbuttonpressed(null, interface_1589:com_14);
+        if_setonbuttonpressed(null, interface_1589:com_11);
+        if_setonbuttonpressed("plugin_hub_install_cancel($int0, $int1)", interface_1589:com_12);
+    case 4 :
+        if_sethide(true, interface_1589:com_9);
+        if_settext("", interface_1589:com_14);
+        if_sethide(true, interface_1589:com_15);
+        if_sethide(true, interface_1589:com_13);
+        if_setenabled(false, interface_1589:com_14);
+        if_sethide(true, interface_1589:com_10);
+        if_setenabled(false, interface_1589:com_11);
+        if_setenabled(false, interface_1589:com_12);
+        if_setonbuttonpressed(null, interface_1589:com_14);
+        if_setonbuttonpressed(null, interface_1589:com_11);
+        if_setonbuttonpressed(null, interface_1589:com_12);
+        ~plugin_hub_install_populate_finished($int0);
+        ~plugin_hub_manage_full_rebuild;
+}

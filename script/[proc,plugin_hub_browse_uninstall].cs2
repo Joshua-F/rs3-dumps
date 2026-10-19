@@ -1,0 +1,14 @@
+// 21217
+[proc,plugin_hub_browse_uninstall]
+if (%varclient_8506 = null | %varclient_8504 = -1 | %varclient_8503 = -1 | string_length(%varclient_8505) = 0) {
+    return;
+}
+~plugin_hub_navigation_gle(19, 2, %varclient_8499, %varclient_8503);
+def_int $int0 = calc(2500 * 21 + %varclient_8504);
+if (cc_findbycategory(%varclient_8506, ~plugin_hub_get_child_id($int0)) = 1) {
+    if (plugin_uninstall(%varclient_8503) = true) {
+        ~plugin_hub_manage_full_rebuild;
+    } else {
+        ~info_box_component_draw("Uninstall failed. Please try again later.", %varclient_8506, %varclient_8504, 1);
+    }
+}

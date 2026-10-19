@@ -6,6 +6,8 @@ def_struct $struct2 = ~trh_promo_current;
 if ($struct2 ! null & struct_param($struct2, param_5396) ! obj_40932) {
     $int1 = 1;
 }
+def_int $int3 = 0;
+def_int $int4 = 0;
 switch_dbrow ($dbrow0) {
     case dbrow_4954 :
         if ($int1 = 1) {
@@ -31,6 +33,14 @@ switch_dbrow ($dbrow0) {
         $string0 = "The bottom <col=e8ce80>ingredient</col> will always be an <col=14c3c9>extra reward</col>. It will be active for 4 keys <sprite=trh188_icon_key>. Then you'll need to use 2 keys for it to <col=be2aeb>refill</col> <sprite=trh188_icon_time> and you can use it again.<br>Try using this now!";
     case dbrow_17114 :
         $string0 = "Completing a task provides League points:<br><sprite=rs3_icon_leagues_task_level_1_active> 10 - Easy.<br><sprite=rs3_icon_leagues_task_level_2_active> 30 - Medium.<br><sprite=rs3_icon_leagues_task_level_3_active> 80 - Hard.<br><sprite=rs3_icon_leagues_task_level_4_active> 200 - Elite.<br><sprite=rs3_icon_leagues_task_level_5_active> 400 - Master.";
+    case dbrow_20340 :
+        $string0 = "Some plugins may require you to accept certain permissions before you can enable them. Other plugins may have optional permissions, where certain features are limited until these are accepted. Details of the permissions are provided below:";
+        $int3 = 0;
+        $int4 = enum_getoutputcount(enum_13835);
+        while ($int3 < $int4) {
+            $string0 = "<$string0><br><br><enum(int, string, enum_13835, $int3)>: <enum(int, string, enum_13836, $int3)>";
+            $int3 = calc($int3 + 1);
+        }
 }
 if (string_length($string0) <= 0) {
     $string0 = db_getfield($dbrow0, dbtable_72:col3, 0);

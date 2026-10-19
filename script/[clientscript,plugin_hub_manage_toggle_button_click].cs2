@@ -1,0 +1,22 @@
+// 21212
+[clientscript,plugin_hub_manage_toggle_button_click](int $int0, string $string0, boolean $boolean1, component $component2, int $int3)
+$boolean1 = ~negate_bool($boolean1);
+if ($boolean1 = true) {
+    ~plugin_hub_enable_plugin_play_sound;
+    ~plugin_hub_navigation_gle(10, 2, %varclient_8499, $int0);
+    if (plugin_enable($int0) = false) {
+        ~info_box_component_draw("This plugin could not be enabled. Please try updating if out of date or try again later.", $component2, $int3, 1);
+    }
+} else {
+    ~plugin_hub_disable_plugin_play_sound;
+    ~plugin_hub_navigation_gle(11, 2, %varclient_8499, $int0);
+    if (~plugin_hub_manage_required_dependents_count($int0) > 0) {
+        %varclient_8506 = $component2;
+        %varclient_8504 = $int3;
+        %varclient_8503 = $int0;
+        %varclient_8505 = $string0;
+        ~toplevel_v2_confirm_popup_client_load(15);
+    } else {
+        ~plugin_hub_manage_disable($int0);
+    }
+}

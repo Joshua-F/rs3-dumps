@@ -1,0 +1,23 @@
+// 21236
+[proc,plugin_hub_manage_required_permissions_active](int $int0)(boolean)
+def_int $int1 = plugin_info_int($int0, 150, -1);
+def_int $int2 = ~plugin_hub_manage_permissions_dependency_count($int0);
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = -1;
+while ($int3 < $int1) {
+    $int5 = plugin_info_int($int0, 152, $int3);
+    if (~plugin_hub_manage_permission_is_active($int0, $int5) = false) {
+        return(false);
+    }
+    $int3 = calc($int3 + 1);
+}
+while ($int4 < $int2) {
+    $int6 = ~plugin_hub_manage_permissions_dependency_get($int0, $int4);
+    if (~plugin_hub_manage_required_permissions_active($int6) = false) {
+        return(false);
+    }
+    $int4 = calc($int4 + 1);
+}
+return(true);
