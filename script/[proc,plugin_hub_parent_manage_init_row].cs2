@@ -11,7 +11,7 @@ def_int $int3 = -1;
 def_int $int4 = -1;
 def_string $string4 = "";
 $string0, $string1, $string2, $string3, $int3, $int4, $string4 = ~plugin_hub_get_plugin_info($int2);
-if (string_length(%varclient_8500) >= 2 & string_indexof_string(lowercase($string0), %varclient_8500, 0) = -1) {
+if (string_length(%plugin_hub_last_search) >= 2 & string_indexof_string(lowercase($string0), %plugin_hub_last_search, 0) = -1) {
     return(false);
 }
 def_boolean $boolean5 = ~int_to_bool(plugin_info_int($int2, 3, -1));
@@ -54,22 +54,22 @@ if (cc_find($component0, $int1) = true) {
     cc_setonpluginstatusevent("plugin_hub_manage_status_listener($int2, $component0, $int1, event_mousex, event_mousey)");
     ~cc_add_child_graphic(~plugin_hub_get_child_id($int10), 4, 0, ^setpos_abs_left, ^setpos_abs_centre, 112, 63, ^setsize_abs, ^setsize_abs, null);
     cc_sethttpsprite($string3);
-    ~cc_add_child_text(~plugin_hub_get_child_id($int7), 120, 4, ^setpos_abs_left, ^setpos_abs_top, 300, 18, ^setsize_abs, ^setsize_abs, dbrow_17514, $string0);
-    ~cc_add_child_text(~plugin_hub_get_child_id($int8), 4, 4, ^setpos_abs_right, ^setpos_abs_top, 170, 16, ^setsize_abs, ^setsize_abs, dbrow_2100, "by <$string1>");
+    ~cc_add_child_text(~plugin_hub_get_child_id($int7), 120, 4, ^setpos_abs_left, ^setpos_abs_top, 300, 18, ^setsize_abs, ^setsize_abs, text_subtitle_body, $string0);
+    ~cc_add_child_text(~plugin_hub_get_child_id($int8), 4, 4, ^setpos_abs_right, ^setpos_abs_top, 170, 16, ^setsize_abs, ^setsize_abs, text_body_default, "by <$string1>");
     cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
-    ~cc_add_child_text(~plugin_hub_get_child_id($int9), 120, 6, ^setpos_abs_left, ^setpos_abs_bottom, 170, 16, ^setsize_abs, ^setsize_abs, dbrow_2100, "Loading...");
+    ~cc_add_child_text(~plugin_hub_get_child_id($int9), 120, 6, ^setpos_abs_left, ^setpos_abs_bottom, 170, 16, ^setsize_abs, ^setsize_abs, text_body_default, "Loading...");
     if ($boolean32 = true & ~plugin_hub_manage_required_permissions_active($int2) = false) {
-        ~cc_add_child_checkbox_full(~plugin_hub_get_child_id($int11), 120, calc(22 + 2), ^setpos_abs_left, ^setpos_abs_top, 200, 20, ^setsize_abs, ^setsize_abs, dbrow_2550, $string5, false, true, $boolean5);
+        ~cc_add_child_checkbox_full(~plugin_hub_get_child_id($int11), 120, calc(22 + 2), ^setpos_abs_left, ^setpos_abs_top, 200, 20, ^setsize_abs, ^setsize_abs, checkbox_default_left_aligned, $string5, false, true, $boolean5);
         cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string8, event_com, event_comsubid)");
         cc_setonmouseleave("toplevel_v2_clear_tooltips");
     } else {
-        ~cc_add_child_checkbox_full(~plugin_hub_get_child_id($int11), 120, calc(22 + 2), ^setpos_abs_left, ^setpos_abs_top, 200, 20, ^setsize_abs, ^setsize_abs, dbrow_2550, $string5, true, true, $boolean5);
+        ~cc_add_child_checkbox_full(~plugin_hub_get_child_id($int11), 120, calc(22 + 2), ^setpos_abs_left, ^setpos_abs_top, 200, 20, ^setsize_abs, ^setsize_abs, checkbox_default_left_aligned, $string5, true, true, $boolean5);
         cc_setop(1, "Toggle <$string0>");
         cc_setonop("plugin_hub_manage_toggle_button_click($int2, $string0, $boolean5, $component0, cc_getid)");
     }
     if (cc_find($component0, $int1) = true) {
         ~cc_add_child_layer(~plugin_hub_get_child_id($int25), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
-        ~cc_add_child_button(~plugin_hub_get_child_id($int26), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+        ~cc_add_child_button(~plugin_hub_get_child_id($int26), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
         cc_setop(1, "Remove <$string0>");
         cc_setonop("plugin_hub_manage_remove_button_click(event_com, $int1, $int2, $string0)");
         ~cc_add_child_graphic(~plugin_hub_get_child_id($int27), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 18, 18, ^setsize_abs, ^setsize_abs, rs3_icon_plugin_hub_remove);
@@ -81,7 +81,7 @@ if (cc_find($component0, $int1) = true) {
     $int31 = calc($int31 + (24 + 4));
     if (cc_find($component0, $int1) = true) {
         ~cc_add_child_layer(~plugin_hub_get_child_id($int22), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
-        ~cc_add_child_button(~plugin_hub_get_child_id($int23), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+        ~cc_add_child_button(~plugin_hub_get_child_id($int23), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
         if ($boolean5 = false | plugin_info_int($int2, 26, -1) = 0) {
             ~cc_set_button_states(false, true, false, false);
             cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string7, event_com, event_comsubid)");
@@ -100,7 +100,7 @@ if (cc_find($component0, $int1) = true) {
     $int31 = calc($int31 + (24 + 4));
     if (cc_find($component0, $int1) = true) {
         ~cc_add_child_layer(~plugin_hub_get_child_id($int19), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
-        ~cc_add_child_button(~plugin_hub_get_child_id($int20), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+        ~cc_add_child_button(~plugin_hub_get_child_id($int20), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
         cc_setop(1, "Report <$string0>");
         cc_setonop("plugin_hub_manage_report_button_click(event_com, event_comsubid, $int2, $string4)");
         ~cc_add_child_graphic(~plugin_hub_get_child_id($int21), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 18, 18, ^setsize_abs, ^setsize_abs, rs3_icon_plugin_hub_report);
@@ -112,7 +112,7 @@ if (cc_find($component0, $int1) = true) {
     $int31 = calc($int31 + (24 + 4));
     if (cc_find($component0, $int1) = true) {
         ~cc_add_child_layer(~plugin_hub_get_child_id($int16), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
-        ~cc_add_child_button(~plugin_hub_get_child_id($int17), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+        ~cc_add_child_button(~plugin_hub_get_child_id($int17), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
         cc_setop(1, "More Information");
         cc_setonop("plugin_hub_info_button_click(event_com, 2, $int2, $string4)");
         ~cc_add_child_graphic(~plugin_hub_get_child_id($int18), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 18, 18, ^setsize_abs, ^setsize_abs, rs3_icon_plugin_hub_info);
@@ -125,7 +125,7 @@ if (cc_find($component0, $int1) = true) {
     if ($boolean32 = true) {
         if (cc_find($component0, $int1) = true) {
             ~cc_add_child_layer(~plugin_hub_get_child_id($int28), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
-            ~cc_add_child_button(~plugin_hub_get_child_id($int29), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+            ~cc_add_child_button(~plugin_hub_get_child_id($int29), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
             cc_setop(1, "Manage permissions");
             cc_setonop("plugin_hub_manage_permissions_button_click($int2, $string0)");
             ~cc_add_child_graphic(~plugin_hub_get_child_id($int30), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 18, 18, ^setsize_abs, ^setsize_abs, rs3_icon_plugin_hub_permissions);
@@ -138,12 +138,12 @@ if (cc_find($component0, $int1) = true) {
     }
     if (cc_find($component0, $int1) = true) {
         cc_setontimer("plugin_hub_manage_load_version_details(event_com, $int2, $int1)");
-        ~cc_add_child_text(~plugin_hub_get_child_id($int12), calc($int31 + 24 + 4 + 10), 6, ^setpos_abs_right, ^setpos_abs_bottom, 170, 16, ^setsize_abs, ^setsize_abs, dbrow_2100, "");
+        ~cc_add_child_text(~plugin_hub_get_child_id($int12), calc($int31 + 24 + 4 + 10), 6, ^setpos_abs_right, ^setpos_abs_bottom, 170, 16, ^setsize_abs, ^setsize_abs, text_body_default, "");
         cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
         cc_sethide(true);
         ~cc_add_child_layer(~plugin_hub_get_child_id($int13), $int31, 4, ^setpos_abs_right, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs);
         cc_sethide(true);
-        ~cc_add_child_button(~plugin_hub_get_child_id($int14), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, dbrow_14908, "");
+        ~cc_add_child_button(~plugin_hub_get_child_id($int14), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_icon_neutral, "");
         cc_setop(1, "Update <$string0>");
         cc_setonop("plugin_hub_manage_update_button_click(event_com, $int1, $int2, $string0)");
         ~cc_add_child_graphic(~plugin_hub_get_child_id($int15), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 18, 18, ^setsize_abs, ^setsize_abs, rs3_icon_plugin_hub_update);

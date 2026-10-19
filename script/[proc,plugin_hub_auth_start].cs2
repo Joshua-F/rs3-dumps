@@ -1,11 +1,11 @@
 // 21162
 [proc,plugin_hub_auth_start](component $component0)(boolean)
 def_int $int1 = 0;
-if (%varclient_8512 = -1) {
+if (%plugin_hub_auth_state_last = -1) {
     $int1 = 1;
     ~plugin_hub_auth_init_state(pluginapi_auth_state);
 }
-if (%varclient_8512 = 8) {
+if (%plugin_hub_auth_state_last = 8) {
     if_sethide(true, $component0);
     return(true);
 }
@@ -14,16 +14,16 @@ if ($component0 = null) {
     return(false);
 }
 if_sethide(false, $component0);
-if (%varplayerbit_62213 = 1) {
-    %varplayerbit_62213 = 0;
-    if_triggerop(interface_1578:com_21, -1, 1);
+if (%plugin_hub_auth_skip_flow = 1) {
+    %plugin_hub_auth_skip_flow = 0;
+    if_triggerop(plugin_hub_parent_auth:auth_skip, -1, 1);
 }
-if_sethide(~negate_int_to_bool(%varplayerbit_62214), interface_1578:com_21);
+if_sethide(~negate_int_to_bool(%plugin_hub_auth_allow_skip_button), plugin_hub_parent_auth:auth_skip);
 if ($int1 = 1) {
-    ~plugin_hub_navigation_gle(20, %varplayerbit_62195, -1, -1);
-    ~toplevel_v2_draw_window_skin(interface_1578:com_6, interface_1578:com_22, interface_1578:com_7, null, "Authentication", struct_1728, -1, 1, null, null);
-    if_setonop("plugin_hub_auth_close($component0)", interface_1578:com_1);
-    if_setonpluginauthevent("plugin_hub_auth_listener(event_mousex, event_mousey)", interface_1578:com_2);
-    ~plugin_hub_auth_populate(%varclient_8512);
+    ~plugin_hub_navigation_gle(20, %toplevel_v2_parent_last_parent_tab_id_plugin_hub, -1, -1);
+    ~toplevel_v2_draw_window_skin(plugin_hub_parent_auth:background, plugin_hub_parent_auth:border, plugin_hub_parent_auth:content, null, "Authentication", toplevel_v2_default_main_modal_skin_data_noclose, -1, 1, null, null);
+    if_setonop("plugin_hub_auth_close($component0)", plugin_hub_parent_auth:close_listener);
+    if_setonpluginauthevent("plugin_hub_auth_listener(event_mousex, event_mousey)", plugin_hub_parent_auth:status_listener);
+    ~plugin_hub_auth_populate(%plugin_hub_auth_state_last);
 }
 return(false);

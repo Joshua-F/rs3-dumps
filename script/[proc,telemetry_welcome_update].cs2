@@ -31,7 +31,7 @@ def_int $int15 = 21748;
 def_graphic $graphic16 = rs3_contextual_input_error;
 def_graphic $graphic17 = rs3_contextual_input_warning;
 def_graphic $graphic18 = rs3_contextual_input_error;
-if (%varplayerbit_30615 = 1) {
+if (%telemetry_member = 1) {
     $string6 = "Full web app access";
     $string7 = "Historical data is being recorded";
     $int15 = 21747;
@@ -51,7 +51,7 @@ if (~telemetry_ingame_force_enabled = true) {
     $graphic16 = rs3_contextual_input_green_check_mark;
     $graphic17 = rs3_contextual_input_error;
     $graphic18 = rs3_contextual_input_error;
-} else if (%varplayer_6155 = true) {
+} else if (%telemetry_is_subscriber = true) {
     if_settext("Manage Subscription", $component1);
     if_settext("Top up with Bonds", $component3);
     if_sethide(true, $component2);
@@ -66,7 +66,7 @@ if (~telemetry_ingame_force_enabled = true) {
         $graphic17 = rs3_contextual_input_green_check_mark;
         $graphic18 = rs3_contextual_input_green_check_mark;
     }
-} else if (%varplayer_6153 > %varplayer_6154) {
+} else if (%telemetry_member_expires > %telemetry_current_minute) {
     $int19 = 1;
     if_settext("Subscribe", $component1);
     if_settext("Top up with Bonds", $component3);
@@ -219,8 +219,8 @@ if ($int19 > 0) {
     if ($int19 = 2) {
         $string0 = "RuneMetrics Pro will deactivate on logout.";
     } else {
-        $string8 = format_datetime_from_minutes(calc(%varplayer_6153 + date_minutes_fromruneday(0)));
-        $int20 = max(0, calc(%varplayer_6153 - %varplayer_6154));
+        $string8 = format_datetime_from_minutes(calc(%telemetry_member_expires + date_minutes_fromruneday(0)));
+        $int20 = max(0, calc(%telemetry_member_expires - %telemetry_current_minute));
         $int21 = calc($int20 / 1440);
         $int22 = calc($int20 % 1440 / 60);
         $int23 = calc($int20 % 60);
