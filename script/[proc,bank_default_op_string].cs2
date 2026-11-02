@@ -1,8 +1,10 @@
 // 13685
-[proc,bank_default_op_string]()(string)
-if (%bank_filter = 1) {
+[proc,bank_default_op_string](obj $obj0)(string)
+def_int $int1 = -1;
+if (%bank_filter = 1 & enum_getreversecount(obj, mtx_removal_items_removed_bankable, $obj0) = 0 & enum_getreversecount(obj, mtx_removal_items_changing_bankable, $obj0) = 0) {
     return("Destroy");
-} else if (%bank_current_inv = 2) {
+}
+if (%bank_current_inv = 2) {
     return(~bank_custom_op_string("Equip"));
 }
 return(~bank_custom_op_string("Withdraw"));
