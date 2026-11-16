@@ -1,23 +1,27 @@
 // 20651
-[proc,marketplace_store_get_side_tab_name](int $int0)(string)
-def_dbrow $dbrow1 = null;
+[proc,marketplace_store_get_side_tab_name](int $int0, int $int1)(string)
+def_dbrow $dbrow2 = null;
 switch_int ($int0) {
     case 1 :
-        $dbrow1 = ~marketplace_store_get_active_sale_dbrow;
-        if ($dbrow1 ! null & db_getfieldcount($dbrow1, marketplace_store_sale_data:col0) > 0) {
-            return(db_getfield($dbrow1, marketplace_store_sale_data:col0, 0));
+        $dbrow2 = ~marketplace_store_get_active_sale_dbrow;
+        if ($dbrow2 ! null & db_getfieldcount($dbrow2, marketplace_store_sale_data:col0) > 0) {
+            return("<sprite=marketplace_icon_sale> <db_getfield($dbrow2, marketplace_store_sale_data:col0, 0)>");
         }
-    case 10 :
+    case 11 :
         return("<sprite=halloween24_event_interface_icon_tab_overview> Halloween <sprite=halloween24_event_interface_icon_tab_overview>");
 }
-def_int $int2 = db_getfieldcount(marketplace_store, marketplace_store_data:col0);
-def_int $int3 = -1;
-def_int $int4 = 0;
+def_int $int3 = db_getfieldcount(marketplace_store, marketplace_store_data:col0);
+def_int $int4 = -1;
+def_int $int5 = 0;
 def_string $string0 = "";
-while (++$int3 < $int2) {
-    $int4, $string0 = db_getfield(marketplace_store, marketplace_store_data:col0, $int3);
-    if ($int0 = $int4) {
-        return($string0);
+while (++$int4 < $int3) {
+    $int5, $string0 = db_getfield(marketplace_store, marketplace_store_data:col0, $int4);
+    if ($int0 = $int5) {
+        if ($int1 = 0 & ~marketplace_store_sale_active = true & ~marketplace_store_side_tab_has_sale_items($int0) = true) {
+            return("<sprite=marketplace_icon_sale> <$string0>");
+        } else {
+            return($string0);
+        }
     }
 }
 return("");
