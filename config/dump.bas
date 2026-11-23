@@ -13890,6 +13890,23 @@ readyanim=xbows_human_ready,xbows_human_walk_f
 [mtx_achievement_banner_2012]
 readyanim=mtx_achievement_banner_2012_ready,mtx_achievement_banner_2012_ready
 
+// 2558
+[dragon_hatchling]
+walkanim_b=dragon_hatchling_standard_walk
+walkanim_r=dragon_hatchling_standard_walk
+walkanim_l=dragon_hatchling_standard_walk
+crawlanim=dragon_hatchling_standard_walk
+crawlanim_b=dragon_hatchling_standard_walk
+crawlanim_l=dragon_hatchling_standard_walk
+crawlanim_r=dragon_hatchling_standard_walk
+runanim=dragon_hatchling_standard_run
+runanim_b=dragon_hatchling_standard_run
+runanim_l=dragon_hatchling_standard_run
+runanim_r=dragon_hatchling_standard_run
+readyanim=null,dragon_hatchling_standard_walk
+randomreadyanim=dragon_hatchling_standard_walk,90
+randomreadyanim=dragon_hatchling_standard_idle_extra,10
+
 // 2574
 [mtx_dh_sword_bas]
 readyanim_l=dh_sword_update_turnonspot
