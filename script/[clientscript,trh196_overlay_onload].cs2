@@ -8,7 +8,6 @@ while ($int0 < 8) {
 }
 if_setonvartransmit("script6775{trh196_parent, trh196_parent}", trh196_overlay:bonus_item_model_layer);
 if_setonvartransmit("script6773{trh196_bonus_var_1, trh196_bonus_var_2}", trh196_overlay:blackboard_item_list);
-if_setonvartransmit("script6769{trh196_currency}", trh196_overlay:currency_total);
 db_listall(trh196_promo_bonus);
 def_dbrow $dbrow1 = db_findnext;
 def_component $component2 = null;
@@ -26,14 +25,9 @@ while ($dbrow1 ! null) {
     }
     $dbrow1 = db_findnext;
 }
-~cc_add_button(trh196_overlay:seasonal_oddments_skip_button, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, button_default, tostring(600));
-cc_setop(1, "Purchase with Fallen Leaves");
-cc_setonop("trh196_overlay_op(2, 1)");
-cc_setmouseovercursor(cursor_use);
-~cc_add_button(trh196_overlay:seasonal_oddments_store_button, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, button_default, "Seasons Store");
-cc_setop(1, "Open");
-cc_setonop("trh196_overlay_op(3, 1)");
-cc_setmouseovercursor(cursor_use);
+if_sethide(true, trh196_overlay:skip_holder);
+if_sethide(true, trh196_overlay:seasonal_oddments_skip_button);
+if_sethide(true, trh196_overlay:seasonal_oddments_store_button);
 ~script13310(trh196_overlay:bonus_progress_bar, trh196_overlay:bonus_progress_mask_layer, 61, calc(8 * 1000));
 ~script6783;
 if_setontimer("script6784(0, 0)", trh196_overlay:splash_screen);

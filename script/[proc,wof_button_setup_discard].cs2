@@ -3,7 +3,7 @@
 def_struct $struct2 = ~trh_promo_current;
 def_obj $obj3 = trh125_currency;
 if ($struct2 ! null) {
-    if (%trh_prize_additional_obj = trh175_currency | %trh_prize_additional_obj = trh177_currency) {
+    if (%trh_prize_additional_obj = cabbage) {
         $obj3 = %trh_prize_additional_obj;
     } else if (struct_param($struct2, trh_promo_oddments) ! trh125_currency) {
         if (%trh_prize_additional_obj ! null) {
@@ -27,7 +27,13 @@ if (%wof_claim_state = 7) {
 } else if (~script328($obj0) = 1) {
     $boolean4 = false;
 }
-if_setop(1, "Convert to : <oc_name($obj3)>", wheel_of_fortune:reward_convert_button);
+if ($obj3 = cabbage) {
+    $string0 = "Discard your prize. You will still receive one cabbage.";
+    $string1 = "You cannot discard your prize right now.";
+    if_setop(1, "Discard", wheel_of_fortune:reward_convert_button);
+} else {
+    if_setop(1, "Convert to : <oc_name($obj3)>", wheel_of_fortune:reward_convert_button);
+}
 if_setenabled($boolean4, wheel_of_fortune:reward_convert_button);
 if ($boolean4 = true) {
     if_setonmouserepeat("script3876($string0, event_com, -1)", wheel_of_fortune:reward_convert_button);

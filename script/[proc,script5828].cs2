@@ -717,23 +717,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
     if (oc_param($obj0, arch_tool_stats_data) ! null) {
         $int44 = ~script14793($obj0, $int7, $struct2, $component3, $component4, $int44);
     }
-    if (oc_param($obj0, trh51_tooltip_enabled) = true) {
-        if (inv_getvar(%tli_optext_inv, %tli_optext_slot, trh51_tool_mode) = 1) {
-            if ($obj0 = trh172_mattock) {
-                $int44 = ~script7235("Discovery mode", $string3, $struct2, $component3, $component4, $int44);
-            } else {
-                $int44 = ~script7235("XP mode", $string3, $struct2, $component3, $component4, $int44);
-            }
-        } else if (inv_getvar(%tli_optext_inv, %tli_optext_slot, trh51_tool_mode) = 2) {
-            if ($obj0 = trh172_mattock) {
-                $int44 = ~script7235("Material mode", $string3, $struct2, $component3, $component4, $int44);
-            } else if ($obj0 = trh51_pickaxe) {
-                $int44 = ~script7235("Damage mode", $string3, $struct2, $component3, $component4, $int44);
-            } else {
-                $int44 = ~script7235("Resource mode", $string3, $struct2, $component3, $component4, $int44);
-            }
-        }
-    }
     if (oc_category($obj0) = birdhouse_trap) {
         $int11, $int12, $int14 = ~script4705(oc_param($obj0, birdhouse_time_required));
         $int44 = ~script7235("Seeds required: <col=FF00><tostring(oc_param($obj0, birdhouse_seed_required))>", $string3, $struct2, $component3, $component4, $int44);
@@ -934,8 +917,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                     $int44 = ~script7235("Host item: <enum(int, string, bonfire_log_string, $int17)>", $string3, $struct2, $component3, $component4, $int44);
                 }
                 $int44 = ~script7235("Reward rate: <tostring(calc($int34 / 10))>.<tostring(calc($int34 % 10))>x", $string3, $struct2, $component3, $component4, $int44);
-            case wof37_samid_gloves :
-                $int44 = ~script7235("Charges remaining: <tostring_localised(calc(100 - inv_getvar(%tli_optext_inv, %tli_optext_slot, wof37_gloves_charge_used)), true)>", $string3, $struct2, $component3, $component4, $int44);
             case blessed_flask :
                 $int44 = ~script7235("Doses remaining: <tostring(calc(inv_getvar(%tli_optext_inv, %tli_optext_slot, item_degrade_state) / 500))>", $string3, $struct2, $component3, $component4, $int44);
             case invent_item_xp_storage_charging :
@@ -954,9 +935,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                 } else {
                     $int44 = ~script7235("On activation: heals 4% of your maximum life points 5 times over 20 seconds. 5 minute cooldown.", $string3, $struct2, $component3, $component4, $int44);
                 }
-            case trh_consumable_necro_ritual_scroll_active :
-                $int44 = ~script7235("You have performed <tostring(inv_getvar(%tli_optext_inv, %tli_optext_slot, trh_necro_ritual_scroll_ritual_num_done))>/<tostring(inv_getvar(%tli_optext_inv, %tli_optext_slot, trh_necro_ritual_scroll_ritual_num_required))> rituals.", $string3, $struct2, $component3, $component4, $int44);
-                $int44 = ~script7235("Preferred ritual type: <enum(int, string, necro_ritual_recipe_type_string, inv_getvar(%tli_optext_inv, %tli_optext_slot, trh_necro_ritual_scroll_ritual_type))> rituals.", $string3, $struct2, $component3, $component4, $int44);
             case melee_keris_primed_t70_augmented, melee_keris_primed_t70_augmented_uncharged :
                 if (%quest_desert_scabaras_keris_upgrade_progress < 200) {
                     $int44 = ~script7235("Elite profane scabarites killed: <tostring(%quest_desert_scabaras_keris_upgrade_progress)> / <tostring(200)>", $string3, $struct2, $component3, $component4, $int44);
@@ -1200,9 +1178,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                     case nexus_charmed_sack :
                         $int17 = inv_getvar(%tli_optext_inv, %tli_optext_slot, nexus_charmed_sack_contents);
                         $int44 = ~script7235("Corruption stored: <tostring($int17)>", $string3, $struct2, $component3, $component4, $int44);
-                    case trh_skilling_cleaner :
-                        $int44 = ~script7235("Mode: <enum(int, string, trh_skilling_cleaner_modes, inv_getvar(%tli_optext_inv, %tli_optext_slot, trh_skill_cleaner_mode))>", $string3, $struct2, $component3, $component4, $int44);
-                        $int44 = ~script7235("Charges: <tostring_localised(inv_getvar(%tli_optext_inv, %tli_optext_slot, trh_skill_cleaner_charge), true)>", $string3, $struct2, $component3, $component4, $int44);
                     case necro_soul_urn :
                         $int44 = ~script7235(~script17493(%tli_optext_inv, $obj0, %tli_optext_slot, 1), $string3, $struct2, $component3, $component4, $int44);
                     case offerings_amulet :
@@ -1372,8 +1347,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                 $int44 = ~script7235("Charges available: <tostring(%necklace_of_binding)>", $string1, $struct2, $component3, $component4, $int44);
             case nature_boss_prayer_restorer :
                 $int44 = ~script7235("Call upon elvish dark magic to restore 37% of your total prayer points over 30 seconds. 5 Minute cooldown between each use.", $string3, $struct2, $component3, $component4, $int44);
-            case wof37_samid_gloves_full :
-                $int44 = ~script7235("Charges remaining: <tostring(100)>", $string3, $struct2, $component3, $component4, $int44);
             case atmo_legs_medium, atmo_legs_hard :
                 $int44 = ~script7235("Charges remaining: <tostring(calc(oc_param($obj0, teleport_charges) - %atmo_teleports_used))>", $string3, $struct2, $component3, $component4, $int44);
             case magic_enchanted_strung_lyre_full_charge :
@@ -1472,8 +1445,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                 $int44 = ~script7235("Progress: <tostring(%easter_hub_foil_progress)> / <tostring(50)>", $string3, $struct2, $component3, $component4, $int44);
             case trh180_easter24_basket :
                 $int44 = ~script7235("Charges: <tostring(%trh180_easter24_basket_charges)>", $string3, $struct2, $component3, $component4, $int44);
-            case trh_consumable_necro_ritual_glyph_box :
-                $int44 = ~script7235(~script18986, $string3, $struct2, $component3, $component4, $int44);
             case elidinis_boss_statue_piece :
                 $int42 = 2500;
                 if (%elidinis_boss_quest_encounter = 1) {
@@ -1633,26 +1604,6 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                             }
                         }
                         $int11 = 0;
-                    case trh50_pulse_essence :
-                        $string2 = "<col=ffffff>";
-                        if (%trh50_pulse_essence_xp <= 50000) {
-                            $string2 = "<col=ff0000>";
-                        } else if (%trh50_pulse_essence_xp <= 100000) {
-                            $string2 = "<col=FFA500>";
-                        } else {
-                            $string2 = "<col=00ff00>";
-                        }
-                        $int44 = ~script7235("XP remaining: <$string2><tostring_localised(calc(%trh50_pulse_essence_xp / 10), true)>", $string3, $struct2, $component3, $component4, $int44);
-                    case trh165_cinder_core :
-                        $string2 = "<col=ffffff>";
-                        if (%trh165_cinder_core_xp <= calc(%trh165_cinder_core_max_xp / 4)) {
-                            $string2 = "<col=ff0000>";
-                        } else if (%trh165_cinder_core_xp <= calc(%trh165_cinder_core_max_xp / 2)) {
-                            $string2 = "<col=FFA500>";
-                        } else {
-                            $string2 = "<col=00ff00>";
-                        }
-                        $int44 = ~script7235("Bonus XP burn remaining: <$string2><tostring_localised(calc(%trh165_cinder_core_xp / 10), true)>", $string3, $struct2, $component3, $component4, $int44);
                     case enchanted_silver_jewellery :
                         $int17 = enum(obj, int, enchanted_silver_jewellery_maxcharge, $obj0);
                         $int44 = ~script7235("Charges remaining: <tostring_localised($int17, true)>/<tostring_localised($int17, true)>", $string3, $struct2, $component3, $component4, $int44);
