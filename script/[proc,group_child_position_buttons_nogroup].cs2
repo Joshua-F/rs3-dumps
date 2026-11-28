@@ -1,0 +1,46 @@
+// 10328
+[proc,group_child_position_buttons_nogroup](component $component0, component $component1)
+def_component $component2 = ~group_get_build_area($component0);
+def_component $component3 = ~group_get_size_text($component0);
+def_component $component4 = ~group_get_button_layer($component0);
+def_component $component5 = ~script2937($component0);
+def_component $component6 = ~group_get_invite_layer($component0);
+def_component $component7 = ~group_get_status_layer($component0);
+def_component $component8 = ~group_get_setting_layer($component0);
+def_component $component9 = ~group_get_start_layer($component0);
+def_component $component10 = ~group_get_leave_layer($component0);
+def_component $component11 = ~group_get_create_layer($component0);
+def_component $component12 = ~group_get_members_layer($component0);
+def_component $component13 = ~group_get_lootshare_layer($component0);
+def_component $component14 = ~group_get_find_layer($component0);
+if_sethide(true, $component6);
+if_sethide(true, $component7);
+if_sethide(true, $component8);
+if_sethide(true, $component9);
+if_sethide(true, $component10);
+if_sethide(true, $component11);
+if_sethide(true, $component12);
+if_sethide(true, $component14);
+if_sethide(true, $component13);
+def_int $int15 = 3;
+$int15 = ~group_child_button_pos($int15, $component0, $component11);
+$int15 = ~group_child_button_pos($int15, $component0, $component6);
+$int15 = calc($int15 + 3);
+if ($component0 = group_child_dropdown:content_layer) {
+    if ($component1 ! null) {
+        ~toplevel_v2_context_menu_init(calc($int15 + 10), 40, $component1, -1, 2, -24, -6);
+    }
+} else {
+    if (if_getwidth($component4) < calc($int15 + 40 + if_getwidth($component3))) {
+        if_sethide(true, $component3);
+    } else {
+        if_sethide(false, $component3);
+    }
+    if (if_getwidth($component4) < calc($int15 + 30)) {
+        if_sethide(true, $component4);
+        if_sethide(false, $component5);
+    } else {
+        if_sethide(false, $component4);
+        if_sethide(true, $component5);
+    }
+}

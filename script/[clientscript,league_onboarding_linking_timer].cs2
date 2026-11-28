@@ -1,0 +1,15 @@
+// 20214
+[clientscript,league_onboarding_linking_timer](int $int0)
+def_int $int1 = calc(clientclock - $int0);
+if ($int1 < 100) {
+    ~league_onboarding_set_splash_trans(scale(255, 100, $int1));
+} else if ($int1 < 200) {
+    if ($int1 = 100) {
+        ~league_onboarding_linking_build;
+    }
+    $int1 = calc($int1 - 100);
+    ~league_onboarding_set_linking_trans(calc(255 - scale(255, 100, $int1)));
+} else {
+    if_setparam_int(rs3tli_component_anim_dir, 1, league_onboarding:anim_listener);
+    if_setontimer(null, league_onboarding:anim_listener);
+}

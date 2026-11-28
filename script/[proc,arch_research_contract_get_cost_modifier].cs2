@@ -1,0 +1,16 @@
+// 14661
+[proc,arch_research_contract_get_cost_modifier](int $int0)(int)
+def_dbrow $dbrow1 = null;
+def_int $int2 = 0;
+def_int $int3 = ~arch_research_contract_get_team_size;
+def_int $int4 = 0;
+while (++$int4 <= $int3) {
+    $dbrow1 = ~arch_research_contract_get_researcher_data($int0, $int4);
+    if ($dbrow1 ! null) {
+        $int2 = calc($int2 + ~arch_researcher_get_cost_modifier($dbrow1));
+    }
+}
+if (~player_fort_get_building_state(3) >= 2 & ~arch_research_tutorial_check_complete = 1) {
+    $int2 = calc($int2 - 3);
+}
+return($int2);

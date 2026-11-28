@@ -6,7 +6,7 @@ if ($dbrow0 = null) {
 if (db_getfield($dbrow0, local_notification_event:col8, 0) = true) {
     return;
 }
-if (~script11748($dbrow0) = 0) {
+if (~local_notification_get_toggle($dbrow0) = 0) {
     return;
 }
 if ($dbrow0 = local_notification_event_reactivation & calc(~date_runeday - 30) > %local_notification_first_login_runeday) {
@@ -14,7 +14,7 @@ if ($dbrow0 = local_notification_event_reactivation & calc(~date_runeday - 30) >
 }
 def_int $int2 = -1;
 def_int $int3 = -1;
-$int2, $int3 = ~script3526($dbrow0);
+$int2, $int3 = ~local_notification_get_vars($dbrow0);
 if ($int2 ! -1) {
     unknown_command_44($int2);
     if (notifications_islocalscheduled($int2) = 1) {
@@ -25,4 +25,4 @@ def_int $int4 = ~local_notifications_create($dbrow0, $int1);
 if ($int4 = -1) {
     $int1 = -1;
 }
-~script3527($dbrow0, $int4, $int1);
+~local_notification_set_vars($dbrow0, $int4, $int1);

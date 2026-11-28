@@ -5,7 +5,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
-onload=script8420(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, "", toplevel_v2_default_main_modal_skin_data, 1007)
+onload=toplevel_v2_draw_window_skin(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, "", toplevel_v2_default_main_modal_skin_data, 1007)
 
 // 1830:1
 [mainmodal_window_background]
@@ -42,9 +42,9 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=mainmodal_window_content
-onload=script13123(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, toplevel_v2_default_main_modal_skin_data, text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer, text_input_dialog:clear_button_text, text_input_dialog:additional_content_layer)
-onvartransmit=script13123(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, toplevel_v2_default_main_modal_skin_data, text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer, text_input_dialog:clear_button_text, text_input_dialog:additional_content_layer){p_dialog_id}
-onvarcstrtransmit=script13124(text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer){varclientstring_5944}
+onload=dialog_content_update(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, toplevel_v2_default_main_modal_skin_data, text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer, text_input_dialog:clear_button_text, text_input_dialog:additional_content_layer)
+onvartransmit=dialog_content_update(text_input_dialog:mainmodal_window_background, text_input_dialog:mainmodal_window_border, text_input_dialog:mainmodal_window_content, text_input_dialog:mainmodal_window_close_button, toplevel_v2_default_main_modal_skin_data, text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer, text_input_dialog:clear_button_text, text_input_dialog:additional_content_layer){p_dialog_id}
+onvarcstrtransmit=dialog_display_text_update(text_input_dialog:text_input_layer, text_input_dialog:text_input_display, text_input_dialog:clear_button_disabled_layer){varclientstring_5944}
 
 // 1830:5
 [clear_button_layer]
@@ -82,7 +82,7 @@ xmode=abs_right
 layer=mainmodal_window
 transmitop=1
 op1=Close
-onop=script13122
+onop=dialog_closebutton_click
 
 // 1830:9
 [text_input_clickout]
@@ -124,7 +124,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=text_input_box
 noclickthrough=yes
-onvarctransmit=script7202(event_com, text_input_dialog:text_input_listen, text_input_dialog:text_input_caret, text_input_dialog:text_input_display, text_input_dialog:text_input_clickout){p_dialog_listener, p_dialog_mode}
+onvarctransmit=dialog_start_text_input(event_com, text_input_dialog:text_input_listen, text_input_dialog:text_input_caret, text_input_dialog:text_input_display, text_input_dialog:text_input_clickout){p_dialog_listener, p_dialog_mode}
 
 // 1830:13
 [text_input_listen]
@@ -226,7 +226,7 @@ xmode=abs_right
 layer=input_confirm_instructions
 graphic="aif_next_prev_btn,0"
 hflip=yes
-onclick=script10518(text_input_dialog:text_input_listen, text_input_dialog:text_input_caret, text_input_dialog:text_input_display, text_input_dialog:text_input_clickout)
+onclick=dialog_confirm_text_input(text_input_dialog:text_input_listen, text_input_dialog:text_input_caret, text_input_dialog:text_input_display, text_input_dialog:text_input_clickout)
 
 // 1830:20
 [ok_button_on_layer]
@@ -236,7 +236,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ok_button_layer
-onload=script7062(event_com)
+onload=rs3tli_neutral_button_on_layer_onload(event_com)
 
 // 1830:21
 [ok_button_over_layer]
@@ -246,7 +246,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ok_button_layer
-onload=script7063(event_com)
+onload=rs3tli_neutral_button_over_layer_onload(event_com)
 
 // 1830:22
 [ok_button_hit_layer]
@@ -256,7 +256,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ok_button_layer
-onload=script7065(event_com)
+onload=rs3tli_neutral_button_hit_layer_onload(event_com)
 
 // 1830:23
 [ok_button_selected_layer]
@@ -267,7 +267,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=ok_button_layer
 hide=yes
-onload=script7068(event_com)
+onload=rs3tli_neutral_button_selected_layer_onload_nohide(event_com)
 
 // 1830:24
 [ok_button_active_layer]
@@ -278,8 +278,8 @@ layer=ok_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script13122
+onload=aif_set_default_cursor(event_com)
+onop=dialog_closebutton_click
 
 // 1830:25
 [ok_button_disabled_layer]
@@ -290,7 +290,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=ok_button_layer
 hide=yes
-onload=script7074(event_com)
+onload=rs3tli_neutral_button_disabled_layer_onload_nohide(event_com)
 
 // 1830:26
 [ok_button_text_layer]
@@ -316,7 +316,7 @@ text=Close
 textalignh=centre
 textalignv=centre
 colour=0x000000
-onload=script7232(event_com)
+onload=rs3tli_neutral_button_text_onload(event_com)
 
 // 1830:28
 [clear_button_on_layer]
@@ -326,7 +326,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=clear_button_layer
-onload=script7699(event_com)
+onload=rs3tli_3x3_button_on_layer_onload(event_com)
 
 // 1830:29
 [clear_button_over_layer]
@@ -336,7 +336,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=clear_button_layer
-onload=script7728(event_com)
+onload=rs3tli_3x3_button_over_layer_onload(event_com)
 
 // 1830:30
 [clear_button_hit_layer]
@@ -346,7 +346,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=clear_button_layer
-onload=script7729(event_com)
+onload=rs3tli_3x3_button_hit_layer_onload(event_com)
 
 // 1830:31
 [clear_button_selected_layer]
@@ -368,7 +368,7 @@ layer=clear_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 1830:33
 [clear_button_disabled_layer]
@@ -407,5 +407,5 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xaed0e0
-onload=script7993(event_com)
+onload=rs3tli_3x3_button_text_onload(event_com)
 

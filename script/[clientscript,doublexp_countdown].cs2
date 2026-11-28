@@ -1,0 +1,17 @@
+// 18163
+[clientscript,doublexp_countdown]
+if (calc(clientclock % 50) = 0) {
+    if_settext(~doublexp_countdown_text, doublexp_week:doublexp_timer);
+    ~doublexp_countdown_tooltip_update(0);
+    if (%doublexp_prioritise_dxp_personal_buff_time = 0) {
+        if (%doublexp_week_seconds_remaining > 0 | %doublexp_week_minutes_remaining > 0) {
+            ~doublexp_week_countdown_tick_down;
+        } else {
+            ~doublexp_personal_buff_countdown_tick_down;
+        }
+    } else if (%doublexp_personal_buff_seconds_remaining > 0 | %doublexp_personal_buff_minutes_remaining > 0) {
+        ~doublexp_personal_buff_countdown_tick_down;
+    } else {
+        ~doublexp_week_countdown_tick_down;
+    }
+}

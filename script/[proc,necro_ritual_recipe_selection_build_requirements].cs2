@@ -1,0 +1,24 @@
+// 17795
+[proc,necro_ritual_recipe_selection_build_requirements](dbrow $dbrow0)
+def_int $int1 = 0;
+def_component $component2 = necro_ritual_recipe_selection:requirements_scroll_layer;
+def_component $component3 = necro_ritual_recipe_selection:requirements_scrollbar_layer;
+cc_deleteall($component2);
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_site_size($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_site_location($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_levels($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_quests($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_custom($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_durability($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_light_sources($dbrow0, $int1, $component2));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_info($component2, $int1, text_body_default, null, null, "Glyphs:", 2, null));
+$int1 = calc($int1 + ~necro_ritual_recipe_selection_build_requirements_glyphs($dbrow0, $int1, $component2));
+if (if_getheight($component2) < $int1) {
+    if_sethide(false, $component3);
+    if_setscrollpos(0, 0, $component2);
+    if_setscrollsize(0, $int1, $component2);
+    ~rs3_scrollbar_vertical($component3, $component2);
+} else {
+    if_sethide(true, $component3);
+    if_setscrollsize(0, 0, $component2);
+}

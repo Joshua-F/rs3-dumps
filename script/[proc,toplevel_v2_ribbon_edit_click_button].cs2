@@ -1,0 +1,23 @@
+// 21255
+[proc,toplevel_v2_ribbon_edit_click_button](int $int0, component $component1, int $int2)
+if (%toplevel_v2_legacy_interface = 1) {
+    return;
+}
+def_int $int3 = ~script2385($int0, 1);
+def_int $int4 = -1;
+if ($int3 = -1) {
+    $int4 = ~script2385(-1, 1);
+    if ($int4 = -1) {
+        mes("There are no free slots on the bar.");
+        return;
+    }
+    if (~is_mobile_client_or_if = true & ~script2387(1) >= 8) {
+        ~info_box_component_draw("A maximum of <tostring(8)> icons can be visible at once. Remove an icon before adding another.", $component1, $int2, 1);
+        return;
+    }
+} else if (~ribbon_edit_move_allowed($int0, $int4, $component1, $int2) = false) {
+    return;
+}
+~script2393($int0, $int4);
+~ribbon_edit_redraw;
+%varclientbit_49616 = 1;

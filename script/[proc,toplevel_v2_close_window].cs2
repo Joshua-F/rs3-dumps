@@ -1,0 +1,63 @@
+// 8323
+[proc,toplevel_v2_close_window](int $int0, int $int1)
+def_struct $struct2 = ~toplevel_v2_window_get_data($int0);
+if ($struct2 = null) {
+    return;
+}
+switch_struct ($struct2) {
+    case default :
+        if (%toplevel_v2_mobile_interface = 1) {
+            if (%varclientbit_38843 = calc($int0 + 1)) {
+                %varclientbit_38843 = 0;
+            }
+            if_sethide(true, struct_param(~toplevel_v2_window_get_data($int0), toplevel_v2_window_layer));
+            if ($int0 = 2 & if_gethide(toplevel_v2_mobile:inv_drag_options_window) = false) {
+                if_sethide(true, toplevel_v2_mobile:inv_drag_options_window);
+            }
+            ~mobile_toggle_hide_combat_buttons;
+            ~mobile_toggle_hud_overlay;
+        } else if (%toplevel_v2_legacy_interface = 0) {
+            if ($int1 = 1) {
+                ~script8357($int0);
+            } else {
+                ~toplevel_v2_close_normal_window($int0);
+            }
+            ~toplevel_v2_window_change_notification($int0);
+        } else {
+            if (%varclientbit_60445 = 1) {
+                if (struct_param($struct2, toplevel_v2_window_legacy_allow_in_tab2) = true) {
+                    if (%varclientbit_60444 = calc($int0 + 1)) {
+                        %varclientbit_60444 = 0;
+                    }
+                } else if (%varclientbit_22877 = calc($int0 + 1)) {
+                    %varclientbit_22877 = 0;
+                }
+                if (%varclientbit_22877 ! 0) {
+                    ~toplevel_v2_child_force_open_legacy(calc(%varclientbit_22877 - 1));
+                }
+                if (%varclientbit_60444 ! 0) {
+                    ~toplevel_v2_child_force_open_legacy(calc(%varclientbit_60444 - 1));
+                }
+            } else if (%varclientbit_22877 = calc($int0 + 1)) {
+                %varclientbit_22877 = 0;
+            }
+            if_sethide(true, struct_param(~toplevel_v2_window_get_data($int0), toplevel_v2_window_layer));
+        }
+        ~script121($int0);
+        ~toplevel_v2_ribbon_quick_child_update($int0);
+        ~script8792;
+    case toplevel_v2_window_data_side_modal :
+        ~script675;
+    case toplevel_v2_window_data_parent :
+        ~toplevel_v2_close_parent(1);
+    case toplevel_v2_window_data_edit_mode :
+        ~toplevel_v2_edit_mode_close_confirm;
+        return;
+}
+~script8705($int0);
+~toplevel_v2_sound_event(4);
+~toplevel_v2_edit_mode_changed_layout;
+~toplevel_v2_window_specific_onclose($int0);
+if (struct_param($struct2, toplevel_v2_refresh_embedded_layer) = true & ~script6354(struct_param($struct2, toplevel_v2_window_embedded_layer)) = true) {
+    ~script8268($int0, 1);
+}

@@ -1,0 +1,13 @@
+// 11412
+[proc,loot_close_inventory]
+if (%loot_inventory_open = 1) {
+    if (%loot_previous_active_window = 2) {
+        return;
+    } else if (~is_mobile_client_or_if = true) {
+        ~toplevel_v2_child_force_open(%loot_previous_active_window);
+    } else {
+        ~toplevel_v2_child_bring_to_front(%loot_previous_active_window);
+    }
+} else {
+    ~toplevel_v2_close_window(2, 0);
+}

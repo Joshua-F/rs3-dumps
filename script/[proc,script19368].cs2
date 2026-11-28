@@ -1,10 +1,10 @@
 // 19368
 [proc,script19368](obj $obj0)(boolean)
 def_string $string0 = "Withdrawing this item will opt you into PvP immediately, until you leave the Wilderness.<br><br>If you opt into PvP, you can be attacked by other players!<br><br>If you are killed, your belongings will drop to the ground for others to take.<br><br>Are you sure you want to withdraw this item and opt into PvP?";
-if (~bank_in_wilderness = 1 & ~script16792 = false & ~script16796($obj0) = true) {
-    if (~script19487("Withdraw Item", $string0, "Withdraw", "Cancel") = false) {
+if (~bank_in_wilderness = 1 & ~wildy_pvp_opt_in = false & ~script16796($obj0) = true) {
+    if (~group_ironman_storage_confirm_generic("Withdraw Item", $string0, "Withdraw", "Cancel") = false) {
         return(false);
     }
-    ~script16806($obj0);
+    ~wildy_pvp_bank_opt_in($obj0);
 }
 return(true);

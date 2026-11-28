@@ -10,7 +10,7 @@ if (~ironman_mode = true) {
     if (string_length($string1) > 0) {
         $string0 = $string1;
     }
-    if (~script19316 = true) {
+    if (~group_ironman_mode = true) {
         switch_int (%group_ironman_cache_group_size) {
             case 2 :
                 $string1 = achievement_getdesc($achievement0, 2);
@@ -28,7 +28,7 @@ if (~ironman_mode = true) {
         }
     }
 }
-$string0 = ~script19842($achievement0, $string0);
+$string0 = ~achievement_description_override($achievement0, $string0);
 def_int $int1 = 0;
 if (enum_hasoutput(achievement, cheevo_dummy_meta_list, $achievement0) = true) {
     $int1 = 1;
@@ -40,7 +40,7 @@ if ($int1 = 0) {
     if ($int3 > 0) {
         $string0 = append($string0, " (<tostring_localised($int2, true)>/<tostring_localised($int3, true)>)");
     } else {
-        $int3 = ~script19622($achievement0);
+        $int3 = ~achievement_total_reqs($achievement0);
         if ($int3 > 1) {
             $int2 = ~script19623($achievement0);
             $string0 = append($string0, " (<tostring_localised($int2, true)>/<tostring_localised($int3, true)>)");

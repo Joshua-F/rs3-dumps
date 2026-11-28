@@ -1,0 +1,16 @@
+// 10651
+[clientscript,mtxmgt_show_all_button_update]
+if (%mtxmgt_show_all = 1) {
+    if_sethide(false, mtxmgt:show_all_toggle_button_off_icon);
+    if_sethide(true, mtxmgt:show_all_toggle_button_on_icon);
+} else {
+    if_sethide(true, mtxmgt:show_all_toggle_button_off_icon);
+    if_sethide(false, mtxmgt:show_all_toggle_button_on_icon);
+}
+if (%mtxmgt_selected_category = 2) {
+    ~mtxmgt_select_filter(%mtxmgt_selected_filter, 1);
+} else {
+    ~mtxmgt_clear_all_lists;
+    ~mtxmgt_build_list(%mtxmgt_selected_tab_subcat, %mtxmgt_show_all, 0, %mtxmgt_search_save);
+    ~mtxmgt_move_selection(%mtxmgt_last_selected_component, %mtxmgt_last_selected_comsubid);
+}

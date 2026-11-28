@@ -1,0 +1,15 @@
+// 17882
+[proc,bp3_has_unclaimed_rewards_specific](dbrow $dbrow0, boolean $boolean1)(boolean)
+def_int $int2 = min(~bp3_get_level($dbrow0), ~bp3_get_hard_level_cap_with_repeatable($dbrow0));
+def_int $int3 = -1;
+def_boolean $boolean4 = false;
+while ($int2 >= 1) {
+    if (~bp3_is_level_claimed($dbrow0, $int2) = false) {
+        $boolean4 = ~bp3_is_reward_prem($dbrow0, $int2);
+        if (~script17843($boolean4, $boolean1) = true) {
+            return(true);
+        }
+    }
+    $int2 = calc($int2 - 1);
+}
+return(false);

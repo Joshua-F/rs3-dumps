@@ -1,0 +1,17 @@
+// 20711
+[clientscript,construction_house_furniture_portal_nexus_onop](component $component0, int $int1, int $int2)
+if ($int2 = 2) {
+    %construction_house_furniture_portal_nexus_active_default = ~construction_house_furniture_portal_nexus_get_entry(ui_getcategory($int1));
+    ~construction_house_furniture_portal_nexus_configure_change_active;
+    ~construction_house_furniture_portal_nexus_configure_update_default;
+    return;
+}
+if ($component0 = construction_house_furniture_portal_nexus_configure:available_scrolling) {
+    if (~construction_house_furniture_portal_nexus_get_next_free_slot ! -1) {
+        ~construction_house_furniture_portal_nexus_insert_active(ui_getcategory($int1), 43);
+    }
+} else {
+    ~construction_house_furniture_portal_nexus_remove_active(ui_getcategory($int1));
+}
+~construction_house_furniture_portal_nexus_configure_rebuild;
+~construction_house_furniture_portal_nexus_configure_change_active;

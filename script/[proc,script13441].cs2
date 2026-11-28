@@ -27,9 +27,9 @@ def_int $int24 = 0;
 def_int $int25 = 0;
 def_int $int26 = 0;
 def_string $string0 = null;
-$int17 = ~script13434(5);
+$int17 = ~reputation_get_max_limit(5);
 $int16 = calc(min(%menaphos_total_reputation, $int17) / 10);
-$int19 = ~script13431(5);
+$int19 = ~reputation_get_current_faction_progress(5);
 $int15 = calc($int19 / ($int17 / 348));
 $int17 = calc($int17 / 10);
 $string0 = "<tostring($int16)>/<tostring($int17)>";
@@ -38,8 +38,8 @@ if (if_getnextsubid($component2) = 0) {
     cc_setgraphic("menaphos_progress_global,0");
     cc_setposition($int9, $int10, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
-    if_setonmouserepeat("script3876($string0, $component2, -1)", $component3);
-    cc_setonvartransmit("script13436(5){menaphos_total_reputation, menaphos_perm_1}");
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string0, $component2, -1)", $component3);
+    cc_setonvartransmit("reputation_modal_ui(5){menaphos_total_reputation, menaphos_perm_1}");
 }
 if_setontimer("script13442($component2, $component3, $component4, $int15)", $component2);
 if_sethide(false, repmodal:progress_background_layer_1);
@@ -80,8 +80,8 @@ while ($int18 < $int20) {
             cc_setgraphic($graphic14);
             cc_setposition(calc($int9 + 2), calc($int10 + 2), ^setpos_abs_left, ^setpos_abs_top);
         }
-        cc_setonmouserepeat("script13481($struct6, calc($int17 - $int12), $int11, $obj21, $component5, calc(if_getnextsubid($component5) - 1))");
-        if (~script6431 = true) {
+        cc_setonmouserepeat("toplevel_v2_reputation_tooltip($struct6, calc($int17 - $int12), $int11, $obj21, $component5, calc(if_getnextsubid($component5) - 1))");
+        if (~is_mobile_client_or_if = true) {
             cc_setonclick("script8296($struct6, calc($int17 - $int12), $int11, $obj21, $graphic14)");
         }
         $int22 = if_getnextsubid($component5);

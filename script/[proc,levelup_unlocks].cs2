@@ -77,7 +77,7 @@ def_dbfilter $dbfilter11 = null;
 def_dbrow $dbrow12 = null;
 $int1 = calc($int1 / 5);
 if ($int4 > $int2 & $int4 <= 120) {
-    $string0 = ~script16836($int2, $stat3);
+    $string0 = ~gamemode_seasonal_fss_levelup_string($int2, $stat3);
     if (string_length($string0) > 0) {
         ~levelup_custom_unlock($string0, $int9, $int1);
         $int9 = calc($int9 + 1);
@@ -100,17 +100,17 @@ if ($int4 > $int2 & $int4 <= 120) {
     }
     while ($int8 < $int6 & $int9 < 5) {
         $struct10 = enum(int, struct, $enum5, $int8);
-        $int9 = ~script16267($struct10, null, $int9, $int2, $int4, $int1);
+        $int9 = ~levelup_unlocks_add_entry($struct10, null, $int9, $int2, $int4, $int1);
         $int8 = calc($int8 + 1);
     }
     if ($int9 < 5) {
         switch_stat ($stat3) {
             case construction :
-                $dbfilter11 = ~script20817($int2, $int4);
+                $dbfilter11 = ~construction_house_furniture_get_levelup_dbfilter($int2, $int4);
                 unknown_command_77($dbfilter11, construction_house_furniture:col9, true);
                 $dbrow12 = db_findnext;
                 while ($dbrow12 ! null & $int9 < 5) {
-                    $int9 = ~script16267(null, $dbrow12, $int9, $int2, $int4, $int1);
+                    $int9 = ~levelup_unlocks_add_entry(null, $dbrow12, $int9, $int2, $int4, $int1);
                     $dbrow12 = db_findnext;
                 }
         }

@@ -1,0 +1,11 @@
+// 13375
+[clientscript,toplevel_v2_preset_worn_refresh](component $component0, inv $inv1)
+def_inv $inv2 = enum(int, inv, share_preset_worn_invs, %share_preset_last_preset);
+if ($inv2 = null) {
+    $inv2 = share_preset_worn_temp;
+}
+if ($inv2 ! $inv1) {
+    if_setoninvtransmit("toplevel_v2_preset_worn_refresh(event_com, $inv2){$inv2}", $component0);
+    if_setonvartransmit("toplevel_v2_preset_worn_refresh(event_com, $inv2){share_preset_info2, share_preset_worn_error_bits}", $component0);
+}
+~toplevel_v2_worn_refresh($component0, $inv2);

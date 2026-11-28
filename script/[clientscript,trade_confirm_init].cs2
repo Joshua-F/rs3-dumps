@@ -6,8 +6,8 @@ cc_deleteall(tradeconfirm:out_right);
 def_int $int0 = 0;
 def_obj $obj1 = null;
 def_int $int2 = 0;
-def_long $long0 = ~script17402(inv_626, inv_90);
-def_long $long1 = ~script17403(inv_626, inv_90);
+def_long $long0 = ~inv_currency_total(inv_626, inv_90);
+def_long $long1 = ~invother_currency_total(inv_626, inv_90);
 if (inv_getobj(inv_90, 14) ! null | inv_getobj(inv_90, 15) ! null | inv_getobj(inv_90, 16) ! null | inv_getobj(inv_90, 17) ! null | inv_getobj(inv_90, 18) ! null | inv_getobj(inv_90, 19) ! null | inv_getobj(inv_90, 20) ! null | inv_getobj(inv_90, 21) ! null | inv_getobj(inv_90, 22) ! null | inv_getobj(inv_90, 23) ! null | inv_getobj(inv_90, 24) ! null | inv_getobj(inv_90, 25) ! null | inv_getobj(inv_90, 26) ! null | inv_getobj(inv_90, 27) ! null) {
     if_sethide(false, tradeconfirm:out_left);
     if_sethide(false, tradeconfirm:out_right);
@@ -24,7 +24,7 @@ if (inv_getobj(inv_90, 14) ! null | inv_getobj(inv_90, 15) ! null | inv_getobj(i
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:out_left, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:out_left, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
@@ -40,7 +40,7 @@ if (inv_getobj(inv_90, 14) ! null | inv_getobj(inv_90, 15) ! null | inv_getobj(i
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:out_right, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:out_right, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
@@ -64,7 +64,7 @@ if (inv_getobj(inv_90, 14) ! null | inv_getobj(inv_90, 15) ! null | inv_getobj(i
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:out, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:out, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
@@ -79,7 +79,7 @@ if (invother_getobj(inv_90, 14) ! null | invother_getobj(inv_90, 15) ! null | in
     if_sethide(false, tradeconfirm:in_right);
     if_sethide(false, tradeconfirm:in_dragzone);
     while ($int0 < 14) {
-        $int3 = ~script148($int0);
+        $int3 = ~trade_get_slot_changed_time($int0);
         if ($int3 > 0 & $int3 > calc(clientclock - 750)) {
             if_sethide(false, tradeconfirm:trade_removed_warning_right);
             cc_create(tradeconfirm:in_left, ^iftype_rectangle, if_getnextsubid(tradeconfirm:in_left));
@@ -109,12 +109,12 @@ if (invother_getobj(inv_90, 14) ! null | invother_getobj(inv_90, 15) ! null | in
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:in_left, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:in_left, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
     while ($int0 < 28) {
-        $int3 = ~script148($int0);
+        $int3 = ~trade_get_slot_changed_time($int0);
         if ($int3 > 0 & $int3 > calc(clientclock - 750)) {
             if_sethide(false, tradeconfirm:trade_removed_warning_right);
             cc_create(tradeconfirm:in_right, ^iftype_rectangle, if_getnextsubid(tradeconfirm:in_right));
@@ -144,7 +144,7 @@ if (invother_getobj(inv_90, 14) ! null | invother_getobj(inv_90, 15) ! null | in
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:in_right, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:in_right, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
@@ -157,7 +157,7 @@ if (invother_getobj(inv_90, 14) ! null | invother_getobj(inv_90, 15) ! null | in
     if_sethide(true, tradeconfirm:in_right);
     if_sethide(true, tradeconfirm:in_dragzone);
     while ($int0 < 14) {
-        $int3 = ~script148($int0);
+        $int3 = ~trade_get_slot_changed_time($int0);
         if ($int3 > 0 & $int3 > calc(clientclock - 750)) {
             if_sethide(false, tradeconfirm:trade_removed_warning_right);
             cc_create(tradeconfirm:in, ^iftype_rectangle, if_getnextsubid(tradeconfirm:in));
@@ -187,12 +187,12 @@ if (invother_getobj(inv_90, 14) ! null | invother_getobj(inv_90, 15) ! null | in
             cc_setsize(stringwidth(cc_gettext, cc_getfontmetrics), 12, ^setsize_abs, ^setsize_abs);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_setontimer("script9310(tradeconfirm:in, $int2, 0)");
+            cc_setontimer("trade_scrolling_text(tradeconfirm:in, $int2, 0)");
         }
         $int0 = calc($int0 + 1);
     }
 }
-$int3 = ~script148(-1);
+$int3 = ~trade_get_slot_changed_time(-1);
 if ($int3 > 0) {
     if_sethide(false, tradeconfirm:trade_removed_warning_right);
     cc_create(tradeconfirm:in_loan_layer, ^iftype_rectangle, 0);

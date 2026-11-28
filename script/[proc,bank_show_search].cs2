@@ -1,12 +1,12 @@
 // 9325
 [proc,bank_show_search](string $string0, int $int0)
 $string0 = escape($string0);
-~script8808;
+~toplevel_v2_clear_tooltips;
 %tooltip_time = 0;
 if_sethide(true, bank:message_nomatches);
 def_int $int1 = 0;
 def_int $int2 = 44;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $int2 = 52;
 }
 if (string_length($string0) = 0) {
@@ -15,7 +15,7 @@ if (string_length($string0) = 0) {
         cc_setmaxlines(1);
     }
     if_sethide(false, bank:message_nosearch);
-    ~script10239;
+    ~bank_tab_hide_separator;
     ~bank_build_tabs($int0);
     if_sethide(true, bank:diango_inv);
     while ($int1 < 1920) {
@@ -25,7 +25,7 @@ if (string_length($string0) = 0) {
         $int1 = calc($int1 + 1);
     }
     ~bank_build_scrollbar(0);
-    ~script9302(0);
+    ~bank_show_filter_results(0);
     return;
 } else {
     if (cc_find(bank:border_layer, 14) = true) {
@@ -73,11 +73,11 @@ if ($int7 = 0) {
     ~script10186(0, 0);
     $int5 = 0;
 } else {
-    ~script9328(0, 5, "Search Results: Bank");
+    ~bank_position_separator(0, 5, "Search Results: Bank");
 }
 if_setscrollpos(0, 0, bank:bank_items_container);
 if ($int4 > 8) {
     $int5 = calc($int5 + $int2);
 }
 if_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_top, bank:diango_inv);
-~script9302($int7);
+~bank_show_filter_results($int7);

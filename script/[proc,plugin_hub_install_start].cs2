@@ -1,0 +1,19 @@
+// 21194
+[proc,plugin_hub_install_start](component $component0, int $int1, int $int2)
+if ($component0 = null) {
+    return;
+}
+if_opensubclient($component0, plugin_hub_parent_install);
+def_string $string0 = "Install";
+if ($int2 = 1) {
+    $string0 = "Update Plugin";
+}
+~toplevel_v2_draw_window_skin(plugin_hub_parent_install:background, plugin_hub_parent_install:border, plugin_hub_parent_install:content, plugin_hub_parent_install:close_button, $string0, toplevel_v2_nondragable_modal_dialogue_skin_data, -1, 1, null, null);
+if_setonop("plugin_hub_install_close($component0)", plugin_hub_parent_install:main);
+if_setonop("plugin_hub_install_close($component0)", plugin_hub_parent_install:close_button);
+if (testbit(plugin_info_status($int1), 0) = ^false) {
+    if_setontimer("plugin_hub_install_timer($int1, $int2)", plugin_hub_parent_install:install_listener);
+    plugin_info_request($int1, 0);
+    return;
+}
+~plugin_hub_install_populate($int1, $int2);

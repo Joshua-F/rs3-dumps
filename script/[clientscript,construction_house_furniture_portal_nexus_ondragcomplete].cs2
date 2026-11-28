@@ -1,0 +1,43 @@
+// 20708
+[clientscript,construction_house_furniture_portal_nexus_ondragcomplete](component $component0, int $int1, component $component2, int $int3)
+if (~is_mobile_client_or_if = true) {
+    unknown_command_26(false);
+}
+if_sethide(true, construction_house_furniture_portal_nexus_configure:available_delete);
+if (%construction_house_furniture_portal_nexus_drag_com = null) {
+    return;
+}
+def_int $int4 = 1;
+switch_component ($component2) {
+    case construction_house_furniture_portal_nexus_configure:available_delete :
+        ~construction_house_furniture_portal_nexus_remove_active(ui_getcategory($int1));
+    case construction_house_furniture_portal_nexus_configure:available_scrolling :
+        if ($component0 = construction_house_furniture_portal_nexus_configure:available_scrolling) {
+            $int4 = 0;
+        } else {
+            ~construction_house_furniture_portal_nexus_remove_active(ui_getcategory($int1));
+        }
+    case construction_house_furniture_portal_nexus_configure:active_scrolling :
+        if ($component0 = construction_house_furniture_portal_nexus_configure:available_scrolling) {
+            if (~construction_house_furniture_portal_nexus_get_next_free_slot ! -1) {
+                ~construction_house_furniture_portal_nexus_insert_active(ui_getcategory($int1), ui_getcategory($int3));
+            }
+        } else {
+            ~construction_house_furniture_portal_nexus_move_active(ui_getcategory($int1), ui_getcategory($int3));
+            %construction_house_furniture_portal_nexus_changes_pending = 1;
+        }
+    case construction_house_furniture_portal_nexus_configure:portal_layer :
+        if ($component0 = construction_house_furniture_portal_nexus_configure:active_scrolling) {
+            %construction_house_furniture_portal_nexus_active_default = ~construction_house_furniture_portal_nexus_get_entry(ui_getcategory($int1));
+            ~construction_house_furniture_portal_nexus_configure_update_default;
+        }
+    case default :
+        $int4 = 0;
+}
+~construction_house_furniture_portal_nexus_reset_last_drag_over;
+%construction_house_furniture_portal_nexus_drag_com = null;
+%construction_house_furniture_portal_nexus_drag_id = -1;
+if ($int4 = 1) {
+    ~construction_house_furniture_portal_nexus_configure_rebuild;
+    ~construction_house_furniture_portal_nexus_configure_change_active;
+}

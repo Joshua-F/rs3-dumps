@@ -1,0 +1,14 @@
+// 20859
+[clientscript,marketplace_store_filter_sale]
+if (~marketplace_store_sale_state_changed = true) {
+    ~marketplace_store_build_full;
+    return;
+}
+%marketplace_store_filter_sale_only = ~negate_bool(%marketplace_store_filter_sale_only);
+if (cc_find(marketplace_store:categories_layer, 1000) = true) {
+    ~cc_set_checkbox_states(true, true, %marketplace_store_filter_sale_only);
+}
+if (%marketplace_store_side_tab_id ! 1) {
+    if_setscrollpos(0, 0, marketplace_store:items_holder);
+    ~marketplace_store_build(%marketplace_store_side_tab_id);
+}

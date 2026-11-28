@@ -1,0 +1,19 @@
+// 8167
+[proc,toplevel_v2_lock_notification_open](component $component0, int $int1)
+~if_highlight_clear_channel(1);
+if (cc_find($component0, $int1) = true) {
+    if_opensubclient(toplevel_v2:state_change_notifications, toplevel_v2_lock_notification);
+    ~toplevel_v2_lock_notification_hide_frames(0, 29, false);
+    ~toplevel_v2_lock_notification_reset_frames;
+    if (%toplevel_v2_customization_lock = 1) {
+        sound_vorbis_volume(tli_lock, 1, 15, 120);
+        if_setontimer("toplevel_v2_lock_notification_close_timer(event_com, 29, 28)", toplevel_v2_lock_notification:animation_layer);
+        if_setsize(0, 0, ^setsize_minus, ^setsize_minus, ~toplevel_v2_lock_notification_next_frame(29));
+    } else {
+        sound_vorbis_volume(tli_unlock, 1, 10, 120);
+        if_setontimer("toplevel_v2_lock_notification_close_timer(event_com, 0, 1)", toplevel_v2_lock_notification:animation_layer);
+        if_setsize(0, 0, ^setsize_minus, ^setsize_minus, ~toplevel_v2_lock_notification_next_frame(0));
+    }
+    cc_setop(1, "");
+    cc_setonop(null);
+}

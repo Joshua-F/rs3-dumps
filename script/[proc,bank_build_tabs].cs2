@@ -3,8 +3,8 @@
 if (if_getnextsubid(bank:tab_dividers) = 0) {
     return;
 }
-~script10185;
-~script14385;
+~bank_tab_hide_tab_bar;
+~bank_tab_highlight_fail;
 def_int $int1 = ~script5792;
 def_int $int2 = 0;
 def_int $int3 = 0;
@@ -16,10 +16,10 @@ def_int $int8 = 0;
 def_int $int9 = -1;
 if (%bank_tab_vertical = 1) {
     $int8 = if_getheight(bank:tabs_dynamic);
-    ~script14408(bank:all_tab_btn, bank_tab_vertical, 0, 0, 0, 0, ~equal_int(1, %bank_current_tab));
+    ~dynamic_1x1_icon_button_selected(bank:all_tab_btn, bank_tab_vertical, 0, 0, 0, 0, ~equal_int(1, %bank_current_tab));
 } else {
     $int8 = if_getwidth(bank:tabs_dynamic);
-    ~script14408(bank:all_tab_btn, bank_tab_horizontal, 0, 0, 0, 0, ~equal_int(1, %bank_current_tab));
+    ~dynamic_1x1_icon_button_selected(bank:all_tab_btn, bank_tab_horizontal, 0, 0, 0, 0, ~equal_int(1, %bank_current_tab));
 }
 while ($int2 < $int4) {
     if ($int2 >= 2) {
@@ -27,14 +27,14 @@ while ($int2 < $int4) {
         $int7 = ~bank_get_tab_size($int6);
     }
     if ($int7 > 0) {
-        ~script9587($int2, $int6, $int7, $int0, $int5, 0);
+        ~bank_build_single_tab($int2, $int6, $int7, $int0, $int5, 0);
         $int5 = calc($int5 + 48);
     }
     $int2 = calc($int2 + 1);
 }
-~script9587($int2, $int2, 0, 0, $int5, 1);
+~bank_build_single_tab($int2, $int2, 0, 0, $int5, 1);
 if ($int2 ! calc(15 + 1)) {
-    ~script9587($int2, $int2, 0, 0, $int5, 2);
+    ~bank_build_single_tab($int2, $int2, 0, 0, $int5, 2);
     $int5 = calc($int5 + 48);
 }
 if (if_find(bank:tabs_dynamic) = true) {
@@ -58,4 +58,4 @@ if ($int5 > $int8) {
     if_setscrollpos(0, 0, bank:tabs_dynamic);
     if_setscrollpos(0, 0, bank:tabs_spacers);
 }
-~script10241;
+~bank_tab_resize_layers;

@@ -1,0 +1,15 @@
+// 6005
+[clientscript,6awe3_skill_book_mouseover](int $int0, struct $struct1)
+if (%6awe3_dragging = 1) {
+    return;
+}
+%6awe3_skill_mouseover = $int0;
+~6awe3_build_info(%6awe3_skill_selected);
+if_setontimer(null, 6awe3_rewards:skill_book);
+if (struct_param($struct1, 6awe3_ability_cast) = 0) {
+    ~if_highlight_set_channel(6awe3_rewards:slot_1, -1, 1);
+    ~if_highlight_clear_channel(2);
+} else {
+    ~if_highlight_set_channel(6awe3_rewards:slot_2, -1, 1);
+    ~if_highlight_set_channel(6awe3_rewards:slot_3, -1, 2);
+}

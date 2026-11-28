@@ -1,0 +1,22 @@
+// 15389
+[clientscript,chatdefault_init_wiki_search_timer]
+if_setontimer(null, chatdefault:wiki_button_wrapper);
+if (%chatbox_wiki_mode = true) {
+    %chatbox_wiki_mode = false;
+} else {
+    %chatbox_wiki_mode = true;
+}
+if (~is_mobile_client_or_if = true) {
+    ~mobile_chat_overlay_wiki_update;
+    if (string_length(~script8521(18)) = 0) {
+        ~chat_v2_start_message(18);
+    }
+    ~chatdefault_init_inputline(18, 0);
+} else {
+    if (%chatbox_wiki_mode = false) {
+        ~chat_v2_finish_message(18);
+        return;
+    }
+    ~script8522(18, "");
+    ~chat_v2_start_message(18);
+}

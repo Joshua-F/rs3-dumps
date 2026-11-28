@@ -1,0 +1,15 @@
+// 15991
+[proc,combatv2_actionbar_get_free_preset](int $int0, int $int1)(int)
+def_int $int2 = 1;
+def_int $int3 = ~combatv2_actionbar_get_max_bars;
+if ((~script15992($int0, $int1) = true | ~combatv2_actionbar_preset_is_free($int0) = true) & $int0 <= $int3 & $int0 >= 0) {
+    return($int0);
+}
+while ($int2 <= $int3) {
+    if (~combatv2_actionbar_preset_is_free($int2) = true) {
+        return($int2);
+    }
+    $int2 = calc($int2 + 1);
+}
+~error("Couldn't find a free action bar preset for initialising a new additional action bar since all action bar presets are displayed at the same time. This should be impossible!");
+return(-1);

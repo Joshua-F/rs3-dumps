@@ -18,21 +18,21 @@ def_int $int14 = struct_param($struct5, trh_chest_setup_light_z);
 def_material $material15 = struct_param($struct5, trh_chest_setup_light_envmapid);
 def_string $string0 = "";
 while (++$int0 <= 6) {
-    $dbrow3 = ~script16520($int0);
+    $dbrow3 = ~trh180_promo_egg_get_dbrow($int0);
     $component2 = db_getfield($dbrow3, trh180_egg_info:col1, 0);
-    $int1 = ~script16512($int0);
+    $int1 = ~trh180_get_egg_rarity($int0);
     $dbrow4 = enum(int, dbrow, trh180_rarity_to_egg_dbrow, $int1);
     if (~trh180_get_egg_state($int0) = 0) {
         if_setop(1, "Smash", $component2);
-        ~script447($component2, $dbrow4);
+        ~trh_chest_setop($component2, $dbrow4);
         if_setmodel(db_getfield($dbrow4, trh_chest:col4, 0), $component2);
         if_setmodelanim(null, $component2);
-        if_setontimer("script16528($component2, calc(200 + random(200)), true)", $component2);
+        if_setontimer("trh180_egg_idle_animation($component2, calc(200 + random(200)), true)", $component2);
         if_setonmouseover("trh180_egg_mouseover($component2)", $component2);
         if_setonmouseleave("trh180_egg_mouseleave($component2, null)", $component2);
         if (~is_mobile_client = false & $int1 > 0) {
-            $string0 = "<~script18341($int1)><~script18840($int1)></col>";
-            if_setonmouserepeat("script12111($string0, $component2, -1)", $component2);
+            $string0 = "<~trh195_rarity_colour_tag($int1)><~trh180_prize_rarity_tostring($int1)></col>";
+            if_setonmouserepeat("toplevel_v2_setup_tooltip_narrow($string0, $component2, -1)", $component2);
         }
     } else {
         if_clearops($component2);
@@ -46,4 +46,4 @@ while (++$int0 <= 6) {
     if_setmodellighting($int6, $int7, $int8, $int9, $int10, $int11, $int12, $int13, $int14, $material15, $component2);
 }
 ~trh180_update_bonus_layer;
-~script16532;
+~trh180_update_progress_bar_reward;

@@ -1,0 +1,31 @@
+// 18130
+[clientscript,featured_content_missions_onload]
+def_string $string0 = "";
+def_string $string1 = "";
+def_graphic $graphic0 = null;
+def_boolean $boolean1 = false;
+if (~bp3_get_current_pass ! null) {
+    $string0 = "Missions";
+    $string1 = "Complete Hero Pass Missions to gain Hero Points and other rewards!";
+    $graphic0 = rs3_featured_hero_pass_missions;
+    if_settext("Hero Pass Missions", featured_main:skill_title);
+    if_settext($string0, featured_main:skill_label);
+    if_setgraphic($graphic0, featured_main:skill_graphic);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_default($string1, event_com, event_comsubid)", featured_main:missions_layer);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", featured_main:missions_layer);
+} else {
+    $boolean1, $string0, $string1, $graphic0 = ~featured_content_get_skill;
+    if ($graphic0 = null) {
+        $graphic0 = rs3_challenge_woodcutting;
+    }
+    if_sethide($boolean1, featured_main:skill_daily_stamp);
+    if_settext($string0, featured_main:skill_title);
+    if (%challenge_returner_active = 1) {
+        if_settext("Returner Challenges", featured_main:skill_label);
+    } else {
+        if_settext("Skill", featured_main:skill_label);
+    }
+    if_setgraphic($graphic0, featured_main:skill_graphic);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_default($string1, event_com, event_comsubid)", featured_main:missions_layer);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", featured_main:missions_layer);
+}

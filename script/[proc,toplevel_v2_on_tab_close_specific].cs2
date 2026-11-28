@@ -1,0 +1,89 @@
+// 189
+[proc,toplevel_v2_on_tab_close_specific](int $int0, int $int1)
+switch_int ($int0) {
+    case 9 :
+        switch_int ($int1) {
+            case 3 :
+                ~keyboard_manager_keybind_customization_end(1);
+                ~toplevel_v2_confirm_popup_cancel;
+            case 4 :
+                ~music_search_close_both;
+            case 1 :
+                ~keyboard_manager_request_control(11, 0);
+        }
+    case 4 :
+        if ($int1 = 5) {
+            ~keyboard_manager_request_control(52, 0);
+        }
+    case 1 :
+        switch_int ($int1) {
+            case 2 :
+                ~mtxmgt_store_restore_keyboard;
+                ~cursors_set_default;
+            case 1 :
+                ~cursors_set_default;
+            case 3 :
+                ~cursors_set_default;
+                ~mtxmgt_search_abort_text_input;
+            case 4 :
+                ~cursors_set_default;
+                ~mtxmgt_search_abort_text_input;
+                if (%player_kit_mom_open_via_wardrobe = 1) {
+                    ~makeover_close;
+                }
+            case 5 :
+                ~cursors_set_default;
+                ~mtxmgt_search_abort_text_input;
+            case 6 :
+                ~cursors_set_default;
+                ~mtxmgt_search_abort_text_input;
+        }
+    case 0 :
+        switch_int ($int1) {
+            case 1 :
+                ~cursors_set_default;
+            case 3 :
+                ~cursors_set_default;
+            case 2 :
+                %skillguide_skill_set = 0;
+                %skillguide_filter_set = 0;
+            case 4 :
+                if (if_getscrolly(achievements_sub:build_layer) > 0) {
+                    %cheevo_last_subcat_scroll_pos = if_getscrolly(achievements_sub:build_layer);
+                }
+                ~cheevo_reset_goto;
+            case 5 :
+                ~group_ironman_parent_close;
+        }
+    case 5 :
+        if ($int1 = 1) {
+            if (%p_dialog_listener = stockmarket:price_input_listener) {
+                if_setondialogabort(null, stockmarket:price_input_listen);
+                ~dialog_abort_text_input(stockmarket:price_input_listener, stockmarket:price_input_listen, stockmarket:price_input_caret, stockmarket:price_input_display, stockmarket:price_input_clickout);
+            } else if (%p_dialog_listener = stockmarket:quantity_input_listener) {
+                if_setondialogabort(null, stockmarket:quantity_input_listen);
+                ~dialog_abort_text_input(stockmarket:quantity_input_listener, stockmarket:quantity_input_listen, stockmarket:quantity_input_caret, stockmarket:quantity_input_display, stockmarket:quantity_input_clickout);
+            }
+        }
+    case 7 :
+        switch_int ($int1) {
+            case 2 :
+                ~marketplace_store_reset_vars;
+                ~cursors_set_default;
+            case 3 :
+                %marketplace_bonds_side_tab_id = 0;
+                ~cursors_set_default;
+            case 1, 4 :
+                ~cursors_set_default;
+        }
+    case 13 :
+        ~plugin_hub_onclose($int1);
+}
+if (%uitutorial_current_parent = null) {
+    return;
+}
+def_int $int2 = db_getfield(%uitutorial_current_parent, uitutorial:col10, 0);
+def_int $int3 = db_getfield(%uitutorial_current_parent, uitutorial:col11, 0);
+if ($int2 = $int0 & $int3 = $int1) {
+    ~uitutorial_force_hide;
+}

@@ -1,0 +1,16 @@
+// 8515
+[proc,chat_v2_set_chat_window](int $int0)
+%chatbox_focus = $int0;
+def_int $int1 = ~toplevel_v2_get_chat_input_channel($int0);
+if ($int1 = 2) {
+    chat_setmode_affined_clan(0);
+} else if ($int1 = 102) {
+    chat_setmode_affined_clan(1);
+} else {
+    chat_setmode($int1);
+}
+%message_channel_just_switched = true;
+if (%toplevel_v2_legacy_interface = 0) {
+    ~toplevel_v2_child_force_open($int0);
+}
+~chatdefault_init_inputline($int0, 0);

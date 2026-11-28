@@ -1,0 +1,22 @@
+// 17524
+[proc,necro_ritual_vessel_power_output_get](dbrow $dbrow0, int $int1, int $int2)(int)
+if ($dbrow0 = null) {
+    return(0);
+}
+def_obj $obj3 = null;
+def_int $int4 = 0;
+def_int $int5 = 0;
+$obj3, $int4 = ~necro_ritual_recipe_to_recipe_focus_get($dbrow0, $int1, -1);
+if ($int2 = 1) {
+    $int5 = calc($int5 + ~necro_ritual_alteration_multiply_get / 10);
+    if (%league_active_player > 0 & %league_relic_necro_soul_multiplier > 0) {
+        $int5 = calc($int5 + %league_relic_necro_soul_multiplier);
+    }
+    if (~buff_select_event_buff_check(5) = true) {
+        $int5 = calc($int5 + 50);
+    }
+    if (~script19657 = true & ~ironman_mode = false) {
+        $int5 = calc($int5 + 20);
+    }
+}
+return(scale(enum(obj, int, necro_ritual_focus_to_vessel_power, $obj3), 100, calc(100 + $int5)));

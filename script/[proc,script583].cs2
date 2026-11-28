@@ -1,11 +1,11 @@
 // 583
 [proc,script583](struct $struct0, struct $struct1, component $component2, component $component3, component $component4, struct $struct5, int $int6, int $int7, int $int8, int $int9, int $int10)
-~script10410($component2, null, $struct5, $int6, $int7, $int8, $int9, $int10, false, "");
-~script10410($component2, null, rs3tli_icon_slot, calc($int6 + 5), calc($int7 + 35), 40, 40, 0, false, "");
+~dynamic_3x3_button($component2, null, $struct5, $int6, $int7, $int8, $int9, $int10, false, "");
+~dynamic_3x3_button($component2, null, rs3tli_icon_slot, calc($int6 + 5), calc($int7 + 35), 40, 40, 0, false, "");
 def_int $int11 = 0;
-def_boolean $boolean12 = ~script13501($struct1);
-def_string $string0 = ~script15488($struct1);
-if (~script21005($struct0) = 1) {
+def_boolean $boolean12 = ~rewardshop_check_reduced($struct1);
+def_string $string0 = ~rewardshop_buy_string($struct1);
+if (~rewardshop_is_preview($struct0) = 1) {
     $string0 = struct_param($struct0, rewardshop_buy_button_label_shop_override);
     if (map_members = false & struct_param($struct1, rewardshop_members) = 1) {
         $string0 = "Members";
@@ -13,24 +13,24 @@ if (~script21005($struct0) = 1) {
 }
 def_obj $obj13 = struct_param($struct1, rewardshop_obj);
 if ($boolean12 = false) {
-    ~script13980($component2, $component4, rs3tli_positive_button, calc($int6 + 5), calc($int7 + 81), 103, $int10, false, $string0);
+    ~dynamic_3x1_button($component2, $component4, rs3tli_positive_button, calc($int6 + 5), calc($int7 + 81), 103, $int10, false, $string0);
 } else {
-    ~script13980($component2, $component4, rs3tli_neutral_button, calc($int6 + 5), calc($int7 + 81), 103, $int10, false, $string0);
+    ~dynamic_3x1_button($component2, $component4, rs3tli_neutral_button, calc($int6 + 5), calc($int7 + 81), 103, $int10, false, $string0);
 }
 cc_create($component3, ^iftype_layer, $int10);
 cc_setsize($int8, 75, ^setsize_abs, ^setsize_abs);
 cc_setposition($int6, $int7, ^setpos_abs_left, ^setpos_abs_top);
-~script16898($struct1, $obj13);
+~rewardshop_slot_build_tooltip($struct1, $obj13);
 def_int $int14 = if_getnextsubid($component2);
 cc_create($component2, ^iftype_text, $int14++);
 cc_setsize(calc($int8 - 6), 24, ^setsize_abs, ^setsize_abs);
 cc_setposition(calc($int6 + 3), calc($int7 + 6), ^setpos_abs_left, ^setpos_abs_top);
-cc_settext(~script13337($struct1));
+cc_settext(~rewardshop_item_name($struct1));
 cc_settextfont(museo_sans_11pt_regular);
 cc_setcolour(~script10495(3));
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 11);
 cc_setmaxlines(3);
-$int11 = ~script9095($struct1, $boolean12);
+$int11 = ~rewardshop_item_get_cost($struct1, $boolean12);
 cc_create($component2, ^iftype_text, $int14++);
 cc_setsize(60, 50, ^setsize_abs, ^setsize_abs);
 cc_setposition(calc($int6 + $int8 - 65), calc($int7 + 30), ^setpos_abs_left, ^setpos_abs_top);
@@ -47,7 +47,7 @@ if ($int11 > 0) {
 if ($int15 > 0) {
     $int15 = max(1, scale(struct_param($struct0, rewardshop_cost2_modifier), 100, $int15));
 }
-cc_settext(~script3930(~script12658($struct0, $struct1, $int11, $int15, false, 1), 60, 4, museo_sans_11pt_regular));
+cc_settext(~crop_text(~rewardshop_cost_string($struct0, $struct1, $int11, $int15, false, 1), 60, 4, museo_sans_11pt_regular));
 cc_settextfont(museo_sans_11pt_regular);
 cc_setcolour(^white);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 11);
@@ -58,7 +58,7 @@ if (struct_param($struct1, rewardshop_icon) ! null) {
     cc_setposition(calc($int6 + 5 + (40 - cc_getwidth) / 2), calc($int7 + 35 + (40 - cc_getheight) / 2), ^setpos_abs_left, ^setpos_abs_top);
 } else if ($obj13 ! null) {
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
-    $obj13 = ~script14453($struct1, $obj13);
+    $obj13 = ~rewardshop_override_display_obj($struct1, $obj13);
     if (struct_param($struct1, rewardshop_obj_count) > 1) {
         cc_setobject($obj13, struct_param($struct1, rewardshop_obj_count));
     } else {

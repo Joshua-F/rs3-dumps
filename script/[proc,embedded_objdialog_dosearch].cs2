@@ -1,0 +1,49 @@
+// 11701
+[proc,embedded_objdialog_dosearch](string $string0, obj $obj0, component $component1, component $component2, int $int3, int $int4)
+def_component $component5 = null;
+switch_int (%toplevel_v2_parent_last_parent_tab_id_grand_exchange) {
+    case 1 :
+        $component5 = stockmarket:search_scrolling;
+    case 4 :
+        $component5 = stock_favourites:search_scrolling;
+}
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_dbfilter $dbfilter10 = null;
+def_dbrow $dbrow11 = null;
+if (string_length($string0) >= 2) {
+    $dbfilter10 = unknown_command_79(db_filter_value(objdialog_acronym:col0, $string0, ^filterop_eq, 2), db_filter_value(objdialog_acronym:col1, $string0, ^filterop_eq, 2));
+    unknown_command_77($dbfilter10, objdialog_acronym:col0, true);
+    $dbrow11 = db_findnext;
+    if ($dbrow11 ! null) {
+        while ($dbrow11 ! null) {
+            $int6, $int7, $int8 = ~script20905(db_getfield($dbrow11, objdialog_acronym:col2, 0), $obj0, $component1, $component2, $component5, $int3, $int4, 1, $int7, $int6, $int8);
+            $dbrow11 = db_findnext;
+            $int9 = 1;
+        }
+    }
+    if (string_length($string0) >= 4 & compare($string0, "soil") = 0) {
+        $int6, $int7, $int8 = ~embedded_objdialog_dosearch_enum("Archaeology soils", objdialog_custom_list_arch_soil, $obj0, $component1, $component2, $component5, $int3, $int4, 1, $int7, $int6, $int8);
+        $int9 = 1;
+    }
+    if (string_length($string0) >= 8 & compare(substring($string0, 0, 8), "obsidian") = 0) {
+        $int6, $int7, $int8 = ~embedded_objdialog_dosearch_enum("Obsidian and Tzhaar equipment", objdialog_custom_list_obsidian, $obj0, $component1, $component2, $component5, $int3, $int4, 1, $int7, $int6, $int8);
+        $int9 = 1;
+    }
+    if (string_length($string0) >= 9 & compare($string0, "fortunate") = 0) {
+        $int6, $int7, $int8 = ~embedded_objdialog_dosearch_enum("Fortunate component sources", objdialog_custom_list_fortunate_components, $obj0, $component1, $component2, $component5, $int3, $int4, 1, $int7, $int6, $int8);
+        $int9 = 1;
+    }
+}
+$int6, $int7, $int8 = ~script20905($string0, $obj0, $component1, $component2, $component5, $int3, $int4, $int9, $int7, $int6, $int8);
+if ($int7 < 1) {
+    ~script20904($component1, $component5, $int7, $int8);
+    return;
+}
+if ($int3 = 1) {
+    ~embedded_objdialog_scrollbar($int6, %stock_search_scroll_pos);
+} else {
+    ~embedded_objdialog_scrollbar($int6, $int4);
+}

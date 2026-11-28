@@ -1,0 +1,18 @@
+// 9235
+[clientscript,rs3_setup_interface_stack_inv_update](component $component0, component $component1, inv $inv2, int $int3, int $int4, int $int5, string $string0)
+if ($component1 = null | $inv2 = null) {
+    return;
+}
+if ($int3 = -1 | $int4 = -1) {
+    $int3, $int4 = ~rs3_setup_interface_inv_all_slots($inv2);
+}
+if (($component1 = bank:inventory_click | $component1 = bank:bob_click) & %bank_tab_rebuild_delay > 0) {
+    if_setontimer("bank_inv_transmit_delay($component0, $component1, $inv2, $int3, $int4, $int5, $string0)", $component1);
+    ~bank_set_rebuild_counter;
+    return;
+} else if ($component1 = group_ironman_storage:inventory_click & %group_ironman_storage_rebuild_delay > 0) {
+    if_setontimer("group_ironman_storage_inv_transmit_delay($component0, $component1, $inv2, $int3, $int4, $int5, $string0)", $component1);
+    ~group_ironman_storage_set_rebuild_counter;
+    return;
+}
+~rs3_setup_interface_stack_inv_draw($component0, $component1, $inv2, $int3, $int4, $int5, $string0);

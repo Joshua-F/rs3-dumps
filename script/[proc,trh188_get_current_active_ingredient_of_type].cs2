@@ -1,0 +1,13 @@
+// 16948
+[proc,trh188_get_current_active_ingredient_of_type](int $int0)(dbrow)
+def_int $int1 = 0;
+def_dbrow $dbrow2 = null;
+while (++$int1 <= 3) {
+    if (~trh188_get_slot_state($int1) = 1) {
+        $dbrow2 = ~trh188_get_slot_ingredient_dbrow($int1);
+        if ($dbrow2 ! null & db_getfield($dbrow2, trh188_ingredient:col1, 0) = $int0) {
+            return($dbrow2);
+        }
+    }
+}
+return(null);

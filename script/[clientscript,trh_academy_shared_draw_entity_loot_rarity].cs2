@@ -1,0 +1,47 @@
+// 19185
+[clientscript,trh_academy_shared_draw_entity_loot_rarity](struct $struct0, int $int1)
+def_int $int2 = 0;
+def_component $component3 = null;
+def_component $component4 = null;
+def_obj $obj5 = null;
+def_int $int6 = 0;
+def_dbrow $dbrow7 = null;
+def_inv $inv8 = null;
+$int2, $component3, $component4 = ~trh_academy_shared_get_entity_loot_information($int1, $struct0);
+if ($int2 > 0) {
+    if_sethide(false, $component4);
+    if_setgraphic(~trh_rarity_graphic($int2), $component3);
+    $dbrow7 = ~trh_academy_shared_get_entity_dbrow($struct0);
+    $inv8 = ~trh_academy_shared_get_entity_inv($struct0);
+    if (~trh_academy_shared_get_guaranteed_drop_count($dbrow7) > $int1) {
+        $obj5 = inv_getobj($inv8, $int1);
+        $int6 = inv_getnum($inv8, $int1);
+    }
+    if ($obj5 ! null) {
+        if ($int6 > 1) {
+            if_setobject_alwaysnum($obj5, $int6, ~trh_academy_shared_get_entity_loot_object_slot($int1));
+        } else {
+            if_setobject($obj5, $int6, ~trh_academy_shared_get_entity_loot_object_slot($int1));
+        }
+        ~script19187($struct0, $obj5, $component4);
+    } else {
+        if_setobject(null, 1, ~trh_academy_shared_get_entity_loot_object_slot($int1));
+        ~script19186($struct0, $int2, $component4);
+    }
+    if ($int1 = 2) {
+        if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_centre, $component4);
+        $int2, $component3, $component4 = ~trh_academy_shared_get_entity_loot_information(1, $struct0);
+        if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component4);
+        $int2, $component3, $component4 = ~trh_academy_shared_get_entity_loot_information(0, $struct0);
+        if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_centre, $component4);
+    }
+} else {
+    if_sethide(true, $component4);
+    if ($int1 = 2) {
+        if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_centre, $component4);
+        $int2, $component3, $component4 = ~trh_academy_shared_get_entity_loot_information(1, $struct0);
+        if_setposition(45, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component4);
+        $int2, $component3, $component4 = ~trh_academy_shared_get_entity_loot_information(0, $struct0);
+        if_setposition(-45, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component4);
+    }
+}

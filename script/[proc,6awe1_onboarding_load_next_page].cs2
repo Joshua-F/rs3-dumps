@@ -1,0 +1,60 @@
+// 8974
+[proc,6awe1_onboarding_load_next_page]
+%6awe1_page_selected = calc(%6awe1_page_selected + 1);
+switch_int (%6awe1_tab_selected) {
+    case 0 :
+        if (%6awe1_page_selected >= ~6awe1_tab_available(0)) {
+            %6awe1_page_selected = 1;
+            if (~6awe1_tab_available(1) > 0) {
+                ~6awe1_open_html5_tab(0);
+            } else if (~6awe1_tab_available(2) > 0) {
+                ~6awe1_open_newui_tab(0);
+            } else if (~6awe1_tab_available(3) > 0) {
+                ~6awe1_open_combat_tab(0);
+            } else if (~6awe1_tab_available(4) > 0) {
+                ~6awe1_open_worldevent_tab(0);
+            } else {
+                ~6awe1_onboarding_onload(0);
+            }
+        }
+    case 1 :
+        if (%6awe1_page_selected > ~6awe1_tab_available(1)) {
+            %6awe1_page_selected = 1;
+            if (~6awe1_tab_available(2) > 0) {
+                ~6awe1_open_newui_tab(0);
+            } else if (~6awe1_tab_available(3) > 0) {
+                ~6awe1_open_combat_tab(0);
+            } else if (~6awe1_tab_available(4) > 0) {
+                ~6awe1_open_worldevent_tab(0);
+            } else {
+                ~6awe1_onboarding_onload(0);
+            }
+        }
+    case 2 :
+        if (%6awe1_page_selected > ~6awe1_tab_available(2)) {
+            %6awe1_page_selected = 1;
+            if (~6awe1_tab_available(3) > 0) {
+                ~6awe1_open_combat_tab(0);
+            } else if (~6awe1_tab_available(4) > 0) {
+                ~6awe1_open_worldevent_tab(0);
+            } else {
+                ~6awe1_onboarding_onload(0);
+            }
+        }
+    case 3 :
+        if (%6awe1_page_selected > ~6awe1_tab_available(3)) {
+            %6awe1_page_selected = 1;
+            if (~6awe1_tab_available(4) > 0) {
+                ~6awe1_open_worldevent_tab(0);
+            } else {
+                ~6awe1_onboarding_onload(0);
+            }
+        }
+    case 4 :
+        if (%6awe1_page_selected > ~6awe1_tab_available(4)) {
+            ~6awe1_onboarding_onload(0);
+        }
+}
+if_sethide(true, 6awe1_onboarding:back_button_disable);
+~6awe1_setup_pips(~6awe1_tab_available(%6awe1_tab_selected), max(1, %6awe1_page_selected));
+~6awe1_onboarding_load_page;

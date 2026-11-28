@@ -1,0 +1,31 @@
+// 18133
+[proc,challenge_verify_extend_button](struct $struct0, int $int1)(int, string)
+def_int $int2 = ~challenge_get_extended_from_slot($int1);
+if ($int2 = 1) {
+    return(0, "You've already extended this challenge.");
+}
+if (struct_param($struct0, challenge_extendable) = 0 | struct_param($struct0, challenge_type) = 2) {
+    return(0, "This challenge cannot be extended.");
+}
+if (map_members = false) {
+    return(0, "This feature can only be used on a members' world.");
+}
+def_struct $struct3 = null;
+def_int $int4 = 1;
+def_int $int5 = 0;
+while ($int4 <= ~challenge_max_daily_challenges) {
+    $struct3 = ~challenge_get_struct_from_slot($int4);
+    if ($struct3 ! null & ~challenge_get_progress_from_slot($int4) >= struct_param($struct3, challenge_target) & ~challenge_extended_check_complete($int4) = 1) {
+        if (~challenge_get_extended_from_slot($int4) = 1) {
+            $int5 = calc($int5 + 2);
+        } else {
+            $int5 = calc($int5 + 1);
+        }
+    }
+    $int4 = calc($int4 + 1);
+}
+if (calc(~timed_event_get_progress(challenge_weekly_progression) + $int5 * 100) < 2100) {
+    return(1, "Spend vis wax to double this challenge's XP, weekly progress and objective target.");
+} else {
+    return(1, "Spend vis wax to double this challenge's XP and objective target.");
+}

@@ -1,0 +1,11 @@
+// 3413
+[clientscript,sworlds_end_timer_skip]
+def_int $int0 = -1;
+def_int $int1 = enum_getoutputcount(sworlds_end_if_lines);
+while (++$int0 < $int1) {
+    ~sworlds_end_timer_show_line(enum(int, enum, sworlds_end_if_lines, min(calc($int0 + 1), $int1)));
+    ~sworlds_end_timer_stop(enum(int, enum, sworlds_end_if_lines, $int0));
+    ~sworlds_end_timer_remove_transparency(enum(int, enum, sworlds_end_if_lines, $int0));
+}
+if_settext(tostring_localised(%sworlds_reward_current, true), sworld_end:anima_value_label);
+~sworlds_end_if_hide_skip_button;

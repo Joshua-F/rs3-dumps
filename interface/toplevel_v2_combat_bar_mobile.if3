@@ -4,8 +4,8 @@ type=layer
 width=130
 height=70
 ymode=abs_bottom
-onload=script14158
-onvartransmit=script14158{combatv2_generic_base_var_3, com_mode, mobile_interface_mode}
+onload=toplevel_v2_mobile_setup_globes
+onvartransmit=toplevel_v2_mobile_setup_globes{combatv2_generic_base_var_3, com_mode, mobile_interface_mode}
 
 // 1923:1
 [combat_mode_button_layer]
@@ -19,9 +19,9 @@ transmitop=1,2,3
 op1=Toggle Combat Mode
 op2=Toggle Combat HUD
 op3=Toggle Weapon Sheathing
-onload=script11430(event_com)
-onvartransmit=script15068(toplevel_v2_combat_bar_mobile:combat_settings_icon){combatv2_generic_base_var_1}
-onop=script1695(event_com, event_op)
+onload=toplevel_v2_combat_bar_mobile_onload(event_com)
+onvartransmit=combatv2_actionbar_padlock_onvartransmit_mobile(toplevel_v2_combat_bar_mobile:combat_settings_icon){combatv2_generic_base_var_1}
+onop=toplevel_v2_combat_bar_mobile_onop(event_com, event_op)
 
 // 1923:2
 [combat_mode_button_icon]
@@ -49,7 +49,7 @@ op2=Combat Settings
 op3=Action Bar Settings
 op4=Toggle Action Bar Lock
 op5=Auto-Setup Revolution Action Bar
-onvartransmit=script3086(event_com){tut6}
+onvartransmit=toplevel_v2_mobile_settings_ops(event_com){tut6}
 
 // 1923:4
 [combat_settings_icon]
@@ -97,8 +97,8 @@ type=layer
 width=1
 height=1
 layer=stat_globes
-onload=script13902
-onvartransmit=script13902{toplevel_v2_general_varp, easter09}
+onload=combatv2_mobile_legacy_toggled
+onvartransmit=combatv2_mobile_legacy_toggled{toplevel_v2_general_varp, easter09}
 
 // 1923:9
 [hitpoints_icon]
@@ -112,8 +112,8 @@ graphic=rs3_hud_combat_bar_icon_health
 transmitop=1,2
 op1=Regenerate
 op2=Cure Poison
-onload=script4602(event_com)
-onvartransmit=script4602(event_com){combatv2_poisoned}
+onload=mobile_hitpoints_bar_poison(event_com)
+onvartransmit=mobile_hitpoints_bar_poison(event_com){combatv2_poisoned}
 
 // 1923:10
 [health_button_anim_layer]
@@ -123,7 +123,7 @@ y=2
 width=20
 height=20
 layer=stat_globes
-onclick=script10584(event_com, 3, -1)
+onclick=spinner_create_regenerate(event_com, 3, -1)
 
 // 1923:11
 [adrenaline_button]
@@ -167,7 +167,7 @@ width=48
 height=48
 ymode=abs_bottom
 layer=summoning_orb
-onvartransmit=script3545{follower_obj}
+onvartransmit=mobile_summoning_bar_highlight{follower_obj}
 
 // 1923:15
 [summoning_masked_graphic]
@@ -447,7 +447,7 @@ heightmode=minus
 layer=familiar_ops
 transmitop=6
 op6=Follower Details
-onop=script1229
+onop=lore_details_show
 
 // 1923:44
 [details_op1]
@@ -458,7 +458,7 @@ layer=familiar_ops
 hide=yes
 transmitop=1
 op1=Follower Details
-onop=script1229
+onop=lore_details_show
 
 // 1923:45
 [common_ops]
@@ -614,7 +614,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 onload=mobile_prayer_bar(toplevel_v2_combat_bar_mobile:prayer_marker, toplevel_v2_combat_bar_mobile:prayer_orb)
-onvartransmit=script13906(event_com){prayer_points_var}
+onvartransmit=combatv2_update_prayer_text(event_com){prayer_points_var}
 
 // 1923:59
 [prayer_shine]
@@ -654,8 +654,8 @@ width=50
 height=16
 widthmode=minus
 layer=health_bar_wrapper
-onvartransmit=script4594(toplevel_v2_combat_bar_mobile:health_mask_layer){lifepoints, toplevel_v2_general_varp}
-onstattransmit=script4594(toplevel_v2_combat_bar_mobile:health_mask_layer){hitpoints}
+onvartransmit=mobile_hitpoints_bar(toplevel_v2_combat_bar_mobile:health_mask_layer){lifepoints, toplevel_v2_general_varp}
+onstattransmit=mobile_hitpoints_bar(toplevel_v2_combat_bar_mobile:health_mask_layer){hitpoints}
 
 // 1923:63
 [health_mask_layer]
@@ -684,8 +684,8 @@ text=50000
 textalignh=right
 textalignv=centre
 textshadow=yes
-onload=script2481(event_com)
-onvartransmit=script2481(event_com){lifepoints, toplevel_v2_general_varp}
+onload=combatv2_update_hitpoints_text_mobile(event_com)
+onvartransmit=combatv2_update_hitpoints_text_mobile(event_com){lifepoints, toplevel_v2_general_varp}
 
 // 1923:66
 [hitpoints_click_layer]
@@ -705,8 +705,8 @@ y=33
 width=213
 height=13
 layer=stat_globes
-onload=script4580(toplevel_v2_combat_bar_mobile:combat_mask_layer, toplevel_v2_combat_bar_mobile:combat_over_mask_layer)
-onvartransmit=script4580(toplevel_v2_combat_bar_mobile:combat_mask_layer, toplevel_v2_combat_bar_mobile:combat_over_mask_layer){sa_energy}
+onload=mobile_adrenaline_bar(toplevel_v2_combat_bar_mobile:combat_mask_layer, toplevel_v2_combat_bar_mobile:combat_over_mask_layer)
+onvartransmit=mobile_adrenaline_bar(toplevel_v2_combat_bar_mobile:combat_mask_layer, toplevel_v2_combat_bar_mobile:combat_over_mask_layer){sa_energy}
 
 // 1923:68
 [combat_bar]
@@ -761,8 +761,8 @@ text=100%
 textalignh=right
 textalignv=centre
 textshadow=yes
-onload=script11344(event_com)
-onvartransmit=script11344(event_com){sa_energy}
+onload=combatv2_update_adrenaline_text(event_com)
+onvartransmit=combatv2_update_adrenaline_text(event_com){sa_energy}
 
 // 1923:74
 [combat_click_layer]

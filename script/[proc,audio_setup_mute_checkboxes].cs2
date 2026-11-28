@@ -1,0 +1,17 @@
+// 13818
+[proc,audio_setup_mute_checkboxes]
+if (~is_mobile_client_or_if = true) {
+    if_sethide(false, audio_options:mobile_data_audio);
+    if_setsize(200, 65, ^setsize_abs, ^setsize_abs, audio_options:global_mute_wrapper);
+    ~tut_options_mute_update;
+    ~kr_arrow_toplevel(audio_options:mobile_desc, fonts_notosans_regular, 3, 12, 10);
+} else {
+    if_sethide(true, audio_options:mobile_data_audio);
+    if_setsize(0, 65, ^setsize_minus, ^setsize_abs, audio_options:global_mute_wrapper);
+}
+~static_checkbox(audio_options:checkbox_mute_global, ~audio_get_mute_toggle(-1), false);
+~static_checkbox(audio_options:checkbox_mute_music, ~audio_get_mute_toggle(0), false);
+~static_checkbox(audio_options:checkbox_mute_sound, ~audio_get_mute_toggle(1), false);
+~static_checkbox(audio_options:checkbox_mute_bgsound, ~audio_get_mute_toggle(2), false);
+~static_checkbox(audio_options:checkbox_mute_speech, ~audio_get_mute_toggle(3), false);
+~static_checkbox(audio_options:checkbox_mute_data, %audio_options_mobile_play_on_data, false);

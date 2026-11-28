@@ -1,0 +1,12 @@
+// 18051
+[clientscript,bp3_draw_missions_tab_check]
+~bp3_draw_missions_tab_set_delay;
+if (%bp3_mission_redraw_delay > 0) {
+    %bp3_mission_redraw_delay = calc(%bp3_mission_redraw_delay - 1);
+}
+if (%bp3_mission_redraw_delay <= 0) {
+    if_setontimer(null, bp3_missions_tab:redraw_listener);
+    ~bp3_draw_missions_tab;
+} else {
+    if_setontimer("bp3_draw_missions_tab_check", bp3_missions_tab:redraw_listener);
+}

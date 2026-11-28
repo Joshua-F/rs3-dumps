@@ -30,7 +30,7 @@ def_stat $stat10 = null;
 def_int $int11 = -1;
 def_string $string2 = null;
 while ($int9 < 12) {
-    $stat10, $int11 = ~script2112($quest1, calc($int9 + 1));
+    $stat10, $int11 = ~quest_requires_stat($quest1, calc($int9 + 1));
     if ($stat10 ! null & $int11 ! 0 & stat_base($stat10) < $int11) {
         if (++$int8 < 5) {
             if ($int8 = 1 & $int5 = 0) {
@@ -53,7 +53,7 @@ $int9 = 0;
 def_int $int13 = -1;
 def_quest $quest14 = null;
 while ($int9 < 12) {
-    $int13 = ~script2111($quest1, calc($int9 + 1));
+    $int13 = ~quest_requires_quest($quest1, calc($int9 + 1));
     if ($int13 ! -1) {
         $quest14 = enum(int, quest, ql4_quests, $int13);
         if ($quest14 ! null & ~ql4_getprogress($quest14) ! 2) {
@@ -101,14 +101,14 @@ def_int $int21 = 0;
 def_int $int22 = 0;
 def_int $int23 = 1;
 def_fontmetrics $fontmetrics24 = museo_sans_11pt_regular;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $fontmetrics24 = museo_sans_13pt_regular;
     $int17 = 300;
 }
 if (compare($string0, null) ! 0 & compare($string0, "") ! 0) {
     cc_create($component0, ^iftype_text, $int16);
     cc_setposition(4, $int20, ^setpos_abs_left, ^setpos_abs_top);
-    cc_setsize(calc(2 * 4), ~script7593($string0, calc($int17 - 2 * 4), cinzel_18pt_bold, enum(fontmetrics, int, toplevel_v2_font_heights, cinzel_18pt_bold)), ^setsize_minus, ^setsize_abs);
+    cc_setsize(calc(2 * 4), ~toplevel_v2_paraheight($string0, calc($int17 - 2 * 4), cinzel_18pt_bold, enum(fontmetrics, int, toplevel_v2_font_heights, cinzel_18pt_bold)), ^setsize_minus, ^setsize_abs);
     cc_settext($string0);
     cc_settextfont(cinzel_18pt_bold);
     cc_setcolour(~script10495(0));
@@ -145,7 +145,7 @@ if (compare($string1, null) ! 0 & compare($string1, "") ! 0 & $graphic3 ! null) 
     .cc_create($component0, ^iftype_text, $int16);
     .cc_setposition($int21, $int20, ^setpos_abs_left, ^setpos_abs_top);
     .cc_settext($string1);
-    $int22 = ~script7593(.cc_gettext, calc($int17 - $int21 - 4), $fontmetrics24, 0);
+    $int22 = ~toplevel_v2_paraheight(.cc_gettext, calc($int17 - $int21 - 4), $fontmetrics24, 0);
     $int22 = max($int22, $int19);
     .cc_setsize(calc($int21 + 4), $int22, ^setsize_minus, ^setsize_abs);
     .cc_settextfont($fontmetrics24);
@@ -183,7 +183,7 @@ if (quest_getmembers($quest1) = true & map_members = false) {
 .cc_setcolour(~script10495(3));
 .cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
 $int16 = calc($int16 + 1);
-$int22 = max(~script7593(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~script7593(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
+$int22 = max(~toplevel_v2_paraheight(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~toplevel_v2_paraheight(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
 cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 .cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 if (quest_getmembers($quest1) = true & map_members = false) {
@@ -233,7 +233,7 @@ switch_int ($int6) {
 .cc_setcolour(~script10495(3));
 .cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
 $int16 = calc($int16 + 1);
-$int22 = max(~script7593(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~script7593(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
+$int22 = max(~toplevel_v2_paraheight(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~toplevel_v2_paraheight(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
 cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 .cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 cc_create($component0, ^iftype_rectangle, $int16);
@@ -263,7 +263,7 @@ $int16 = calc($int16 + 1);
 .cc_setcolour(~script10495(3));
 .cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
 $int16 = calc($int16 + 1);
-$int22 = max(~script7593(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~script7593(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
+$int22 = max(~toplevel_v2_paraheight(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ~toplevel_v2_paraheight(.cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0));
 cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 .cc_setsize(calc(2 * 4), $int22, ^setsize_minus, ^setsize_abs);
 cc_create($component0, ^iftype_rectangle, $int16);
@@ -296,7 +296,7 @@ if ($int8 > 0) {
     cc_create($component0, ^iftype_text, $int16);
     cc_setposition(4, $int20, ^setpos_abs_left, ^setpos_abs_top);
     cc_settext("Level Requirements:");
-    cc_setsize(calc(2 * 4), ~script7593(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ^setsize_minus, ^setsize_abs);
+    cc_setsize(calc(2 * 4), ~toplevel_v2_paraheight(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ^setsize_minus, ^setsize_abs);
     cc_settextfont($fontmetrics24);
     cc_setcolour(~script10495(3));
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
@@ -358,7 +358,7 @@ if ($int12 > 0) {
     cc_create($component0, ^iftype_text, $int16);
     cc_setposition(4, $int20, ^setpos_abs_left, ^setpos_abs_top);
     cc_settext("Prerequisites:");
-    cc_setsize(calc(2 * 4), ~script7593(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ^setsize_minus, ^setsize_abs);
+    cc_setsize(calc(2 * 4), ~toplevel_v2_paraheight(cc_gettext, calc($int17 - 2 * 4), $fontmetrics24, 0), ^setsize_minus, ^setsize_abs);
     cc_settextfont($fontmetrics24);
     cc_setcolour(^white);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
@@ -389,7 +389,7 @@ if ($int12 > 0) {
             case 3 :
                 cc_settext($string6);
         }
-        $int22 = ~script7593(cc_gettext, calc($int17 - $int21 - 4), $fontmetrics24, 0);
+        $int22 = ~toplevel_v2_paraheight(cc_gettext, calc($int17 - $int21 - 4), $fontmetrics24, 0);
         if ($int22 < $int19) {
             $int22 = $int19;
             cc_settextalign(^settextalign_left, ^settextalign_centre, 0);

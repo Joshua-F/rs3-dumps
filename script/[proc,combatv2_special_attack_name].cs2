@@ -1,0 +1,12 @@
+// 9866
+[proc,combatv2_special_attack_name](obj $obj0, obj $obj1)(string)
+if (oc_param($obj0, combatv2_special_attack_base_item) ! null) {
+    $obj0 = oc_param($obj0, combatv2_special_attack_base_item);
+}
+switch_int (~combatv2_special_attack_equipped($obj0, $obj1)) {
+    case 1 :
+        return(~combatv2_ability_weapon_get_name($obj0));
+    case 2 :
+        return(~combatv2_ability_weapon_get_name($obj1));
+}
+return(struct_param(combatv2_ability_constitution_special_attack, combatv2_ability_name));

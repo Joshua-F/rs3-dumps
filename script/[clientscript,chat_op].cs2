@@ -1,7 +1,7 @@
 // 86
 [clientscript,chat_op](int $int0, int $int1, int $int2)
 def_int $int3 = -1;
-def_component $component4 = ~script8552($int0);
+def_component $component4 = ~toplevel_v2_chat_scroll_layer($int0);
 if (cc_find($component4, $int2) = true) {
     $int3 = cc_param(toplevel_v2_chat_line_uid);
 } else {
@@ -36,9 +36,9 @@ switch_int ($int1) {
     case 4 :
         switch_int ($chattype5) {
             case ^chattype_latest_newspost :
-                ~script822;
+                ~latest_newspost_openurl;
             case ^chattype_system_broadcast, 127, ^chattype_broadcast, ^chattype_motd, ^chattype_general_linkable :
-                ~script15232(1, $int6);
+                ~web_open_page_extra(1, $int6);
             case ^chattype_interface_open, ^chattype_interface_open_filtered :
                 if_triggerop(toplevel_v2:chat_open_interface_listener, $int6, 1);
             case 141 :
@@ -47,17 +47,17 @@ switch_int ($int1) {
                 if_triggerop(toplevel_v2:chat_worldhop_listener, $int6, 1);
         }
     case 6 :
-        if (~script11370 = 0) {
+        if (~dob_is_set = 0) {
             mes("You cannot add a friend until you have entered your date of birth");
             return;
         }
         if (friend_test($string3) = true) {
             if (map_quickchat = false & userdetail_quickchat = false) {
-                if (~script6431 = true & %varclientbit_41275 ! 1) {
+                if (~is_mobile_client_or_if = true & %varclientbit_41275 ! 1) {
                     %varclientbit_41275 = 1;
-                    ~script9292;
+                    ~mobile_chatbox_chat_update;
                 }
-                ~script8512($int0, $string3);
+                ~chat_v2_start_pm($int0, $string3);
                 return;
             }
         } else {

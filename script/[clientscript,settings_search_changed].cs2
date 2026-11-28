@@ -1,0 +1,17 @@
+// 5714
+[clientscript,settings_search_changed](int $int0)
+switch_int ($int0) {
+    case 0 :
+        ~settings_cat_build(~settings_get_last_master_category, ~settings_get_last_category, 1);
+    case 1 :
+        return;
+    case 4 :
+        if (if_find(settings:search_input) = true & string_length(cc_gettext) < 2) {
+            cc_settext("");
+        }
+}
+if (~settings_search_changed = true) {
+    %input_last_component = settings:search_input;
+    %input_last_subid = -1;
+    ~settings_cat_build(~settings_get_last_master_category, ~settings_get_last_category, 0);
+}

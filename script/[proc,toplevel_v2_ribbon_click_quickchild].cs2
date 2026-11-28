@@ -1,0 +1,48 @@
+// 8159
+[proc,toplevel_v2_ribbon_click_quickchild](int $int0, int $int1)
+def_struct $struct2 = ~toplevel_v2_window_get_data($int0);
+if ($struct2 = null) {
+    return;
+}
+def_component $component3 = struct_param($struct2, toplevel_v2_window_layer);
+def_component $component4 = struct_param($struct2, toplevel_v2_window_border_layer);
+if ($component3 = null | $component4 = null) {
+    return;
+}
+if ($int0 = 26) {
+    if (has_nxt = true) {
+        mes("This feature is currently disabled in this client.");
+        return;
+    }
+    if (%varclientbit_23064 < 1) {
+        mes("You need to be logged into Twitch to do that.");
+        return;
+    }
+}
+~toplevel_v2_window_drag_abort;
+if (if_gethide($component3) = false) {
+    if (~toplevel_v2_window_allow_close($int0) = true) {
+        if (%option_highlight_tabs_instead_of_close = 1 & %toplevel_v2_legacy_interface = 0 & %toplevel_v2_mobile_interface = 0) {
+            ~if_highlight_set_and_timer($component3, -1, 12, calc(36 * 2));
+        } else {
+            ~toplevel_v2_close_window($int0, 0);
+            ~ribbon_update_button($int0);
+        }
+    }
+    return;
+}
+if ($int1 = 1 & %toplevel_v2_customization_lock = 0 & %toplevel_v2_mobile_interface = 0) {
+    if_sethide(false, $component3);
+    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top, $component3);
+    if_setsize(1, 1, ^setsize_abs, ^setsize_abs, $component3);
+    if (cc_find($component4, 0) = true) {
+        cc_setondrag("toplevel_v2_ribbon_drag_quickchild($int0, get_mousex, get_mousey)");
+        cc_setondragcomplete("toplevel_v2_child_quickchild_force_open($int0)");
+        cc_dragpickup(0, 0);
+        force_interface_drag;
+        ~script173($int0);
+    }
+} else {
+    ~toplevel_v2_child_quickchild_force_open($int0);
+    ~ribbon_update_button($int0);
+}

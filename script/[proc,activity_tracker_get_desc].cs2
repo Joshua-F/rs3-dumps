@@ -21,17 +21,17 @@ switch_int ($int0) {
     case 1 :
         $quest5 = enum(int, quest, ql4_quests, $int1);
         if ($quest5 ! null) {
-            return(~script8220($quest5));
+            return(~cheevo_details_quest_difficulty($quest5));
         } else {
             return("");
         }
     case 4 :
-        $struct4 = ~script16319($int1);
+        $struct4 = ~challenge_get_struct_from_slot($int1);
         if ($struct4 ! null) {
-            if (~script16442($int1) >= struct_param($struct4, challenge_target) & ~script18262(~script16500($int1)) = 1) {
+            if (~challenge_get_progress_from_slot($int1) >= struct_param($struct4, challenge_target) & ~challenge_extended_check_complete(~challenge_get_extended_from_slot($int1)) = 1) {
                 return("Claim your reward in the Challenges tab of Adventures");
             } else {
-                return(~challenge_details($struct4, ~script16500($int1)));
+                return(~challenge_details($struct4, ~challenge_get_extended_from_slot($int1)));
             }
         } else {
             return(~challenge_blank_string(~challenge_blank_status));
@@ -43,7 +43,7 @@ switch_int ($int0) {
             return("");
         }
         if ($intbool7 = ^true) {
-            $int8 = enum(int, int, ~script12289($stat10), $int8);
+            $int8 = enum(int, int, ~stat_to_xp_curve($stat10), $int8);
         }
         $int11 = max(0, calc($int8 - stat_visible_xp_actual($stat10)));
         return("<tostring_localised($int11, true)> XP Remaining");
@@ -65,12 +65,12 @@ switch_int ($int0) {
             return("<tostring(~script3603($int1))>/<tostring(~script3605($int1))>");
         }
     case 10 :
-        $dbrow12 = ~script17905($int1);
+        $dbrow12 = ~bp3_missions_get_dbrow_from_slot($int1);
         $string0 = db_getfield(db_getfield($dbrow12, bp3_mission:col2:0, 0), bp3_task:col1, 0);
-        $string1 = ~script18073($dbrow12);
+        $string1 = ~bp3_get_aligned_task_text($dbrow12);
         if (string_length($string1) > 0) {
             $string0 = append($string0, "<br><$string1>");
         }
-        $string0 = append($string0, "<br><br><tostring(~script17903($int1))>/<tostring(db_getfield($dbrow12, bp3_mission:col5, 0))>");
+        $string0 = append($string0, "<br><br><tostring(~bp3_missions_get_progress_from_slot($int1))>/<tostring(db_getfield($dbrow12, bp3_mission:col5, 0))>");
         return($string0);
 }

@@ -14,7 +14,7 @@ def_int $int5 = 10;
 def_int $int6 = 10;
 def_graphic $graphic7 = rs3_inventory_slot;
 def_int $int8 = 0;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $int1 = 44;
     $int2 = 44;
     $int3 = 44;
@@ -31,28 +31,28 @@ while ($int0 < 1920) {
     cc_setdragdeadzone($int5);
     cc_setdragdeadtime($int6);
     cc_setondrag("bank_bankitemdrag(event_com, event_comsubid, event_mousey)");
-    cc_setondragcomplete("script8917(event_comsubid, event_com2, event_comsubid2)");
-    cc_setonmouseover("script13870(event_com, event_comsubid, 1)");
-    cc_setonmouseleave("script9300(event_com, event_comsubid)");
+    cc_setondragcomplete("bank_drag_complete_bank(event_comsubid, event_com2, event_comsubid2)");
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_item_mouseout(event_com, event_comsubid)");
     cc_setonmouserepeat("bank_item_mouserepeat(event_com, event_comsubid)");
     cc_sethide(true);
     .cc_create(bank:bank_inv_insert, ^iftype_graphic, $int0);
     .cc_setcolour(^cyan);
-    .cc_setonmouseover("script13866(event_comsubid, 1)");
-    .cc_setonmouseleave("script13866(event_comsubid, 0)");
+    .cc_setonmouseover("bank_set_target_highlight_insert(event_comsubid, 1)");
+    .cc_setonmouseleave("bank_set_target_highlight_insert(event_comsubid, 0)");
     .cc_setsize(8, $int4, ^setsize_abs, ^setsize_abs);
     $int0 = calc($int0 + 1);
 }
 if_setparam_int(bank_last_tab_count, -1, bank:tabs_dynamic);
-~script10017(bank:buy_booster_bg, -1, -1, 6, null, bank:buy_booster_button_highlight_layer);
+~rs3tli_notification_create(bank:buy_booster_bg, -1, -1, 6, null, bank:buy_booster_button_highlight_layer);
 $int0 = 0;
 while ($int0 <= 15) {
     cc_create(bank:tab_spacer_endrow, ^iftype_text, $int0);
-    cc_setonmouseover("script13870(event_com, event_comsubid, 1)");
-    cc_setonmouseleave("script13870(event_com, event_comsubid, 0)");
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_set_target_highlight(event_com, event_comsubid, 0)");
     cc_create(bank:tab_spacer_below, ^iftype_text, $int0);
-    cc_setonmouseover("script13870(event_com, event_comsubid, 1)");
-    cc_setonmouseleave("script13870(event_com, event_comsubid, 0)");
+    cc_setonmouseover("bank_set_target_highlight(event_com, event_comsubid, 1)");
+    cc_setonmouseleave("bank_set_target_highlight(event_com, event_comsubid, 0)");
     cc_create(bank:tabs_spacers, ^iftype_text, $int0);
     cc_create(bank:tabs_click, ^iftype_text, $int0);
     cc_create(bank:tabs_icons, ^iftype_graphic, $int0);
@@ -60,21 +60,21 @@ while ($int0 <= 15) {
     cc_setsize($int1, $int2, ^setsize_abs, ^setsize_abs);
     cc_setgraphic($graphic7);
     cc_settrans($int8);
-    ~script13571($int0);
+    ~bank_init_separator($int0);
     $int0 = calc($int0 + 1);
 }
 while ($int0 <= 20) {
-    ~script13571($int0);
+    ~bank_init_separator($int0);
     $int0 = calc($int0 + 1);
 }
 ~script9313;
-~script592;
-~script13908;
+~bank_quick_preset_init;
+~bank_searchmode_off_init;
 ~rs3_scrollbar_vertical(bank:scrollbar, bank:bank_items_container);
-~script13770;
-~script8841(24, 1);
-~script9236(bank:inventory_slots, bank:inventory_click, bank:inventory_scrollbar, inv, false, -1, -1, 1, "Deposit");
-~script9236(bank:bob_slots, bank:bob_click, bank:bob_scrollbar, lore_bob, false, 0, calc(%bank_player_has_bob - 1), 1, "Deposit");
+~bank_set_resize_trigger;
+~keyboard_manager_request_control(24, 1);
+~rs3_setup_interface_stack_inv_init(bank:inventory_slots, bank:inventory_click, bank:inventory_scrollbar, inv, false, -1, -1, 1, "Deposit");
+~rs3_setup_interface_stack_inv_init(bank:bob_slots, bank:bob_click, bank:bob_scrollbar, lore_bob, false, 0, calc(%bank_player_has_bob - 1), 1, "Deposit");
 if (inv_getobj(bank, 0) ! null) {
     %varclientbit_45227 = 1;
     ~bank_rebuild(0);

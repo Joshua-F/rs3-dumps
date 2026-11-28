@@ -74,14 +74,14 @@ $int3 = ~script4249("<col=<tostring($int2, 16)>>Requirements:</col>", %qii_text,
 if (map_lang ! 0 & has_nxt = true) {
     cc_deleteall(quest_journal:requirements_dynamic);
 } else {
-    ~script13742(%qii_text, quest_journal:requirements_dynamic, quest_journal:requirements_text, ~script2111($quest0, 1), ~script2111($quest0, 2), ~script2111($quest0, 3), ~script2111($quest0, 4), ~script2111($quest0, 5), ~script2111($quest0, 6), ~script2111($quest0, 7), ~script2111($quest0, 8), ~script2111($quest0, 9), ~script2111($quest0, 10), ~script2111($quest0, 11), ~script2111($quest0, 12));
+    ~script13742(%qii_text, quest_journal:requirements_dynamic, quest_journal:requirements_text, ~quest_requires_quest($quest0, 1), ~quest_requires_quest($quest0, 2), ~quest_requires_quest($quest0, 3), ~quest_requires_quest($quest0, 4), ~quest_requires_quest($quest0, 5), ~quest_requires_quest($quest0, 6), ~quest_requires_quest($quest0, 7), ~quest_requires_quest($quest0, 8), ~quest_requires_quest($quest0, 9), ~quest_requires_quest($quest0, 10), ~quest_requires_quest($quest0, 11), ~quest_requires_quest($quest0, 12));
 }
 def_string $string2 = ~ql4_intro_suggested_quest_requirement($quest0);
 if (string_length($string2) > 0) {
     $int3 = ~script4249("<col=<tostring($int2, 16)>>Follows events of:</col>", $string2, quest_journal:suggestions_layer, quest_journal:suggestions, quest_journal:suggestions_text, null, null, $int1, $int3);
     ~script13742($string2, quest_journal:suggestions_dynamic, quest_journal:suggestions_text, quest_param($quest0, quest_suggested_quest1), quest_param($quest0, quest_suggested_quest2), quest_param($quest0, quest_suggested_quest3), quest_param($quest0, quest_suggested_quest4), quest_param($quest0, quest_suggested_quest5), quest_param($quest0, quest_suggested_quest6), quest_param($quest0, quest_suggested_quest7), quest_param($quest0, quest_suggested_quest8), quest_param($quest0, quest_suggested_quest9), quest_param($quest0, quest_suggested_quest10), quest_param($quest0, quest_suggested_quest11), quest_param($quest0, quest_suggested_quest12));
     if_sethide(false, quest_journal:suggestions_layer);
-    if (~script6431 = true) {
+    if (~is_mobile_client_or_if = true) {
         $int3 = calc($int3 - 25);
     } else {
         $int3 = calc($int3 - 20);
@@ -101,7 +101,7 @@ if (string_length($string2) > 0) {
 def_string $string3 = "";
 def_string $string4 = "";
 if (quest_param($quest0, quest_suggested_special) = true) {
-    $string3, $string4 = ~script18529($quest0);
+    $string3, $string4 = ~ql4_suggested_special($quest0);
 }
 if (string_length($string4) > 0) {
     $int3 = ~script4249("<col=<tostring($int2, 16)>><$string3></col>", $string4, quest_journal:suggested_special_layer, quest_journal:suggested_special, quest_journal:suggested_special_text, null, null, $int1, $int3);
@@ -128,7 +128,7 @@ $int3 = ~script4249("<col=<tostring($int2, 16)>>Length:</col>", $string0, quest_
 switch_quest ($quest0) {
     case carni_fakequest :
         if_clearops(quest_journal:accept_click);
-        ~script13977(quest_journal:accept_build, quest_journal:accept_click, rs3tli_positive_button, "Offer");
+        ~static_3x1_pausebutton_text(quest_journal:accept_build, quest_journal:accept_click, rs3tli_positive_button, "Offer");
         if_setposition(0, if_gety(quest_journal:accept_quest), ^setpos_abs_centre, ^setpos_abs_top, quest_journal:accept_quest);
         if_sethide(true, quest_journal:decline_quest);
         if_sethide(true, quest_journal:checkbox_withlabel);

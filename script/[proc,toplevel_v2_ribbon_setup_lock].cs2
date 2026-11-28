@@ -1,0 +1,21 @@
+// 8164
+[proc,toplevel_v2_ribbon_setup_lock]
+if (%toplevel_v2_legacy_interface = 1 | %toplevel_v2_mobile_interface = 1) {
+    if_sethide(true, toplevel_v2:buttons_window_settings_button);
+    return;
+} else if (~script20475 = false) {
+    if_sethide(true, toplevel_v2:buttons_window_settings_button);
+    return;
+} else if (cc_find(toplevel_v2:buttons_window_settings_button, 1) = true & ~script20475 = true) {
+    cc_setop(1, "Toggle Interface Customisation");
+    cc_setonop("toplevel_v2_lock_notification_open(event_com, event_comsubid)");
+    cc_setonmouserepeat("toplevel_v2_ribbon_lock_mouserepeat(event_com, event_comsubid)");
+    cc_setonmouseleave("toplevel_v2_ribbon_lock_mouseout(event_com, event_comsubid)");
+    cc_setonvartransmit("toplevel_v2_ribbon_update_lock(event_com, event_comsubid){toplevel_v2_skins_varp}");
+    if (~script8839(20) = true) {
+        ~keyboard_manager_set_opkey(1, ~keyboard_manager_keybind_values(20, 0), toplevel_v2:buttons_window_settings_button, 1);
+    }
+    cc_setmouseovercursor(cursor_default);
+    cc_setnoclickthrough(true);
+}
+if_sethide(false, toplevel_v2:buttons_window_settings_button);

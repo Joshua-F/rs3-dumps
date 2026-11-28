@@ -1,0 +1,31 @@
+// 8841
+[proc,keyboard_manager_request_control](int $int0, int $int1)
+if ($int0 <= 0) {
+    return;
+}
+def_int $int2 = ~keyboard_manager_active_secondary_system;
+if ($int1 = 1) {
+    if ($int0 = 22) {
+        if ($int2 ! $int0) {
+            ~keyboard_manager_set_system_control($int2, 0);
+        }
+        ~script8837(%keyboard_manager_primary_enum, 0);
+    } else {
+        if ($int2 ! $int0) {
+            ~keyboard_manager_set_system_control($int2, 0);
+            ~script8837(%keyboard_manager_primary_enum, 1);
+        }
+        ~keyboard_manager_auto_disable_systems;
+        ~script9955($int0);
+    }
+    ~keyboard_manager_secondary_stack_add($int0);
+    ~keyboard_manager_set_system_control($int0, $int1);
+} else {
+    ~keyboard_manager_secondary_stack_remove($int0);
+    ~keyboard_manager_set_system_control($int0, $int1);
+    if ($int2 = $int0) {
+        ~script8837(%keyboard_manager_primary_enum, 1);
+        $int2 = ~keyboard_manager_active_secondary_system;
+        ~keyboard_manager_request_control($int2, 1);
+    }
+}

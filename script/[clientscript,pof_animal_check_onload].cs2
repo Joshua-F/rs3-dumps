@@ -7,20 +7,20 @@ def_int $int21 = 0;
 def_int $int22 = 0;
 def_int $int23 = 0;
 def_int $int24 = 0;
-def_dbrow $dbrow25 = ~script2646($inv1);
+def_dbrow $dbrow25 = ~pof_paddock_inv_to_dbrow($inv1);
 def_int $int26 = 334;
 def_int $int27 = 512;
 def_obj $obj28 = inv_getobj($inv1, $int2);
 if_setsize($int27, $int26, ^setsize_abs, ^setsize_abs, pof_animal:container_layer);
-~script15450($int6, $int5, $int15, $int16, $int17);
+~pof_honey_enable_buttons($int6, $int5, $int15, $int16, $int17);
 switch_int ($int14) {
     case 0 :
         if_sethide(true, pof_animal:add_remove_layer);
         if_sethide(false, pof_animal:check_data_layer);
         if_sethide(true, pof_animal:add_remove_farmhands_layer);
-        ~script13972(pof_animal:checkanimal_build, pof_animal:checkanimal_click, rs3tli_modal_tab, "Check Animals", 1);
-        ~script13969(pof_animal:inventory_build, pof_animal:inventory_click, rs3tli_modal_tab, "Add/Remove Animals");
-        ~script13969(pof_animal:farmhands_build, pof_animal:farmhands_click, rs3tli_modal_tab, "Farmhands");
+        ~static_3x1_button_text_selected(pof_animal:checkanimal_build, pof_animal:checkanimal_click, rs3tli_modal_tab, "Check Animals", 1);
+        ~static_3x1_button_text(pof_animal:inventory_build, pof_animal:inventory_click, rs3tli_modal_tab, "Add/Remove Animals");
+        ~static_3x1_button_text(pof_animal:farmhands_build, pof_animal:farmhands_click, rs3tli_modal_tab, "Farmhands");
         if ($obj28 ! null | oc_hasvarobj($obj28) = true) {
             if (inv_getvar($inv1, $int2, pof_obj_animal_favourite) = 1) {
                 if_setgraphic("stat_star,0", pof_animal:favourite_icon);
@@ -55,19 +55,19 @@ switch_int ($int14) {
         }
         if_setsize($int27, $int26, ^setsize_abs, ^setsize_abs, pof_animal:container_layer);
         if ($struct8 = null) {
-            ~script13994(pof_animal:trait1_button, null, rs3tli_3x3_button, "", true);
+            ~static_3x3_button_text_disabled(pof_animal:trait1_button, null, rs3tli_3x3_button, "", true);
         } else {
-            ~script13993(pof_animal:trait1_button, null, rs3tli_3x3_button, "");
+            ~static_3x3_button_text(pof_animal:trait1_button, null, rs3tli_3x3_button, "");
         }
         if ($struct9 = null) {
-            ~script13994(pof_animal:trait2_button, null, rs3tli_3x3_button, "", true);
+            ~static_3x3_button_text_disabled(pof_animal:trait2_button, null, rs3tli_3x3_button, "", true);
         } else {
-            ~script13993(pof_animal:trait2_button, null, rs3tli_3x3_button, "");
+            ~static_3x3_button_text(pof_animal:trait2_button, null, rs3tli_3x3_button, "");
         }
         if ($struct10 = null) {
-            ~script13994(pof_animal:trait3_button, null, rs3tli_3x3_button, "", true);
+            ~static_3x3_button_text_disabled(pof_animal:trait3_button, null, rs3tli_3x3_button, "", true);
         } else {
-            ~script13993(pof_animal:trait3_button, null, rs3tli_3x3_button, "");
+            ~static_3x3_button_text(pof_animal:trait3_button, null, rs3tli_3x3_button, "");
         }
         if_setsize($int18, if_getheight(pof_animal:happinessbar), ^setsize_abs, ^setsize_abs, pof_animal:happinessbar);
         if_settext("<tostring($int5)>%", pof_animal:happiness_percentage);
@@ -113,17 +113,17 @@ switch_int ($int14) {
         }
     case 1 :
         if ($dbrow25 ! null) {
-            ~script3696($dbrow25);
+            ~pof_add_remove_setup($dbrow25);
         }
     case 2 :
         if ($dbrow25 ! null) {
             if_sethide(true, pof_animal:add_remove_layer);
             if_sethide(true, pof_animal:check_data_layer);
             if_sethide(false, pof_animal:add_remove_farmhands_layer);
-            ~script13969(pof_animal:checkanimal_build, pof_animal:checkanimal_click, rs3tli_modal_tab, "Check Animals");
-            ~script13969(pof_animal:inventory_build, pof_animal:inventory_click, rs3tli_modal_tab, "Add/Remove Animals");
-            ~script13972(pof_animal:farmhands_build, pof_animal:farmhands_click, rs3tli_modal_tab, "Farmhands", 1);
-            ~script4197($dbrow25);
+            ~static_3x1_button_text(pof_animal:checkanimal_build, pof_animal:checkanimal_click, rs3tli_modal_tab, "Check Animals");
+            ~static_3x1_button_text(pof_animal:inventory_build, pof_animal:inventory_click, rs3tli_modal_tab, "Add/Remove Animals");
+            ~static_3x1_button_text_selected(pof_animal:farmhands_build, pof_animal:farmhands_click, rs3tli_modal_tab, "Farmhands", 1);
+            ~pof_farmhands_setup($dbrow25);
         }
 }
 if (db_getfield($dbrow25, pof_paddock:col1, 0) = 2) {

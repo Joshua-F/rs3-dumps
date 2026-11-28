@@ -1,0 +1,22 @@
+// 20858
+[proc,marketplace_store_build_full]
+if_input_setemptytext("Search...", -1701144064, 255, marketplace_store:search_bar);
+if (string_length(%marketplace_store_last_search) > 0) {
+    if_settext(%marketplace_store_last_search, marketplace_store:search_bar);
+}
+%marketplace_store_filter_sale_only = false;
+%marketplace_store_active_sale_dbrow = ~marketplace_store_get_active_sale_dbrow;
+if (%marketplace_store_side_tab_id = -1) {
+    %marketplace_store_side_tab_id = ~script20865;
+}
+if (~marketplace_store_side_tab_available(%marketplace_store_side_tab_id) = false) {
+    %marketplace_store_side_tab_id = 0;
+}
+if (~is_mobile_client_or_if = true) {
+    if_setgraphic(null, marketplace_store:fade_top);
+    if_setgraphic(null, marketplace_store:fade_bottom);
+}
+~marketplace_store_side_tab_setup(1);
+~marketplace_store_build(%marketplace_store_side_tab_id);
+if_setonstorefrontupdate("marketplace_store_onstorefrontupdate", marketplace_store:items_holder);
+~marketplace_gle_tab_fakeop_trigger(1);

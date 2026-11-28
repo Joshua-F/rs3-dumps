@@ -1,0 +1,11 @@
+// 21132
+[clientscript,loginscreen_plugin_disable_all](component $component0)
+def_int $int1 = plugin_installed_count;
+if ($int1 < 1) {
+    ~info_box_component_warning("You do not have any plugins installed.", loginscreen:settings_content);
+    return;
+}
+plugin_safemode;
+~if_set_button_states($component0, false, true, false, false);
+if_setonmouserepeat(null, $component0);
+~info_box_component_draw("All of your plugins have been disabled.", loginscreen:settings_content, -1, 0);

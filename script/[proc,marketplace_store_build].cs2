@@ -1,0 +1,15 @@
+// 20630
+[proc,marketplace_store_build](int $int0)
+if (~marketplace_store_data_ready = false) {
+    if_sethide(false, marketplace_store:unavailable_layer);
+    ~marketplace_initialise_store_data;
+    ~marketplace_store_unavailable_setup;
+    return;
+} else {
+    if_sethide(true, marketplace_store:unavailable_layer);
+}
+if ($int0 = -1) {
+    $int0 = ~script20865;
+}
+%marketplace_store_side_tab_id = $int0;
+~marketplace_store_items_setup($int0);

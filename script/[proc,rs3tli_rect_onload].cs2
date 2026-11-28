@@ -1,0 +1,21 @@
+// 10474
+[proc,rs3tli_rect_onload](component $component0, struct $struct1)
+if ($component0 = null | $struct1 = null) {
+    return;
+}
+def_int $int2 = struct_param($struct1, rs3tli_rect_colour_over);
+def_int $int3 = ~script10495(struct_param($struct1, rs3tli_rect_colour));
+def_int $int4 = ~script10495($int2);
+cc_deleteall($component0);
+def_struct $struct5 = ~toplevel_v2_get_window_data_param($component0);
+cc_create($component0, ^iftype_rectangle, 0);
+cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setfill(true);
+cc_setcolour($int3);
+~toplevel_v2_setup_active_cc_transparency(3, $struct5);
+if ($int2 ! -1) {
+    cc_setonmouseover("script10473(event_com, event_comsubid, $int4)");
+    cc_setonmouseleave("script10473(event_com, event_comsubid, $int3)");
+}
+cc_setonvartransmit("rs3tli_rect_onvar($component0, $struct1){toplevel_v2_skins_varp}");

@@ -1,0 +1,24 @@
+// 17345
+[proc,variety_task_events_get_progress_items_collected]()(int)
+def_int $int0 = ~variety_task_events_active_event_progress_items_required;
+def_int $int1 = ~variety_task_events_active_event_tasks_total;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_struct $struct4 = null;
+def_int $int5 = 1;
+def_var_int $var_int6 = null;
+def_int $int7 = 1;
+while ($int2 < $int0 & ++$int3 <= $int1) {
+    if (~variety_task_events_get_completion_by_slot($int3) = 1) {
+        $struct4 = ~variety_task_events_get_task_by_slot($int3);
+        $int5 = struct_param($struct4, variety_task_events_task_value);
+        $var_int6 = struct_param($struct4, variety_task_events_repeatable_task_completions_var);
+        if ($var_int6 ! null) {
+            $int7 = var_reference_get($var_int6);
+        } else {
+            $int7 = 1;
+        }
+        $int2 = min($int0, calc($int2 + $int7 * $int5));
+    }
+}
+return($int2);

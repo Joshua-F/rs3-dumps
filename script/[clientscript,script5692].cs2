@@ -28,18 +28,18 @@ if ($obj5 ! null) {
         }
     }
 }
-if ($stat6 ! null & ~script11863($stat6) < $int7) {
+if ($stat6 ! null & ~vtlvl_stat_nocheck($stat6) < $int7) {
     .cc_setsize(25, 25, ^setsize_abs, ^setsize_abs);
     .cc_setgraphic(aif_locked_button_icon);
     .cc_setposition(6, calc($int1 + 5), ^setpos_abs_left, ^setpos_abs_top);
-    .cc_setonmouseover("script5693(event_comsubid, 1)");
-    .cc_setonmouseleave("script5694");
+    .cc_setonmouseover("skillguide_locked_members_mouseover(event_comsubid, 1)");
+    .cc_setonmouseleave("skillguide_locked_members_mouseleave");
 } else if ($obj5 = null) {
     .cc_setgraphic(~skillguide_item_graphic($struct2, $dbrow3));
     .cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
 } else {
     .cc_setobject($obj5, -1);
-    ~script14739($obj5);
+    ~.toplevel_v2_setup_platform_item_tooltip_cc($obj5);
 }
 .cc_create(skillguide:image_layer, ^iftype_text, if_getnextsubid(skillguide:image_layer));
 .cc_setposition(35, $int1, ^setpos_abs_left, ^setpos_abs_top);
@@ -57,8 +57,8 @@ if ($boolean8 = true) {
     .cc_create(skillguide:image_layer, ^iftype_text, if_getnextsubid(skillguide:image_layer));
     .cc_setposition(74, calc($int1 + 9), ^setpos_abs_left, ^setpos_abs_top);
     .cc_setsize(25, 20, ^setsize_abs, ^setsize_abs);
-    .cc_setonmouseover("script5693(event_comsubid, 0)");
-    .cc_setonmouseleave("script5694");
+    .cc_setonmouseover("skillguide_locked_members_mouseover(event_comsubid, 0)");
+    .cc_setonmouseleave("skillguide_locked_members_mouseleave");
 }
 .cc_create(skillguide:image_layer, ^iftype_text, if_getnextsubid(skillguide:image_layer));
 .cc_setposition(105, $int1, ^setpos_abs_left, ^setpos_abs_top);
@@ -83,14 +83,14 @@ if ($struct2 ! null & (compare("", struct_param($struct2, skillguide_extrareq)) 
 .cc_settextshadow(true);
 .cc_setcolour(0xe6be78);
 .cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
-if ($struct2 ! null & compare("", struct_param($struct2, skillguide_extrareq_mobile)) ! 0 & ~script6431 = true) {
+if ($struct2 ! null & compare("", struct_param($struct2, skillguide_extrareq_mobile)) ! 0 & ~is_mobile_client_or_if = true) {
     ~script14716($int1, struct_param($struct2, skillguide_extrareq_mobile));
 } else if ($struct2 ! null & compare("", struct_param($struct2, skillguide_extrareq)) ! 0) {
     ~script14716($int1, struct_param($struct2, skillguide_extrareq));
 } else if ($dbrow3 ! null) {
     switch_dbtable (db_getrowtable($dbrow3)) {
         case invent_blueprint_table :
-            if (~script12058($dbrow3) = 1) {
+            if (~invent_blueprint_dbrow_unlocked($dbrow3) = 1) {
                 ~script14716($int1, "Discovered");
             } else if (db_getfieldcount($dbrow3, invent_blueprint_table:col13) > 0) {
                 ~script14716($int1, "Also requires: <~script12051($dbrow3, 0)> Technology");

@@ -1,0 +1,31 @@
+// 18905
+[proc,calendar_categories_draw]
+def_int $int0 = 41;
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_graphic $graphic3 = null;
+def_string $string0 = "";
+def_int $int4 = db_listall(calendar_category);
+def_int $int5 = 0;
+cc_deleteall(calendar_main:categories_container);
+while ($int5 < $int4) {
+    if (~calendar_category_hide($int5) = true) {
+        $int5 = calc($int5 + 1);
+    } else {
+        $graphic3 = ~calendar_category_icon_get($int5);
+        $string0 = ~calendar_category_tooltip_get($int5);
+        $int2 = ~calendar_category_rows_get($int5);
+        $int0 = calc(41 * $int2);
+        if ($int2 > 1) {
+            $int0 = calc($int0 + ($int2 - 1) * 4);
+        }
+        ~cc_add_layer(calendar_main:categories_container, $int5, 0, $int1, ^setpos_abs_left, ^setpos_abs_top, 41, $int0, ^setsize_abs, ^setsize_abs);
+        if (string_length($string0) > 0) {
+            ~toplevel_v2_setup_platform_tooltip_cc($string0);
+        }
+        ~cc_add_nested_rect(calendar_main:categories_container, 1, $int5, 0, $int5, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, rect_medium);
+        ~cc_add_nested_graphic(calendar_main:categories_container, 2, $int5, 0, $int5, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 8, calc(8 + ($int0 - 41)), ^setsize_minus, ^setsize_minus, $graphic3);
+        $int1 = calc($int1 + ($int0 + 4));
+        $int5 = calc($int5 + 1);
+    }
+}

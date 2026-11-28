@@ -44,14 +44,14 @@ while ($int4 < 30) {
         .cc_create($component3, ^iftype_graphic, $int11);
         .cc_setsize(25, 25, ^setsize_abs, ^setsize_abs);
         .cc_setposition(calc($int12 + 2 * cc_getwidth + $int5), calc($int10 + 5), ^setpos_abs_left, ^setpos_abs_top);
-        if (~script9555(oc_param(enum(int, obj, statue_bag_int2namedobj, $int13), statue_rock_statnum)) = 1) {
+        if (~statue_get_statue_status(oc_param(enum(int, obj, statue_bag_int2namedobj, $int13), statue_rock_statnum)) = 1) {
             $string0 = "You have added this skill's pieces to the statue.";
             .cc_setgraphic("rs3_character_interface_breadcrumb_ticks,1");
-            .cc_setonmouserepeat("script8799($string0, $component3, $int11)");
+            .cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, $component3, $int11)");
         } else {
             $string0 = "You have not added this skill's pieces to the statue.";
             .cc_setgraphic("rs3_character_interface_breadcrumb_ticks,0");
-            .cc_setonmouserepeat("script8799($string0, $component3, $int11)");
+            .cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, $component3, $int11)");
         }
         $int11 = calc($int11 + 1);
     } else {
@@ -69,6 +69,6 @@ while ($int4 < 30) {
     }
     cc_setop(5, "Examine<col=ff9040>");
     cc_setopbase("<col=FF981F><enum(int, string, statue_bag_int2string, $int13)> piece");
-    cc_setonop("script3679(event_com, $int13)");
+    cc_setonop("statue_bag_remove_op(event_com, $int13)");
     $int4 = calc($int4 + 1);
 }

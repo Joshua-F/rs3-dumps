@@ -1,0 +1,23 @@
+// 20760
+[clientscript,construction_house_furniture_selection_keypress](int $key0)
+if ($key0 ! ^key_space) {
+    return;
+}
+if (%varclientbit_61228 = -1) {
+    return;
+}
+def_dbrow $dbrow1 = ~construction_house_furniture_get_dbrow_from_id(%varclientbit_61228);
+if ($dbrow1 = null) {
+    return;
+}
+if (~construction_house_furniture_recipe_unlocked($dbrow1) = false) {
+    return;
+}
+def_obj $obj2 = db_getfield($dbrow1, construction_house_furniture:col4, 0);
+if (~makex2012_recipe_requirements_met($obj2) = false) {
+    return;
+}
+if (~makex2012_recipe_ingredients_max($obj2) <= 0) {
+    return;
+}
+if_triggerop(house_furniture_makex:make_button, -1, 1);

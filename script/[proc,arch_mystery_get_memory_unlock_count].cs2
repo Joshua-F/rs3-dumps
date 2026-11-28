@@ -1,0 +1,11 @@
+// 18976
+[proc,arch_mystery_get_memory_unlock_count](dbrow $dbrow0)(int)
+def_int $int1 = db_getfieldcount($dbrow0, arch_mystery:col5);
+def_int $int2 = 0;
+def_int $int3 = -1;
+while (++$int3 < $int1) {
+    if (~memory_check_unlock_state(db_getfield($dbrow0, arch_mystery:col5, $int3)) = 1) {
+        $int2 = calc($int2 + 1);
+    }
+}
+return($int2);

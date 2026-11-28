@@ -1,0 +1,25 @@
+// 16398
+[proc,uitutorial_page_select]
+def_int $int0 = 0;
+def_int $int1 = if_getnextsubid(uitutorial:page_contents);
+while ($int0 < $int1) {
+    if (cc_find(uitutorial:page_contents, $int0) = true) {
+        if ($int0 = %uitutorial_current_step_index) {
+            ~cc_set_button_states(true, true, true, true);
+        } else {
+            ~cc_set_button_states(true, true, true, false);
+        }
+    }
+    $int0 = calc($int0 + 1);
+}
+def_boolean $boolean2 = true;
+def_boolean $boolean3 = true;
+if (~script16385 = %uitutorial_current_step_index) {
+    $boolean2 = false;
+} else if (~script16386 = %uitutorial_current_step_index) {
+    $boolean3 = false;
+}
+~if_set_button_states(uitutorial:left_arrow_button, $boolean2, true, false, false);
+~if_set_button_states(uitutorial:right_arrow_button, $boolean3, true, false, false);
+~uitutorial_set_page_graphics(uitutorial:left_arrow_graphic, $boolean2, "rs3_icon_calendar_navigation_24px,0", "rs3_icon_calendar_navigation_24px,4");
+~uitutorial_set_page_graphics(uitutorial:right_arrow_graphic, $boolean3, "rs3_icon_calendar_navigation_24px,0", "rs3_icon_calendar_navigation_24px,4");

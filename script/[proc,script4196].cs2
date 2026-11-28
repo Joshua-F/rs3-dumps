@@ -9,13 +9,13 @@ def_int $int14 = inv_getvar($inv5, $int6, pof_obj_animal_gender);
 def_int $int15 = 0;
 def_string $string1 = "";
 def_string $string2 = "";
-$npc13, $string1, $string2, $int15 = ~script15449($dbrow7, $inv5, $int6, max(0, inv_getvar($inv5, $int6, pof_obj_animal_age)), $int14, inv_getvar($inv5, $int6, pof_obj_animal_name), inv_getvar($inv5, $int6, pof_obj_animal_shiny));
+$npc13, $string1, $string2, $int15 = ~pof_get_animal_info($dbrow7, $inv5, $int6, max(0, inv_getvar($inv5, $int6, pof_obj_animal_age)), $int14, inv_getvar($inv5, $int6, pof_obj_animal_name), inv_getvar($inv5, $int6, pof_obj_animal_shiny));
 def_int $int16 = nc_param($npc13, pof_animal_zoom);
 def_int $int17 = 0;
 if (if_find($component2) = true) {
-    $int4 = ~script10410($component2, $component3, $struct9, $int0, $int1, 75, 75, $int4, false, $string1);
+    $int4 = ~dynamic_3x3_button($component2, $component3, $struct9, $int0, $int1, 75, 75, $int4, false, $string1);
     cc_setop(1, "Select");
-    cc_setonop("script1009($npc13, $inv5, $int6, $string1, $string2, $int14, $int15, $int8, event_op, $boolean12)");
+    cc_setonop("pof_animal_showstats($npc13, $inv5, $int6, $string1, $string2, $int14, $int15, $int8, event_op, $boolean12)");
     cc_setop(2, $string0);
     $int10 = calc(if_getnextsubid($component2) - 2);
     if (cc_find($component2, $int10) = true) {
@@ -24,7 +24,7 @@ if (if_find($component2) = true) {
         cc_setposition($int0, $int1, ^setpos_abs_left, ^setpos_abs_top);
         cc_settextalign(^settextalign_centre, ^settextalign_top, 13);
         cc_settextfont(struct_param($struct11, rs3tli_button_text_font));
-        ~script11024(0);
+        ~toplevel_v2_text_colour_focus(0);
     }
     cc_create($component2, ^iftype_model, if_getnextsubid($component2));
     if ($npc13 = pof_animal_dragon_baby_royal) {

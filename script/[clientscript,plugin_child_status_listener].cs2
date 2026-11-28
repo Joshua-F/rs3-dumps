@@ -1,0 +1,17 @@
+// 21135
+[clientscript,plugin_child_status_listener](int $int0, int $int1)
+switch_int ($int1) {
+    case 0, 4 :
+    case 3, 6 :
+        if ($int0 = %plugin_ribbon_plugin_open_id) {
+            %plugin_ribbon_plugin_open_id = -1;
+            ~plugin_content_window_build;
+        }
+    case default :
+        return;
+}
+if (%plugin_api_child_redraw < clientclock) {
+    ~plugin_ribbon_build(1);
+    ~plugin_toggle_child;
+    %plugin_api_child_redraw = clientclock;
+}

@@ -1,0 +1,19 @@
+// 18940
+[proc,graphics_options_dropdown_onchange](int $int0, dbrow $dbrow1, int $int2, int $int3, int $int4)
+if ($dbrow1 = null | $int4 = 0) {
+    return;
+}
+def_struct $struct5 = db_getfield($dbrow1, settings_category:col2, $int2);
+if ($struct5 = null) {
+    return;
+}
+def_enum $enum6 = struct_param($struct5, control_enum);
+if (struct_param($struct5, control_enum_mobile) ! null) {
+    $enum6 = struct_param($struct5, control_enum);
+}
+if (~graphics_options_canset_option($enum6, $int3) = 0) {
+    ~graphics_options_build_mobile_layout;
+    return;
+}
+~graphics_options_set_dropdown($enum6, $int3);
+~graphics_options_build_mobile_layout;

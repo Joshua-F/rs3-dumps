@@ -4,12 +4,12 @@ def_int $int8 = db_getfield(%bp3_current_viewed_pass, bp3_table:col2, 0);
 def_boolean $boolean9 = false;
 if (%bp3_reward_showcase_selected_component ! null) {
     if (%bp3_reward_showcase_selected_bespoke_tile ! 1 & cc_find(%bp3_reward_showcase_selected_component, %bp3_reward_showcase_selected_component_id) = true) {
-        ~script7872(true, true, true, false);
+        ~cc_set_button_states(true, true, true, false);
     }
     if (%bp3_reward_showcase_selected_level ! $int2) {
-        ~script17976($int8, %bp3_reward_showcase_selected_level, %bp3_reward_showcase_selected_bespoke_tile);
-        ~script18022(%bp3_reward_showcase_selected_level, ~script17874(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level), ~script17868(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level), -1, %bp3_reward_showcase_selected_bespoke_tile);
-        $boolean9 = ~script17874(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level);
+        ~bp3_reward_track_redraw_specific_level_header($int8, %bp3_reward_showcase_selected_level, %bp3_reward_showcase_selected_bespoke_tile);
+        ~bp3_reward_track_redraw_specific_reward_tile_background(%bp3_reward_showcase_selected_level, ~bp3_is_reward_prem(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level), ~bp3_is_level_claimed(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level), -1, %bp3_reward_showcase_selected_bespoke_tile);
+        $boolean9 = ~bp3_is_reward_prem(%bp3_current_viewed_pass, %bp3_reward_showcase_selected_level);
         if ($boolean9 = true & $boolean1 = false) {
             ~script17984;
         } else if ($boolean9 = false & $boolean1 = true) {
@@ -28,7 +28,7 @@ def_component $component15 = null;
 def_int $int16 = 80;
 def_int $int17 = ~script18023;
 if ($int7 > 0) {
-    $int17 = ~script17969(%bp3_current_viewed_pass, 0, 0, $int7);
+    $int17 = ~bp3_reward_level_width(%bp3_current_viewed_pass, 0, 0, $int7);
     $int17 = calc($int17 + ~script18024);
 }
 if (cc_find($component3, $int4) = true) {
@@ -37,7 +37,7 @@ if (cc_find($component3, $int4) = true) {
     %bp3_reward_showcase_selected_level = $int2;
     %bp3_reward_showcase_selected_bespoke_tile = $int7;
     if ($int7 ! 1) {
-        ~script7872(true, true, true, true);
+        ~cc_set_button_states(true, true, true, true);
     }
     if_setposition(cc_unknown1, cc_unknown2, ^setpos_abs_left, ^setpos_abs_top, bp3_track_tab:reward_tutorial_anchor);
     $component14 = bp3_track_tab:rewards_scroll_bar;
@@ -76,5 +76,5 @@ if (cc_find($component3, $int4) = true) {
 }
 ~script17927;
 %bp3_auto_select_scroll_override = if_getscrollx($component15);
-~script18002($dbrow0, $boolean1, $int2, $int5, $int6, $int8, $int7, 0);
+~bp3_showcase_reward($dbrow0, $boolean1, $int2, $int5, $int6, $int8, $int7, 0);
 %bp3_auto_select_reward_override = -1;

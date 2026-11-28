@@ -10,7 +10,7 @@ if (cc_find($component1, $int2) = true) {
     }
     %inv_obj_being_dragged = cc_getinvobject;
 }
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     unknown_command_26(true);
 }
 def_int $int4 = 0;
@@ -60,13 +60,13 @@ if ($inv0 = bank) {
                 if ($int6 ! -1 & .cc_find(bank:bank_inv, $int6) = true) {
                     %bank_slot_being_dragged = -1;
                     %bank_slot_existing_highlight = 1;
-                    ~script13827(bank:ondrag_highlight);
+                    ~bank_ondrag_set_highlight(bank:ondrag_highlight);
                 }
                 if ($int7 ! -1 & .cc_find(bank:bank_inv, $int7) = true) {
                     if ($int6 = -1) {
                         %bank_slot_being_dragged = calc(1920 + 1);
                         %bank_slot_existing_highlight = 0;
-                        ~script13827(bank:ondrag_placeholder_highlight);
+                        ~bank_ondrag_set_highlight(bank:ondrag_placeholder_highlight);
                     }
                     ~bank_set_tab_scrollpos(%bank_current_tab, max(0, max(calc(.cc_gety + .cc_getheight + 2 - $int11 / 2), min(calc(.cc_gety - 2 - $int11 / 2), $int13))));
                     ~scrollbar_ondrag_doscroll(bank:scrollbar, bank:bank_items_container, ~bank_get_tab_scrollpos(%bank_current_tab), 1);

@@ -1,0 +1,38 @@
+// 15148
+[proc,makex2012_calculate_recipe_make_limit](obj $obj0)(int)
+if (%makex2012_forced_max > 0) {
+    return(%makex2012_forced_max);
+}
+def_int $int1 = 0;
+switch_category (oc_category($obj0)) {
+    case pof_food_recipe :
+        return(calc(1000 - ~script15448(%makex2012_interaction_source)));
+    case div_location_obj :
+        if (%divchamber_reward_divloc = 1) {
+            return(calc(3 - %div_crafted));
+        }
+    case ammo_arrow, weapon_throwndart :
+        if (oc_param($obj0, recipe_override_stack_make_limit) > 0) {
+            $int1 = oc_param($obj0, recipe_override_stack_make_limit);
+        } else {
+            $int1 = 20;
+        }
+}
+if ($int1 = 0) {
+    $int1 = oc_param($obj0, recipe_override_stack_make_limit);
+}
+if ($int1 = 0) {
+    $int1 = 60;
+}
+if (~event_crafting_buff_active(50476) = true) {
+    if (oc_param($obj0, recipe_requirement_type_1) = 19 & oc_param($obj0, recipe_xp_type_1) = 19 & oc_param($obj0, rand_item) = 0) {
+        $int1 = calc($int1 + 30);
+    }
+} else if (~event_crafting_buff_active(50475) = true) {
+    if (oc_param($obj0, recipe_requirement_type_1) = 19 & oc_param($obj0, recipe_xp_type_1) = 19 & oc_param($obj0, rand_item) = 0) {
+        $int1 = calc($int1 + 15);
+    }
+} else if (~gamemode_seasonal_fss_artisan_2_unlocked = true) {
+    $int1 = ~script16845($obj0, $int1);
+}
+return($int1);

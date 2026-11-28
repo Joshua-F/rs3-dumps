@@ -1,0 +1,10 @@
+// 20563
+[clientscript,marketplace_bonus_xp_max_click]
+if (%marketplace_bonus_xp_current_choice < 1) {
+    ~info_box_active_player_warning("Please select a skill.");
+    return;
+}
+def_stat $stat0 = enum(int, stat, int_to_stat, %marketplace_bonus_xp_current_choice);
+def_int $int1 = ~marketplace_bonus_xp_cap_max_boosters($stat0);
+%marketplace_bonus_xp_boosters_to_use = $int1;
+~marketplace_bonus_xp_reward_output_update;

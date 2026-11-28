@@ -12,7 +12,7 @@ def_int $int7 = -1;
 def_int $int8 = -1;
 $int1, $string0, $string1 = ttv_webcam_getdevice_byuniquename(%twitch_webcam_idname);
 if ($int1 = -1) {
-    ~script10145;
+    ~twitch_camera_settings_reset;
     sound_vorbis_volume(omge_error, 1, 0, 150);
     return;
 } else {
@@ -40,10 +40,10 @@ if ($int1 = -1) {
             %twitch_webcam_options_id = 0;
             $int4, $int5, $int6, $int7, $int8 = ttv_webcam_getcap_byindex($int1, %twitch_webcam_options_id);
             if ($int4 = -1) {
-                ~script10145;
+                ~twitch_camera_settings_reset;
                 return;
             }
-            ~script10150(1);
+            ~twitch_webcam_stop(1);
             if_settext("<tostring($int6)> x <tostring($int7)>, framerate: <tostring($int8)>", toplevel_v2_parent_suboverlay_twitch:webcam_options);
         }
     }

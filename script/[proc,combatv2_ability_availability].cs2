@@ -1,0 +1,61 @@
+// 7004
+[proc,combatv2_ability_availability](component $component0, int $int1, int $int2, struct $struct3, component $component4, int $int5)
+def_struct $struct6 = $struct3;
+$struct3 = ~combatv2_ability_override_get_struct($struct3);
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_obj $obj9 = inv_getobj(worn, 3);
+def_obj $obj10 = inv_getobj(worn, 5);
+def_obj $obj11 = ~combatv2_get_special_attack_weapon($obj9, $struct3);
+if (($int1 ! -1 & cc_find($component0, $int1) = true | if_find($component0) = true) & struct_param($struct6, combatv2_ability_can_be_overridden) = true & $struct3 ! $struct6) {
+    ~combatv2_actionbar_slot_update(~combatv2_actionbar_get_interface_for_window_id(~toplevel_v2_actionbar_component_to_window($component0)), ~toplevel_v2_actionbar_button_id($component0), 0, 0, 1, -1);
+}
+if ($int1 ! -1 & cc_find($component0, $int1) = true | if_find($component0) = true) {
+    if (cc_getgraphic ! ~combatv2_ability_get_icon($struct3, $int5)) {
+        return;
+    }
+    switch_int ($int2) {
+        case 4 :
+            $int7 = ~script2936($struct3);
+        case 3 :
+            $int7 = ~script21015($struct3);
+        case 5 :
+            $int7 = ~combatv2_special_attack_adrenaline_required(~combatv2_get_special_attack_weapon($obj9, $struct3));
+        case 2 :
+            $int7 = ~combatv2_generic_ability_adrenaline_required($struct3);
+    }
+    if (%sa_energy < $int7) {
+        $int8 = 0;
+    } else if ($struct3 = combatv2_ability_constitution_special_attack) {
+        if (~combatv2_special_attack_equipped($obj9, $obj10) > 0) {
+            $int8 = 1;
+        } else {
+            $int8 = 0;
+        }
+    } else if ($struct3 = combatv2_ability_constitution_alchemical_hydrix_amulet) {
+        if (oc_category(inv_getobj(worn, 2)) = alchemical_hydrix_amulet & oc_param(inv_getobj(worn, 2), item_degrade_broken_item) = 0) {
+            if (oc_hasvarobj(inv_getobj(worn, 2)) = true & inv_getvar(worn, 2, alchemical_hydrix_amulet_special_attack_id) > 0 & (oc_param($obj9, combatv2_melee_weapon) = 1 & oc_param($obj11, combatv2_melee_weapon) = 1 | oc_param($obj9, combatv2_magic_weapon) = 1 & oc_param($obj11, combatv2_magic_weapon) = 1 | oc_param($obj9, combatv2_ranged_weapon) = 1 & oc_param($obj11, combatv2_ranged_weapon) = 1 | oc_param($obj9, combatv2_necromancy_weapon) = 1 & oc_param($obj11, combatv2_necromancy_weapon) = 1)) {
+                $int8 = 1;
+            } else {
+                $int8 = 0;
+            }
+        } else {
+            $int8 = 0;
+        }
+    } else if ($struct3 = combatv2_ability_eat_food) {
+        if (~combatv2_ability_check_availability_food = 1) {
+            $int8 = 1;
+        }
+    } else if (~toplevel_v2_ability_state($struct3) ! 0 & ~toplevel_v2_ability_state($struct3) ! 3) {
+        $int8 = 0;
+    } else {
+        $int8 = ~script2660($struct3);
+    }
+    if ($int8 = 1) {
+        cc_setcolour(^white);
+        ~combatv2_actionbar_format_keybind_text($component4, 1);
+    } else {
+        cc_setcolour(0x333333);
+        ~combatv2_actionbar_format_keybind_text($component4, 0);
+    }
+}

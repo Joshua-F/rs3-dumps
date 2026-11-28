@@ -1,0 +1,14 @@
+// 221
+[proc,snapshot_enter_ignore_mode]
+if (compare(%snapshot_name, "") = 0) {
+    ~snapshot_close_main_v2;
+    return;
+}
+%snapshot_mode = 3;
+if_sethide(true, snapshot_main_v2:name_list_layer);
+if_sethide(true, snapshot_main_v2:namelist_help_layer);
+if_sethide(true, snapshot_main_v2:offence_help_layer);
+if_sethide(true, snapshot_main_v2:ignore_help_layer);
+if_sethide(true, snapshot_main_v2:offence_layer);
+if_sethide(false, snapshot_main_v2:ignore_layer);
+if_settext("Ignore <%snapshot_name>?", snapshot_main_v2:ignore_player_name_txt);

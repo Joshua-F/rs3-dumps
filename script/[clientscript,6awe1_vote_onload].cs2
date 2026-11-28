@@ -4,7 +4,7 @@ if_settext(tostring(%6awe1_votes), 6awe1_vote:votes_amount);
 if_settext(tostring(max(0, %6awe1_totalvote_1)), 6awe1_vote:choice1_totalvotesofar_score);
 if_settext(tostring(max(0, %6awe1_totalvote_2)), 6awe1_vote:choice2_totalvotesofar_score);
 if (%6awe1_vote_selected = 0 | ~script1305 = 1) {
-    switch_int (~script8983) {
+    switch_int (~6awe1_microchange) {
         case default :
             %6awe1_vote_selected = 1;
         case 1 :
@@ -20,11 +20,11 @@ if (%6awe1_vote_selected = 0 | ~script1305 = 1) {
             if_settext(tostring(%6awe1_microchange_4_choice_1), 6awe1_vote:choice1_myvotesofar_score);
             if_settext(tostring(%6awe1_microchange_4_choice_2), 6awe1_vote:choice2_myvotesofar_score);
     }
-    if (~script8984 ! 1 & ~script8984 ! 3) {
+    if (~6awe1_escalation ! 1 & ~6awe1_escalation ! 3) {
         if_sethide(true, 6awe1_vote:escalation);
     }
 } else {
-    switch_int (~script8984) {
+    switch_int (~6awe1_escalation) {
         case 1 :
             if_settext(tostring(%6awe1_escalation_1_choice_1), 6awe1_vote:choice1_myvotesofar_score);
             if_settext(tostring(%6awe1_escalation_1_choice_2), 6awe1_vote:choice2_myvotesofar_score);
@@ -32,7 +32,7 @@ if (%6awe1_vote_selected = 0 | ~script1305 = 1) {
             if_settext(tostring(%6awe1_escalation_2_choice_1), 6awe1_vote:choice1_myvotesofar_score);
             if_settext(tostring(%6awe1_escalation_2_choice_2), 6awe1_vote:choice2_myvotesofar_score);
     }
-    if (~script8983 ! 1 & ~script8983 ! 3 & ~script8983 ! 5 & ~script8983 ! 7) {
+    if (~6awe1_microchange ! 1 & ~6awe1_microchange ! 3 & ~6awe1_microchange ! 5 & ~6awe1_microchange ! 7) {
         if_sethide(true, 6awe1_vote:microchange);
     }
 }
@@ -40,16 +40,16 @@ def_string $string0 = "";
 def_string $string1 = "";
 def_string $string2 = "";
 if (%6awe1_vote_selected = 0 | ~script1305 = 1) {
-    $string1, $string2, $string0 = ~script8988;
-    ~script8990;
+    $string1, $string2, $string0 = ~6awe1_microchange_description;
+    ~6awe1_microchange_graphic_update;
 }
 if (%6awe1_vote_selected = 1) {
-    $string0, $string1, $string2 = ~script8989;
-    ~script8991;
+    $string0, $string1, $string2 = ~6awe1_escalation_description;
+    ~6awe1_escalation_graphic_update;
 }
 if_settext($string1, 6awe1_vote:choice1_text);
 if_settext($string2, 6awe1_vote:choice2_text);
 if_settext($string0, 6awe1_vote:vote_description_text);
-if (~script8984 = 0) {
+if (~6awe1_escalation = 0) {
     if_sethide(true, 6awe1_vote:escalation);
 }

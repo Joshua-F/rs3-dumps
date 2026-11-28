@@ -33,7 +33,7 @@ def_int $int11 = -1;
 def_int $int12 = 0;
 def_int $int13 = 0;
 def_int $int14 = 0;
-$int12, $int13, $int14 = ~script7295($int0);
+$int12, $int13, $int14 = ~pop_ship_crew_range($int0);
 def_int $int15 = 0;
 def_string $string0 = "-";
 def_string $string1 = "";
@@ -42,7 +42,7 @@ def_graphic $graphic16 = null;
 def_int $int17 = -1;
 while ($int1 < inv_size(pop_crew)) {
     $obj7 = inv_getobj(pop_crew, $int1);
-    $int15 = ~script7311($int1);
+    $int15 = ~pop_crew_get_ship($int1);
     switch_int ($int15) {
         case 1 :
             $int11 = %pop_captain_1_gender;
@@ -56,7 +56,7 @@ while ($int1 < inv_size(pop_crew)) {
             $int11 = %pop_captain_5_gender;
     }
     if ($obj7 ! null) {
-        $int17 = ~script7317(pop_crew, $int1);
+        $int17 = ~pop_crew_get_level(pop_crew, $int1);
         $boolean9 = enum_hasoutput(obj, pop_captain_list, $obj7);
         if ($boolean9 = true) {
             if ($int1 >= $int12 & $int1 <= $int13 & testbit($int14, calc($int1 - $int12)) = ^true) {
@@ -78,14 +78,14 @@ while ($int1 < inv_size(pop_crew)) {
                 cc_setsize(35, 35, ^setsize_abs, ^setsize_abs);
                 cc_setop(1, "Select");
                 cc_setopbase(oc_name($obj7));
-                if (~script6431 = true) {
+                if (~is_mobile_client_or_if = true) {
                     cc_setop(3, "Compare");
-                    cc_setonop("script3566($int1, 0, 0, 1, event_op)");
+                    cc_setonop("pop_ship_crew_mobile_op($int1, 0, 0, 1, event_op)");
                 } else {
-                    cc_setonmouseover("script7290($int1, 0, 0, 1)");
-                    cc_setonmouseleave("script7289");
+                    cc_setonmouseover("pop_ship_crew_hover($int1, 0, 0, 1)");
+                    cc_setonmouseleave("pop_ship_crew_clear_hover");
                 }
-                cc_setondragcomplete("script3565($int1, 0, 0, 1, event_com2)");
+                cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 0, 0, 1, event_com2)");
                 cc_create(pop_ship:captain_layer_levels, ^iftype_text, $int1);
                 cc_setsize(12, 12, ^setsize_abs, ^setsize_abs);
                 cc_settextfont(p11_full);
@@ -117,15 +117,15 @@ while ($int1 < inv_size(pop_crew)) {
                 } else {
                     cc_setop(1, "");
                 }
-                if (~script6431 = true) {
+                if (~is_mobile_client_or_if = true) {
                     cc_setop(3, "Compare");
-                    cc_setonop("script3566($int1, 1, 0, 0, event_op)");
+                    cc_setonop("pop_ship_crew_mobile_op($int1, 1, 0, 0, event_op)");
                 } else {
-                    cc_setonmouseover("script7290($int1, 1, 0, 0)");
-                    cc_setonmouseleave("script7289");
+                    cc_setonmouseover("pop_ship_crew_hover($int1, 1, 0, 0)");
+                    cc_setonmouseleave("pop_ship_crew_clear_hover");
                 }
                 cc_setopbase(oc_name($obj7));
-                cc_setondragcomplete("script3565($int1, 1, 0, 0, event_com2)");
+                cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 1, 0, 0, event_com2)");
                 cc_create(pop_ship:captain_roster_backgrounds, ^iftype_graphic, $int1);
                 cc_setsize(55, 55, ^setsize_abs, ^setsize_abs);
                 cc_setgraphic("aif_pop_captain_icon_holder,0");
@@ -165,14 +165,14 @@ while ($int1 < inv_size(pop_crew)) {
                     cc_setsize(35, 35, ^setsize_abs, ^setsize_abs);
                     cc_setop(1, "Select");
                     cc_setopbase("None");
-                    if (~script6431 = true) {
+                    if (~is_mobile_client_or_if = true) {
                         cc_setop(3, "Compare");
-                        cc_setonop("script3566($int1, 0, 0, 1, event_op)");
+                        cc_setonop("pop_ship_crew_mobile_op($int1, 0, 0, 1, event_op)");
                     } else {
-                        cc_setonmouseover("script7290($int1, 0, 0, 1)");
-                        cc_setonmouseleave("script7289");
+                        cc_setonmouseover("pop_ship_crew_hover($int1, 0, 0, 1)");
+                        cc_setonmouseleave("pop_ship_crew_clear_hover");
                     }
-                    cc_setondragcomplete("script3565($int1, 0, 0, 1, event_com2)");
+                    cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 0, 0, 1, event_com2)");
                 }
                 cc_create(pop_ship:crew_layer_backgrounds, ^iftype_graphic, $int1);
                 if ($int1 > $int12 & $int1 <= $int13) {
@@ -224,14 +224,14 @@ while ($int1 < inv_size(pop_crew)) {
             cc_setop(1, "Select");
             cc_setop(2, "Unassign");
             cc_setopbase(oc_name($obj7));
-            if (~script6431 = true) {
+            if (~is_mobile_client_or_if = true) {
                 cc_setop(3, "Compare");
-                cc_setonop("script3566($int1, 0, 0, 1, event_op)");
+                cc_setonop("pop_ship_crew_mobile_op($int1, 0, 0, 1, event_op)");
             } else {
-                cc_setonmouseover("script7290($int1, 0, 0, 1)");
-                cc_setonmouseleave("script7289");
+                cc_setonmouseover("pop_ship_crew_hover($int1, 0, 0, 1)");
+                cc_setonmouseleave("pop_ship_crew_clear_hover");
             }
-            cc_setondragcomplete("script3565($int1, 0, 0, 1, event_com2)");
+            cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 0, 0, 1, event_com2)");
             cc_create(pop_ship:crew_layer_backgrounds, ^iftype_graphic, $int1);
             cc_setsize(45, 45, ^setsize_abs, ^setsize_abs);
             if (%pop_ship_crew_selected_var = $int1) {
@@ -277,15 +277,15 @@ while ($int1 < inv_size(pop_crew)) {
             } else {
                 cc_setop(1, "");
             }
-            if (~script6431 = true) {
+            if (~is_mobile_client_or_if = true) {
                 cc_setop(3, "Compare");
-                cc_setonop("script3566($int1, 1, 0, 0, event_op)");
+                cc_setonop("pop_ship_crew_mobile_op($int1, 1, 0, 0, event_op)");
             } else {
-                cc_setonmouseover("script7290($int1, 1, 0, 0)");
-                cc_setonmouseleave("script7289");
+                cc_setonmouseover("pop_ship_crew_hover($int1, 1, 0, 0)");
+                cc_setonmouseleave("pop_ship_crew_clear_hover");
             }
             cc_setopbase(oc_name($obj7));
-            cc_setondragcomplete("script3565($int1, 1, 0, 0, event_com2)");
+            cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 1, 0, 0, event_com2)");
             $int3 = calc($int6 % 5);
             $int2 = calc($int6 / 5);
             cc_setposition(calc(0 + 8 + $int3 * 52), calc(1 + 10 + $int2 * 52), ^setpos_abs_left, ^setpos_abs_top);
@@ -313,14 +313,14 @@ while ($int1 < inv_size(pop_crew)) {
                 cc_setposition(calc(0 + 8 + $int4 * 52), 0, ^setpos_abs_left, ^setpos_abs_centre);
                 cc_setop(1, "Select");
                 cc_setopbase("None");
-                if (~script6431 = true) {
+                if (~is_mobile_client_or_if = true) {
                     cc_setop(3, "Compare");
-                    cc_setonop("script3566($int1, 0, 0, 1, event_op)");
+                    cc_setonop("pop_ship_crew_mobile_op($int1, 0, 0, 1, event_op)");
                 } else {
-                    cc_setonmouseover("script7290($int1, 0, 0, 1)");
-                    cc_setonmouseleave("script7289");
+                    cc_setonmouseover("pop_ship_crew_hover($int1, 0, 0, 1)");
+                    cc_setonmouseleave("pop_ship_crew_clear_hover");
                 }
-                cc_setondragcomplete("script3565($int1, 0, 0, 1, event_com2)");
+                cc_setondragcomplete("pop_ship_crew_drag_complete($int1, 0, 0, 1, event_com2)");
             }
             cc_create(pop_ship:crew_layer_backgrounds, ^iftype_graphic, $int1);
             if ($int1 >= $int12 & $int1 <= $int13) {
@@ -386,8 +386,8 @@ while ($int1 < inv_size(pop_crew)) {
         cc_setsize(35, 35, ^setsize_abs, ^setsize_abs);
         cc_setop(1, "Select");
         cc_setopbase("None");
-        cc_setonmouseover("script7290($int1, 0, 0, 1)");
-        cc_setonmouseleave("script7289");
+        cc_setonmouseover("pop_ship_crew_hover($int1, 0, 0, 1)");
+        cc_setonmouseleave("pop_ship_crew_clear_hover");
         cc_create(pop_ship:crew_layer_backgrounds, ^iftype_graphic, $int1);
         cc_setsize(45, 45, ^setsize_abs, ^setsize_abs);
         if (%pop_ship_crew_selected_var = $int1) {
@@ -440,8 +440,8 @@ cc_setgraphic("aif_pop_crew_icons,21");
 cc_setsize(35, 35, ^setsize_abs, ^setsize_abs);
 cc_setop(1, "Assign");
 cc_setopbase("None");
-cc_setonmouseover("script7290($int1, 0, 1, 1)");
-cc_setonmouseleave("script7289");
+cc_setonmouseover("pop_ship_crew_hover($int1, 0, 1, 1)");
+cc_setonmouseleave("pop_ship_crew_clear_hover");
 $int3 = calc($int6 % 5);
 $int2 = calc($int6 / 5);
 cc_setposition(calc(0 + 8 + $int3 * 52), calc(1 + 10 + $int2 * 52), ^setpos_abs_left, ^setpos_abs_top);
@@ -455,14 +455,14 @@ $graphic16 = "aif_pop_crew_icon_holder,0";
 cc_setonmouseleave("cc_graphic_swapper(event_com, cc_getid, $graphic16)");
 cc_create(pop_ship:crew_roster_levels, ^iftype_text, $int1);
 $int6 = calc($int6 + 1);
-if (~script7294(%pop_ship_selected_var) = -1 & cc_find(pop_ship:captain_layer_icons, 0) = true) {
+if (~pop_ship_check_captain(%pop_ship_selected_var) = -1 & cc_find(pop_ship:captain_layer_icons, 0) = true) {
     cc_setgraphic("aif_pop_crew_icons,22");
     cc_setsize(35, 35, ^setsize_abs, ^setsize_abs);
     cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
     cc_setop(1, "Select");
     cc_setopbase("None");
 }
-if (~script7294($int0) = -1) {
+if (~pop_ship_check_captain($int0) = -1) {
     if_sethide(true, pop_ship:crew_layer);
     if_sethide(true, pop_ship:crew_roster);
 } else {

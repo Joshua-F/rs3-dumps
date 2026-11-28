@@ -36,7 +36,7 @@ if (oc_param($obj12, combatv2_magic_weapon) = 1) {
 } else if (oc_param($obj12, combatv2_necromancy_weapon) = 1) {
     $int15 = $int7;
 }
-def_int $int16 = calc(~script7244($obj12) + $int8 - $int15);
+def_int $int16 = calc(~optext_equipment_get_hit_bonus($obj12) + $int8 - $int15);
 def_int $int17 = ~script7436($obj12);
 def_string $string0 = enum(int, string, combatv2_attack_types, $int9);
 def_string $string1 = "Weapon";
@@ -57,7 +57,7 @@ if ($obj12 = null | oc_param($obj12, combatv2_item_is_shield) = 1) {
     if ($int1 = 1) {
         if_sethide(false, toplevel_v2_inspect_worn_stats:off_weapon_button_disabled_layer);
         if (%player_inspect_combatv2_equip_screen_weapon_tab = 1) {
-            ~script8467($component0, 0);
+            ~toplevel_v2_equip_screen_weapon_tab($component0, 0);
         }
     } else {
         if_sethide(false, toplevel_v2_parent_suboverlay_worn_stats:off_weapon_button_disabled_layer);
@@ -65,10 +65,10 @@ if ($obj12 = null | oc_param($obj12, combatv2_item_is_shield) = 1) {
         if_sethide(true, toplevel_v2_parent_suboverlay_worn_stats:off_vs_button_off);
         if_sethide(true, toplevel_v2_parent_suboverlay_worn_stats:off_vs_button_on);
         if (%combatv2_equip_screen_vs_level_tab = 1) {
-            ~script8459($component0, 0);
+            ~toplevel_v2_equip_screen_vs_level_tab($component0, 0);
         }
         if (%combatv2_equip_screen_weapon_tab = 1) {
-            ~script8467($component0, 0);
+            ~toplevel_v2_equip_screen_weapon_tab($component0, 0);
         }
     }
     return;
@@ -86,7 +86,7 @@ if ($obj12 = null | oc_param($obj12, combatv2_item_is_shield) = 1) {
             if_sethide(true, toplevel_v2_parent_suboverlay_worn_stats:off_vs_button_on);
         }
     }
-    switch_int (~script7241($obj12)) {
+    switch_int (~get_equipment_type($obj12)) {
         case 1 :
             $int21 = max(0, min(10000, scale(calc(scale($int16, $int20, 100) * 60), 100, $int5)));
             $int22 = max(0, min(10000, scale(calc(scale($int16, $int20, 100) * 70), 100, $int5)));
@@ -160,15 +160,15 @@ if ($int1 = 1) {
     if_settext(tostring($int16), toplevel_v2_inspect_worn_stats:off_accuracy_value);
     if_settext($string0, toplevel_v2_inspect_worn_stats:off_type_value);
     if_settext($string2, toplevel_v2_inspect_worn_stats:off_speed_value);
-    $string3 = "Weapon : <col=00FF00><tostring(~script7244($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col>";
+    $string3 = "Weapon : <col=00FF00><tostring(~optext_equipment_get_hit_bonus($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col>";
     if ($int15 > 0) {
-        $string3 = "Weapon : <col=00FF00><tostring(~script7244($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col><br>Hybrid Nerf : <col=00FF00>-<tostring($int15)></col>";
+        $string3 = "Weapon : <col=00FF00><tostring(~optext_equipment_get_hit_bonus($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col><br>Hybrid Nerf : <col=00FF00>-<tostring($int15)></col>";
     }
-    if_setonmouserepeat("script3876($string3, event_com, event_comsubid)", toplevel_v2_inspect_worn_stats:off_accuracy_value_box);
-    if_setonmouseleave("script8805", toplevel_v2_inspect_worn_stats:off_accuracy_value_box);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string3, event_com, event_comsubid)", toplevel_v2_inspect_worn_stats:off_accuracy_value_box);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", toplevel_v2_inspect_worn_stats:off_accuracy_value_box);
     $string3 = "<$string1> : <col=00FF00><tostring($int24)></col><br>Skill Bonus : <col=00FF00><tostring($int25)></col><br>Damage Bonus : <col=00FF00><tostring($int26)></col>";
-    if_setonmouserepeat("script3876($string3, event_com, event_comsubid)", toplevel_v2_inspect_worn_stats:off_damage_value_box);
-    if_setonmouseleave("script8805", toplevel_v2_inspect_worn_stats:off_damage_value_box);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string3, event_com, event_comsubid)", toplevel_v2_inspect_worn_stats:off_damage_value_box);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", toplevel_v2_inspect_worn_stats:off_damage_value_box);
 } else {
     if_settext(tostring($int14), toplevel_v2_parent_suboverlay_worn_stats:off_damage_value);
     if_settext(tostring($int16), toplevel_v2_parent_suboverlay_worn_stats:off_accuracy_value);
@@ -177,13 +177,13 @@ if ($int1 = 1) {
     if_settext("<tostring(scale($int21, 1000, 10))>%", toplevel_v2_parent_suboverlay_worn_stats:off_vs_melee_value);
     if_settext("<tostring(scale($int22, 1000, 10))>%", toplevel_v2_parent_suboverlay_worn_stats:off_vs_range_value);
     if_settext("<tostring(scale($int23, 1000, 10))>%", toplevel_v2_parent_suboverlay_worn_stats:off_vs_magic_value);
-    $string3 = "Weapon : <col=00FF00><tostring(~script7244($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col>";
+    $string3 = "Weapon : <col=00FF00><tostring(~optext_equipment_get_hit_bonus($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col>";
     if ($int15 > 0) {
-        $string3 = "Weapon : <col=00FF00><tostring(~script7244($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col><br>Hybrid Nerf : <col=00FF00>-<tostring($int15)></col>";
+        $string3 = "Weapon : <col=00FF00><tostring(~optext_equipment_get_hit_bonus($obj12))></col><br>Skill Bonus : <col=00FF00><tostring($int8)></col><br>Hybrid Nerf : <col=00FF00>-<tostring($int15)></col>";
     }
-    if_setonmouserepeat("script3876($string3, event_com, event_comsubid)", toplevel_v2_parent_suboverlay_worn_stats:off_accuracy_value_box);
-    if_setonmouseleave("script8805", toplevel_v2_parent_suboverlay_worn_stats:off_accuracy_value_box);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string3, event_com, event_comsubid)", toplevel_v2_parent_suboverlay_worn_stats:off_accuracy_value_box);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", toplevel_v2_parent_suboverlay_worn_stats:off_accuracy_value_box);
     $string3 = "<$string1> : <col=00FF00><tostring($int24)></col><br>Skill Bonus : <col=00FF00><tostring($int25)></col><br>Damage Bonus : <col=00FF00><tostring($int26)></col>";
-    if_setonmouserepeat("script3876($string3, event_com, event_comsubid)", toplevel_v2_parent_suboverlay_worn_stats:off_damage_value_box);
-    if_setonmouseleave("script8805", toplevel_v2_parent_suboverlay_worn_stats:off_damage_value_box);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string3, event_com, event_comsubid)", toplevel_v2_parent_suboverlay_worn_stats:off_damage_value_box);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", toplevel_v2_parent_suboverlay_worn_stats:off_damage_value_box);
 }

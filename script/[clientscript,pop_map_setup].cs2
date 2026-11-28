@@ -1,6 +1,6 @@
 // 4184
 [clientscript,pop_map_setup]
-def_int $int0 = calc(~script4223 + 1);
+def_int $int0 = calc(~pop_port_zones_unlocked + 1);
 if ($int0 < 9) {
     if_setgraphic("aif_map_fog_zone_8,2", pop_map:map_33);
     if_setgraphic("aif_map_fog_zone_8,5", pop_map:map_35);
@@ -237,12 +237,12 @@ if (~pop_island_unlocked(15) = ^true) {
 }
 def_int $int5 = 1;
 while ($int5 < enum_getoutputcount(pop_map_island_components)) {
-    if (~script6431 = false) {
-        if_setonmouserepeat("script3905($int5)", enum(int, component, pop_map_island_components, $int5));
-        if_setonmouseleave("script4182($int5)", enum(int, component, pop_map_island_components, $int5));
+    if (~is_mobile_client_or_if = false) {
+        if_setonmouserepeat("pop_map_place_island($int5)", enum(int, component, pop_map_island_components, $int5));
+        if_setonmouseleave("pop_map_clear_island($int5)", enum(int, component, pop_map_island_components, $int5));
     } else {
         if_setop(1, "View island information", enum(int, component, pop_map_island_components, $int5));
-        if_setonop("script3905($int5)", enum(int, component, pop_map_island_components, $int5));
+        if_setonop("pop_map_place_island($int5)", enum(int, component, pop_map_island_components, $int5));
     }
     $int5 = calc($int5 + 1);
 }

@@ -33,8 +33,8 @@ while ($int1 < $int0) {
     if ($obj9 = null) {
         $obj9 = $obj8;
     }
-    $boolean10 = ~script7105($obj8);
-    $int11 = ~script7108($obj8);
+    $boolean10 = ~makex2012_recipe_requirements_met($obj8);
+    $int11 = ~makex2012_recipe_ingredients_max($obj8);
     $boolean2 = ~script13570($obj8);
     $int4 = calc($int3 % 4);
     $int5 = calc($int3 / 4);
@@ -70,11 +70,11 @@ while ($int1 < $int0) {
         cc_setalpha(true);
         $string0 = "";
         if ($boolean10 = false | $int11 = 0) {
-            cc_setonop("script7121($obj8, event_comsubid, $graphicarray0(2))");
+            cc_setonop("makex2012_update_active_recipe($obj8, event_comsubid, $graphicarray0(2))");
             if ($obj8 = %makex2012_active_recipe) {
                 cc_setgraphic($graphicarray0(2));
             }
-            if (map_members = false & ~script7116($obj8) = true) {
+            if (map_members = false & ~makex2012_is_members_recipe($obj8) = true) {
                 $string0 = append($string0, "<br>Members only");
             }
             if ($boolean10 = false) {
@@ -86,13 +86,13 @@ while ($int1 < $int0) {
                 $string0 = append($string0, "<br>Ingredients missing");
             }
         } else {
-            cc_setonop("script7121($obj8, event_comsubid, $graphicarray1(2))");
+            cc_setonop("makex2012_update_active_recipe($obj8, event_comsubid, $graphicarray1(2))");
             if ($obj8 = %makex2012_active_recipe) {
                 cc_setgraphic($graphicarray1(2));
             }
         }
         if (string_length(oc_param($obj8, recipe_name_override)) > 0 & oc_param($obj8, recipe_non_dummy_obj) ! null) {
-            cc_setonmouserepeat("script3584(oc_param($obj8, recipe_non_dummy_obj), oc_param($obj8, recipe_non_dummy_obj), null, event_com, event_comsubid, 0, 1, $string0)");
+            cc_setonmouserepeat("toplevel_v2_item_tooltip_all(oc_param($obj8, recipe_non_dummy_obj), oc_param($obj8, recipe_non_dummy_obj), null, event_com, event_comsubid, 0, 1, $string0)");
         } else {
             cc_setonmouserepeat("script14193($string0, $obj8, event_com, event_comsubid)");
         }
@@ -115,7 +115,7 @@ while ($int1 < $int0) {
         } else {
             cc_setobject_nonum($obj9, -1);
         }
-        if (map_members = false & ~script7116($obj8) = true | $boolean10 = false | $int11 = 0) {
+        if (map_members = false & ~makex2012_is_members_recipe($obj8) = true | $boolean10 = false | $int11 = 0) {
             cc_settrans(175);
         }
     }
@@ -126,7 +126,7 @@ while ($int1 < $int0) {
     } else {
         cc_setposition(calc($int7 + 46 - 18), calc($int6 + 46 - 18), ^setpos_abs_left, ^setpos_abs_top);
         cc_setsize(18, 18, ^setsize_abs, ^setsize_abs);
-        if (map_members = false & ~script7116($obj8) = true) {
+        if (map_members = false & ~makex2012_is_members_recipe($obj8) = true) {
             cc_setgraphic("aif_make_x_icons,2");
         } else if ($boolean10 = false) {
             cc_setgraphic("aif_make_x_icons,1");
@@ -138,7 +138,7 @@ while ($int1 < $int0) {
 if ($int3 = 0) {
     cc_create(makex2012_controls:items_list, ^iftype_text, $int12);
     cc_settext("There is nothing in this category available for you to work on at this time.");
-    ~script11024(3);
+    ~toplevel_v2_text_colour_focus(3);
     cc_settextfont(museo_sans_11pt_regular);
     cc_setposition(5, 5, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(10, 10, ^setsize_minus, ^setsize_minus);

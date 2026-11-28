@@ -10,7 +10,7 @@ def_boolean $boolean9 = true;
 def_boolean $boolean10 = false;
 switch_int ($int4) {
     case 6 :
-        $int6 = ~script327($struct1);
+        $int6 = ~rewardshop_get_reduced_amount($struct1);
         if ($int6 > 0) {
             $string2 = "<tostring($int6)>% off!";
         } else {
@@ -68,14 +68,14 @@ if (string_length($string0) = 0) {
     switch_int ($int2) {
         case 0 :
             $string0 = struct_param($struct1, rewardshop_buy_button_label);
-            if (~script21005($struct0) = 1) {
+            if (~rewardshop_is_preview($struct0) = 1) {
                 $string0 = struct_param($struct0, rewardshop_buy_button_label_shop_override);
                 if (map_members = false & struct_param($struct1, rewardshop_members) = 1) {
                     $string0 = "Members";
                 }
             }
         case 1 :
-            $int8 = ~script9095($struct1, ~script13501($struct1));
+            $int8 = ~rewardshop_item_get_cost($struct1, ~rewardshop_check_reduced($struct1));
             if (playermember = false & struct_param($struct1, rewardshop_cost_f2p) > 0) {
                 $int8 = struct_param($struct1, rewardshop_cost_f2p);
             }

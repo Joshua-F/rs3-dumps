@@ -1,0 +1,15 @@
+// 10163
+[proc,construction_house_furniture_portal_nexus_insert_active](int $int0, int $int1)
+def_int $int2 = ~construction_house_furniture_portal_nexus_get_slots_available;
+if ($int1 < 0 | $int1 >= $int2) {
+    $int1 = ~construction_house_furniture_portal_nexus_get_next_free_slot;
+    if ($int1 ! -1) {
+        ~construction_house_furniture_portal_nexus_set_entry($int1, $int0);
+    }
+    return;
+}
+def_int $int3 = $int2;
+while (--$int3 > $int1) {
+    ~construction_house_furniture_portal_nexus_set_entry($int3, ~construction_house_furniture_portal_nexus_get_entry(calc($int3 - 1)));
+}
+~construction_house_furniture_portal_nexus_set_entry($int1, $int0);

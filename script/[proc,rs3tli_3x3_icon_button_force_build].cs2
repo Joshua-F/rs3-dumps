@@ -1,0 +1,23 @@
+// 10014
+[proc,rs3tli_3x3_icon_button_force_build](struct $struct0, struct $struct1, struct $struct2)
+if ($struct0 = null | $struct1 = null) {
+    return;
+}
+def_boolean $boolean3 = true;
+~rs3tli_build_3x3_button_layer(struct_param($struct0, rs3tli_button_on_layer), struct_param($struct1, rs3tli_button_struct_on), $struct2);
+~rs3tli_build_3x3_button_layer(struct_param($struct0, rs3tli_button_over_layer), struct_param($struct1, rs3tli_button_struct_over), $struct2);
+~rs3tli_build_3x3_button_layer(struct_param($struct0, rs3tli_button_hit_layer), struct_param($struct1, rs3tli_button_struct_hit), $struct2);
+def_component $component4 = struct_param($struct0, rs3tli_button_selected_layer);
+if ($component4 ! null) {
+    $boolean3 = if_gethide($component4);
+    ~rs3tli_build_3x3_button_layer($component4, struct_param($struct1, rs3tli_button_struct_selected), $struct2);
+    if_sethide($boolean3, $component4);
+}
+~aif_set_default_cursor(struct_param($struct0, rs3tli_button_active_layer));
+def_component $component5 = struct_param($struct0, rs3tli_button_disabled_layer);
+if ($component5 ! null) {
+    $boolean3 = if_gethide($component5);
+    ~rs3tli_build_3x3_button_layer($component5, struct_param($struct1, rs3tli_button_struct_disabled), $struct2);
+    if_sethide($boolean3, $component5);
+}
+~rs3tli_build_3x3_icon_button_text(struct_param($struct0, rs3tli_button_text_component), struct_param($struct1, rs3tli_button_struct_text), $struct2);

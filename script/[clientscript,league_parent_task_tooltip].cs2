@@ -1,0 +1,20 @@
+// 20299
+[clientscript,league_parent_task_tooltip](component $component0, int $int1, achievement $achievement2)
+def_string $string0 = "";
+def_quest $quest3 = ~league_task_get_quest($achievement2);
+if ($quest3 ! null) {
+    $string0 = "Requirements to Unlock:<br><~quest_requirements_string($quest3)>";
+} else {
+    $string0 = ~cheevo_get_tooltip($achievement2);
+}
+if (string_length($string0) <= 0) {
+    return;
+}
+if (cc_find($component0, $int1) = true) {
+    ~toplevel_v2_setup_platform_tooltip_cc($string0);
+    if (~is_mobile_client_or_if = true) {
+        ~info_box_component_draw($string0, $component0, $int1, 0);
+    } else {
+        ~toplevel_v2_text_tooltip_default($string0, $component0, $int1);
+    }
+}

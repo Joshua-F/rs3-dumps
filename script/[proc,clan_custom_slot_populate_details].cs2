@@ -1,0 +1,105 @@
+// 4804
+[proc,clan_custom_slot_populate_details]
+def_boolean $boolean0 = ~clan_custom_slot_disabled(%clan_custom_stronghold_current_slot_varp);
+if ($boolean0 = true) {
+    ~clan_custom_details_tab_disable(1);
+    ~clan_custom_details_tab_disable(2);
+    ~clan_custom_details_tab_disable(3);
+    switch_int (%clan_custom_stronghold_current_slot_varp) {
+        case 1 :
+            ~clan_custom_details_tab_update(%clan_custom_slot_1_tier_varp);
+        case 2 :
+            ~clan_custom_details_tab_update(%clan_custom_slot_2_tier_varp);
+        case 3 :
+            ~clan_custom_details_tab_update(%clan_custom_slot_3_tier_varp);
+    }
+} else {
+    ~clan_custom_details_tab_enable(1);
+    ~clan_custom_details_tab_enable(2);
+    ~clan_custom_details_tab_enable(3);
+}
+~clan_custom_details_clear_all;
+def_enum $enum1 = null;
+def_enum $enum2 = null;
+def_enum $enum3 = null;
+def_int $int4 = -1;
+def_int $int5 = 0;
+def_int $int6 = 1;
+def_int $int7 = 1;
+def_int $int8 = 0;
+switch_int (%clan_custom_stronghold_current_slot_varp) {
+    case 1 :
+        $int5 = %clan_custom_slot_1_type_varp;
+        $int8 = %clan_custom_slot_1_resource_id_varp;
+    case 2 :
+        $int5 = %clan_custom_slot_2_type_varp;
+        $int8 = %clan_custom_slot_2_resource_id_varp;
+    case 3 :
+        $int5 = %clan_custom_slot_3_type_varp;
+        $int8 = %clan_custom_slot_3_resource_id_varp;
+}
+if ($int5 = 0 & $int8 = 0) {
+    ~clan_stronghold_main_hide_custom_panel;
+    return;
+} else {
+    ~clan_stronghold_main_show_custom_panel;
+}
+def_enum $enum9 = ~script4825(%clan_custom_stronghold_current_slot_varp);
+def_enum $enum10 = ~script4822(%clan_custom_stronghold_current_slot_varp);
+if ($int8 = 1) {
+    ~clan_custom_details_tab_update(1);
+    if_setgraphic(null, clan_stronghold_main_decor:custom_slot_icon);
+    if_settext("Reset Hotspot to its default state", clan_stronghold_main_decor:custom_slot_text);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_1);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_2);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_1_3);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_2_3);
+    if_settext("", clan_stronghold_main_decor:custom_details_section_title_3_3);
+    ~clan_custom_details_clear_section(1, 1);
+    ~clan_custom_details_clear_section(2, 1);
+    ~clan_custom_details_clear_section(3, 1);
+    ~clan_custom_details_clear_section(1, 2);
+    ~clan_custom_details_clear_section(2, 2);
+    ~clan_custom_details_clear_section(3, 2);
+    ~clan_custom_details_clear_section(1, 3);
+    ~clan_custom_details_clear_section(2, 3);
+    ~clan_custom_details_clear_section(3, 3);
+} else {
+    if ($enum9 ! null) {
+        if_setgraphic(enum(int, graphic, $enum9, $int5), clan_stronghold_main_decor:custom_slot_icon);
+    }
+    if ($enum10 ! null) {
+        if_settext(enum(int, string, $enum10, $int5), clan_stronghold_main_decor:custom_slot_text);
+    }
+    $enum1 = enum(int, enum, clan_custom_category_enums, $int5);
+    if ($enum1 = null & $int8 = 0) {
+        return;
+    }
+    while ($int6 <= 3) {
+        $enum2 = enum(int, enum, $enum1, $int6);
+        if ($enum2 ! null) {
+            while ($int7 <= 3) {
+                $enum3 = enum(int, enum, $enum2, $int7);
+                if ($enum3 ! null) {
+                    ~clan_custom_details_populate_section($enum3, $int6, $int7, $boolean0, $int5);
+                } else {
+                    ~clan_custom_details_clear_section($int6, $int7);
+                }
+                $enum3 = null;
+                $int7 = calc($int7 + 1);
+            }
+        } else {
+            ~clan_custom_details_tab_disable($int6);
+        }
+        $int7 = 1;
+        $int6 = calc($int6 + 1);
+    }
+    ~script4838;
+    ~clan_custom_details_position_sections;
+}
+~clan_custom_bottom_section;
+~script4814;

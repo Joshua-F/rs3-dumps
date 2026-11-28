@@ -14,11 +14,11 @@ def_int $int18 = 0;
 def_int $int19 = 0;
 def_int $int20 = 0;
 def_string $string0 = "";
-def_enum $enum21 = ~script12289($stat8);
+def_enum $enum21 = ~stat_to_xp_curve($stat8);
 def_int $int22 = enum(stat, int, stat_to_statcap, $stat8);
 def_string $string1 = "<enum(stat, string, stat_to_string, $stat8)>: <tostring(stat($stat8))>/<tostring(stat_base_actual($stat8))>";
-if (~script11868($stat8) = 1) {
-    $string1 = "<enum(stat, string, stat_to_string, $stat8)>: <tostring(~script11863($stat8))>/<tostring(~script11862($stat8))>";
+if (~vtlvl_check($stat8) = 1) {
+    $string1 = "<enum(stat, string, stat_to_string, $stat8)>: <tostring(~vtlvl_stat_nocheck($stat8))>/<tostring(~vtlvl_stat_base_actual_nocheck($stat8))>";
 }
 def_int $int23 = 0;
 switch_stat ($stat8) {
@@ -81,13 +81,13 @@ switch_stat ($stat8) {
     case necromancy :
         $int23 = %bonusxp_necromancy;
 }
-if (cc_find($component10, $int0) = true & parawidth($string1, 190, p12_full) < cc_getwidth & %stats_mouseover = ~script11860($stat8)) {
+if (cc_find($component10, $int0) = true & parawidth($string1, 190, p12_full) < cc_getwidth & %stats_mouseover = ~vtlvl_stat_base_actual($stat8)) {
     cc_settext($string1);
     if (cc_find($component10, $int1) = true) {
         cc_settext(tostring_localised(stat_visible_xp_actual($stat8), true));
     }
-    if (~script11860($stat8) < $int22 & cc_find($component10, $int2) = true) {
-        cc_settext(tostring_localised(calc(enum(int, int, $enum21, calc(~script11860($stat8) + 1)) - stat_visible_xp_actual($stat8)), true));
+    if (~vtlvl_stat_base_actual($stat8) < $int22 & cc_find($component10, $int2) = true) {
+        cc_settext(tostring_localised(calc(enum(int, int, $enum21, calc(~vtlvl_stat_base_actual($stat8) + 1)) - stat_visible_xp_actual($stat8)), true));
     }
     if ($int23 > 0 & cc_find($component10, $int3) = true) {
         cc_settext(tostring_localised(calc($int23 / 10), true));

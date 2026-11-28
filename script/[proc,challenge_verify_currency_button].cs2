@@ -1,0 +1,28 @@
+// 18134
+[proc,challenge_verify_currency_button](struct $struct0, int $int1)(int, string, int, string)
+def_string $string0 = "1 token";
+def_string $string1 = "2 tokens";
+def_string $string2 = " When you Claim Rewards, you will get this challenge's rewards, including XP in this challenge's skill.";
+def_int $int2 = ~currency_pouch_total(currency_challenge);
+def_string $string3 = "";
+if ($int2 = 0) {
+    $string3 = "You do not have any challenge tokens in your currency pouch. You can get challenge tokens from daily challenge weekly progress chests.";
+    return(0, $string3, $int2, $string0);
+}
+if (~challenge_get_progress_from_slot($int1) >= struct_param($struct0, challenge_target) & ~challenge_extended_check_complete($int1) = 1) {
+    $string3 = "You've already completed this challenge.";
+    $string3 = append($string3, $string2);
+    return(0, $string3, $int2, $string0);
+}
+if (~challenge_get_extended_from_slot($int1) = 1) {
+    if (~challenge_get_repeated_from_slot($int1) = 0) {
+        $string0 = $string1;
+        $string3 = "Spend two challenge tokens to complete this extended challenge.";
+    } else {
+        $string3 = "Spend a challenge token to complete the remainder of this extended challenge.";
+    }
+} else {
+    $string3 = "Spend a challenge token to complete this challenge.";
+}
+$string3 = append($string3, $string2);
+return(1, $string3, $int2, $string0);

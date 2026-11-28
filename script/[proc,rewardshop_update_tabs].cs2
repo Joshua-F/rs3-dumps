@@ -1,0 +1,45 @@
+// 11093
+[proc,rewardshop_update_tabs](int $int0)
+def_int $int1 = ~rewardshop_get_columns(%rewardshop_struct);
+def_int $int2 = ~rewardshop_get_rows(%rewardshop_struct);
+def_int $int3 = 4;
+def_int $int4 = max(~rewardshop_slot_count($int0), calc(3 * 4));
+def_component $component5 = null;
+if (~is_mobile_client_or_if = true) {
+    $int3 = 2;
+    $int4 = max(~rewardshop_slot_count($int0), calc(2 * 4));
+}
+if (~is_mobile_client_or_if = true & $int4 <= calc(4 * 2)) {
+    if_sethide(true, rewardshop:scrollbar_layer);
+} else {
+    $int1, $int2 = ~rewardshop_dimensions($int4, $int1, $int2);
+    $component5 = enum(int, component, rewardshop_content_layer, max(1, $int0));
+    if ($int2 > $int3 | if_getheight($component5) < calc($int2 * (113 + 6))) {
+        if_sethide(false, rewardshop:scrollbar_layer);
+        ~rewardshop_build_scrollbar(rewardshop:scrollbar_layer, $component5, ~rewardshop_row_count($int1, ~rewardshop_slot_count($int0)));
+    } else {
+        ~rewardshop_clear_scrollbar(rewardshop:scrollbar_layer, $component5);
+    }
+}
+~static_3x1_button_text_selected(rewardshop:tab_1_layer, null, rs3tli_modal_tab, struct_param(%rewardshop_struct, rewardshop_tab1), ~equal_int(1, $int0));
+~static_3x1_button_text_selected(rewardshop:tab_2_layer, null, rs3tli_modal_tab, struct_param(%rewardshop_struct, rewardshop_tab2), ~equal_int(2, $int0));
+~static_3x1_button_text_selected(rewardshop:tab_3_layer, null, rs3tli_modal_tab, struct_param(%rewardshop_struct, rewardshop_tab3), ~equal_int(3, $int0));
+~static_3x1_button_text_selected(rewardshop:tab_4_layer, null, rs3tli_modal_tab, struct_param(%rewardshop_struct, rewardshop_tab4), ~equal_int(4, $int0));
+~static_3x1_button_text_selected(rewardshop:tab_5_layer, null, rs3tli_modal_tab, struct_param(%rewardshop_struct, rewardshop_tab5), ~equal_int(5, $int0));
+if_sethide(true, rewardshop:tab_1_content_layer);
+if_sethide(true, rewardshop:tab_2_content_layer);
+if_sethide(true, rewardshop:tab_3_content_layer);
+if_sethide(true, rewardshop:tab_4_content_layer);
+if_sethide(true, rewardshop:tab_5_content_layer);
+switch_int ($int0) {
+    case 1 :
+        if_sethide(false, rewardshop:tab_1_content_layer);
+    case 2 :
+        if_sethide(false, rewardshop:tab_2_content_layer);
+    case 3 :
+        if_sethide(false, rewardshop:tab_3_content_layer);
+    case 4 :
+        if_sethide(false, rewardshop:tab_4_content_layer);
+    case 5 :
+        if_sethide(false, rewardshop:tab_5_content_layer);
+}

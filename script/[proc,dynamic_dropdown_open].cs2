@@ -67,13 +67,13 @@ def_int $int29 = -1;
 def_int $int30 = -1;
 def_int $int31 = -1;
 def_int $int32 = -1;
-def_int $int33 = ~script10082;
+def_int $int33 = ~dynamic_dropdown_get_row_height;
 def_graphic $graphic34 = null;
-$fontmetrics25, $int23 = ~script10433(0);
-$fontmetrics26, $int24 = ~script10433(1);
+$fontmetrics25, $int23 = ~dynamic_dropdown_get_font_list(0);
+$fontmetrics26, $int24 = ~dynamic_dropdown_get_font_list(1);
 while ($int19 <= $int6) {
     $int32 = 5;
-    $int22, $string0, $string1, $string2, $graphic34, $int29, $int30, $int31 = ~script13129($component0, $enum4, $int19, $int1);
+    $int22, $string0, $string1, $string2, $graphic34, $int29, $int30, $int31 = ~dynamic_dropdown_get_line_data($component0, $enum4, $int19, $int1);
     cc_create($component11, ^iftype_text, if_getnextsubid($component11));
     cc_setparam(dynamic_dropdown_element_vis, $int22);
     if ($int22 = 1) {
@@ -98,10 +98,10 @@ while ($int19 <= $int6) {
         if ($int9 = 1) {
             cc_setparam_string(quicksort_string, lowercase($string0));
             if (compare($string0, $string2) = 0) {
-                $string0 = ~script12292($string0);
+                $string0 = ~remove_leading_spaces($string0);
                 $string2 = $string0;
             } else {
-                $string0 = ~script12292($string0);
+                $string0 = ~remove_leading_spaces($string0);
             }
         }
         cc_settext($string0);
@@ -126,7 +126,7 @@ while ($int19 <= $int6) {
             .cc_setposition(calc($int32 + $int29 * 17), calc($int20 + ($int33 - 15) / 2), ^setpos_abs_left, ^setpos_abs_top);
             .cc_setsize(15, 15, ^setsize_abs, ^setsize_abs);
             .cc_setop(1, "Expand/Collapse");
-            .cc_setonop("script13127($component11, cc_getid, $enum4)");
+            .cc_setonop("dynamic_dropdown_expand_toggle($component11, cc_getid, $enum4)");
         }
         $int32 = calc($int32 + ($int29 + 1) * 17);
         if ($int21 = 1) {
@@ -191,7 +191,7 @@ while ($int19 <= $int6) {
             }
         }
         $int20 = calc($int20 + $int33);
-        if ($int19 = $int7 & ~script6431 = false) {
+        if ($int19 = $int7 & ~is_mobile_client_or_if = false) {
             ~dynamic_dropdown_highlight($component11, $int19);
         }
     } else {
@@ -211,7 +211,7 @@ if ($int18 = -1) {
     return;
 }
 ~script4762($component14, rs3_dropdown_list);
-~script10409($component15, rs3_dropdown_list);
+~aif_build_dropdown_list_back($component15, rs3_dropdown_list);
 if ($int9 = 1) {
     ~dynamic_dropdown_sort($enum4, $int6, $int7);
 }

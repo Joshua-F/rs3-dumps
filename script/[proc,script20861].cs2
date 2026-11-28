@@ -12,19 +12,19 @@ def_int $int9 = 0;
 while (++$int2 < $int3) {
     $int4, $string0 = db_getfield(marketplace_store, marketplace_store_data:col0, $int2);
     if ($int4 ! 0 & $int4 ! 1) {
-        $int5 = db_filter_find(~script20644($int4, false), marketplace_store_item:col0, false, -1, 0);
+        $int5 = db_filter_find(~marketplace_store_build_query($int4, false), marketplace_store_item:col0, false, -1, 0);
         if ($int5 > 0) {
             $int9 = $int1;
             $int1 = calc($int1 + 20);
-            $int6 = ~script20635($int1);
+            $int6 = ~marketplace_store_create_items_grid($int1);
             if ($int0 ! 1) {
-                $int7 = ~script20642($int6, 0);
+                $int7 = ~marketplace_store_draw_cards($int6, 0);
             } else {
-                $int7 = ~script20642($int6, 1);
+                $int7 = ~marketplace_store_draw_cards($int6, 1);
             }
-            $int1 = ~script20637($int1, $int7, $int6);
+            $int1 = ~marketplace_store_resize_items_grid($int1, $int7, $int6);
             if ($int7 > 0) {
-                ~script20641(~script20651($int4, 1), $int9);
+                ~marketplace_store_draw_section_header(~marketplace_store_get_side_tab_name($int4, 1), $int9);
                 $int8 = calc($int8 + $int7);
             } else {
                 $int1 = $int9;

@@ -37,7 +37,7 @@ heightmode=minus
 layer=scrolling_area
 transmitop=1
 op1=Close
-onload=script5897(event_com, toplevel_v2_default_main_modal_skin_data)
+onload=toplevel_v2_window_skin_close_button(event_com, toplevel_v2_default_main_modal_skin_data)
 
 // 1528:5
 [context_menu_button]
@@ -55,7 +55,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 xmode=abs_right
-onload=script10312(event_com)
+onload=group_child_onload(event_com)
 
 // 1528:7
 [background_layer]
@@ -178,10 +178,10 @@ heightmode=minus
 layer=context_menu_button
 transmitop=1
 op1=Expand group actions
-onload=script4213(event_com)
-onmouseleave=script8805
-onop=script10326(event_com)
-onmouserepeat=script8799("Expand group actions", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouseleave=toplevel_v2_clear_tooltips
+onop=group_child_dropdown_button_setup(event_com)
+onmouserepeat=toplevel_v2_text_tooltip_default("Expand group actions", event_com, event_comsubid)
 
 // 1528:20
 [show_context_menu_button]
@@ -223,9 +223,9 @@ layer=fixed_area
 graphic="aif_chat_navigation_btn,0"
 transmitop=1
 op1=Show group
-onmouseleave=script8805
-onop=script10318(toplevel_v2_parent_suboverlay_group:main_layer, 0)
-onmouserepeat=script8799("Group member list", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onop=group_switchmode_onop(toplevel_v2_parent_suboverlay_group:main_layer, 0)
+onmouserepeat=toplevel_v2_text_tooltip_default("Group member list", event_com, event_comsubid)
 
 // 1528:23
 [group_button_selected]
@@ -252,9 +252,9 @@ layer=fixed_area
 graphic="aif_chat_navigation_btn,2"
 transmitop=1
 op1=Show banned list
-onmouseleave=script8805
-onop=script10318(toplevel_v2_parent_suboverlay_group:main_layer, 1)
-onmouserepeat=script8799("Group banned list", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onop=group_switchmode_onop(toplevel_v2_parent_suboverlay_group:main_layer, 1)
+onmouserepeat=toplevel_v2_text_tooltip_default("Group banned list", event_com, event_comsubid)
 
 // 1528:25
 [ignore_button_selected]
@@ -287,7 +287,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ready_button_layer
-onload=script7041(event_com)
+onload=rs3tli_positive_button_on_layer_onload(event_com)
 
 // 1528:28
 [ready_button_over_layer]
@@ -297,7 +297,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ready_button_layer
-onload=script7042(event_com)
+onload=rs3tli_positive_button_over_layer_onload(event_com)
 
 // 1528:29
 [ready_button_hit_layer]
@@ -307,7 +307,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=ready_button_layer
-onload=script7044(event_com)
+onload=rs3tli_positive_button_hit_layer_onload(event_com)
 
 // 1528:30
 [ready_button_selected_layer]
@@ -318,7 +318,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=ready_button_layer
 hide=yes
-onload=script7047(event_com)
+onload=rs3tli_positive_button_selected_layer_onload_nohide(event_com)
 
 // 1528:31
 [ready_button_active_layer]
@@ -329,7 +329,7 @@ layer=ready_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 1528:32
 [ready_button_main]
@@ -356,7 +356,7 @@ textalignh=centre
 textalignv=centre
 colour=0x000000
 maxlines=1
-onload=script7061(event_com)
+onload=rs3tli_positive_button_text_onload(event_com)
 
 // 1528:34
 [invite_by_name_layer]
@@ -375,7 +375,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invite_by_name_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:36
 [1x1_button_over_layer]
@@ -385,7 +385,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invite_by_name_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:37
 [1x1_button_hit_layer]
@@ -395,7 +395,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invite_by_name_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:38
 [1x1_button_selected_layer]
@@ -406,7 +406,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=invite_by_name_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:39
 [invite_by_name_button_active]
@@ -416,9 +416,9 @@ heightmode=minus
 layer=invite_by_name_layer
 transmitop=1
 op1=Invite player
-onload=script4213(event_com)
-onmouseleave=script8805
-onmouserepeat=script8799("Invite a player to your group.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Invite a player to your group.", event_com, event_comsubid)
 
 // 1528:40
 [invite_by_name_button]
@@ -448,7 +448,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=set_status_button_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:43
 [1x1_button_over_layer_1]
@@ -458,7 +458,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=set_status_button_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:44
 [1x1_button_hit_layer_1]
@@ -468,7 +468,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=set_status_button_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:45
 [1x1_button_selected_layer_1]
@@ -479,7 +479,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=set_status_button_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:46
 [set_status_button_active]
@@ -489,9 +489,9 @@ heightmode=minus
 layer=set_status_button_layer
 transmitop=1
 op1=Invite player
-onload=script4213(event_com)
-onmouseleave=script8805
-onmouserepeat=script8799("Invite a player to your group.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Invite a player to your group.", event_com, event_comsubid)
 
 // 1528:47
 [set_status_button]
@@ -521,7 +521,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invitation_setting_button_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:50
 [1x1_button_over_layer_2]
@@ -531,7 +531,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invitation_setting_button_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:51
 [1x1_button_hit_layer_2]
@@ -541,7 +541,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=invitation_setting_button_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:52
 [1x1_button_selected_layer_2]
@@ -552,7 +552,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=invitation_setting_button_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:53
 [invitation_setting_button_active_layer]
@@ -566,9 +566,9 @@ op2=All Players
 op3=Friends Only
 op4=Friends and Clan
 op5=Off
-onload=script4213(event_com)
-onvartransmit=script10330{group_perm1}
-onop=script10331(100139062, event_op)
+onload=aif_set_default_cursor(event_com)
+onvartransmit=group_child_settings_onvar{group_perm1}
+onop=group_child_settings_onop(100139062, event_op)
 
 // 1528:54
 [invitation_setting_button]
@@ -598,7 +598,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=start_game_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:57
 [1x1_button_over_layer_3]
@@ -608,7 +608,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=start_game_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:58
 [1x1_button_hit_layer_3]
@@ -618,7 +618,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=start_game_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:59
 [1x1_button_selected_layer_3]
@@ -629,7 +629,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=start_game_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:60
 [start_game_button_active]
@@ -639,8 +639,8 @@ heightmode=minus
 layer=start_game_layer
 transmitop=1
 op1=Start Game
-onload=script4213(event_com)
-onmouserepeat=script8799("Complete your group setup.<br><br>Mark the group as complete, with the choice to teleport all group members to the game start location.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouserepeat=toplevel_v2_text_tooltip_default("Complete your group setup.<br><br>Mark the group as complete, with the choice to teleport all group members to the game start location.", event_com, event_comsubid)
 
 // 1528:61
 [start_game_button]
@@ -670,7 +670,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=leave_group_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:64
 [1x1_button_over_layer_4]
@@ -680,7 +680,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=leave_group_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:65
 [1x1_button_hit_layer_4]
@@ -690,7 +690,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=leave_group_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:66
 [1x1_button_selected_layer_4]
@@ -701,7 +701,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=leave_group_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:67
 [leave_group_button_active]
@@ -711,8 +711,8 @@ heightmode=minus
 layer=leave_group_layer
 transmitop=1
 op1=Leave Group
-onload=script4213(event_com)
-onmouserepeat=script8799("Leave your group", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouserepeat=toplevel_v2_text_tooltip_default("Leave your group", event_com, event_comsubid)
 
 // 1528:68
 [leave_group_button]
@@ -742,7 +742,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=create_group_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:71
 [1x1_button_over_layer_5]
@@ -752,7 +752,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=create_group_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:72
 [1x1_button_hit_layer_5]
@@ -762,7 +762,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=create_group_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:73
 [1x1_button_selected_layer_5]
@@ -773,7 +773,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=create_group_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:74
 [create_group_button_active]
@@ -783,8 +783,8 @@ heightmode=minus
 layer=create_group_layer
 transmitop=1
 op1=Create Group
-onload=script4213(event_com)
-onmouserepeat=script8799("Create a new group.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouserepeat=toplevel_v2_text_tooltip_default("Create a new group.", event_com, event_comsubid)
 
 // 1528:75
 [create_group_button]
@@ -834,7 +834,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=want_members_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:80
 [1x1_button_over_layer_6]
@@ -844,7 +844,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=want_members_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:81
 [1x1_button_hit_layer_6]
@@ -854,7 +854,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=want_members_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:82
 [1x1_button_selected_layer_6]
@@ -865,7 +865,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=want_members_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:83
 [want_members_button_active]
@@ -875,9 +875,9 @@ heightmode=minus
 layer=want_members_layer
 transmitop=1
 op1=Toggle matchmaking
-onload=script4213(event_com)
-onop=script10337
-onmouserepeat=script8799("Toggle members", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onop=group_child_want_members_onop
+onmouserepeat=toplevel_v2_text_tooltip_default("Toggle members", event_com, event_comsubid)
 
 // 1528:84
 [want_members_button]
@@ -897,7 +897,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=find_content_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:86
 [1x1_button_over_layer_7]
@@ -907,7 +907,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=find_content_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:87
 [1x1_button_hit_layer_7]
@@ -917,7 +917,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=find_content_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:88
 [1x1_button_selected_layer_7]
@@ -928,7 +928,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=find_content_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:89
 [find_content_button_active]
@@ -938,8 +938,8 @@ heightmode=minus
 layer=find_content_layer
 transmitop=1
 op1=Find Content
-onload=script4213(event_com)
-onmouserepeat=script8799("Find a group for any kind of content.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onmouserepeat=toplevel_v2_text_tooltip_default("Find a group for any kind of content.", event_com, event_comsubid)
 
 // 1528:90
 [find_content_button]
@@ -959,7 +959,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=lootshare_layer
-onload=script9992(event_com)
+onload=rs3tli_1x1_button_on_layer_onload(event_com)
 
 // 1528:92
 [1x1_button_over_layer_8]
@@ -969,7 +969,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=lootshare_layer
-onload=script9993(event_com)
+onload=rs3tli_1x1_button_over_layer_onload(event_com)
 
 // 1528:93
 [1x1_button_hit_layer_8]
@@ -979,7 +979,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=lootshare_layer
-onload=script9994(event_com)
+onload=rs3tli_1x1_button_hit_layer_onload(event_com)
 
 // 1528:94
 [1x1_button_selected_layer_8]
@@ -990,7 +990,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=lootshare_layer
 hide=yes
-onload=script9996(event_com)
+onload=rs3tli_1x1_button_selected_layer_onload_nohide(event_com)
 
 // 1528:95
 [lootshare_button_active]
@@ -1003,9 +1003,9 @@ op1=Toggle Lootshare
 op2=On Lootshare
 op3=On Coinshare
 op4=Off
-onload=script4213(event_com)
-onop=script5884(event_op)
-onmouserepeat=script8799("Change lootshare settings.", event_com, event_comsubid)
+onload=aif_set_default_cursor(event_com)
+onop=group_child_set_lootshare_onop(event_op)
+onmouserepeat=toplevel_v2_text_tooltip_default("Change lootshare settings.", event_com, event_comsubid)
 
 // 1528:96
 [lootshare_button]

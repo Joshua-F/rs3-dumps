@@ -1,0 +1,38 @@
+// 12306
+[clientscript,telemetry_graph_data_update]
+if (~telemetry_is_ready = false) {
+    cc_deleteall(toplevel_v2:graph_data_layer);
+    cc_deleteall(toplevel_v2:graph_data_fine_layer);
+    return;
+}
+def_int $int0 = -1;
+def_boolean $boolean1 = false;
+if_setparam_int(telemetry_graph_last_update, clientclock, toplevel_v2:graph_data_layer);
+if (%telemetry_graph_ids_changed ! 0 | calc((clientclock - %telemetry_graph_data_initial_modulo) % %telemetry_graph_data_divisor) = 0) {
+    if (%telemetry_graph_data_divisor > 0) {
+        $int0 = calc((clientclock - %telemetry_graph_data_initial_modulo) / %telemetry_graph_data_divisor % 256);
+    }
+    if (%telemetry_graph_ids_changed = 0 & cc_find(toplevel_v2:graph_data_layer, $int0) = true) {
+        ~telemetry_graph_data_store_delta(toplevel_v2:graph_data_layer, $int0, 0);
+        ~telemetry_graph_data_reset_fine;
+        ~telemetry_graph_data_store_delta(toplevel_v2:graph_data_fine_layer, 0, 1);
+    } else if (%telemetry_graph_ids_changed = 1 | %telemetry_graph_ids_changed = 2 & calc(clientclock % 25) = 0) {
+        ~telemetry_graph_data_reset;
+        $int0 = calc((clientclock - %telemetry_graph_data_initial_modulo) / %telemetry_graph_data_divisor % 256);
+        $boolean1 = ~telemetry_graph_data_store_delta(toplevel_v2:graph_data_layer, $int0, 1);
+        if ($boolean1 = true) {
+            ~telemetry_graph_data_store_delta(toplevel_v2:graph_data_fine_layer, 0, 1);
+        }
+        if ($boolean1 = true) {
+            %telemetry_graph_ids_changed = 0;
+        }
+        if (~toplevel_v2_window_has_content(30, 0) = true) {
+            ~telemetry_graph_display_init(~telemetry_graph_get_struct(0));
+        }
+        if (~toplevel_v2_window_has_content(30, 1) = true) {
+            ~telemetry_graph_display_init(~telemetry_graph_get_struct(1));
+        }
+    }
+} else if (calc((clientclock - %telemetry_graph_data_initial_modulo) % %telemetry_graph_data_divisor % %telemetry_graph_data_divisor_fine) = 0) {
+    ~telemetry_graph_data_store_delta(toplevel_v2:graph_data_fine_layer, 1, 0);
+}

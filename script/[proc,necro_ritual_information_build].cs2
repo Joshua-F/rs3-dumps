@@ -1,0 +1,23 @@
+// 17767
+[proc,necro_ritual_information_build]
+cc_deleteall(necro_ritual_information:durability_title_layer);
+cc_deleteall(necro_ritual_information:glyph_title_layer);
+cc_deleteall(necro_ritual_information:light_source_title_layer);
+cc_deleteall(necro_ritual_information:output_title_layer);
+cc_deleteall(necro_ritual_information:durability_holding_layer);
+cc_deleteall(necro_ritual_information:glyph_holding_layer);
+cc_deleteall(necro_ritual_information:light_source_holding_layer);
+cc_deleteall(necro_ritual_information:output_holding_layer);
+def_int $int0 = 8;
+~necro_ritual_information_build_headers;
+if (%necro_ritual_active_recipe = null) {
+    ~necro_ritual_information_build_no_ritual($int0);
+    return;
+}
+$int0 = calc($int0 + ~necro_ritual_information_build_name);
+$int0 = calc($int0 + ~necro_ritual_information_build_durability);
+$int0 = calc($int0 + ~necro_ritual_information_build_light_sources);
+$int0 = calc($int0 + ~necro_ritual_information_build_glyphs);
+$int0 = calc($int0 + ~necro_ritual_information_build_output($int0));
+if_check_set(~int_to_bool(%necro_ritual_fixed_camera), necro_ritual_information:camera_checkbox);
+if_setposition(0, $int0, ^setpos_abs_centre, ^setpos_abs_top, necro_ritual_information:options_layer);

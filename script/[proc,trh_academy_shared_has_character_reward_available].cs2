@@ -1,0 +1,12 @@
+// 19139
+[proc,trh_academy_shared_has_character_reward_available](struct $struct0)(boolean)
+def_int $int1 = ~trh_academy_shared_get_character_level($struct0);
+def_int $int2 = ~trh_academy_shared_get_character_level_claimed($struct0);
+if ($int2 >= $int1) {
+    return(false);
+}
+def_int $int3 = ~trh_academy_shared_get_next_unclaimed_reward_level($int2, $struct0);
+if ($int3 <= $int1 & $int3 ! -1) {
+    return(true);
+}
+return(false);

@@ -1,0 +1,19 @@
+// 15171
+[proc,event_crafting_update_give_skip_all_buttons](boolean $boolean0)
+def_component $component1 = event_crafting:give_all_button;
+def_component $component2 = event_crafting:skip_all_button;
+cc_deleteall($component1);
+if_clearops($component1);
+cc_deleteall($component2);
+if_clearops($component2);
+if ($boolean0 = true) {
+    if_sethide(true, $component2);
+    ~static_3x1_button_text($component1, null, rs3tli_positive_button, "Claim");
+    if_setop(1, "Claim", $component1);
+} else {
+    ~static_3x1_button_text($component1, null, rs3tli_positive_button, "Give all");
+    if_setop(1, "Give all", $component1);
+    if_sethide(false, $component2);
+    ~static_3x1_button_text($component2, null, rs3tli_positive_button, "Skip all");
+    if_setop(1, "Skip all", $component2);
+}

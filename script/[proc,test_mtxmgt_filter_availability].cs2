@@ -1,0 +1,31 @@
+// 18186
+[proc,test_mtxmgt_filter_availability](dbfilter $dbfilter0, int $int1)(dbfilter)
+def_int $intbool2 = testbit($int1, 1);
+def_int $intbool3 = testbit($int1, 3);
+def_int $intbool4 = testbit($int1, 6);
+mes_typed(^chattype_console, 0, "Availability: <tostring($intbool2)> <tostring($intbool3)> <tostring($intbool4)>");
+def_dbfilter $dbfilter5 = null;
+if ($intbool2 = ^true) {
+    if ($intbool3 = ^true) {
+        if ($intbool4 = ^true) {
+        } else {
+            $dbfilter5 = db_filter_unknown(db_filter_combine(db_filter_unknown(~test_mtxmgt_filter_available_unlocked), db_filter_unknown(~test_mtxmgt_filter_available_date)));
+        }
+    } else if ($intbool4 = ^true) {
+        $dbfilter5 = db_filter_unknown(db_filter_combine(db_filter_unknown(~test_mtxmgt_filter_available_unlocked), ~test_mtxmgt_filter_available_date));
+    } else {
+        $dbfilter5 = ~test_mtxmgt_filter_available_unlocked;
+    }
+} else if ($intbool3 = ^true) {
+    if ($intbool4 = ^true) {
+        $dbfilter5 = db_filter_unknown(~test_mtxmgt_filter_available_unlocked);
+    } else {
+        $dbfilter5 = db_filter_combine(db_filter_unknown(~test_mtxmgt_filter_available_unlocked), ~test_mtxmgt_filter_available_date);
+    }
+} else if ($intbool4 = ^true) {
+    $dbfilter5 = db_filter_combine(db_filter_unknown(~test_mtxmgt_filter_available_unlocked), db_filter_unknown(~test_mtxmgt_filter_available_date));
+} else {
+    $dbfilter0 = db_filter_value(mtxmgt_cosmetic:col24, ^min_32bit_int, ^filterop_lt, 0);
+    $dbfilter5 = null;
+}
+return(~script18180($dbfilter0, $dbfilter5));

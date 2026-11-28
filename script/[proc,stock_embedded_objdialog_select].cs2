@@ -1,0 +1,24 @@
+// 15052
+[proc,stock_embedded_objdialog_select](obj $obj0, int $int1)
+def_boolean $boolean2 = ~script20893;
+if ($boolean2 = false) {
+    if_triggerop(stockmarket:search_obj_select_no_search_box_focus, -1, 1);
+    %stock_resend_obj_server_timer = 10;
+    if_setontimer("script15061($obj0)", stockmarket:makeofferbutton);
+}
+~stockmarket_search_reset_size;
+if ($int1 <= 0) {
+    if ($boolean2 = false & string_length(%stock_search_save) > 0) {
+        ~script15060(%stock_search_save, $obj0, 0);
+    } else if (if_find(stockmarket:search_input) = true) {
+        ~script15060(cc_gettext, $obj0, 0);
+    }
+}
+if (%stock_offeritem ! $obj0) {
+    %stock_offeritem = $obj0;
+    ~stockmarket_onstocktransmit_to_layer_move;
+    ~script15036(0, 1, 1, 1, 1, 1);
+    if ($int1 = 1 | $int1 = 2) {
+        ~script20898(0);
+    }
+}

@@ -18,14 +18,14 @@ if ($int2 ! -1) {
 } else {
     $int2 = %bank_first_freeslot;
     if ($int2 = -1) {
-        $int2 = ~script9309(%bank_used_slots);
+        $int2 = ~bank_find_empty_slot(%bank_used_slots);
     }
     if ($int2 < ~script3999($obj0) & cc_find(bank:bank_inv, $int2) = true) {
         $int3 = $int1;
         ~script13796($obj0, $int1);
         if ($int2 >= %bank_used_slots) {
             %bank_used_slots = calc(%bank_used_slots + 1);
-            ~script9318(1);
+            ~bank_reposition_delayed(1);
         }
     }
 }

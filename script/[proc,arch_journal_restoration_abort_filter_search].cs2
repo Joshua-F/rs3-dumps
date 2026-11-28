@@ -1,0 +1,13 @@
+// 14838
+[proc,arch_journal_restoration_abort_filter_search]
+if_setontimer(null, arch_journal:restoration_filter_search_layer);
+if (compare(%p_dialog_input, "") = 0) {
+    ~arch_journal_restoration_init_filter_search;
+} else {
+    if_settext(escape(%p_dialog_input), arch_journal:restoration_filter_search_input_display);
+    if_sethide(false, arch_journal:restoration_filter_search_input_clickout);
+    if_sethide(false, arch_journal:restoration_filter_search_cancel);
+    if_setonclick("arch_journal_restoration_clear_filter_search", arch_journal:restoration_filter_search_input_clickout);
+    ~arch_journal_restoration_build_custom(%p_dialog_input);
+    ~static_3x1_button(arch_journal:restoration_filter_search_input_border, null, rs3tli_text_entry_box);
+}

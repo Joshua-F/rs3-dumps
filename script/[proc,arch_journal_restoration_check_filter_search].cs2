@@ -1,0 +1,10 @@
+// 14836
+[proc,arch_journal_restoration_check_filter_search](string $string0, int $int0)
+if ($int0 <= clientclock) {
+    if (compare(%p_dialog_input, $string0) ! 0) {
+        ~arch_journal_restoration_build_custom(%p_dialog_input);
+        $string0 = %p_dialog_input;
+    }
+    $int0 = calc(clientclock + 25);
+    if_setontimer("arch_journal_restoration_check_filter_search($string0, $int0)", arch_journal:restoration_filter_search_layer);
+}

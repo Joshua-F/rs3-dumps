@@ -7,9 +7,9 @@ if (~bank_get_tab_size($int2) <= 0) {
 switch_int ($int0) {
     case 1 :
         if (%bank_searchmode_client = true) {
-            ~script13909;
+            ~bank_searchmode_off;
             if (%bank_current_tab = $int2) {
-                ~script9324(1);
+                ~bank_build_positions(1);
             }
         }
         if (%bank_current_tab = $int2) {
@@ -23,19 +23,19 @@ switch_int ($int0) {
                 ~bank_compress_rebuild;
             }
             if_sethide(true, bank:custom_tab_panel);
-            ~script10239;
-            ~script9324(1);
+            ~bank_tab_hide_separator;
+            ~bank_build_positions(1);
             ~bank_build_tabs(1);
         }
     case 2 :
         if ($int1 = 1) {
-            ~script13352;
+            ~bank_tab_change_orientation;
             if_sethide(true, bank:custom_tab_panel);
         } else {
             if_setonclick("script8910($int1, $int2)", bank:confirm_drop_button);
         }
     case 3 :
         if ($int1 ! 1) {
-            ~script8907($int2);
+            ~bank_tab_customisation_show($int2);
         }
 }

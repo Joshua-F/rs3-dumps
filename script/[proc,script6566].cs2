@@ -11,7 +11,7 @@ if (%wof_result_slot_client <= 0 | %wof_result_slot_client > 5) {
             return;
         }
         %wof_reward_slot = 0;
-        ~script6978;
+        ~wof_show_play_again;
     }
     return;
 }
@@ -20,7 +20,7 @@ if (%wof_result_slot_client <= 0 | %wof_result_slot_client > 5) {
 if (%wof_reward_slot <= 0) {
     return;
 }
-~script16198(false, 82116873);
+~trh_enable_header_controls(false, 82116873);
 if (%wof_trh_interface_state = 3) {
     return;
 }
@@ -109,7 +109,7 @@ switch_int (%wof_paintover) {
                 $component0 = trh153_overlay:chest_4_model;
                 $struct2 = enum(int, struct, trh153_chests, %trh153_chest_4);
             case default :
-                if_setontimer("script5898(event_com, 300)", wheel_of_fortune:main_layer);
+                if_setontimer("wof_reward_screen_delay(event_com, 300)", wheel_of_fortune:main_layer);
                 return;
         }
         $component1 = $component0;
@@ -170,5 +170,5 @@ def_struct $struct5 = ~script16161;
 if ($struct5 ! null & struct_param($struct5, trh_promo_uses_custom_reward_delay) = true) {
     ~trh_reward_screen_delay(~script16774($struct5));
 } else {
-    if_setontimer("script5898(event_com, $int4)", wheel_of_fortune:main_layer);
+    if_setontimer("wof_reward_screen_delay(event_com, $int4)", wheel_of_fortune:main_layer);
 }

@@ -1,0 +1,22 @@
+// 13206
+[proc,mtxmgt_store_filter_toggle_category_checked](int $int0, int $int1, int $int2, int $int3)
+if ($int1 ! 99) {
+    if ($int0 = 2 & ($int1 = 3 | $int1 = 3)) {
+        return;
+    }
+    if ($int2 = 1) {
+        ~mtxmgt_store_filter_bitmask_1_setbit($int0, $int1);
+    } else {
+        ~mtxmgt_store_filter_bitmask_1_clearbit($int0, $int1);
+    }
+    %mtxmgt_store_filter_bitmask_0 = setbit(%mtxmgt_store_filter_bitmask_0, $int0);
+    if (~mtxmgt_store_filter_checked(0, $int0, 99, 0) = 0) {
+        %mtxmgt_store_filter_bitmask_0 = clearbit(%mtxmgt_store_filter_bitmask_0, $int0);
+    }
+} else if ($int2 = 1) {
+    ~mtxmgt_store_filter_bitmask_1_setvar($int0, $int3);
+    %mtxmgt_store_filter_bitmask_0 = setbit(%mtxmgt_store_filter_bitmask_0, $int0);
+} else {
+    ~mtxmgt_store_filter_bitmask_1_setvar($int0, 0);
+    %mtxmgt_store_filter_bitmask_0 = clearbit(%mtxmgt_store_filter_bitmask_0, $int0);
+}

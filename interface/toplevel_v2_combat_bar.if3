@@ -5,7 +5,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
-onload=script8109(1003)
+onload=toplevel_v2_combat_bar_redraw(1003)
 
 // 1430:1
 [actionbar_listeners]
@@ -90,8 +90,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=player_health
-onvartransmit=script8118(event_com){lifepoints, bonfire_temp, prayer_base, dmbh_reward_thremal_health_boost, bonfire_temp, arch_relic_temp_1, quest_desert_finale_basevar2}
-onstattransmit=script8118(event_com){hitpoints}
+onvartransmit=toplevel_v2_update_hitpoints_display(event_com){lifepoints, bonfire_temp, prayer_base, dmbh_reward_thremal_health_boost, bonfire_temp, arch_relic_temp_1, quest_desert_finale_basevar2}
+onstattransmit=toplevel_v2_update_hitpoints_display(event_com){hitpoints}
 
 // 1430:10
 [legacy_combat_listener]
@@ -99,8 +99,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=player_health
-onload=script11338(toplevel_v2_combat_bar:health_icon, toplevel_v2_combat_bar:health_button_layer)
-onvartransmit=script11338(toplevel_v2_combat_bar:health_icon, toplevel_v2_combat_bar:health_button_layer){toplevel_v2_general_varp, easter09, arch_relic_1, arch_relic_2, arch_relic_3, arch_relic_4, arch_main_4}
+onload=toplevel_v2_hitpoints_set_ops(toplevel_v2_combat_bar:health_icon, toplevel_v2_combat_bar:health_button_layer)
+onvartransmit=toplevel_v2_hitpoints_set_ops(toplevel_v2_combat_bar:health_icon, toplevel_v2_combat_bar:health_button_layer){toplevel_v2_general_varp, easter09, arch_relic_1, arch_relic_2, arch_relic_3, arch_relic_4, arch_main_4}
 
 // 1430:11
 [health_button_anim_layer]
@@ -110,7 +110,7 @@ y=-1
 width=32
 height=32
 layer=player_health
-onload=script10584(event_com, 2, -1)
+onload=spinner_create_regenerate(event_com, 2, -1)
 
 // 1430:12
 [health_button_layer]
@@ -121,9 +121,9 @@ width=26
 height=26
 layer=player_health
 noclickthrough=yes
-onmouseleave=script8805
+onmouseleave=toplevel_v2_clear_tooltips
 onvartransmit=script10590(toplevel_v2_combat_bar:health_button_anim_layer){easter09, easter09}
-onmouserepeat=script8799("Regenerate", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Regenerate", event_com, event_comsubid)
 
 // 1430:13
 [health_icon]
@@ -166,8 +166,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=player_prayer
-onvartransmit=script8119(event_com){prayer_points_var}
-onstattransmit=script8119(event_com){prayer}
+onvartransmit=toplevel_v2_update_prayer_display(event_com){prayer_points_var}
+onstattransmit=toplevel_v2_update_prayer_display(event_com){prayer}
 
 // 1430:17
 [prayer_button_layer]
@@ -178,7 +178,7 @@ width=26
 height=26
 layer=player_prayer
 noclickthrough=yes
-onmouseleave=script8805
+onmouseleave=toplevel_v2_clear_tooltips
 onvartransmit=script8050(toplevel_v2_combat_bar:prayer_globe_layer){prayer_quick_system_0, prayer_quick_system_1, prayer_quick_system_2, prayer_quick_system_3}
 
 // 1430:18
@@ -236,9 +236,9 @@ heightmode=minus
 layer=player_summoning
 transmitop=1
 op1=Toggle Display
-onload=script4406(event_com, 1, cursor_use)
-onvartransmit=script8120(event_com){lore_points_var, lore_spell_points, notes_varp2}
-onstattransmit=script8120(event_com){summoning}
+onload=aif_set_cursor(event_com, 1, cursor_use)
+onvartransmit=toplevel_v2_update_summoning_display(event_com){lore_points_var, lore_spell_points, notes_varp2}
+onstattransmit=toplevel_v2_update_summoning_display(event_com){summoning}
 
 // 1430:23
 [familiar_button]
@@ -249,9 +249,9 @@ width=26
 height=26
 layer=player_summoning
 noclickthrough=yes
-onmouseleave=script8805
+onmouseleave=toplevel_v2_clear_tooltips
 onvartransmit=lore_head_update{lore_npc_head, follower_obj, hati2014_base}
-onmouserepeat=script8799("Familiar Options", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Familiar Options", event_com, event_comsubid)
 
 // 1430:24
 [restore_points_op1]
@@ -464,7 +464,7 @@ heightmode=minus
 layer=familiar_ops
 transmitop=6
 op6=Follower Details
-onop=script1229
+onop=lore_details_show
 
 // 1430:46
 [details_op1]
@@ -475,7 +475,7 @@ layer=familiar_ops
 hide=yes
 transmitop=1
 op1=Follower Details
-onop=script1229
+onop=lore_details_show
 
 // 1430:47
 [common_ops]
@@ -571,7 +571,7 @@ width=26
 height=26
 layer=player_adrenaline
 graphic="rs3_btn_combat_bar_adrenaline,0"
-onvartransmit=script8130(event_com){option_nodef}
+onvartransmit=toplevel_v2_autoretaliate_update_graphic(event_com){option_nodef}
 
 // 1430:57
 [player_adrenaline_bar]
@@ -582,8 +582,8 @@ layer=player_adrenaline
 noclickthrough=yes
 transmitop=1
 op1=Toggle Special Attack
-onload=script4406(event_com, 1, cursor_use)
-onvartransmit=script8121(event_com){sa_energy}
+onload=aif_set_cursor(event_com, 1, cursor_use)
+onvartransmit=toplevel_v2_update_adrenaline_display(event_com){sa_energy}
 
 // 1430:58
 [auto_retaliate_button_layer]
@@ -594,8 +594,8 @@ width=26
 height=26
 layer=player_adrenaline
 noclickthrough=yes
-onmouseleave=script8805
-onmouserepeat=script8799("Toggle Auto-Retaliate", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Toggle Auto-Retaliate", event_com, event_comsubid)
 
 // 1430:59
 [auto_retaliate_button]
@@ -610,7 +610,7 @@ transmitop=1
 op1=Toggle
 onmouseover=graphic_swapper(event_com, rs3_hud_combat_bar_icon_adrenaline_over)
 onmouseleave=graphic_swapper(event_com, rs3_hud_combat_bar_icon_adrenaline)
-onop=script8129(toplevel_v2_combat_bar:adrenaline_bg)
+onop=toplevel_v2_autoretaliate_toggle(toplevel_v2_combat_bar:adrenaline_bg)
 
 // 1430:60
 [player_adrenaline_legacy]
@@ -626,8 +626,8 @@ width=264
 height=72
 ymode=abs_bottom
 layer=combat_bar_root
-onload=script6986(1430)
-onvartransmit=script11810(1430){combatv2_actionbar_current_bar_base_var_1}
+onload=combatv2_actionbar_onload(1430)
+onvartransmit=combatv2_actionbar_changed(1430){combatv2_actionbar_current_bar_base_var_1}
 oninvtransmit=script11634(1430){worn}
 
 // 1430:62
@@ -683,7 +683,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:67
 [cooldown_1]
@@ -748,8 +748,8 @@ ymode=abs_centre
 layer=button_holder_1
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:73
 [text_1]
@@ -836,7 +836,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:80
 [cooldown_2]
@@ -901,8 +901,8 @@ ymode=abs_centre
 layer=button_holder_2
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:86
 [text_2]
@@ -989,7 +989,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:93
 [cooldown_3]
@@ -1054,8 +1054,8 @@ ymode=abs_centre
 layer=button_holder_3
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:99
 [text_3]
@@ -1142,7 +1142,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:106
 [cooldown_4]
@@ -1207,8 +1207,8 @@ ymode=abs_centre
 layer=button_holder_4
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:112
 [text_4]
@@ -1295,7 +1295,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:119
 [cooldown_5]
@@ -1360,8 +1360,8 @@ ymode=abs_centre
 layer=button_holder_5
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:125
 [text_5]
@@ -1448,7 +1448,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:132
 [cooldown_6]
@@ -1513,8 +1513,8 @@ ymode=abs_centre
 layer=button_holder_6
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:138
 [text_6]
@@ -1601,7 +1601,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:145
 [cooldown_7]
@@ -1666,8 +1666,8 @@ ymode=abs_centre
 layer=button_holder_7
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:151
 [text_7]
@@ -1753,7 +1753,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:158
 [cooldown_8]
@@ -1818,8 +1818,8 @@ ymode=abs_centre
 layer=button_holder_8
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:164
 [text_8]
@@ -1906,7 +1906,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:171
 [cooldown_9]
@@ -1971,8 +1971,8 @@ ymode=abs_centre
 layer=button_holder_9
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:177
 [text_9]
@@ -2059,7 +2059,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:184
 [cooldown_10]
@@ -2124,8 +2124,8 @@ ymode=abs_centre
 layer=button_holder_10
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:190
 [text_10]
@@ -2212,7 +2212,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:197
 [cooldown_11]
@@ -2277,8 +2277,8 @@ ymode=abs_centre
 layer=button_holder_11
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:203
 [text_11]
@@ -2365,7 +2365,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:210
 [cooldown_12]
@@ -2430,8 +2430,8 @@ ymode=abs_centre
 layer=button_holder_12
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:216
 [text_12]
@@ -2518,7 +2518,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:223
 [cooldown_13]
@@ -2583,8 +2583,8 @@ ymode=abs_centre
 layer=button_holder_13
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:229
 [text_13]
@@ -2671,7 +2671,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 1430:236
 [cooldown_14]
@@ -2736,8 +2736,8 @@ ymode=abs_centre
 layer=button_holder_14
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 1430:242
 [text_14]
@@ -2776,7 +2776,7 @@ type=layer
 width=1
 height=1
 layer=actionbar_layer
-onvartransmit=script9285{lore_general_varp_1}
+onvartransmit=combatv2_actionbar_slot_refresh_specific{lore_general_varp_1}
 
 // 1430:245
 [revolution_listener]
@@ -2878,8 +2878,8 @@ y=250
 width=16
 height=36
 layer=combat_bar_root
-onload=script11387(toplevel_v2_combat_bar:actionbar_scroller_op_1_5, toplevel_v2_combat_bar:actionbar_scroller_op_6_10, toplevel_v2_combat_bar:actionbar_scroller_op_11_15, toplevel_v2_combat_bar:actionbar_scroller_op_16_20)
-onvartransmit=script11387(toplevel_v2_combat_bar:actionbar_scroller_op_1_5, toplevel_v2_combat_bar:actionbar_scroller_op_6_10, toplevel_v2_combat_bar:actionbar_scroller_op_11_15, toplevel_v2_combat_bar:actionbar_scroller_op_16_20){combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_name_base_var_1, combatv2_actionbar_name_base_var_2, combatv2_actionbar_name_base_var_3, combatv2_actionbar_name_base_var_4, combatv2_actionbar_name_base_var_5}
+onload=combatv2_actionbar_scroller_onload(toplevel_v2_combat_bar:actionbar_scroller_op_1_5, toplevel_v2_combat_bar:actionbar_scroller_op_6_10, toplevel_v2_combat_bar:actionbar_scroller_op_11_15, toplevel_v2_combat_bar:actionbar_scroller_op_16_20)
+onvartransmit=combatv2_actionbar_scroller_onload(toplevel_v2_combat_bar:actionbar_scroller_op_1_5, toplevel_v2_combat_bar:actionbar_scroller_op_6_10, toplevel_v2_combat_bar:actionbar_scroller_op_11_15, toplevel_v2_combat_bar:actionbar_scroller_op_16_20){combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_name_base_var_1, combatv2_actionbar_name_base_var_2, combatv2_actionbar_name_base_var_3, combatv2_actionbar_name_base_var_4, combatv2_actionbar_name_base_var_5}
 
 // 1430:255
 [fullscreen_settings_layer]
@@ -2914,7 +2914,7 @@ op8=Combat Mode: Revolution
 op9=Combat Mode: Classic
 onmouseover=graphic_swapper(event_com, hud_combat_btn_settings_over)
 onmouseleave=graphic_swapper(event_com, hud_combat_btn_settings)
-onmouserepeat=script8799("Action Bar Settings", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Action Bar Settings", event_com, event_comsubid)
 
 // 1430:257
 [bar_indicator]
@@ -2993,8 +2993,8 @@ layer=bar_indicator
 graphic=rs3_hud_combat_set_display_circle
 onmouseover=graphic_swapper(event_com, rs3_hud_combat_set_display_circle_over)
 onmouseleave=graphic_swapper(event_com, rs3_hud_combat_set_display_circle)
-onop=script7024(event_com, event_op)
-onmouserepeat=script8799("", event_com, event_comsubid)
+onop=combatv2_customise_modifier_keybind(event_com, event_op)
+onmouserepeat=toplevel_v2_text_tooltip_default("", event_com, event_comsubid)
 
 // 1430:263
 [fullscreen_arrow_bg_extension_tile]
@@ -3037,8 +3037,8 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xf0be79
-onload=script7009(event_com)
-onvartransmit=script7009(event_com){combatv2_actionbar_current_bar_base_var_1}
+onload=combatv2_actionbar_update_arrow_text(event_com)
+onvartransmit=combatv2_actionbar_update_arrow_text(event_com){combatv2_actionbar_current_bar_base_var_1}
 
 // 1430:266
 [fullscreen_down_arrow]
@@ -3055,7 +3055,7 @@ transmitop=1
 op1=Previous
 onmouseover=graphic_swapper(event_com, "rs3_btn_set_selection,3")
 onmouseleave=graphic_swapper(event_com, "rs3_btn_set_selection,1")
-onmouserepeat=script8799("Switch to the previous action bar", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Switch to the previous action bar", event_com, event_comsubid)
 
 // 1430:267
 [fullscreen_up_arrow]
@@ -3073,7 +3073,7 @@ transmitop=1
 op1=Next
 onmouseover=graphic_swapper(event_com, "rs3_btn_set_selection,3")
 onmouseleave=graphic_swapper(event_com, "rs3_btn_set_selection,1")
-onmouserepeat=script8799("Switch to the next action bar", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Switch to the next action bar", event_com, event_comsubid)
 
 // 1430:268
 [combatbar_buttons]

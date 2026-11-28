@@ -1,0 +1,46 @@
+// 6848
+[clientscript,ozan2_sundial_onclick](component $component0)
+def_int $int1 = ~ozan2_sundial_angle_to_position(if_get2dangle(ozan2_sundial:gnomon));
+def_int $int2 = ~ozan2_sundial_component_to_position($component0);
+def_int $int3 = -1;
+if ($int1 = -1) {
+    return;
+}
+if ($int2 = -1) {
+    return;
+}
+if ($int2 = $int1) {
+    return;
+}
+if (%ozan2_main = 35 & $int1 = 4 | %ozan2_main = 57 & $int1 = 7 | %ozan2_main = 67 & $int1 = 10 | %ozan2_main = 92 & $int1 = 13) {
+    mes("The sundial's gnomon feels like it's locked in place.");
+    return;
+    return;
+}
+~ozan2_sundial_onload;
+if ($int1 = 0) {
+    if ($int2 >= 1 & $int2 <= 8) {
+        if_set2dangle(30583, ozan2_sundial:gnomon);
+        $int1 = 8;
+    } else {
+        if_set2dangle(34588, ozan2_sundial:gnomon);
+        $int1 = 9;
+    }
+}
+if ($int2 > $int1) {
+    if (calc($int2 - $int1) <= 7) {
+        $int3 = 0;
+    } else {
+        $int3 = 1;
+    }
+} else if ($int2 < $int1) {
+    if (calc($int1 - $int2) <= 7) {
+        $int3 = 1;
+    } else {
+        $int3 = 0;
+    }
+} else if ($int2 = $int1) {
+    ~ozan2_sundial_light_button($int2);
+    return;
+}
+if_setontimer("ozan1_sundial_gnomon_spin(clientclock, $int1, $int2, $int3)", ozan2_sundial:gnomon);

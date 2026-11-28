@@ -1,0 +1,32 @@
+// 20211
+[proc,league_onboarding_update_layers](int $int0)
+switch_int (%league_onboarding_step) {
+    case 0 :
+        if_sethide(false, league_onboarding:contents_splash);
+        if_sethide(true, league_onboarding:contents_linking);
+        if_sethide(true, league_onboarding:contents_linking_confirm);
+    case 1 :
+        if_sethide(true, league_onboarding:contents_splash);
+        if_sethide(false, league_onboarding:contents_linking);
+        if_sethide(true, league_onboarding:contents_linking_confirm);
+    case 3 :
+        if_sethide(true, league_onboarding:contents_splash);
+        if_sethide(true, league_onboarding:contents_linking);
+        if_sethide(false, league_onboarding:contents_linking_confirm);
+        if ($int0 = 1) {
+            ~league_onboarding_linking_confirm_build;
+        }
+    case 2, 4 :
+        if_sethide(true, league_onboarding:contents_splash);
+        if_sethide(true, league_onboarding:contents_linking);
+        if_sethide(false, league_onboarding:contents_linking_confirm);
+        if ($int0 = 1) {
+            ~league_onboarding_linking_confirm_build;
+        }
+    case 5 :
+        if_sethide(true, league_onboarding:contents_splash);
+        if_sethide(true, league_onboarding:contents_linking);
+        if_sethide(true, league_onboarding:contents_linking_confirm);
+    case default :
+        ~error("Unrecognised onboarding step: <tostring(%league_onboarding_step)>");
+}

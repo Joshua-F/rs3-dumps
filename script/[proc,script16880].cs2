@@ -1,7 +1,7 @@
 // 16880
 [proc,script16880](component $component0, int $int1, int $int2)
 def_int $int3 = enum(int, int, gamemode_seasonal_fss_week_to_event_id, $int1);
-def_dbrow $dbrow4 = ~script16023($int3);
+def_dbrow $dbrow4 = ~weekends_get_event_from_id($int3);
 if ($dbrow4 = null) {
     return;
 }
@@ -26,7 +26,7 @@ while ($int6 < $int5) {
         }
         $int7 = calc($int7 + 1);
     }
-    if (string_length(~script16830($int1, $int8, $int2)) > 0) {
+    if (string_length(~gamemode_seasonal_fss_event_string($int1, $int8, $int2)) > 0) {
         $intarray1($int10) = $int9;
         $intarray0($int10) = $int8;
         $int10 = calc($int10 + 1);
@@ -52,7 +52,7 @@ while ($int6 < $int11) {
         $graphic12 = null;
     } else {
         $int8 = $intarray0($int6);
-        $string0 = ~script16830($int1, $int8, $int2);
+        $string0 = ~gamemode_seasonal_fss_event_string($int1, $int8, $int2);
         $graphic12 = rs_fsw_icon_event_weekly_active;
     }
     ~if_add_child_layer($component0, $int6, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus);

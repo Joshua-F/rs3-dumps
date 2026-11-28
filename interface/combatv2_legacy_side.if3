@@ -17,8 +17,8 @@ layer=barbassault_buttons_tiny
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt an aggressive combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt an aggressive combat stance.", event_com, event_comsubid)
 
 // 1503:2
 [barbassault_button2_tiny]
@@ -30,8 +30,8 @@ layer=barbassault_buttons_tiny
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt a balanced combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt a balanced combat stance.", event_com, event_comsubid)
 
 // 1503:3
 [barbassault_button3_tiny]
@@ -43,8 +43,8 @@ layer=barbassault_buttons_tiny
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt a defensive combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt a defensive combat stance.", event_com, event_comsubid)
 
 // 1503:4
 [barbassault_buttons_tiny]
@@ -65,8 +65,8 @@ layer=barbassault_buttons_big
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt an aggressive combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt an aggressive combat stance.", event_com, event_comsubid)
 
 // 1503:6
 [barbassault_button2]
@@ -78,8 +78,8 @@ layer=barbassault_buttons_big
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt a balanced combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt a balanced combat stance.", event_com, event_comsubid)
 
 // 1503:7
 [barbassault_button3]
@@ -91,8 +91,8 @@ layer=barbassault_buttons_big
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Adopt a defensive combat stance.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Adopt a defensive combat stance.", event_com, event_comsubid)
 
 // 1503:8
 [buttons]
@@ -102,7 +102,7 @@ width=150
 height=102
 xmode=abs_centre
 layer=tooltip_bound
-onload=script9878
+onload=combatv2_legacy_side_setup
 
 // 1503:9
 [title]
@@ -120,8 +120,8 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xed9d3b
-onload=script9869(event_com)
-oninvtransmit=script9869(event_com){worn}
+onload=combatv2_legacy_side_title(event_com)
+oninvtransmit=combatv2_legacy_side_title(event_com){worn}
 
 // 1503:10
 [combat_level]
@@ -138,10 +138,10 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xed9d3b
-onload=script9871(event_com)
-oninvtransmit=script9871(event_com){worn}
-onstattransmit=script9871(event_com){hitpoints, summoning, defence, attack, strength, ranged, magic, prayer}
-onvarctransmit=script9871(event_com){comlevel_potential_varc}
+onload=combatv2_legacy_side_comlevel(event_com)
+oninvtransmit=combatv2_legacy_side_comlevel(event_com){worn}
+onstattransmit=combatv2_legacy_side_comlevel(event_com){hitpoints, summoning, defence, attack, strength, ranged, magic, prayer}
+onvarctransmit=combatv2_legacy_side_comlevel(event_com){comlevel_potential_varc}
 
 // 1503:11
 [combat_icon]
@@ -153,15 +153,15 @@ height=32
 graphic=aif_combat_icon
 transmitop=1
 op1=Sheathe/Unsheathe Weapon
-onmouseleave=script8805
+onmouseleave=toplevel_v2_clear_tooltips
 
 // 1503:12
 [sp_attack_listener]
 type=layer
 widthmode=minus
 heightmode=minus
-onload=script11345(combatv2_legacy_side:sp_attack_grey_layer, combatv2_legacy_side:title)
-oninvtransmit=script9873(combatv2_legacy_side:sp_attack_grey_layer){worn}
+onload=combatv2_legacy_side_onload(combatv2_legacy_side:sp_attack_grey_layer, combatv2_legacy_side:title)
+oninvtransmit=combatv2_legacy_side_special(combatv2_legacy_side:sp_attack_grey_layer){worn}
 
 // 1503:13
 [sp_attack_button]
@@ -172,7 +172,7 @@ height=30
 xmode=abs_centre
 transmitop=1
 op1=Toggle Special Attack
-onload=script4406(event_com, 1, cursor_use)
+onload=aif_set_cursor(event_com, 1, cursor_use)
 
 // 1503:14
 [com_14]
@@ -216,8 +216,8 @@ height=19
 widthmode=minus
 ymode=abs_centre
 layer=sp_attack_button
-onload=script9874(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text)
-onvartransmit=script9874(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text){sa_energy}
+onload=combatv2_legacy_side_special_level(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text)
+onvartransmit=combatv2_legacy_side_special_level(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text){sa_energy}
 
 // 1503:18
 [green_large_progress_value_layer]
@@ -269,8 +269,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=sp_attack_button
-onload=script9875(combatv2_legacy_side:sa_text)
-onvartransmit=script9875(combatv2_legacy_side:sa_text){sa_attack}
+onload=combatv2_legacy_side_special_highlight(combatv2_legacy_side:sa_text)
+onvartransmit=combatv2_legacy_side_special_highlight(combatv2_legacy_side:sa_text){sa_attack}
 
 // 1503:23
 [sa_text]
@@ -288,8 +288,8 @@ text=0%
 textalignh=centre
 textalignv=centre
 colour=0xd5d9d3
-onload=script4210(event_com, museo_sans_11pt_regular, ^white, 0)
-onvartransmit=script9875(event_com){combatv2_next_ability}
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, ^white, 0)
+onvartransmit=combatv2_legacy_side_special_highlight(event_com){combatv2_next_ability}
 
 // 1503:24
 [sp_attack_grey_layer]
@@ -318,8 +318,8 @@ trans=80
 type=layer
 height=261
 widthmode=minus
-oninvtransmit=script9878{worn}
-onvarctransmit=script12619{barbassault_interface}
+oninvtransmit=combatv2_legacy_side_setup{worn}
+onvarctransmit=combatv2_legacy_side_resize{barbassault_interface}
 
 // 1503:27
 [barbassault_buttons]
@@ -330,7 +330,7 @@ height=102
 xmode=abs_centre
 layer=tooltip_bound
 hide=yes
-oninvtransmit=script9878{worn}
+oninvtransmit=combatv2_legacy_side_setup{worn}
 
 // 1503:28
 [barbassault_button1_back]
@@ -339,9 +339,9 @@ width=70
 height=46
 layer=barbassault_button1
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 3)
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 3)
 onmouseleave=deltooltip(combatv2_legacy_side:tooltip)
-onvartransmit=script9882(event_com, 3){combatv2_temp_varp1}
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 3){combatv2_temp_varp1}
 
 // 1503:29
 [barbassault_icon1]
@@ -373,8 +373,8 @@ width=70
 height=46
 layer=barbassault_button2
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 1)
-onvartransmit=script9882(event_com, 1){combatv2_temp_varp1}
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 1)
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 1){combatv2_temp_varp1}
 
 // 1503:32
 [barbassault_icon2]
@@ -406,8 +406,8 @@ width=70
 height=46
 layer=barbassault_button3
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 2)
-onvartransmit=script9882(event_com, 2){combatv2_temp_varp1}
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 2)
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 2){combatv2_temp_varp1}
 
 // 1503:35
 [barbassault_icon3]
@@ -442,7 +442,7 @@ layer=buttons
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
+onmouseleave=toplevel_v2_clear_tooltips
 
 // 1503:38
 [button1_back]
@@ -451,9 +451,9 @@ width=70
 height=46
 layer=button1
 graphic="combatboxes_large,0"
-onload=script9880(event_com, 0)
-onvartransmit=script9880(event_com, 0){com_mode}
-oninvtransmit=script9880(event_com, 0){worn}
+onload=combatv2_legacy_side_highlight(event_com, 0)
+onvartransmit=combatv2_legacy_side_highlight(event_com, 0){com_mode}
+oninvtransmit=combatv2_legacy_side_highlight(event_com, 0){worn}
 
 // 1503:39
 [icon1]
@@ -487,8 +487,8 @@ layer=buttons
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Gain Strength XP in combat.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Gain Strength XP in combat.", event_com, event_comsubid)
 
 // 1503:42
 [button2_back]
@@ -497,9 +497,9 @@ width=70
 height=46
 layer=button2
 graphic="combatboxes_large,0"
-onload=script9880(event_com, 1)
-onvartransmit=script9880(event_com, 1){com_mode}
-oninvtransmit=script9880(event_com, 1){worn}
+onload=combatv2_legacy_side_highlight(event_com, 1)
+onvartransmit=combatv2_legacy_side_highlight(event_com, 1){com_mode}
+oninvtransmit=combatv2_legacy_side_highlight(event_com, 1){worn}
 
 // 1503:43
 [icon2]
@@ -535,8 +535,8 @@ layer=buttons
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onmouseleave=script8805
-onmouserepeat=script8799("Gain Defence XP in combat.", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Gain Defence XP in combat.", event_com, event_comsubid)
 
 // 1503:46
 [button3_back]
@@ -545,9 +545,9 @@ width=70
 height=46
 layer=button3
 graphic="combatboxes_large,0"
-onload=script9880(event_com, 2)
-onvartransmit=script9880(event_com, 2){com_mode}
-oninvtransmit=script9880(event_com, 2){worn}
+onload=combatv2_legacy_side_highlight(event_com, 2)
+onvartransmit=combatv2_legacy_side_highlight(event_com, 2){com_mode}
+oninvtransmit=combatv2_legacy_side_highlight(event_com, 2){worn}
 
 // 1503:47
 [icon3]
@@ -590,9 +590,9 @@ xmode=abs_centre
 layer=tooltip_bound
 transmitop=1
 op1=Auto Retaliate
-onmouseleave=script8805
-onvartransmit=script11373{option_nodef}
-onop=script9876
+onmouseleave=toplevel_v2_clear_tooltips
+onvartransmit=combatv2_legacy_autoretaliate_onvar{option_nodef}
+onop=combatv2_legacy_autoretaliate_update_graphic_toggle
 
 // 1503:51
 [optnodef]
@@ -601,7 +601,7 @@ width=150
 height=46
 layer=auto_retaliate
 graphic="combatboxes_very_large,0"
-onop=script9876
+onop=combatv2_legacy_autoretaliate_update_graphic_toggle
 
 // 1503:52
 [auto_text]
@@ -628,9 +628,9 @@ height=28
 xmode=abs_centre
 layer=barbassault_button1_tiny
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 3)
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 3)
 onmouseleave=deltooltip(combatv2_legacy_side:tooltip)
-onvartransmit=script9882(event_com, 3){combatv2_temp_varp1}
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 3){combatv2_temp_varp1}
 
 // 1503:54
 [barbassault_icon1_tiny]
@@ -648,8 +648,8 @@ width=38
 height=28
 layer=barbassault_button2_tiny
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 1)
-onvartransmit=script9882(event_com, 1){combatv2_temp_varp1}
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 1)
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 1){combatv2_temp_varp1}
 
 // 1503:56
 [barbassault_icon2_tiny]
@@ -667,8 +667,8 @@ width=38
 height=28
 layer=barbassault_button3_tiny
 graphic="combatboxes_large,0"
-onload=script9882(event_com, 2)
-onvartransmit=script9882(event_com, 2){combatv2_temp_varp1}
+onload=combatv2_legacy_side_barbassault_highlight(event_com, 2)
+onvartransmit=combatv2_legacy_side_barbassault_highlight(event_com, 2){combatv2_temp_varp1}
 
 // 1503:58
 [barbassault_icon3_tiny]

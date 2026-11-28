@@ -13,16 +13,16 @@ def_int $int9 = 113;
 def_int $int10 = if_getnextsubid(trh191:reward_draw_layer);
 def_string $string0 = "";
 while (++$int3 <= $int2) {
-    $int4 = ~script6395($int0, $int3);
+    $int4 = ~trh191_get_crest_reward_id($int0, $int3);
     $obj5, $int6, $int7 = db_getfield($dbrow1, trh191_crest:col4, $int4);
-    $obj5 = ~script2($obj5);
+    $obj5 = ~trh191_get_crest_reward_obj_override($obj5);
     ~cc_add_graphic(trh191:reward_draw_layer, $int10, $int8, 0, ^setpos_abs_left, ^setpos_abs_top, 90, 90, ^setsize_abs, ^setsize_abs, null);
     cc_setobject_highres(~script17191($obj5));
     if (~is_mobile_client = false) {
-        ~script14994($obj5, null, -1, $obj5, mtxmgt_store_temp, 1);
+        ~toplevel_v2_tooltip_set_mtx_object($obj5, null, -1, $obj5, mtxmgt_store_temp, 1);
     } else {
         $string0 = "<oc_name($obj5)> x<tostring_localised($int6, true)>";
-        cc_setonclick("script7774($string0, event_com, event_comsubid, 0)");
+        cc_setonclick("info_box_component_draw($string0, event_com, event_comsubid, 0)");
     }
     $int10 = calc($int10 + 1);
     ~cc_add_text(trh191:reward_draw_layer, $int10, calc($int8 - 10), 0, ^setpos_abs_left, ^setpos_abs_bottom, 110, 46, ^setsize_abs, ^setsize_abs, text_body_default, "<tostring($int6)>x <oc_name($obj5)>");

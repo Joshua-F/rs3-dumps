@@ -5,18 +5,18 @@ if (~is_mobile_client = true) {
     ~script6543;
 }
 if_sendtoback(lobbyscreen:fader);
-if_setonvartransmit("script2354{email_validation}", lobbyscreen:base);
+if_setonvartransmit("lobbyscreen_email_validation_timer{email_validation}", lobbyscreen:base);
 if_setonvartransmit("lobbyscreen_launch_billing{lobbyscreen_lightbox_flag}", lobbyscreen:subscribe_timer);
 if_setonvartransmit("script6270{login_once_checks}", lobbyscreen:rebilling_listener);
-if_setonvarctransmit("script7732{player_coord}", lobbyscreen:player_coord_preload_listener);
+if_setonvarctransmit("lobbyscreen_preload_map{player_coord}", lobbyscreen:player_coord_preload_listener);
 if_setonvartransmit("script11090{email_validation}", lobbyscreen:mute_message_listener);
-if_setonvartransmit("script11925{lobbyscreen_bonds_count}", lobbyscreen:bonds_listener);
-if_setonvartransmit("script11926{lobbyscreen_coins_count}", lobbyscreen:wealth_listener);
+if_setonvartransmit("lobbyscreen_bonds_available{lobbyscreen_bonds_count}", lobbyscreen:bonds_listener);
+if_setonvartransmit("lobbyscreen_coins_available{lobbyscreen_coins_count}", lobbyscreen:wealth_listener);
 if (%evalid_rewards < 1 & userdetail_quickchat = false & %login_via_social = 0) {
-    if_setonvartransmit("script5937{evalid_existing_account_validation_state}", lobbyscreen:email_validation_listener);
+    if_setonvartransmit("evalid_show_popup{evalid_existing_account_validation_state}", lobbyscreen:email_validation_listener);
 }
 if_settrans(0, lobbyscreen:black_out_rect);
-if (~script11370 = 0) {
+if (~dob_is_set = 0) {
     if_sethide(false, lobbyscreen:under_13);
 } else {
     if_sethide(true, lobbyscreen:under_13);
@@ -31,11 +31,11 @@ if ($int0 = -1) {
 }
 ~lobby_popup_close;
 %lobby_current_tab = -1;
-~script15612;
+~lobbyscreen_build_tab_buttons;
 if (~is_mobile_client = false) {
-    ~script10031(2);
-    ~script10031(3);
-    ~script10031(4);
+    ~lobbyscreen_chat_notify_setup_highlight(2);
+    ~lobbyscreen_chat_notify_setup_highlight(3);
+    ~lobbyscreen_chat_notify_setup_highlight(4);
     if_setonchattransmit("lobbyscreen_chat_handler(lobbyscreen_pane_friendslist:chat, lobbyscreen_pane_clanchat:chat, lobbyscreen_pane_friendschat:chat)", lobbyscreen:base);
 } else {
     if_setonchattransmit("lobbyscreen_chat_handler(lobbyscreen_pane_mobile_social:chat, null, null)", lobbyscreen:base);
@@ -53,9 +53,9 @@ if (userdetail_quickchat = true) {
     mes("Users restricted to quick-chat cannot send messages from the Lobby.");
 }
 ~toplevel_minimenu_setup;
-if_setonkey("script1328(event_keycode)", lobbyscreen:base);
+if_setonkey("lobbyscreen_panels_keyboard(event_keycode)", lobbyscreen:base);
 if_setontimer("event_job(lobbyscreen:entry_checks_timer)", lobbyscreen:entry_checks_timer);
-if_setonmisctransmit("script1868(lobbyscreen:update_timer)", lobbyscreen:update_listener);
+if_setonmisctransmit("lobbyscreen_reboot_check(lobbyscreen:update_timer)", lobbyscreen:update_listener);
 ~lobby_resize;
 if_setontimer("lobbyscreen_blackout_timer(lobbyscreen:black_out_rect)", lobbyscreen:blackout_timer);
 if (login_reply ! 0 & login_reply ! 2 & login_reply ! 15) {
@@ -67,4 +67,4 @@ if (lobby_entergamereply ! -2) {
     login_resetreply;
     return;
 }
-~script16901(0);
+~lobby_straight_through_check(0);

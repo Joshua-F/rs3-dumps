@@ -7,7 +7,7 @@ def_int $int10 = 0;
 def_int $int11 = 0;
 def_int $int12 = 1;
 def_int $int13 = 0;
-def_int $int14 = ~script12869($struct6);
+def_int $int14 = ~timed_event_get_progress($struct6);
 cc_deleteall($component2);
 cc_deleteall($component3);
 def_int $int15 = calc(if_getwidth($component5) - 50);
@@ -59,7 +59,7 @@ if (if_getnextsubid($component1) = 0) {
     cc_setgraphic("rs3_progress_bar_green_12px,0");
     cc_setsize(12, 0, ^setsize_abs, ^setsize_minus);
     cc_setposition($int8, $int9, ^setpos_abs_left, ^setpos_abs_top);
-    cc_setonvartransmit("script12874($struct6){timed_event_temp}");
+    cc_setonvartransmit("timed_event_ontransmit($struct6){timed_event_temp}");
     cc_create($component1, ^iftype_graphic, if_getnextsubid($component1));
     cc_setgraphic("rs3_progress_bar_green_12px,1");
     cc_setposition(calc($int8 + 12), $int9, ^setpos_abs_left, ^setpos_abs_top);
@@ -69,7 +69,7 @@ if (if_getnextsubid($component1) = 0) {
     cc_setsize(12, 0, ^setsize_abs, ^setsize_minus);
     cc_setposition(0, $int9, ^setpos_abs_right, ^setpos_abs_top);
 }
-if_setontimer("script12886($component1, $component2, $component3, $int28)", $component1);
+if_setontimer("timed_event_progress_bar_update_timer($component1, $component2, $component3, $int28)", $component1);
 if (if_getnextsubid($component5) = 0) {
     cc_create($component5, ^iftype_graphic, if_getnextsubid($component5));
     cc_setgraphic(trh72_progress_bar_back_end);
@@ -94,7 +94,7 @@ while ($int7 < $int19) {
     }
     $graphic23 = oc_param($obj20, timed_event_reward_graphic);
     $model24 = oc_param($obj20, timed_event_reward_model_claimed);
-    $int13 = ~script12879($struct6, $int7);
+    $int13 = ~timed_event_unlock_state($struct6, $int7);
     $int8 = $int16;
     $int8 = calc($int8 * scale($int11, calc(struct_param($struct6, timed_event_target) * struct_param($struct6, timed_event_currency_multiplier)), 100));
     if ($int7 ! calc($int19 - 1) & if_getnextsubid($component5) ! calc($int19 + 2)) {

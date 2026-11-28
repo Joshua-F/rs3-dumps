@@ -1,0 +1,17 @@
+// 15916
+[clientscript,timed_kill_onload]
+~toplevel_v2_draw_window_skin(timed_kill:bespoke_window_background, timed_kill:bespoke_window_border, timed_kill:bespoke_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1, 1, null, null);
+if_sethide(true, timed_kill:positive_button_layer);
+if_sethide(true, timed_kill:new_record_layer);
+if_setcolour(^white, timed_kill:time_text);
+%boss_instance_client_timer_elapsed = 0;
+%boss_instance_client_start_time = clientclock;
+~timed_kill_time_update(%boss_instance_client_timer_elapsed);
+switch_int (%boss_instance_current_boss_client) {
+    case 999, 2017, 1000, 1001 :
+        if_setontimer("timed_kill_timer_countdown(clientclock, %boss_instance_client_fight_length)", timed_kill:time_text);
+    case default :
+        if_setontimer("timed_kill_timer(clientclock)", timed_kill:time_text);
+}
+if_setonvarctransmit("timed_kill_varc_transmit{boss_instance_client_timer_elapsed, boss_instance_current_boss_client, boss_instance_client_fight_length}", timed_kill:time_text);
+if_setonvarctransmit("timed_kill_set_tooltip{timed_kill_target}", timed_kill:content_layer);

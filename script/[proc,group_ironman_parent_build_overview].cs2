@@ -1,0 +1,14 @@
+// 19426
+[proc,group_ironman_parent_build_overview](int $int0)
+~group_ironman_parent_build_rewards_panel;
+if (activeclanchannel_find_affined(1) = true & activeclansettings_find_affined(1) = true) {
+    if_setontimer("group_ironman_parent_rebuild_overview_timer", group_ironman_parent:listener_clan_overview);
+    ~group_ironman_parent_build_overview_details_focus;
+    ~group_ironman_parent_build_overview_list_focus;
+} else {
+    if (%group_ironman_cache_clanhash ! null) {
+        if_setontimer("group_ironman_parent_build_overview_timer($int0)", group_ironman_parent:listener_clan_overview);
+    }
+    ~group_ironman_parent_build_overview_details_clear;
+    ~group_ironman_parent_build_overview_list_clear;
+}

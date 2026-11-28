@@ -3,8 +3,8 @@
 type=layer
 width=742
 heightmode=minus
-onload=script18867(0)
-onvartransmit=script18882{calendar_main_unprotected}
+onload=calendar_current_monday_shown_update(0)
+onvartransmit=calendar_current_view_update{calendar_main_unprotected}
 
 // 1284:1
 [top_bar_container]
@@ -20,8 +20,8 @@ type=layer
 width=138
 heightmode=minus
 layer=top_bar_container
-onload=script18885
-onvartransmit=script18886{uaui_dnd_trackers_1}
+onload=calendar_today_onload
+onvartransmit=calendar_today_update{uaui_dnd_trackers_1}
 
 // 1284:3
 [week_selector_container]
@@ -38,8 +38,8 @@ width=138
 heightmode=minus
 xmode=abs_right
 layer=top_bar_container
-onload=script18888
-onvartransmit=script18889{clock_time_date_minutes}
+onload=calendar_time_onload
+onvartransmit=calendar_time_update{clock_time_date_minutes}
 
 // 1284:5
 [time_bg]
@@ -84,8 +84,8 @@ stylesheet=button_action_neutral
 transmitop=1
 opbase=Previous Week
 op1=Go to
-onop=script18959
-onmouserepeat=script14459("Switch to the current week.", event_com, event_comsubid)
+onop=calendar_today_onop
+onmouserepeat=toplevel_v2_setup_platform_tooltip("Switch to the current week.", event_com, event_comsubid)
 
 // 1284:8
 [current_view_text_container]
@@ -94,7 +94,7 @@ width=238
 heightmode=minus
 xmode=abs_centre
 layer=week_selector_container
-onload=script18891
+onload=calendar_current_view_text_onload
 
 // 1284:9
 [current_view_text_bg]
@@ -121,8 +121,8 @@ transmitop=1
 opbase=Previous Week
 op1=Go to
 onload=stylesheet_set(event_com)
-onop=script18893
-onmouserepeat=script14459("Switch to the previous week.", event_com, event_comsubid)
+onop=calendar_current_view_backward
+onmouserepeat=toplevel_v2_setup_platform_tooltip("Switch to the previous week.", event_com, event_comsubid)
 
 // 1284:11
 [icon_backward]
@@ -163,8 +163,8 @@ transmitop=1
 opbase=Next Week
 op1=Go to
 onload=stylesheet_set(event_com)
-onop=script18894
-onmouserepeat=script14459("Switch to the next week.", event_com, event_comsubid)
+onop=calendar_current_view_forward
+onmouserepeat=toplevel_v2_setup_platform_tooltip("Switch to the next week.", event_com, event_comsubid)
 
 // 1284:14
 [icon_forward]
@@ -204,8 +204,8 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=weekdays_container
-onload=script18900
-onvartransmit=script18901{uaui_dnd_trackers_1}
+onload=calendar_weekdays_onload
+onvartransmit=calendar_weekdays_update{uaui_dnd_trackers_1}
 
 // 1284:18
 [weekdays_divider_container]
@@ -268,7 +268,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=rows_container
-onload=script18896(1)
+onload=calendar_rows_container_resize(1)
 
 // 1284:25
 [line_divider_container]
@@ -284,7 +284,7 @@ x=3
 width=41
 heightmode=minus
 layer=rows_container_scroll_layer
-onload=script18904
+onload=calendar_categories_draw
 
 // 1284:27
 [entries_container_parent]
@@ -301,7 +301,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=entries_container_parent
-onload=script18906
+onload=calendar_empty_entries_draw
 
 // 1284:29
 [entries_container]
@@ -362,7 +362,7 @@ text=All calendar entries and their details are subject to change.
 textalignh=centre
 textalignv=centre
 maxlines=1
-onload=script20490(event_com, text_body_small_print, 0, 0)
+onload=stylesheet_set_text_custom(event_com, text_body_small_print, 0, 0)
 
 // 1284:35
 [overlay_layer]
@@ -427,7 +427,7 @@ layer=overlay_layer
 colour=0x000000
 fill=yes
 trans=200
-onclick=script18880
+onclick=calendar_overlay_close
 
 // 1284:40
 [entry_details]
@@ -439,7 +439,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=overlay_layer
-onload=script8420(calendar_main:entry_details_window_background, calendar_main:entry_details_window_border, calendar_main:entry_details_window_content, calendar_main:entry_details_window_close_button, "", toplevel_v2_nondragable_dialogue_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(calendar_main:entry_details_window_background, calendar_main:entry_details_window_border, calendar_main:entry_details_window_content, calendar_main:entry_details_window_close_button, "", toplevel_v2_nondragable_dialogue_skin_data, -1)
 
 // 1284:41
 [entry_details_window_background]
@@ -511,5 +511,5 @@ xmode=abs_right
 layer=entry_details
 transmitop=1
 op1=Close
-onop=script18880
+onop=calendar_overlay_close
 

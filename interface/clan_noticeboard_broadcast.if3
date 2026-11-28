@@ -4,7 +4,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 ymode=abs_centre
-onload=script8420(clan_noticeboard_broadcast:mainmodal_window_background, clan_noticeboard_broadcast:mainmodal_window_border, clan_noticeboard_broadcast:mainmodal_window_content, clan_noticeboard_broadcast:mainmodal_window_close_button, "Clan Noticeboard Broadcast", toplevel_v2_default_main_modal_skin_data, 1007)
+onload=toplevel_v2_draw_window_skin(clan_noticeboard_broadcast:mainmodal_window_background, clan_noticeboard_broadcast:mainmodal_window_border, clan_noticeboard_broadcast:mainmodal_window_content, clan_noticeboard_broadcast:mainmodal_window_close_button, "Clan Noticeboard Broadcast", toplevel_v2_default_main_modal_skin_data, 1007)
 
 // 701:1
 [mainmodal_window_background]
@@ -27,8 +27,8 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 layer=mainmodal_window
-onload=script9358
-onvartransmit=script9359{clan_event_current_varp}
+onload=clan_noticeboard_broadcast_update_data_onload
+onvartransmit=clan_noticeboard_broadcast_update_data{clan_event_current_varp}
 
 // 701:3
 [showconfirm_button_layer]
@@ -69,8 +69,8 @@ layer=showconfirm_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9372
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_showconfirm
 
 // 701:7
 [showconfirm_disabled_layer]
@@ -81,7 +81,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=showconfirm_button_layer
 hide=yes
-onload=script7060(event_com)
+onload=rs3tli_positive_button_disabled_layer_onload_nohide(event_com)
 
 // 701:8
 [positive_3x1_button_text_layer_1]
@@ -104,7 +104,7 @@ text=Send Broadcast
 textalignh=centre
 textalignv=centre
 colour=0x010101
-onload=script7061(event_com)
+onload=rs3tli_positive_button_text_onload(event_com)
 
 // 701:10
 [scrolling_section]
@@ -308,8 +308,8 @@ y=420
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include a statement to go see the forums for more info.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include a statement to go see the forums for more info.", event_com, -1)
 
 // 701:24
 [moreinfo_bg]
@@ -330,7 +330,7 @@ ymode=abs_centre
 layer=moreinfo_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:26
 [moreinfo_checkbox_selected_layer]
@@ -340,7 +340,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=moreinfo_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:27
 [moreinfo_checkbox_selected_disabled_layer]
@@ -350,7 +350,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=moreinfo_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:28
 [moreinfo_checkbox_deselected_layer]
@@ -360,7 +360,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=moreinfo_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:29
 [moreinfo_checkbox_deselected_disabled_layer]
@@ -370,7 +370,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=moreinfo_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:30
 [moreinfo_text]
@@ -395,8 +395,8 @@ y=380
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include whether or not this event is mandatory.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include whether or not this event is mandatory.", event_com, -1)
 
 // 701:32
 [mandatory_bg]
@@ -417,7 +417,7 @@ ymode=abs_centre
 layer=mandatory_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:34
 [mandatory_checkbox_selected_layer]
@@ -427,7 +427,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=mandatory_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:35
 [mandatory_checkbox_selected_disabled_layer]
@@ -437,7 +437,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=mandatory_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:36
 [mandatory_checkbox_deselected_layer]
@@ -447,7 +447,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=mandatory_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:37
 [mandatory_checkbox_deselected_disabled_layer]
@@ -457,7 +457,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=mandatory_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:38
 [mandatory_text]
@@ -481,8 +481,8 @@ y=340
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Broadcast to the whole clan or eligible ranks only.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Broadcast to the whole clan or eligible ranks only.", event_com, -1)
 
 // 701:40
 [ranklimit_bg]
@@ -503,7 +503,7 @@ ymode=abs_centre
 layer=ranklimit_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:42
 [ranklimit_checkbox_selected_layer]
@@ -513,7 +513,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=ranklimit_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:43
 [ranklimit_checkbox_selected_disabled_layer]
@@ -523,7 +523,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=ranklimit_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:44
 [ranklimit_checkbox_deselected_layer]
@@ -533,7 +533,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=ranklimit_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:45
 [ranklimit_checkbox_deselected_disabled_layer]
@@ -543,7 +543,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=ranklimit_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:46
 [ranklimit_text]
@@ -567,8 +567,8 @@ y=300
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include attendee information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include attendee information in your broadcast.", event_com, -1)
 
 // 701:48
 [attendees_bg]
@@ -589,7 +589,7 @@ ymode=abs_centre
 layer=attendees_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:50
 [attendees_checkbox_selected_layer]
@@ -599,7 +599,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=attendees_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:51
 [attendees_checkbox_selected_disabled_layer]
@@ -609,7 +609,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=attendees_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:52
 [attendees_checkbox_deselected_layer]
@@ -619,7 +619,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=attendees_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:53
 [attendees_checkbox_deselected_disabled_layer]
@@ -629,7 +629,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=attendees_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:54
 [attendees_text]
@@ -653,8 +653,8 @@ y=260
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include sub type information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include sub type information in your broadcast.", event_com, -1)
 
 // 701:56
 [subtype_bg]
@@ -675,7 +675,7 @@ ymode=abs_centre
 layer=subtype_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:58
 [subtype_checkbox_selected_layer]
@@ -685,7 +685,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=subtype_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:59
 [subtype_checkbox_selected_disabled_layer]
@@ -695,7 +695,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=subtype_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:60
 [subtype_checkbox_deselected_layer]
@@ -705,7 +705,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=subtype_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:61
 [subtype_checkbox_deselected_disabled_layer]
@@ -715,7 +715,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=subtype_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:62
 [subtype_text]
@@ -739,8 +739,8 @@ y=220
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include event type information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include event type information in your broadcast.", event_com, -1)
 
 // 701:64
 [type_bg]
@@ -761,7 +761,7 @@ ymode=abs_centre
 layer=type_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:66
 [type_checkbox_selected_layer]
@@ -771,7 +771,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=type_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:67
 [type_checkbox_selected_disabled_layer]
@@ -781,7 +781,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=type_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:68
 [type_checkbox_deselected_layer]
@@ -791,7 +791,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=type_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:69
 [type_checkbox_deselected_disabled_layer]
@@ -801,7 +801,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=type_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:70
 [type_text]
@@ -826,8 +826,8 @@ y=180
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include location information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include location information in your broadcast.", event_com, -1)
 
 // 701:72
 [place_bg]
@@ -848,7 +848,7 @@ ymode=abs_centre
 layer=place_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:74
 [place_checkbox_selected_layer]
@@ -858,7 +858,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=place_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:75
 [place_checkbox_selected_disabled_layer]
@@ -868,7 +868,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=place_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:76
 [place_checkbox_deselected_layer]
@@ -878,7 +878,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=place_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:77
 [place_checkbox_deselected_disabled_layer]
@@ -888,7 +888,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=place_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:78
 [place_text]
@@ -912,8 +912,8 @@ y=140
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include world information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include world information in your broadcast.", event_com, -1)
 
 // 701:80
 [world_bg]
@@ -934,7 +934,7 @@ ymode=abs_centre
 layer=world_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:82
 [world_checkbox_selected_layer]
@@ -944,7 +944,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=world_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:83
 [world_checkbox_selected_disabled_layer]
@@ -954,7 +954,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=world_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:84
 [world_checkbox_deselected_layer]
@@ -964,7 +964,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=world_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:85
 [world_checkbox_deselected_disabled_layer]
@@ -974,7 +974,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=world_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:86
 [world_text]
@@ -998,8 +998,8 @@ y=100
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include game time information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include game time information in your broadcast.", event_com, -1)
 
 // 701:88
 [gametime_bg]
@@ -1020,7 +1020,7 @@ ymode=abs_centre
 layer=gametime_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:90
 [gametime_checkbox_selected_layer]
@@ -1030,7 +1030,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=gametime_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:91
 [gametime_checkbox_selected_disabled_layer]
@@ -1040,7 +1040,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=gametime_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:92
 [gametime_checkbox_deselected_layer]
@@ -1050,7 +1050,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=gametime_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:93
 [gametime_checkbox_deselected_disabled_layer]
@@ -1060,7 +1060,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=gametime_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:94
 [gametime_text]
@@ -1084,8 +1084,8 @@ y=60
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include relative time information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include relative time information in your broadcast.", event_com, -1)
 
 // 701:96
 [reltime_bg]
@@ -1106,7 +1106,7 @@ ymode=abs_centre
 layer=reltime_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:98
 [reltime_checkbox_selected_layer]
@@ -1116,7 +1116,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=reltime_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:99
 [reltime_checkbox_selected_disabled_layer]
@@ -1126,7 +1126,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=reltime_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:100
 [reltime_checkbox_deselected_layer]
@@ -1136,7 +1136,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=reltime_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:101
 [reltime_checkbox_deselected_disabled_layer]
@@ -1146,7 +1146,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=reltime_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:102
 [reltime_text]
@@ -1170,8 +1170,8 @@ y=20
 width=450
 height=20
 layer=checkboxes
-onmouseleave=script8805
-onmouserepeat=script8799("Include date information in your broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("Include date information in your broadcast.", event_com, -1)
 
 // 701:104
 [date_bg]
@@ -1192,7 +1192,7 @@ ymode=abs_centre
 layer=date_wrapper
 transmitop=1
 op1=Toggle
-onop=script9370(event_com)
+onop=clan_noticeboard_broadcast_tick(event_com)
 
 // 701:106
 [date_checkbox_selected_layer]
@@ -1202,7 +1202,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=date_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 701:107
 [date_checkbox_selected_disabled_layer]
@@ -1212,7 +1212,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=date_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 701:108
 [date_checkbox_deselected_layer]
@@ -1222,7 +1222,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=date_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 701:109
 [date_checkbox_deselected_disabled_layer]
@@ -1232,7 +1232,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=date_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 701:110
 [date_text]
@@ -1337,8 +1337,8 @@ layer=select_event_8
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:121
 [3x3_context_button_text_layer_7]
@@ -1363,7 +1363,7 @@ text=8
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:123
 [select_event_7]
@@ -1416,8 +1416,8 @@ layer=select_event_7
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:129
 [3x3_context_button_text_layer_6]
@@ -1442,7 +1442,7 @@ text=7
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:131
 [select_event_6]
@@ -1495,8 +1495,8 @@ layer=select_event_6
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:137
 [3x3_context_button_text_layer_5]
@@ -1521,7 +1521,7 @@ text=6
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:139
 [select_event_5]
@@ -1574,8 +1574,8 @@ layer=select_event_5
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:145
 [3x3_context_button_text_layer_4]
@@ -1600,7 +1600,7 @@ text=5
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:147
 [select_event_4]
@@ -1653,8 +1653,8 @@ layer=select_event_4
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:153
 [3x3_context_button_text_layer_3]
@@ -1679,7 +1679,7 @@ text=4
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:155
 [select_event_3]
@@ -1732,8 +1732,8 @@ layer=select_event_3
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:161
 [3x3_context_button_text_layer_2]
@@ -1758,7 +1758,7 @@ text=3
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:163
 [select_event_2]
@@ -1811,8 +1811,8 @@ layer=select_event_2
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:169
 [3x3_context_button_text_layer_1]
@@ -1837,7 +1837,7 @@ text=2
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:171
 [select_event_1]
@@ -1890,8 +1890,8 @@ layer=select_event_1
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9361(event_com)
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_update_data_click(event_com)
 
 // 701:177
 [3x3_context_button_text_layer]
@@ -1916,7 +1916,7 @@ text=1
 textalignh=centre
 textalignv=centre
 colour=0xe1e1e1
-onload=script4210(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
+onload=aif_text_layer_build(event_com, museo_sans_11pt_regular, 0xe3cccf, 2564623)
 
 // 701:179
 [choose_text]
@@ -1941,8 +1941,8 @@ width=326
 height=75
 ymode=abs_bottom
 layer=mainmodal_window_content
-onmouseleave=script8805
-onmouserepeat=script8799("The phrase to broadcast.", event_com, -1)
+onmouseleave=toplevel_v2_clear_tooltips
+onmouserepeat=toplevel_v2_text_tooltip_default("The phrase to broadcast.", event_com, -1)
 
 // 701:181
 [phrase_background]
@@ -2010,7 +2010,7 @@ height=240
 widthmode=minus
 ymode=abs_centre
 layer=confirmation_window
-onload=script8420(clan_noticeboard_broadcast:modal_dialog_window_background, clan_noticeboard_broadcast:modal_dialog_window_border, clan_noticeboard_broadcast:modal_dialog_window_content, clan_noticeboard_broadcast:modal_dialog_window_close_button, "Broadcast Confirmation", toplevel_v2_default_modal_dialogue_skin_data, 1007)
+onload=toplevel_v2_draw_window_skin(clan_noticeboard_broadcast:modal_dialog_window_background, clan_noticeboard_broadcast:modal_dialog_window_border, clan_noticeboard_broadcast:modal_dialog_window_content, clan_noticeboard_broadcast:modal_dialog_window_close_button, "Broadcast Confirmation", toplevel_v2_default_modal_dialogue_skin_data, 1007)
 
 // 701:188
 [modal_dialog_window_background]
@@ -2085,7 +2085,7 @@ text=Send Broadcast
 textalignh=centre
 textalignv=centre
 colour=0x010101
-onload=script7061(event_com)
+onload=rs3tli_positive_button_text_onload(event_com)
 
 // 701:195
 [broadcast_button]
@@ -2096,7 +2096,7 @@ layer=broadcast_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 701:196
 [cancel_button_layer]
@@ -2149,7 +2149,7 @@ fontmono=no
 text=Cancel
 textalignh=centre
 textalignv=centre
-onload=script7232(event_com)
+onload=rs3tli_neutral_button_text_onload(event_com)
 
 // 701:201
 [cancel_button]
@@ -2160,8 +2160,8 @@ layer=cancel_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
-onop=script9373
+onload=aif_set_default_cursor(event_com)
+onop=clan_noticeboard_broadcast_hideconfirm
 
 // 701:202
 [explain]
@@ -2213,7 +2213,7 @@ xmode=abs_right
 layer=confirmation_window_graphics
 transmitop=1
 op1=Close
-onop=script9373
+onop=clan_noticeboard_broadcast_hideconfirm
 
 // 701:206
 [clan_data_waiting]

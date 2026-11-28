@@ -1,0 +1,13 @@
+// 5884
+[clientscript,group_child_set_lootshare_onop](int $int0)
+if (~group_ironman_ruleset_competitive = true) {
+    return;
+}
+def_int $int1 = -1;
+if (player_group_find = true) {
+    $int1 = ~group_get_my_slot;
+    if ($int1 ! -1 & $int1 = player_group_get_owner_slot) {
+        %group_loot_pending = calc(1 - %group_loot_pending);
+        ~group_child_set_lootshare;
+    }
+}

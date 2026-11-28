@@ -1,0 +1,19 @@
+// 21097
+[proc,league_parent_relics_membership_upsell](dbrow $dbrow0)
+def_dbrow $dbrow1 = db_getfield($dbrow0, league_relic_tier:col1, %league_relic_selected_id);
+def_int $int2 = 0;
+if ($dbrow1 ! null) {
+    $int2 = db_getfield($dbrow1, league_relic:col2, 0);
+}
+if_sethide(false, league_parent_relics:warning_popup);
+~toplevel_v2_draw_window_skin(league_parent_relics:modal_dialog_window_background, league_parent_relics:modal_dialog_window_border, league_parent_relics:modal_dialog_window_content, league_parent_relics:modal_dialog_window_close_button, "Membership Required", toplevel_v2_default_modal_dialogue_skin_data, 1007, 1, null, null);
+def_string $string0 = "You must be a member to activate this relic.";
+if ($int2 = 1) {
+    $string0 = "You must be a member to activate this blessing.";
+}
+if_settext("<$string0><br>To continue your Leagues journey, please subscribe to RuneScape.", league_parent_relics:warning_popup_body_text);
+if (~is_mobile_client_or_if = false) {
+    if_settext("Subscribe", league_parent_relics:warning_popup_button);
+} else {
+    if_settext("Close", league_parent_relics:warning_popup_button);
+}

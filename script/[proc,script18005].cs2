@@ -6,7 +6,7 @@ def_dbrow $dbrow4 = null;
 def_int $int5 = 0;
 def_int $int6 = 0;
 def_graphic $graphic7 = null;
-$obj2, $struct3, $dbrow4, $int5, $int6, $graphic7 = ~script17884($dbrow0);
+$obj2, $struct3, $dbrow4, $int5, $int6, $graphic7 = ~bp3_get_reward_data_from_dbrow($dbrow0);
 def_component $component8 = bp3_track_tab:reward_cosmetic_display;
 def_component $component9 = bp3_track_tab:reward_object_display;
 def_int $int10 = -1;
@@ -23,7 +23,7 @@ switch_int ($int1) {
                 ~cc_add_graphic($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, bp3_icon_content_buff_256);
                 if_sethide(false, $component9);
             case 5 :
-                ~cc_add_graphic($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, ~script18008(256));
+                ~cc_add_graphic($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, ~bp3_xp_buff_get_icon(256));
                 if_sethide(false, $component9);
             case 6 :
                 ~cc_add_graphic($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, bp3_icon_progress_booster_256);
@@ -40,7 +40,7 @@ switch_int ($int1) {
                             if_sethide(false, $component9);
                         case default :
                             if ($int10 ! 2) {
-                                ~script18007(bp3_prize_preview_components, $struct3);
+                                ~bp3_update_reward_display_preview(bp3_prize_preview_components, $struct3);
                             } else {
                                 ~spinner_create(bp3_track_tab:load_preview, 3, -1);
                             }
@@ -51,7 +51,7 @@ switch_int ($int1) {
                         ~script17927;
                         ~cc_add_graphic($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 200, 200, ^setsize_abs, ^setsize_abs, bp3_icon_satchel_256);
                     } else {
-                        ~script17949($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, $obj2, $int5);
+                        ~cc_add_obj_highres($component9, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 160, 160, ^setsize_abs, ^setsize_abs, $obj2, $int5);
                     }
                     if_sethide(false, $component9);
                 }

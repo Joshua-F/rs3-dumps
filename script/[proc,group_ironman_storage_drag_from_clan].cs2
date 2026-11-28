@@ -1,0 +1,21 @@
+// 19349
+[proc,group_ironman_storage_drag_from_clan](int $int0, component $component1, int $int2)
+~script19568;
+def_obj $obj3 = ~group_ironman_storage_get_object($int0);
+if ($obj3 = null) {
+    return;
+}
+def_int $int4 = ~group_ironman_storage_get_num($int0);
+switch_component ($component1) {
+    case group_ironman_storage:clan_inv :
+        ~group_ironman_storage_swap_slots($int0, $int2);
+        ~bank_swap_sound;
+    case group_ironman_storage:clan_inv_insert :
+        ~group_ironman_storage_insert_to_pos($int0, $int2);
+    case group_ironman_storage:inventory_click :
+        ~group_ironman_storage_drag_clan_to_invslot($obj3, $int4, $int0, group_ironman_storage_player_inv_temp, $int2);
+    case group_ironman_storage:spacer_endrow, group_ironman_storage:spacer_below :
+        ~group_ironman_storage_move_specific_item_to_end($int0);
+    case default :
+        ~group_ironman_storage_drag_default($component1, $int0, $obj3, $int4);
+}

@@ -1,0 +1,19 @@
+// 18895
+[proc,calendar_current_view_buttons_disable]
+def_int $int0 = ~script15113;
+if (%calendar_current_monday_shown <= calc($int0 - 28)) {
+    ~if_set_button_states(calendar_main:current_view_backward, false, true, false, false);
+    ~if_set_button_states(calendar_main:current_view_forward, true, true, false, false);
+    if_sethide(false, calendar_main:current_view_backward_noclickthru_layer);
+    if_sethide(true, calendar_main:current_view_forward_noclickthru_layer);
+} else if (~calendar_last_day_shown_get(-1) >= calc($int0 + 14)) {
+    ~if_set_button_states(calendar_main:current_view_backward, true, true, false, false);
+    ~if_set_button_states(calendar_main:current_view_forward, false, true, false, false);
+    if_sethide(true, calendar_main:current_view_backward_noclickthru_layer);
+    if_sethide(false, calendar_main:current_view_forward_noclickthru_layer);
+} else {
+    ~if_set_button_states(calendar_main:current_view_backward, true, true, false, false);
+    ~if_set_button_states(calendar_main:current_view_forward, true, true, false, false);
+    if_sethide(true, calendar_main:current_view_backward_noclickthru_layer);
+    if_sethide(true, calendar_main:current_view_forward_noclickthru_layer);
+}

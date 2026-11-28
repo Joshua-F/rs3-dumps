@@ -1,0 +1,22 @@
+// 14620
+[proc,arch_relic_management_get_monolith_capacity]()(int)
+def_int $int0 = 150;
+if (~league_relic_arch_max_monolith_energy_unlocked = true) {
+    $int0 = 1000;
+} else if (~league_misc_feature_enabled(6) = true) {
+    $int0 = 650;
+} else {
+    if (~arch_research_get_complete_state(arch_research_guild_monolith_1) = 1) {
+        $int0 = calc($int0 + 100);
+    }
+    if (~arch_research_get_complete_state(arch_research_guild_monolith_2) = 1) {
+        $int0 = calc($int0 + 150);
+    }
+    if (~arch_research_get_complete_state(arch_research_guild_monolith_3) = 1) {
+        $int0 = calc($int0 + 100);
+    }
+    if (~arch_mystery_get_progress(arch_mystery_orthen_xolo_power) = 2) {
+        $int0 = calc($int0 + 150);
+    }
+}
+return($int0);

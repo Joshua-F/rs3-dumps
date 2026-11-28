@@ -1,6 +1,6 @@
 // 3902
 [proc,inventory_drag](component $component0, int $int1, component $component2, int $int3)
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     if_sethide(true, toplevel_v2_mobile:inv_drag_options_window);
     unknown_command_26(false);
 }
@@ -10,8 +10,8 @@ switch_component ($component0) {
     case default :
         return;
 }
-if (~script7980($component2) ! -1) {
-    ~script7002($component0, $int1, $component2);
+if (~toplevel_v2_actionbar_button_id($component2) ! -1) {
+    ~combatv2_actionbar_dragcomplete($component0, $int1, $component2);
     return;
 } else if (~script8053($component2) = true) {
     return;
@@ -30,9 +30,9 @@ switch_component ($component2) {
     case toplevel_v2_inventory:item_layer, toplevel_v2_parent_suboverlay_inventory:item_layer :
         if (cc_find($component0, $int1) = true & .cc_find($component2, $int3) = true) {
             $obj5, $int6 = cc_getinvobject, cc_getinvcount;
-            ~script9230(.cc_getinvobject, .cc_getinvcount);
+            ~toplevel_v2_inventory_slot_set_item(.cc_getinvobject, .cc_getinvcount);
             if (cc_find($component2, $int3) = true) {
-                ~script9230($obj5, $int6);
+                ~toplevel_v2_inventory_slot_set_item($obj5, $int6);
             }
         }
     case lore_stats_side:inventory_invlayer :
@@ -51,10 +51,10 @@ switch_component ($component2) {
         }
     case mtxmgt_store:item_button_0_layer, mtxmgt_store:item_button_1_layer, mtxmgt_store:item_button_2_layer, mtxmgt_store:item_button_3_layer, mtxmgt_store:item_button_4_layer, mtxmgt_store:item_button_5_layer, mtxmgt_store:item_button_6_layer, mtxmgt_store:item_button_7_layer, mtxmgt_store:item_button_8_layer, mtxmgt_store:item_button_9_layer, mtxmgt_store:item_button_10_layer, mtxmgt_store:item_button_11_layer, mtxmgt_store:item_button_12_layer, mtxmgt_store:item_button_13_layer, mtxmgt_store:item_button_14_layer, mtxmgt_store:item_button_15_layer, mtxmgt_store:item_button_16_layer, mtxmgt_store:item_button_17_layer, mtxmgt_store:item_button_18_layer, mtxmgt_store:item_button_19_layer :
         if (cc_find($component0, $int1) = true) {
-            ~script13189($component2, inv, $int1, cc_getinvobject, cc_getinvcount);
+            ~mtxmgt_store_add_to_keepsake($component2, inv, $int1, cc_getinvobject, cc_getinvcount);
         }
     case group_ironman_storage:clan_inv :
-        ~script19481($component0, group_ironman_storage_player_inv_temp, $int1, $component2, $int3);
+        ~group_ironman_storage_drag_to_clan_client($component0, group_ironman_storage_player_inv_temp, $int1, $component2, $int3);
     case default :
-        ~script8918($component0, $inv4, $int1, $component2, $int3);
+        ~bank_drag_to_bank_client($component0, $inv4, $int1, $component2, $int3);
 }

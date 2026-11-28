@@ -1,0 +1,22 @@
+// 21197
+[proc,plugin_hub_install_populate](int $int0, int $int1)
+def_int $int2 = plugin_info_int($int0, 1, -1);
+if ($int2 = 1) {
+    if_triggerop(plugin_hub_parent_install:close_button, -1, 1);
+    return;
+}
+def_string $string0 = plugin_info_string($int0, 10, -1);
+if_setsize(0, 72, ^setsize_minus, ^setsize_abs, plugin_hub_parent_install:info_layer);
+def_component $component3 = plugin_hub_parent_install:info_layer;
+~cc_add_layer($component3, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 72, ^setsize_minus, ^setsize_abs);
+~plugin_hub_parent_browse_init_row($component3, 0, $int0, 1);
+cc_deleteall(plugin_hub_parent_install:dependency_list);
+cc_deleteall(plugin_hub_parent_install:dependency_scrollbar);
+if_settext("", plugin_hub_parent_install:dependency_title);
+if_setscrollsize(0, 0, plugin_hub_parent_install:dependency_list);
+if ($int1 = 1) {
+    if_settext("Install Update", plugin_hub_parent_install:install_button);
+}
+%plugin_hub_install_status = -1;
+if_setontimer("plugin_hub_install_populate_dependencies($int0, $int1)", plugin_hub_parent_install:status_listener);
+~plugin_hub_install_populate_dependencies($int0, $int1);

@@ -1,0 +1,19 @@
+// 5947
+[proc,combatv2_target_side_panel_combat_mode](int $int0)
+def_int $int1 = -1;
+def_graphic $graphic2 = null;
+def_string $string0 = "";
+if (%toplevel_v2_mobile_interface = 1) {
+    if_sethide(true, combat_mode_icon:combat_mode_icon);
+    return;
+} else if (%combatv2_target_side_panel_show_mode = 1 & $int0 ! 3 & %toplevel_v2_legacy_mode = 0) {
+    if_sethide(false, combat_mode_icon:combat_mode_icon);
+} else {
+    ~toplevel_v2_window_drag_abort_specific(1049);
+    if_sethide(true, combat_mode_icon:combat_mode_icon);
+    return;
+}
+$int1, $graphic2, $string0 = ~combatv2_combat_mode_details($int0);
+if_setgraphic($graphic2, combat_mode_icon:combat_mode_icon);
+$string0 = append("Combat Mode: ", $string0);
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, combat_mode_icon:combat_mode_icon, -1)", combat_mode_icon:combat_mode_icon);

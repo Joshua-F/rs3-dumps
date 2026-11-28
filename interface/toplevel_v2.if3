@@ -8,13 +8,13 @@ heightmode=minus
 [chat_open_interface_listener]
 type=layer
 layer=permanent_listeners
-onload=script20094
+onload=toplevel_v2_chat_open_interface_setup_listeners
 
 // 1477:2
 [chat_worldhop_listener]
 type=layer
 layer=permanent_listeners
-onload=script20095
+onload=toplevel_v2_chat_worldhop_setup_listeners
 
 // 1477:3
 [minigame_timers]
@@ -74,7 +74,7 @@ op5=Ambient
 op6=Voice
 op7=Area Loot
 opkey1=13,0
-onop=script8181(event_com, event_op)
+onop=toplevel_v2_escapemenu_toggle_hook(event_com, event_op)
 
 // 1477:10
 [skin_redraw_listener]
@@ -82,7 +82,7 @@ type=layer
 width=1
 height=1
 layer=permanent_listeners
-onvartransmit=script8266{toplevel_v2_skins_varp}
+onvartransmit=toplevel_v2_window_redraw_all{toplevel_v2_skins_varp}
 
 // 1477:11
 [optional_window_listener]
@@ -97,7 +97,7 @@ type=layer
 width=1
 height=1
 layer=permanent_listeners
-onvartransmit=script11312{toplevel_v2_general_varp}
+onvartransmit=toplevel_v2_legacy_mode_change_transmit{toplevel_v2_general_varp}
 
 // 1477:13
 [graph_listener]
@@ -105,8 +105,8 @@ type=layer
 width=1
 height=1
 layer=permanent_listeners
-onload=script12305(0)
-onvartransmit=script12305(1){telemetry_setup}
+onload=telemetry_graph_data_init(0)
+onvartransmit=telemetry_graph_data_init(1){telemetry_setup}
 
 // 1477:14
 [graph_data_layer]
@@ -145,7 +145,7 @@ type=layer
 width=1
 height=1
 layer=permanent_listeners
-onload=script12506(event_com)
+onload=toplevel_v2_gi_track_visible_init(event_com)
 
 // 1477:19
 [client_rune_listener]
@@ -155,10 +155,10 @@ y=184
 width=1
 height=1
 layer=permanent_listeners
-onvartransmit=script12901(event_com){hvh_game, sc_temp, dom_temp}
-oninvtransmit=script12900(event_com){inv, worn}
-onstattransmit=script2143(event_com){magic}
-onvarctransmit=script12902(event_com){bank_v2_inputdelay}
+onvartransmit=toplevel_v2_rune_listener_onvartransmit(event_com){hvh_game, sc_temp, dom_temp}
+oninvtransmit=toplevel_v2_rune_listener_oninvtransmit(event_com){inv, worn}
+onstattransmit=toplevel_v2_rune_listener_onstattransmit(event_com){magic}
+onvarctransmit=toplevel_v2_rune_listener_onvarctransmit(event_com){bank_v2_inputdelay}
 
 // 1477:20
 [walkmarker_listener]
@@ -168,8 +168,8 @@ y=184
 width=1
 height=1
 layer=permanent_listeners
-onload=script4175
-onvartransmit=script4175{option_toggle3, toplevel_v2_general_varp}
+onload=walkmarkers_transmit
+onvartransmit=walkmarkers_transmit{option_toggle3, toplevel_v2_general_varp}
 
 // 1477:21
 [five_min_warning_message_listener]
@@ -232,7 +232,7 @@ widthmode=proportion
 heightmode=proportion
 colour=0x000000
 fill=yes
-onload=script8779
+onload=toplevel_v2_init_main
 
 // 1477:28
 [viewport]
@@ -268,7 +268,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=gameview_window
-onvartransmit=script7996{cutscene_var}
+onvartransmit=toplevel_v2_cutscene_mode{cutscene_var}
 
 // 1477:32
 [render_layer]
@@ -278,7 +278,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=gameview_window_content
-onvartransmit=script1094{fov_status}
+onvartransmit=cutscene_viewport_change{fov_status}
 
 // 1477:33
 [fov_blocking_layer]
@@ -347,7 +347,7 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=gameview_window_content
-onload=script8762(toplevel_v2:camera_smalllistener)
+onload=toplevel_v2_camera_init(toplevel_v2:camera_smalllistener)
 
 // 1477:41
 [camera_biglistener]
@@ -2552,7 +2552,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=minigame_window
-onvartransmit=script19628{toplevel_v2_minigame_close_button, toplevel_v2_general_varp, toplevel_v2_minigame_window_data_override}
+onvartransmit=toplevel_v2_minigame_update{toplevel_v2_minigame_close_button, toplevel_v2_general_varp, toplevel_v2_minigame_window_data_override}
 
 // 1477:293
 [minigame_window_scroll]
@@ -6213,7 +6213,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=viewport
-onload=script12645(event_com)
+onload=telemetry_overlay_layer_init(event_com)
 
 // 1477:702
 [ribbon_context_wrapper]
@@ -6377,7 +6377,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=viewport
-onvarctransmit=script8286{toplevel_v2_open_parent_request}
+onvarctransmit=toplevel_v2_open_parent{toplevel_v2_open_parent_request}
 
 // 1477:721
 [parent_window_layer]
@@ -6623,7 +6623,7 @@ height=336
 xmode=abs_centre
 ymode=abs_centre
 layer=modal_window
-onvarctransmit=script8389{toplevel_v2_active_modal_id}
+onvarctransmit=toplevel_v2_window_resize_modal{toplevel_v2_active_modal_id}
 
 // 1477:749
 [modal_window_border]
@@ -7419,7 +7419,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=viewport
-onvarctransmit=script6359{if_highlight_blocker_server_set, if_highlight_blocker_server_clear}
+onvarctransmit=if_highlight_set_blocker{if_highlight_blocker_server_set, if_highlight_blocker_server_clear}
 
 // 1477:839
 [if_highlight_0]
@@ -7431,8 +7431,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(0){if_highlight_master_0}
-onvarctransmit=script6368(0){if_highlight_static_0, if_highlight_ccid_0}
+onvartransmit=if_highlight_change_channel(0){if_highlight_master_0}
+onvarctransmit=if_highlight_change_channel(0){if_highlight_static_0, if_highlight_ccid_0}
 
 // 1477:840
 [if_highlight_0_display]
@@ -7476,8 +7476,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(1){if_highlight_master_0}
-onvarctransmit=script6368(1){if_highlight_static_1, if_highlight_ccid_1}
+onvartransmit=if_highlight_change_channel(1){if_highlight_master_0}
+onvarctransmit=if_highlight_change_channel(1){if_highlight_static_1, if_highlight_ccid_1}
 
 // 1477:844
 [if_highlight_1_display]
@@ -7521,8 +7521,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(2){if_highlight_master_1}
-onvarctransmit=script6368(2){if_highlight_static_2, if_highlight_ccid_2}
+onvartransmit=if_highlight_change_channel(2){if_highlight_master_1}
+onvarctransmit=if_highlight_change_channel(2){if_highlight_static_2, if_highlight_ccid_2}
 
 // 1477:848
 [if_highlight_2_display]
@@ -7566,8 +7566,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(3){if_highlight_master_1}
-onvarctransmit=script6368(3){if_highlight_static_3, if_highlight_ccid_3}
+onvartransmit=if_highlight_change_channel(3){if_highlight_master_1}
+onvarctransmit=if_highlight_change_channel(3){if_highlight_static_3, if_highlight_ccid_3}
 
 // 1477:852
 [if_highlight_3_display]
@@ -7611,8 +7611,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(4){if_highlight_master_2}
-onvarctransmit=script6368(4){if_highlight_static_4, if_highlight_ccid_4}
+onvartransmit=if_highlight_change_channel(4){if_highlight_master_2}
+onvarctransmit=if_highlight_change_channel(4){if_highlight_static_4, if_highlight_ccid_4}
 
 // 1477:856
 [if_highlight_4_display]
@@ -7656,8 +7656,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(5){if_highlight_master_2}
-onvarctransmit=script6368(5){if_highlight_static_5, if_highlight_ccid_5}
+onvartransmit=if_highlight_change_channel(5){if_highlight_master_2}
+onvarctransmit=if_highlight_change_channel(5){if_highlight_static_5, if_highlight_ccid_5}
 
 // 1477:860
 [if_highlight_5_display]
@@ -7701,8 +7701,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(6){if_highlight_master_3}
-onvarctransmit=script6368(6){if_highlight_static_6, if_highlight_ccid_6}
+onvartransmit=if_highlight_change_channel(6){if_highlight_master_3}
+onvarctransmit=if_highlight_change_channel(6){if_highlight_static_6, if_highlight_ccid_6}
 
 // 1477:864
 [if_highlight_6_display]
@@ -7746,8 +7746,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(7){if_highlight_master_3}
-onvarctransmit=script6368(7){if_highlight_static_7, if_highlight_ccid_7}
+onvartransmit=if_highlight_change_channel(7){if_highlight_master_3}
+onvarctransmit=if_highlight_change_channel(7){if_highlight_static_7, if_highlight_ccid_7}
 
 // 1477:868
 [if_highlight_7_display]
@@ -7791,8 +7791,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(8){if_highlight_master_4}
-onvarctransmit=script6368(8){if_highlight_static_8, if_highlight_ccid_8}
+onvartransmit=if_highlight_change_channel(8){if_highlight_master_4}
+onvarctransmit=if_highlight_change_channel(8){if_highlight_static_8, if_highlight_ccid_8}
 
 // 1477:872
 [if_highlight_8_display]
@@ -7836,8 +7836,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(9){if_highlight_master_4}
-onvarctransmit=script6368(9){if_highlight_static_9, if_highlight_ccid_9}
+onvartransmit=if_highlight_change_channel(9){if_highlight_master_4}
+onvarctransmit=if_highlight_change_channel(9){if_highlight_static_9, if_highlight_ccid_9}
 
 // 1477:876
 [if_highlight_9_display]
@@ -7881,8 +7881,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(10){if_highlight_master_5}
-onvarctransmit=script6368(10){if_highlight_static_10, if_highlight_ccid_10}
+onvartransmit=if_highlight_change_channel(10){if_highlight_master_5}
+onvarctransmit=if_highlight_change_channel(10){if_highlight_static_10, if_highlight_ccid_10}
 
 // 1477:880
 [if_highlight_10_display]
@@ -7926,8 +7926,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(11){if_highlight_master_5}
-onvarctransmit=script6368(11){if_highlight_static_11, if_highlight_ccid_11}
+onvartransmit=if_highlight_change_channel(11){if_highlight_master_5}
+onvarctransmit=if_highlight_change_channel(11){if_highlight_static_11, if_highlight_ccid_11}
 
 // 1477:884
 [if_highlight_11_display]
@@ -7971,8 +7971,8 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=if_highlights
-onvartransmit=script6368(12){if_highlight_master_6}
-onvarctransmit=script6368(12){if_highlight_static_12, if_highlight_ccid_12}
+onvartransmit=if_highlight_change_channel(12){if_highlight_master_6}
+onvarctransmit=if_highlight_change_channel(12){if_highlight_static_12, if_highlight_ccid_12}
 
 // 1477:888
 [if_highlight_12_display]
@@ -8070,7 +8070,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=optext_layer
-onvartransmit=script12245{option_toggle1}
+onvartransmit=toplevel_v2_hover_text_onvar{option_toggle1}
 
 // 1477:899
 [optext_bubble]
@@ -8188,7 +8188,7 @@ ymode=abs_centre
 layer=dropdown_scroller
 hide=yes
 noclickthrough=yes
-onload=script8420(toplevel_v2:bespoke_window_background, toplevel_v2:bespoke_window_border, toplevel_v2:bespoke_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(toplevel_v2:bespoke_window_background, toplevel_v2:bespoke_window_border, toplevel_v2:bespoke_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
 
 // 1477:913
 [bespoke_window_background]
@@ -8318,7 +8318,7 @@ height=155
 xmode=abs_centre
 ymode=abs_bottom
 layer=tooltips_ragdoll_bounding_layer
-onload=script13259(event_com)
+onload=mtxmgt_store_tooltip_init(event_com)
 
 // 1477:927
 [client_expire_layer]
@@ -8387,7 +8387,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_right
 layer=system_update_layer
-onload=script10896(event_com, null, rs3tli_content_panel_blue_transparency)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel_blue_transparency)
 
 // 1477:933
 [system_update_message]
@@ -8405,7 +8405,7 @@ textlineheight=20
 textalignh=centre
 textalignv=centre
 textshadow=yes
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 1477:934
 [fps_monitor]
@@ -8423,14 +8423,14 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
-onload=script13877
+onload=map_loaded_init
 
 // 1477:936
 [minimenu_layer]
 type=layer
 widthmode=minus
 heightmode=minus
-onload=script6237(event_com)
+onload=minimenu_onload(event_com)
 
 // 1477:937
 [softkeyboard_close_layer]
@@ -8439,5 +8439,5 @@ widthmode=minus
 heightmode=minus
 hide=yes
 noclickthrough=yes
-onclick=script1586
+onclick=keyboard_manager_hide_keyboard
 

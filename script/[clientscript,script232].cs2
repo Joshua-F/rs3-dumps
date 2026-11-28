@@ -6,11 +6,11 @@ while (++$int1 <= 3) {
     db_find(minigame_ability:col0, $int1);
     $dbrow2 = db_findnext;
     if ($dbrow2 ! null) {
-        if (~script16811($dbrow2) >= 0 | ~script16812($dbrow2) = false) {
-            ~script16808($dbrow2, false);
-            ~script16814($dbrow2);
+        if (~minigame_ability_time_remaining_get($dbrow2) >= 0 | ~minigame_ability_can_use($dbrow2) = false) {
+            ~minigame_ability_build_ability_button($dbrow2, false);
+            ~minigame_ability_start_cooldown_timer($dbrow2);
         } else {
-            ~script16808($dbrow2, true);
+            ~minigame_ability_build_ability_button($dbrow2, true);
         }
     }
 }

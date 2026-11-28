@@ -1,0 +1,12 @@
+// 316
+[proc,mobile_analytics_init]
+if (~is_mobile_client = false) {
+    return;
+}
+if (%login_seen_tncs = 1) {
+    marketing_initanalytics;
+    marketing_initattribution;
+    if (~deeplink_any_valid = true) {
+        ~mobile_analytics_send_deeplink(mobile_analytics_client_load_deeplink_present);
+    }
+}

@@ -1,7 +1,7 @@
 // 8287
 [proc,script8287](int $int0, int $int1)
-if (~script8292($int0, $int1) = true | ~script8293($int0, $int1) = 1) {
-    ~script8290(1);
+if (~toplevel_v2_is_parent_open($int0, $int1) = true | ~script8293($int0, $int1) = 1) {
+    ~toplevel_v2_close_parent(1);
     return;
 }
 if (%toplevel_v2_parent_prevent_open = 1) {
@@ -9,16 +9,16 @@ if (%toplevel_v2_parent_prevent_open = 1) {
 }
 %toplevel_v2_parent_last_parent_index = $int0;
 if ($int1 >= 0) {
-    ~script445($int0, $int1);
+    ~toplevel_v2_parent_save_last_open_tab($int0, $int1);
 } else if (%seasonal_event_active = 1 & $int0 = 4) {
-    ~script445($int0, 6);
+    ~toplevel_v2_parent_save_last_open_tab($int0, 6);
 }
-~script8288($int0);
-~script8193;
-def_struct $struct2 = ~script13415($int0);
-def_struct $struct3 = ~script13416($struct2, ~script441($int0));
+~toplevel_v2_open_parent($int0);
+~toplevel_v2_parent_tab_hide_suboverlays;
+def_struct $struct2 = ~toplevel_v2_parent_index_to_data($int0);
+def_struct $struct3 = ~toplevel_v2_get_tab_struct($struct2, ~toplevel_v2_parent_get_last_open_tab($int0));
 if (%toplevel_v2_mobile_interface = 1 & $struct3 ! null & struct_param($struct3, toplevel_v2_window_parent_tab_mobile_override) ! null) {
     $struct3 = struct_param($struct3, toplevel_v2_window_parent_tab_mobile_override);
 }
-~script8282($struct3);
+~toplevel_v2_parent_tab_populate($struct3);
 if_sethide(false, toplevel_v2_parent:loading_layer);

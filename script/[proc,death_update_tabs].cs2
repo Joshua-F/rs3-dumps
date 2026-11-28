@@ -35,17 +35,17 @@ switch_int (%death_last_tab) {
         $string0 = "Death Preview";
         $string1 = "If you died in dangerous PvP.";
 }
-~script16930(death:tab_overview, -1, 2, "View information about the death system.");
+~toplevel_v2_tooltip_set_find(death:tab_overview, -1, 2, "View information about the death system.");
 if (%death_open_inv_server = 1) {
-    ~script16930(death:tab_death, -1, 2, "View items you can reclaim from death.");
+    ~toplevel_v2_tooltip_set_find(death:tab_death, -1, 2, "View items you can reclaim from death.");
     if_setopbase("Item Reclaim", death:tab_death);
 } else {
-    ~script16930(death:tab_death, -1, 2, "View how much you would pay to reclaim items if you were to die where you are now.");
+    ~toplevel_v2_tooltip_set_find(death:tab_death, -1, 2, "View how much you would pay to reclaim items if you were to die where you are now.");
     if_setopbase("Death Preview", death:tab_death);
 }
-~script16930(death:tab_overflow, -1, 2, "View your overflow storage.");
-~script16930(death:tab_danger, -1, 2, "View which items you would lose if you died in dangerous PvP.");
-~script9554(death:mainmodal_window_background, death:mainmodal_window_border, death:mainmodal_window_content, $string0, toplevel_v2_default_main_modal_skin_data);
+~toplevel_v2_tooltip_set_find(death:tab_overflow, -1, 2, "View your overflow storage.");
+~toplevel_v2_tooltip_set_find(death:tab_danger, -1, 2, "View which items you would lose if you died in dangerous PvP.");
+~toplevel_v2_window_skin_change_title(death:mainmodal_window_background, death:mainmodal_window_border, death:mainmodal_window_content, $string0, toplevel_v2_default_main_modal_skin_data);
 if (%death_price_transmit = 1) {
     $string1 = "Loading...";
 }
@@ -60,4 +60,4 @@ if (%death_open_inv_server = 1 | $int0 = 2 | $int0 = 3) {
     if_setenabled(true, death:tab_danger);
     if_setgraphic(rs_icon_death_ui_danger_area_active, death:tab_icon_danger);
 }
-~script17087(%death_overflow_selected);
+~death_overflow_highlight(%death_overflow_selected);

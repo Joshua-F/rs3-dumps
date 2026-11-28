@@ -1,0 +1,19 @@
+// 10777
+[clientscript,player_inspect_toggle_panel_mode]
+def_int $int0 = -1;
+def_int $int1 = -1;
+def_component $component2 = null;
+if (%toplevel_v2_active_layout = 5) {
+    return;
+    $component2 = struct_param(~toplevel_v2_window_get_data(1024), toplevel_v2_window_layer);
+    if ($component2 ! null) {
+        $int0, $int1 = ~toplevel_v2_bespoke_window_nearest_mode(1024, if_getwidth($component2), if_getheight($component2));
+    } else {
+        return;
+    }
+} else {
+    $int0, $int1 = ~toplevel_v2_window_get_bespoke_data(1024);
+}
+def_int $int3 = calc(($int0 + 1) % 2);
+~toplevel_v2_bespoke_window_apply_changes(1024, $int0, $int3, $int1, $int1);
+~player_inspect_redraw;

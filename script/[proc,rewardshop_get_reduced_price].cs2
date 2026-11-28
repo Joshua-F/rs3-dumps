@@ -1,0 +1,63 @@
+// 12719
+[proc,rewardshop_get_reduced_price](struct $struct0, int $int1)(int)
+if (~rewardshop_check_reduced($struct0) = false) {
+    return($int1);
+}
+def_int $int2 = $int1;
+switch_struct ($struct0) {
+    case halloween_spooky_shop_death_scythe_2021 :
+        if (%halloween2021_returning_player = 1) {
+            $int2 = 0;
+        }
+    case trh125_felix_meowsketeer :
+        if (~trh125_felix_meowsketeer_discount > 0) {
+            $int2 = calc($int2 - scale($int1, 100, ~trh125_felix_meowsketeer_discount));
+        }
+    case trh125_felix_sameowrai :
+        if (~trh125_felix_sameowrai_discount > 0) {
+            $int2 = calc($int2 - scale($int1, 100, ~trh125_felix_sameowrai_discount));
+        }
+    case trh125_wof31_gorajo_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_wof31_gorajo_pack_discount));
+    case trh125_wof38_armadyl_chief_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_wof38_armadyl_chief_pack_discount));
+    case trh125_wof38_bandos_chief_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_wof38_bandos_chief_pack_discount));
+    case trh125_wof45_skirmisher_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_wof45_skirmisher_pack_discount));
+    case trh125_trh66_kamil_dummy :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_trh66_kamil_dummy_discount));
+    case trh125_trh66_fareed_dummy :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_trh66_fareed_dummy_discount));
+    case trh125_trh66_dark_dummy :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_trh66_dark_dummy_discount));
+    case trh125_trh66_light_dummy :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_trh66_light_dummy_discount));
+    case trh125_trh133_ocean_range_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_trh133_ocean_range_pack_discount));
+    case trh125_beach_sand_outfit :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_sand_outfit_discount));
+    case trh125_clockwork_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_clockwork_pack_discount));
+    case trh125_agents_of_fury_outfit :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_agents_of_fury_outfit_discount));
+    case trh125_yaktrack_tundral_stalker_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~script2444));
+    case trh125_yaktrack_glacial_siren_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~script2455));
+    case trh125_yaktrack_permafrost_knight_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh125_yaktrack_permafrost_knight_pack_discount));
+    case trh175_reward_shop_vampyre_hunter_pack :
+        $int2 = calc($int2 - scale($int1, 100, ~trh175_reward_shop_vampyre_hunter_pack_discount));
+    case trh175_reward_shop_zombie_outfit_infected :
+        $int2 = calc($int2 - scale($int1, 100, ~trh175_reward_shop_zombie_outfit_infected_discount));
+    case mhaw_may22_power_bundle_runecoins, mhaw_may22_cosmetic_bundle_runecoins, mhaw_may22_donation_runecoins :
+        $int2 = struct_param($struct0, rewardshop_cost);
+    case trh175_reward_shop_prismatic_star, trh175_reward_shop_prismatic_lamp :
+        $int2 = calc($int2 - scale($int1, 100, 20));
+    case trh_dungeon_crawl_daemonheim_reward_shop_frozen_daemonheim_armour :
+        $int2 = calc($int2 - ~trh_dungeon_crawl_daemonheim_reward_shop_frozen_daemonheim_armour_discount);
+    case trh_dungeon_crawl_daemonheim_reward_shop_warped_daemonheim_armour :
+        $int2 = calc($int2 - ~trh_dungeon_crawl_daemonheim_reward_shop_warped_daemonheim_armour_discount);
+}
+return($int2);

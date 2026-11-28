@@ -1,0 +1,21 @@
+// 12232
+[proc,prayer_redraw_buttons_only](component $component0, struct $struct1)
+cc_deleteall($component0);
+cc_deleteall(struct_param($struct1, prayer_child_glow));
+def_boolean $boolean2 = ~is_mobile_client_or_if;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = ~script11994(~prayer_mode_enum($component0), $component0);
+if ($struct1 = prayer_draw_prayers_quick_prayers) {
+    $int7 = enum_getoutputcount(~prayer_mode_enum($component0));
+}
+$int3, $int4, $int5, $int6 = ~prayer_redraw_view_scrollbar($component0, $struct1, $int7);
+~prayer_draw_buttons($component0, $struct1, $int6, $int5, $int4, $int3, $int7);
+~prayer_toplevel_auxiliary_build_title(struct_param(prayer_draw_prayers_sub_overlay, prayer_child_auxiliary_title));
+~prayer_build_auxiliary_op(struct_param(prayer_draw_prayers_sub_overlay, prayer_child_auxiliary_button));
+~script12241(struct_param(prayer_draw_prayers_sub_overlay, prayer_child_none_active), prayer_draw_prayers_sub_overlay, $int7);
+~prayer_toplevel_auxiliary_build_title(struct_param(prayer_draw_prayers_normal, prayer_child_auxiliary_title));
+~prayer_build_auxiliary_op(struct_param(prayer_draw_prayers_normal, prayer_child_auxiliary_button));
+~script12241(struct_param(prayer_draw_prayers_normal, prayer_child_none_active), prayer_draw_prayers_normal, $int7);

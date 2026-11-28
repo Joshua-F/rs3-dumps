@@ -29,19 +29,19 @@ switch_int ($int0) {
     case default :
         return;
 }
-def_boolean $boolean10 = ~script6431;
+def_boolean $boolean10 = ~is_mobile_client_or_if;
 def_int $int11 = 0;
 def_int $int12 = 0;
 cc_deleteall($component7);
 if (if_find($component7) = true) {
     ~cc_add_graphic($component7, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 250, 250, ^setsize_abs, ^setsize_abs, $graphic8);
     cc_set2dangle(calc($int9 + 32768));
-    cc_setontimer("script17942($component7, 0, -2000)");
+    cc_setontimer("cc_spin_sprite($component7, 0, -2000)");
     ~cc_add_graphic($component7, 1, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 250, 250, ^setsize_abs, ^setsize_abs, $graphic8);
-    cc_setontimer("script17942($component7, 1, -2000)");
+    cc_setontimer("cc_spin_sprite($component7, 1, -2000)");
     cc_set2dangle($int9);
 }
-def_dbrow $dbrow13 = ~script17853;
+def_dbrow $dbrow13 = ~bp3_get_current_pass;
 if ($dbrow13 = null) {
     return;
 }
@@ -78,8 +78,8 @@ if (if_find($component5) = true) {
                 $int12 = ~script18097(20, $int12);
                 $int12 = ~script18097(19, calc($int12 + 6));
             } else {
-                $int12 = ~script18098(13, 15, $int12);
-                $int12 = ~script18099(17, calc($int12 + 6));
+                $int12 = ~bp3_splash_add_double_button(13, 15, $int12);
+                $int12 = ~bp3_splash_add_single_button(17, calc($int12 + 6));
             }
         case 3 :
             if_settext("Hero Pass<br>Levels", $component3);
@@ -89,16 +89,16 @@ if (if_find($component5) = true) {
                 $int12 = ~script18097(20, $int12);
                 $int12 = ~script18097(19, calc($int12 + 6));
             } else {
-                $int11 = calc(~script17890($dbrow13) - ~script17862(dbrow_7906));
+                $int11 = calc(~bp3_get_hard_level_cap($dbrow13) - ~bp3_get_level(dbrow_7906));
                 if ($int11 > 5) {
-                    $int12 = ~script18098(5, 7, $int12);
+                    $int12 = ~bp3_splash_add_double_button(5, 7, $int12);
                     if ($int11 > 20) {
-                        $int12 = ~script18098(9, 11, calc($int12 + 6));
+                        $int12 = ~bp3_splash_add_double_button(9, 11, calc($int12 + 6));
                     } else if ($int11 > 10) {
-                        $int12 = ~script18099(9, calc($int12 + 6));
+                        $int12 = ~bp3_splash_add_single_button(9, calc($int12 + 6));
                     }
                 } else {
-                    $int12 = ~script18099(5, calc($int12 + 6));
+                    $int12 = ~bp3_splash_add_single_button(5, calc($int12 + 6));
                 }
             }
     }

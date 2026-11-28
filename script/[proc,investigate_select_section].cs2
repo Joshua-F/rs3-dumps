@@ -1,0 +1,42 @@
+// 6533
+[proc,investigate_select_section](struct $struct0, int $int1, int $int2, int $int3)
+if ($int3 ! 1) {
+    return;
+}
+def_enum $enum4 = ~investigate_get_section_words($struct0, $int1, $int2);
+if ($enum4 = null) {
+    return;
+}
+~investigate_draw_unlock_sections;
+cc_deleteall(investigate:information);
+if_sethide(false, investigate:keywords_title);
+def_string $string0 = ~investigate_get_section_title($struct0, $int1, $int2);
+if (~investigate_is_section_unlocked($struct0, $int1, $int2) = 1) {
+    if (string_length($string0) > 0) {
+        if_settext($string0, investigate:section_title);
+    }
+    if_sethide(false, investigate:replay_button);
+} else {
+    if_settext("???", investigate:section_title);
+    if_sethide(true, investigate:replay_button);
+}
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_string $string1 = "";
+def_int $int7 = 0;
+def_int $int8 = enum_getoutputcount($enum4);
+while ($int5 < $int8) {
+    $int6 = enum(int, int, $enum4, $int5);
+    if (~investigate_is_word_unlocked($struct0, $int1, $int6) >= 1) {
+        $string1 = ~investigate_get_word($struct0, $int1, $int6);
+        if (string_length($string1) > 0) {
+            ~investigate_draw_word_marker(investigate:information, $int7);
+            ~investigate_draw_word(investigate:information, $int7, $string1);
+        }
+    } else {
+        ~investigate_draw_word_marker(investigate:information, $int7);
+        ~investigate_draw_word(investigate:information, $int7, "???");
+    }
+    $int5 = calc($int5 + 1);
+    $int7 = calc($int7 + 12);
+}

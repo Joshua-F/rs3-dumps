@@ -1,0 +1,24 @@
+// 16669
+[proc,trh185_bg_draw_progress_bar]
+~cc_add_layer(wheel_of_fortune:background_holder, 2, 10, -15, ^setpos_abs_right, ^setpos_abs_centre, 143, 354, ^setsize_abs, ^setsize_abs);
+~trh_setup_tooltip("You are <~trh185_get_progress_bar_string> chests towards unlocking:<br><~trh185_get_progress_bar_prize_string>");
+~cc_add_nested_graphic(wheel_of_fortune:background_holder, 2, 0, 0, 2, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, trh185_progressbar_right);
+~cc_add_nested_layer(wheel_of_fortune:background_holder, 2, 1, 0, 2, 0, 0, ^setpos_abs_centre, ^setpos_abs_bottom, 0, calc(21 + scale(~trh185_get_progress_bar_level, 15, 320)), ^setsize_minus, ^setsize_abs);
+~cc_add_nested_graphic(wheel_of_fortune:background_holder, 2, 2, 2, 1, 0, 0, ^setpos_abs_centre, ^setpos_abs_bottom, 143, 354, ^setsize_abs, ^setsize_abs, trh185_progressbar_right_fill);
+~cc_add_nested_text(wheel_of_fortune:background_holder, 2, 3, 0, 2, 0, 1, ^setpos_abs_centre, ^setpos_abs_centre, 50, 50, ^setsize_abs, ^setsize_abs, big_window_desc_text, ~trh185_get_progress_bar_string);
+cc_settextfont(cinzel_15pt_bold);
+cc_setcolour(^white);
+def_obj $obj0 = null;
+def_int $int1 = 0;
+$obj0, $int1 = ~trh185_get_progress_track_prize(%trh185_progress_track_reward_id);
+~cc_add_nested_graphic(wheel_of_fortune:background_holder, 2, 4, 0, 2, 0, -119, ^setpos_abs_centre, ^setpos_abs_centre, 50, 50, ^setsize_abs, ^setsize_abs, null);
+if (oc_param($obj0, mtxmgt_category) = 2) {
+    cc_setgraphic(enum(int, graphic, trh185_progress_prize_graphic, %trh185_progress_track_reward_id));
+    ~script16670;
+} else {
+    cc_setobject($obj0, $int1);
+    cc_setsize(50, 50, ^setsize_abs, ^setsize_abs);
+}
+if (cc_find(wheel_of_fortune:background_holder, 2) = true & .cc_findbycategory(wheel_of_fortune:background_holder, 2, 3) = 1) {
+    ~script16665(~trh185_progressbar_mouseover_text, wheel_of_fortune:background_holder, .cc_getid);
+}

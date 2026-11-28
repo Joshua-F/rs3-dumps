@@ -116,7 +116,7 @@ if ($int0 = 1) {
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may upgrade the citadel.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:canupgrade_blackout);
-    } else if (~script5145($int1) = 0) {
+    } else if (~clan_permission_canupgrade_nofind($int1) = 0) {
         $string0 = "You may only allow upgrades to the citadel if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:canupgrade_blackout);
     } else {
@@ -125,7 +125,7 @@ if ($int0 = 1) {
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may downgrade the citadel.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:candowngrade_blackout);
-    } else if (~script5147($int1) = 0) {
+    } else if (~clan_permission_candowngrade_nofind($int1) = 0) {
         $string0 = "You may only allow downgrades to the citadel if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:candowngrade_blackout);
     } else {
@@ -148,7 +148,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change the signpost.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:addsign_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:addsign_blackout);
     } else if (~script6008($int1) = false) {
         $string0 = "You may only allow adding to the signpost if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:addsign_blackout);
@@ -229,14 +229,14 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may set skill plot locks.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:canlockplots_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:canlockplots_blackout);
     } else if (~script5962($int1) = 0) {
         $string0 = "You may only allow a rank to lock plots if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:canlockplots_blackout);
     } else {
         if_sethide(true, clansettings:canlockplots_blackout);
     }
-    if (~script5964($int1) = 0) {
+    if (~clan_permission_can_check_resources_nofind($int1) = 0) {
         $string0 = "You may only allow a rank to checkresources if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:cancheckresources_blackout);
     } else {
@@ -244,8 +244,8 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may set gathering goals.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:cangather_blackout);
-    } else if (~script5225($int1) = 0) {
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:cangather_blackout);
+    } else if (~clan_permission_cangather_nofind($int1) = 0) {
         $string0 = "You may only allow a rank to gather resources if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:cangather_blackout);
     } else {
@@ -253,7 +253,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 103) {
         $string0 = "Only overseers and above may set the citadel's language.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:language_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:language_blackout);
     } else if (~script6028($int1) = 0) {
         $string0 = "You may only allow a rank to change the stronghold's language if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:language_blackout);
@@ -262,7 +262,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admin ranks and above may remove the avatar habitat.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:removehabitat_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:removehabitat_blackout);
     } else if (~script6631($int1) = false) {
         $string0 = "You may only allow another rank to remove the avatar habitat if your rank has permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:removehabitat_blackout);
@@ -271,7 +271,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admin ranks and above may customise the clan avatar.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:customiseavatar_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:customiseavatar_blackout);
     } else if (~script6633($int1) = false) {
         $string0 = "You may only allow another rank to customise the clan avatar if your rank has permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:customiseavatar_blackout);
@@ -280,7 +280,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may decide which resource your clan avatars can gather for.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:fillbuffslot_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:fillbuffslot_blackout);
     } else if (~script6635($int1) = false) {
         $string0 = "You may only allow a rank to decide which resource your clan avatars can gather if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:fillbuffslot_blackout);
@@ -296,7 +296,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(true, clansettings:settick_blackout);
     }
-    if (~script9357($int1) = 0) {
+    if (~clan_permission_can_broadcast_event_nofind($int1) = 0) {
         $string0 = "You may only allow a rank to broadcast a noticeboard event if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:broadcastevent_blackout);
     } else {
@@ -304,7 +304,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change clan broadcast settings.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:changebroadcastsettings_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:changebroadcastsettings_blackout);
     } else if (~script3733($int1) = false) {
         $string0 = "You may only allow a rank to change clan broadcast settings if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:changebroadcastsettings_blackout);
@@ -313,7 +313,7 @@ if ($int0 = 1) {
     }
     if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admin+ may kick clan members.";
-        if_setonmouserepeat("script5139($string0, event_com)", clansettings:kickmember_blackout);
+        if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:kickmember_blackout);
     } else if (~script391($int1) = 0) {
         $string0 = "You may only allow a rank to kick a clan member if your rank has this permission.";
         if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:kickmember_blackout);
@@ -324,27 +324,27 @@ if ($int0 = 1) {
     $string0 = "Your rank is not high enough to alter this permission. You must be logged in to your clan's chat to adjust this.";
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:canupgrade_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:candowngrade_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:recruit_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:recruit_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:addnotice_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:addsign_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:editfield_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:addsign_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:editfield_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:lockwalls_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:lockkeep_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:accesswalls_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:accesskeep_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:startbattle_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:leadrcw_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:leadrcw_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:startvote_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:startmeeting_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:partytech_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:theatretech_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:canlockplots_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:partytech_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:theatretech_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:canlockplots_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:cancheckresources_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:cangather_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:language_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:removehabitat_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:customiseavatar_blackout);
-    if_setonmouserepeat("script5139($string0, event_com)", clansettings:fillbuffslot_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:cangather_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:language_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:removehabitat_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:customiseavatar_blackout);
+    if_setonmouserepeat("clan_permissions_tooltip_invert($string0, event_com)", clansettings:fillbuffslot_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:settick_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:broadcastevent_blackout);
     if_setonmouserepeat("clan_permissions_tooltip($string0, event_com)", clansettings:changebroadcastsettings_blackout);

@@ -1,0 +1,22 @@
+// 15702
+[clientscript,login_paste_auth_totp]
+def_string $string0 = escape(getclipboard);
+def_string $string1 = "";
+if (compare($string0, "") ! 0) {
+    if (string_length($string0) <= 6) {
+        if (~script15549($string0) = false) {
+            %loginscreen_totp_auth = $string0;
+            %login_caret = string_length($string0);
+            ~loginscreen_auth_update;
+            ~login_popup_auth_do_login;
+            return;
+        } else {
+            $string1 = "Your clipboard contains characters other than numbers.";
+        }
+    } else {
+        $string1 = "The content of your clipboard is too big to be pasted.";
+    }
+} else {
+    $string1 = "There is nothing in your clipboard to be pasted.";
+}
+~info_box_component_warning($string1, loginscreen:auth_input_layer);

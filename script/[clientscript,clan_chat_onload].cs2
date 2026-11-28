@@ -29,7 +29,7 @@ def_int $int26 = 0;
 def_string $string0 = "Show options";
 def_int $int27 = 19;
 def_int $int28 = 9;
-def_boolean $boolean29 = ~script6431;
+def_boolean $boolean29 = ~is_mobile_client_or_if;
 if ($boolean29 = true) {
     $int27 = 27;
     $int28 = 16;
@@ -73,9 +73,9 @@ while ($int25 < 600) {
     cc_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_top);
     cc_setsize($int28, $int27, ^setsize_abs, ^setsize_abs);
     cc_setgraphic("aif_browngrad_whole_btn,1");
-    cc_setonop("script4317(event_com, event_comsubid, $component0, $boolean29)");
+    cc_setonop("clan_list_popout_button(event_com, event_comsubid, $component0, $boolean29)");
     cc_setop(1, "Show options");
-    cc_setonmouserepeat("script8799($string0, event_com, event_comsubid)");
+    cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)");
     cc_create($component18, ^iftype_text, $int25);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     cc_setposition(0, $int26, ^setpos_abs_left, ^setpos_abs_top);
@@ -107,7 +107,7 @@ while ($int25 < 600) {
     }
     $int25 = calc($int25 + 1);
 }
-if_setontimer("script4431($component0)", $component2);
+if_setontimer("clan_chat_poll_clansettings($component0)", $component2);
 if (activeclanchannel_find_affined(0) = true) {
     %client_timer = 0;
     if_setonclantransmit("clan_chat_onclantransmit($component0, $component9)", $component2);
@@ -117,23 +117,23 @@ if (activeclanchannel_find_affined(0) = true) {
     if_sethide(false, $component4);
     if_sethide(false, $component6);
     ~script4470($component4, $component5);
-    ~script5395($component6, $component7);
+    ~clan_chat_show_check_resources_button($component6, $component7);
     ~script4436(%clan_line_pos, $component0);
     if_setonplayergrouptransmit("clan_chat_list_refresh(-1, $component0)", $component2);
     if_setonclanchanneltransmit("clan_chat_list_refresh(-1, $component0)", $component2);
     if_setonfriendtransmit("clan_chat_list_refresh(-1, $component0)", $component2);
 }
 if (activeclanchannel_find_listened = true) {
-    if_setonplayergrouptransmit("script4443(-1, $component0)", $component16);
-    if_setonclanchanneltransmit("script4443(-1, $component0)", $component16);
-    if_setonclansettingstransmit("script4443(-1, $component0)", $component16);
-    if_setonfriendtransmit("script4443(-1, $component0)", $component16);
+    if_setonplayergrouptransmit("clan_chat_guest_list_refresh(-1, $component0)", $component16);
+    if_setonclanchanneltransmit("clan_chat_guest_list_refresh(-1, $component0)", $component16);
+    if_setonclansettingstransmit("clan_chat_guest_list_refresh(-1, $component0)", $component16);
+    if_setonfriendtransmit("clan_chat_guest_list_refresh(-1, $component0)", $component16);
 }
 $string0 = "The name of your clan";
-if_setonmouserepeat("script8799($string0, event_com, event_comsubid)", $component15);
-if_setonmouseleave("script8805", $component15);
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)", $component15);
+if_setonmouseleave("toplevel_v2_clear_tooltips", $component15);
 if_setmouseovercursor(friends_arrow_cursor, $component3);
 if_setmouseovercursor(friends_arrow_cursor, $component17);
 if (worldlist_fetch = false) {
-    if_setontimer("script6258($component11, $component0)", $component11);
+    if_setontimer("clanchat_worldlist_fetch($component11, $component0)", $component11);
 }

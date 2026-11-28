@@ -1,0 +1,12 @@
+// 16144
+[proc,event_setup_onop](struct $struct0, graphic $graphic1, obj $obj2, int $int3, int $int4, int $int5)
+if (struct_param($struct0, timed_event_custom_op_code) = false) {
+    ~event_setup_onop_default($struct0, $graphic1, $obj2, $int3, $int4, $int5);
+    return;
+}
+switch_struct ($struct0) {
+    case challenge_weekly_progression :
+        ~challenge_weekly_progression_onop;
+    case trh181_gemfall_track :
+        ~trh181_progress_reward_setup_onop($obj2, $int4);
+}

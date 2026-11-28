@@ -20,13 +20,13 @@ def_int $int10 = ~script19355($obj1);
 if ($int10 = 0) {
     return(0);
 }
-def_int $int11 = ~script19592($obj1, $int3, $int10);
+def_int $int11 = ~group_ironman_storage_itemspace2_range($obj1, $int3, $int10);
 if ($int11 >= $int3) {
     if ($int7 = 1) {
-        if ($int2 ! -1 & oc_stackable($obj1) = true & ~script19587($int2) > 0) {
-            ~script19570($int10, true, $obj1);
+        if ($int2 ! -1 & oc_stackable($obj1) = true & ~group_ironman_storage_get_num($int2) > 0) {
+            ~group_ironman_storage_full_message($int10, true, $obj1);
         } else {
-            ~script19570($int10, false, $obj1);
+            ~group_ironman_storage_full_message($int10, false, $obj1);
         }
     }
     return(0);
@@ -39,7 +39,7 @@ if ($boolean12 = false | $int13 = 1) {
     if ($int2 ! -1) {
         $int4 = $int2;
     } else {
-        $int4 = ~script19347($int4, $int10, 1);
+        $int4 = ~group_ironman_storage_deposit_setup_target_slot($int4, $int10, 1);
     }
     if ($int8 = 1) {
         ~script19603($inv5, $int6, $obj0, $obj1, $int13, $int4);
@@ -49,7 +49,7 @@ if ($boolean12 = false | $int13 = 1) {
 } else {
     $int13 = ~script19346($inv5, $int2, $obj0, $int13);
     if ($int13 > 0) {
-        $int4 = ~script19347($int4, $int10, $int13);
+        $int4 = ~group_ironman_storage_deposit_setup_target_slot($int4, $int10, $int13);
         while ($int13 > 0) {
             ~script19603($inv5, -1, $obj0, $obj1, 1, $int4);
             $int4 = calc($int4 + 1);
@@ -70,13 +70,13 @@ if (%group_ironman_storage_first_freeslot ! -1) {
 }
 if ($int11 > 0) {
     if ($int7 = 1) {
-        ~script19570($int10, ~negate_bool($boolean12), $obj1);
+        ~group_ironman_storage_full_message($int10, ~negate_bool($boolean12), $obj1);
     }
 } else {
     ~bank_deposit_sound($obj0, $obj1);
 }
 if ($obj0 = oct18_adrenaline_urn) {
-    ~script374;
+    ~oct18_adrenaline_urn_check_buff;
 }
 %group_ironman_storage_edited = 1;
 return(1);

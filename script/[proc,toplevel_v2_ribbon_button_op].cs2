@@ -1,0 +1,38 @@
+// 5588
+[proc,toplevel_v2_ribbon_button_op](int $int0, int $int1)
+if ($int0 = 137 & ~is_mobile_client_or_if = true & ~script15532(0) = true) {
+    return;
+}
+def_int $int2 = enum(int, int, ribbon_real_parent_id, $int0);
+if ($int2 ! -1) {
+    ~script8792;
+    switch_int ($int2) {
+        case 9 :
+            if (if_gethide(toplevel_v2:escape_menu) = true) {
+                ~toplevel_v2_close_parent(1);
+            }
+            ~toplevel_v2_escapemenu_toggle;
+        case 1 :
+            if (%wilderness_anti_lure = 0) {
+                ~toplevel_v2_ribbon_button_op_parent($int2, $int1);
+            }
+        case 12 :
+            if (%league_active_player <= 0) {
+                return;
+            }
+            ~toplevel_v2_ribbon_button_op_parent($int2, $int1);
+        case default :
+            ~toplevel_v2_ribbon_button_op_parent($int2, $int1);
+    }
+} else {
+    if (%toplevel_v2_mobile_interface = 1) {
+        switch_int ($int0) {
+            case 6 :
+                $int0 = %varclientbit_52489;
+            case 34 :
+                $int0 = %varclientbit_52490;
+        }
+    }
+    ~toplevel_v2_ribbon_click_quickchild($int0, 0);
+}
+~intern_notes_redraw_dynamic_notes(toplevel_v2_ribbon:intern_note_layer);

@@ -1,7 +1,7 @@
 // 1221
 [clientscript,loginscreen_keypress](int $int0, char $char1)
 if (%loginscreen_focus = 108 | %loginscreen_disable_keyboard = 1) {
-    ~script15660;
+    ~login_screen_hide_mobile_keyboard;
     return;
 }
 def_int $int2 = ~login_getreply;
@@ -10,7 +10,7 @@ def_string $string1 = "";
 if (~is_mobile_client = true) {
     switch_int ($int0) {
         case 13 :
-            ~script15660;
+            ~login_screen_hide_mobile_keyboard;
     }
 }
 switch_int (%loginscreen_focus) {
@@ -44,7 +44,7 @@ switch_int (%loginscreen_focus) {
             return;
         }
         %loginscreen_username, %login_caret = ~script802(%login_caret, %loginscreen_username, 0, $int0, $char1);
-        ~script15698(100);
+        ~loginscreen_username_update(100);
         return;
     case 101 :
         switch_int ($int2) {
@@ -79,7 +79,7 @@ switch_int (%loginscreen_focus) {
             return;
         }
         %loginscreen_password, %login_caret = ~script802(%login_caret, %loginscreen_password, 0, $int0, $char1);
-        ~script15699;
+        ~loginscreen_password_update;
         return;
     case 114 :
         switch_int ($int2) {
@@ -92,7 +92,7 @@ switch_int (%loginscreen_focus) {
                     return;
                 }
                 if (string_length(%loginscreen_totp_auth) > 0) {
-                    ~script9824;
+                    ~login_popup_auth_do_login;
                     return;
                 }
                 ~login_setfocus(114);
@@ -104,7 +104,7 @@ switch_int (%loginscreen_focus) {
                 ~script3237(loginscreen:auth_input_layer, loginscreen:auth_input_text, loginscreen:auth_input_caret, %loginscreen_totp_auth, 114, notosans_17);
                 return;
             case 13 :
-                ~script15705;
+                ~login_popup_auth_close_button;
                 return;
         }
         if (string_length(%loginscreen_totp_auth) >= 6 & $int0 ! 85 & $int0 ! 101) {
@@ -113,7 +113,7 @@ switch_int (%loginscreen_focus) {
         %loginscreen_totp_auth, %login_caret = ~script802(%login_caret, %loginscreen_totp_auth, 1, $int0, $char1);
         if_settext(%loginscreen_totp_auth, loginscreen:auth_input_text);
         ~script3237(loginscreen:auth_input_layer, loginscreen:auth_input_text, loginscreen:auth_input_caret, %loginscreen_totp_auth, 114, notosans_17);
-        ~script15700;
+        ~loginscreen_auth_update;
         return;
     case 15, 113 :
         switch_int ($int2) {
@@ -124,7 +124,7 @@ switch_int (%loginscreen_focus) {
             case 13 :
                 ~loginscreen_setactivemenu(8);
                 %loginscreen_recovery_username = "";
-                ~script15698(113);
+                ~loginscreen_username_update(113);
                 return;
             case 84, 80 :
                 if (%loginscreen_focustime >= clientclock) {
@@ -132,7 +132,7 @@ switch_int (%loginscreen_focus) {
                 }
                 %loginscreen_focustime = clientclock;
                 if (string_length(%loginscreen_recovery_username) > 0) {
-                    ~script7722(1);
+                    ~login_account_appeal(1);
                 }
                 return;
             case 96, 97, 98, 99, 102, 103 :
@@ -144,7 +144,7 @@ switch_int (%loginscreen_focus) {
             return;
         }
         %loginscreen_recovery_username, %login_caret = ~script802(%login_caret, %loginscreen_recovery_username, 0, $int0, $char1);
-        ~script15698(113);
+        ~loginscreen_username_update(113);
         return;
     case 102 :
         switch_int ($int2) {
@@ -161,14 +161,14 @@ switch_int (%loginscreen_focus) {
             }
         }
     case 103, 109, 104, 105 :
-        ~script3216($int0, $char1);
+        ~create_keyboard_handler($int0, $char1);
         return;
     case 18 :
         if ($int0 = 13) {
             if (if_gethide(loginscreen:tnc_decline_popup) = true) {
-                ~script3131;
+                ~loginscreen_tncs_decline;
             } else if (if_gethide(loginscreen:tnc_decline_popup) = false) {
-                ~script2465;
+                ~loginscreen_tncs_decline_clicked;
             } else {
                 ~loginscreen_quit(0);
             }
@@ -186,7 +186,7 @@ switch_int (%loginscreen_focus) {
         }
     case 12 :
         if ($int0 = 13) {
-            ~script12351;
+            ~loginscreen_driverwarn_close;
             return;
         }
     case 14 :
@@ -195,7 +195,7 @@ switch_int (%loginscreen_focus) {
                 return;
         }
         if ($int0 = 13) {
-            ~script15705;
+            ~login_popup_auth_close_button;
             return;
         }
     case 19 :
@@ -204,12 +204,12 @@ switch_int (%loginscreen_focus) {
                 return;
         }
         if ($int0 = 13) {
-            ~script2007;
+            ~loginscreen_tncs_close_bottom;
             return;
         }
     case 20 :
         if ($int0 = 13) {
-            ~script19992;
+            ~loginscreen_32bit_warning_close;
             return;
         }
 }

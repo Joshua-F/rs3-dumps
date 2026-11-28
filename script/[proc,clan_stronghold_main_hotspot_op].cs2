@@ -1,0 +1,26 @@
+// 4987
+[proc,clan_stronghold_main_hotspot_op](component $component0)
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_struct $struct3 = null;
+def_struct $struct4 = null;
+def_int $int5 = 0;
+def_int $int6 = ~clan_stronghold_main_hotspot_component_to_hotspot_id($component0);
+if (clanprofile_find = true) {
+    $int1 = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int6);
+    %clan_stronghold_main_selected_building_varp = $int1;
+}
+if (%clan_stronghold_main_map_mode = 1 | %clan_stronghold_main_map_mode = 2) {
+    $int1, $int2, $struct3, $struct4, $int5 = ~clan_stronghold_main_get_hotspot_details_by_hotspot_id($int6);
+    ~clan_stronghold_main_show_building_details(%clan_stronghold_main_selected_building_varp);
+    ~clan_stronghold_main_show_build_panel;
+} else if (%clan_stronghold_main_map_mode = 4 | %clan_stronghold_main_map_mode = 3) {
+    %clan_stronghold_main_selected_building_varp = ~clan_stronghold_main_hotspot_id_to_hotspot_type($int6);
+    ~clan_stronghold_main_show_building_details(%clan_stronghold_main_selected_building_varp);
+    ~clan_stronghold_main_show_build_panel;
+    ~clan_stronghold_main_update_hotspot_positions;
+    ~clan_stronghold_main_update_hotspot_appearances;
+    %clan_stronghold_main_map_mode = 1;
+    ~clan_stronghold_main_set_map_mode(1);
+}
+return;

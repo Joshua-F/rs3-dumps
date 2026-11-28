@@ -1,0 +1,59 @@
+// 7002
+[proc,combatv2_actionbar_dragcomplete](component $component0, int $int1, component $component2)
+if (cc_find($component0, $int1) = true) {
+    cc_setondrag("script7969(event_com, event_comsubid)");
+}
+~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+def_int $int3 = ~toplevel_v2_actionbar_button_id($component2);
+def_int $int4 = ~toplevel_v2_actionbar_button_id($component0);
+def_int $int5 = ~toplevel_v2_actionbar_component_to_window($component2);
+def_int $int6 = ~toplevel_v2_actionbar_component_to_window($component0);
+def_int $int7 = ~combatv2_actionbar_get_interface_for_window_id($int5);
+def_int $int8 = ~combatv2_actionbar_get_interface_for_window_id($int6);
+if ($component0 = $component2 & $int4 ! -1 | $component0 = null | $component2 = null) {
+    return;
+}
+switch_component ($component2) {
+    case toplevel_v2:viewport, toplevel_v2:background_colour, toplevel_v2:gameview_window :
+        if ($int4 ! -1) {
+            ~toplevel_v2_sound_event(16);
+            ~script7970($int8, $int4);
+            if (~script6354(toplevel_v2_parent_suboverlay_action_bar:combat_bar_root) = true) {
+                ~script7970(1436, 0);
+            }
+        }
+        return;
+    case toplevel_v2_parent_suboverlay_power_info:drag_here_graphic_on, toplevel_v2_combat_bar_mobile_buttons_parent:drag_here_graphic_on :
+        ~toplevel_v2_sound_event(17);
+        ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+        return;
+    case default :
+        if ($int3 = -1) {
+            return;
+        }
+}
+if ($int5 = -1 | $int6 = -1) {
+    return;
+}
+~toplevel_v2_sound_event(17);
+~script7972($int8, $int7, $int6, $int4, $int5, $int3);
+$component2 = ~toplevel_v2_actionbar_button_graphic($int7, $int3);
+~combatv2_actionbar_slot_update($int7, $int3, 0, 0, 0, -1);
+if ($int4 ! -1) {
+    $component0 = ~toplevel_v2_actionbar_button_graphic($int8, $int4);
+    ~combatv2_actionbar_slot_update($int8, $int4, 0, 0, 0, -1);
+} else {
+    ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, $int7, $int3);
+}
+if (($int5 = 1003 | $int6 = 1003) & ~script6354(toplevel_v2_parent_suboverlay_action_bar:combat_bar_root) = true) {
+    if ($int5 = 1003) {
+        $component2 = ~toplevel_v2_actionbar_button_graphic(1436, $int3);
+        ~combatv2_actionbar_slot_update(1436, $int3, 0, 0, 0, -1);
+    }
+    if ($int4 ! -1 & $int6 = 1003) {
+        ~combatv2_actionbar_slot_update(1436, $int4, 0, 0, 0, -1);
+    } else {
+        ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, 1436, $int3);
+    }
+}
+~toplevel_v2_clear_tooltips;

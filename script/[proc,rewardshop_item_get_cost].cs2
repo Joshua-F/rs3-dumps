@@ -1,0 +1,17 @@
+// 9095
+[proc,rewardshop_item_get_cost](struct $struct0, boolean $boolean1)(int)
+def_int $int2 = struct_param($struct0, rewardshop_cost);
+if (struct_param($struct0, rewardshop_cost_override) = true) {
+    $int2 = ~rewardshop_cost_override($struct0, $int2);
+}
+if ($boolean1 = true) {
+    if (struct_param($struct0, rewardshop_cost_reduced) ! -1) {
+        $int2 = struct_param($struct0, rewardshop_cost_reduced);
+    } else {
+        $int2 = ~rewardshop_get_reduced_price($struct0, $int2);
+    }
+}
+if (~script5353(%rewardshop_struct) = 1 & ~trh103_get_dungeoneering_outfit_owned = 5) {
+    $int2 = addpercent($int2, -7);
+}
+return($int2);

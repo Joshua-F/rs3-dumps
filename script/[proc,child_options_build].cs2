@@ -23,7 +23,7 @@ def_string $string2 = "";
 def_graphic $graphic20 = null;
 def_boolean $boolean21 = false;
 def_fontmetrics $fontmetrics22 = museo_sans_11pt_regular;
-def_boolean $boolean23 = ~script6431;
+def_boolean $boolean23 = ~is_mobile_client_or_if;
 if ($boolean23 = true) {
     $int9 = 36;
     $int11 = 5;
@@ -38,11 +38,11 @@ if ($int2 = 1) {
 }
 while ($int4 < $int5) {
     $dbrow19 = enum(int, dbrow, $enum1, $int4);
-    $int18 = ~script16565($dbrow19, $component0);
+    $int18 = ~child_option_get_type($dbrow19, $component0);
     $string1 = db_getfield($dbrow19, child_options:col0, 0);
-    $graphic20 = ~script16567($dbrow19);
+    $graphic20 = ~child_option_get_icon($dbrow19);
     $boolean21 = db_getfield($dbrow19, child_options:col2, 0);
-    $string2 = ~script18486($dbrow19);
+    $string2 = ~child_option_get_tooltip($dbrow19);
     $string0, $rgb8 = ~script16568($dbrow19, $int18);
     switch_int ($int18) {
         case 0 :
@@ -81,14 +81,14 @@ while ($int4 < $int5) {
             ~cc_add_child_text($int4, 2, 0, 0, ^setpos_abs_right, ^setpos_abs_top, $int13, 0, ^setsize_minus, ^setsize_minus, child_button_text, $string0);
             cc_setcolour(^white);
             if ($int2 = 1) {
-                cc_setoninvtransmit("script16560($component0, $int4, $dbrow19){inv, worn}");
+                cc_setoninvtransmit("child_icon_text_update($component0, $int4, $dbrow19){inv, worn}");
             } else {
                 cc_setoninvtransmit("child_buttons_resize($component0, $enum1){inv, worn}");
             }
             $int16 = 0;
     }
     if ($int2 = 1) {
-        if (~script16564($dbrow19, $component0) = true) {
+        if (~child_option_reqs_met($dbrow19, $component0) = true) {
             $int7 = stringwidth($string0, $fontmetrics22);
             $int3 = max($int3, calc($int7 + 48));
             $int6 = calc($int6 + ($int9 + $int10));
@@ -97,10 +97,10 @@ while ($int4 < $int5) {
         }
     }
     if (cc_findbycategory($component0, $int4, $int16) = 1) {
-        ~script16563($dbrow19);
+        ~child_option_set_ops($dbrow19);
         if (string_length($string2) > 0) {
             ~script18484($dbrow19, $string2, $component0, $int4, $int16);
-            cc_setonmouserepeat("script3876($string2, event_com, event_comsubid)");
+            cc_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string2, event_com, event_comsubid)");
         }
     }
     $int4 = calc($int4 + 1);

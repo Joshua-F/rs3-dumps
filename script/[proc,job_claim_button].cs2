@@ -1,0 +1,29 @@
+// 18249
+[proc,job_claim_button]()(boolean)
+def_int $int0 = 5;
+def_struct $struct1 = null;
+def_boolean $boolean2 = false;
+def_boolean $boolean3 = false;
+while ($int0 > 0) {
+    $struct1 = ~challenge_get_struct_from_slot($int0);
+    if ($struct1 ! null) {
+        if (~challenge_get_progress_from_slot($int0) >= struct_param($struct1, challenge_target)) {
+            $boolean2 = true;
+            $int0 = 1;
+        }
+        $boolean3 = true;
+    }
+    $int0 = calc($int0 - 1);
+}
+~cc_add_button_full(jobs_main:claim_button, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, button_action_positive, "Claim Rewards", $boolean2, true, false, false);
+cc_setonop(null);
+if ($boolean2 = false) {
+    cc_clearops;
+    ~toplevel_v2_setup_platform_tooltip_cc("You do not currently have any daily challenges ready to hand in for a reward.");
+} else {
+    cc_setop(1, "Claim Rewards");
+    if (~is_mobile_client_or_if = false) {
+        ~toplevel_v2_setup_platform_tooltip_cc("Hand in all completed daily challenges for their reward.");
+    }
+}
+return($boolean3);

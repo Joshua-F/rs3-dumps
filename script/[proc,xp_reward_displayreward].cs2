@@ -116,11 +116,11 @@ switch_obj ($obj2) {
     case mm14_reward_lamp, xmas2014_reward_lamp :
         return("<enum(stat, string, stat_to_string, $stat0)> XP");
     case div_chronicle_obj :
-        $int3 = calc(~script1128($stat0, 0) * %div_chronicles_held + ~script1128($stat0, 1) * %div_enhanced_chronicles_held);
+        $int3 = calc(~div_chronicle_get_xp($stat0, 0) * %div_chronicles_held + ~div_chronicle_get_xp($stat0, 1) * %div_enhanced_chronicles_held);
         $int3 = scale(75, 100, $int3);
         $int3 = calc($int3 / 10);
     case tpr_elder_chronicle_mah :
-        $int3 = calc(~script1128($stat0, 0) * %div_chronicles_held + ~script1128($stat0, 1) * %div_enhanced_chronicles_held);
+        $int3 = calc(~div_chronicle_get_xp($stat0, 0) * %div_chronicles_held + ~div_chronicle_get_xp($stat0, 1) * %div_enhanced_chronicles_held);
         $int3 = calc($int3 / 10);
     case elfcity_slayer_reward :
         switch_int (%elfcity_slayer_weekly_challenge_level) {
@@ -135,7 +135,7 @@ switch_obj ($obj2) {
         }
         $int3 = calc($int3 / 10);
     case trh30_store_credit_dummy, trh30_roaming_store_credit_dummy :
-        $int5 = ~script212($stat0, stat_base($stat0), 1, 0);
+        $int5 = ~trh30_calc_credits($stat0, stat_base($stat0), 1, 0);
         if ($int5 = 1) {
             return("Bonus XP in this skill can be traded for <tostring_localised($int5, true)> credit.");
         } else {

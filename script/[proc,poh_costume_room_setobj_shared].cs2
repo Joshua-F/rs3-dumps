@@ -1,0 +1,20 @@
+// 11394
+[proc,poh_costume_room_setobj_shared](obj $obj0, int $int1, int $int2)
+cc_setobject_nonum($obj0, 1);
+if (calc(%poh_costume_room_selected - 1) = $int1) {
+    cc_setoutline(2);
+}
+cc_setonmouserepeat("toplevel_v2_item_tooltip($obj0, event_com, event_comsubid)");
+cc_setop(1, "Select");
+if ($int2 = 1) {
+    cc_setop(2, "Withdraw");
+} else if ($int2 = 2) {
+    cc_setop(2, "Deposit");
+} else {
+    cc_setop(2, "");
+}
+cc_setop(10, "Examine");
+cc_setonop("poh_costume_room_onop($int1, event_op)");
+~inv_set_opbase($obj0);
+cc_setparam(toplevel_v2_tooltip_mobile_tooltip_type, 0);
+cc_setparam(toplevel_v2_tooltip_mobile_item, $obj0);

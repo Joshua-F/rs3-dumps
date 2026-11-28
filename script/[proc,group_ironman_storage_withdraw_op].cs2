@@ -1,0 +1,54 @@
+// 19367
+[proc,group_ironman_storage_withdraw_op](int $int0, int $int1)
+def_obj $obj2 = ~group_ironman_storage_get_object($int1);
+def_int $int3 = ~group_ironman_storage_get_num($int1);
+if ($obj2 = null) {
+    return;
+}
+if ($int3 = 0) {
+    if ($int0 = 8) {
+        ~group_ironman_storage_delete_placeholder($int1, $obj2);
+    }
+    return;
+}
+~script19568;
+def_int $int4 = 0;
+def_inv $inv5 = ~group_ironman_storage_get_side_inv;
+def_boolean $boolean6 = false;
+def_int $int7 = 0;
+def_string $string0 = "";
+if ($int0 = 1) {
+    $int0 = %bank_customop;
+}
+if (~script19368($obj2) = false) {
+    return;
+}
+if (oc_hasvarobj($obj2) = true) {
+    $int3 = ~group_ironman_storage_total($obj2);
+}
+switch_int ($int0) {
+    case 0, 2 :
+        $int4 = 1;
+    case 3 :
+        $int4 = 5;
+    case 4 :
+        $int4 = 10;
+    case 5 :
+        $int4 = %bank_move_x;
+    case 6 :
+        $int4 = ~bank_get_custom_amount;
+    case 7 :
+        if (oc_hasvarobj($obj2) = true) {
+            $int4 = ~group_ironman_storage_total($obj2);
+        } else {
+            $int4 = $int3;
+        }
+    case 8 :
+        $int4 = $int3;
+        $boolean6 = true;
+    case 9 :
+        return;
+    case default :
+        return;
+}
+~group_ironman_storage_withdraw($obj2, $int4, $int1, $inv5, -1, $int3, $boolean6);

@@ -1,0 +1,21 @@
+// 18409
+[proc,buff_select_event_active_check](int $int0)(int)
+def_struct $struct1 = ~buff_select_event_get_event_struct_by_state($int0);
+if ($struct1 = null) {
+    return(1);
+}
+def_int $int2 = ~buff_select_event_get_start_date($struct1);
+def_int $int3 = ~buff_select_event_get_end_date($struct1);
+if ($int0 = 1) {
+    $int3 = calc(struct_param($struct1, timed_event_cleanup) - 1);
+}
+if ($int2 = -1 | $int3 = -1 | ~buff_select_event_date_runeday < $int2 | ~buff_select_event_date_runeday > $int3) {
+    return(1);
+}
+if (~buff_select_event_block_f2p = true) {
+    return(2);
+}
+if (~buff_select_event_block_ironman = true) {
+    return(3);
+}
+return(0);

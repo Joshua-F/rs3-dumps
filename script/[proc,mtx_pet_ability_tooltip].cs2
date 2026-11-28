@@ -1,6 +1,6 @@
 // 11364
 [proc,mtx_pet_ability_tooltip](struct $struct0, component $component1, int $int2)
-if (~tooltip_time(25) = false & ~script6431 = false) {
+if (~tooltip_time(25) = false & ~is_mobile_client_or_if = false) {
     return;
 }
 def_string $string0 = "Drag a pet ability on to this slot to start using it.";
@@ -11,7 +11,7 @@ if ($struct0 = null) {
         case null :
             return;
     }
-    ~script8800($string0, $component1, $int2);
+    ~toplevel_v2_text_tooltip_default($string0, $component1, $int2);
     return;
 }
 def_component $component3 = pet_tooltip:main_layer;
@@ -36,9 +36,9 @@ def_string $string4 = "";
 def_int $int18 = 252;
 def_int $int19 = 0;
 def_int $int20 = 0;
-~script6211($component1, $int2);
+~toplevel_v2_clear_tooltip_timer($component1, $int2);
 if (%tooltip_built ! 1) {
-    ~script8808;
+    ~toplevel_v2_clear_tooltips;
     if_opensubclient(toplevel_v2:tooltips_layer, pet_tooltip);
     %tooltip_built = 1;
     $string2 = struct_param($struct0, mtx_pet_ability_name);
@@ -72,9 +72,9 @@ if (%tooltip_built ! 1) {
         if_sethide(true, $component10);
     }
     if ($int2 = -1) {
-        $int4, $int5 = ~script8405($component1);
+        $int4, $int5 = ~toplevel_v2_get_pos_absolute($component1);
     } else {
-        $int4, $int5 = ~script8406($component1, $int2);
+        $int4, $int5 = ~toplevel_v2_get_pos_absolute_dynamic($component1, $int2);
     }
     if (calc($int5 - $int19) >= 0) {
         $int5 = calc($int5 - $int19);
@@ -92,7 +92,7 @@ if (%tooltip_built ! 1) {
         $int4 = calc(if_getwidth(toplevel_v2:tooltips_layer) - $int18);
     }
     if_setsize($int18, $int19, ^setsize_abs, ^setsize_abs, $component3);
-    if (~script6431 = true) {
+    if (~is_mobile_client_or_if = true) {
         return;
     }
     if_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top, $component3);

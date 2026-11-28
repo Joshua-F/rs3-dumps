@@ -1,0 +1,15 @@
+// 17792
+[clientscript,necro_ritual_recipe_selection_build_onbuttonpressed](int $int0, dbrow $dbrow1)
+if (cc_find(necro_ritual_recipe_selection:list_scroll_layer, $int0) = true) {
+    ~cc_set_button_states(true, true, true, true);
+}
+def_int $int2 = db_listall(necro_ritual_recipe);
+def_int $int3 = 0;
+def_int $int4 = -1;
+while (++$int4 < $int2) {
+    $int3 = ~necro_ritual_recipe_to_recipe_focus_id_get(db_findnext, 0);
+    if (cc_find(necro_ritual_recipe_selection:list_scroll_layer, $int3) = true & $int3 ! $int0) {
+        ~cc_set_button_states(true, true, true, false);
+    }
+}
+~necro_ritual_recipe_selection_build($dbrow1);

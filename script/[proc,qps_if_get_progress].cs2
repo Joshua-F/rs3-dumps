@@ -1,0 +1,12 @@
+// 2244
+[proc,qps_if_get_progress]()(int)
+if (%qps_shop_selected_reward_index < %qps_shop_next_reward_index) {
+    return(~scale_no_overflow(1, 1, 65536));
+}
+def_enum $enum0 = qps_if_reward_qp;
+if (~league_in_league = true) {
+    $enum0 = qps_if_reward_qp_league;
+}
+def_int $int1 = enum(int, int, $enum0, %qps_shop_selected_reward_index);
+def_int $int2 = enum(int, int, $enum0, calc(%qps_shop_selected_reward_index - 1));
+return(~scale_no_overflow(calc(%qp - $int2), calc($int1 - $int2), 65536));

@@ -12,8 +12,8 @@ def_string $string0 = null;
 def_string $string1 = null;
 def_int $int17 = calc(250 + 27 + 4 * 2);
 if ($int7 = 0) {
-    if (~script13109($int5) = true) {
-        $int14, $int15 = ~script13110($int5);
+    if (~mtxmgt_store_slot_has_price($int5) = true) {
+        $int14, $int15 = ~mtxmgt_store_slot_get_price($int5);
     }
     if ($int8 ! 0) {
         $graphic16 = enum(int, graphic, mtxmgt_purchase_category_icons, 2);
@@ -36,12 +36,12 @@ if ($int7 = 0) {
     if ($struct1 = mtx_keepsake_not_found) {
         $string0 = oc_name(inv_getobj(mtxmgt_store_worn_display_preview, $int5));
     } else {
-        $string0 = ~script11659($struct1, 1);
+        $string0 = ~mtxmgt_purchase_get_struct_name($struct1, 1);
     }
-    $string1 = ~script3930($string0, cc_getwidth, 1, cc_getfontmetrics);
+    $string1 = ~crop_text($string0, cc_getwidth, 1, cc_getfontmetrics);
     if (compare($string0, $string1) ! 0) {
         cc_settext($string1);
-        ~script14990(2, $string0);
+        ~toplevel_v2_tooltip_set(2, $string0);
     } else {
         cc_settext($string0);
     }
@@ -52,7 +52,7 @@ if ($int7 = 0) {
     cc_settextshadow(true);
     cc_setcolour(~script10495(6));
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
-    cc_settext(~script3930(~script13099($struct1), calc(if_getwidth($component2) - $int17), $int13, cc_getfontmetrics));
+    cc_settext(~crop_text(~mtxmgt_get_source_text($struct1), calc(if_getwidth($component2) - $int17), $int13, cc_getfontmetrics));
 }
 .cc_create($component2, ^iftype_rectangle, if_getnextsubid($component2));
 .cc_setposition(0, $int4, ^setpos_abs_left, ^setpos_abs_top);

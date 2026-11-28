@@ -1,0 +1,15 @@
+// 8209
+[proc,toplevel_v2_keyboard_settings_start_keybind](int $int0, int $int1)
+if (%keyboard_manager_keybind_system_in_progress = $int0 & %keyboard_manager_keybind_action_in_progress = $int1) {
+    return;
+}
+~toplevel_v2_confirm_popup_cancel;
+~toplevel_v2_clear_tooltips;
+def_int $int2 = %keyboard_manager_keybind_system_in_progress;
+def_int $int3 = %keyboard_manager_keybind_action_in_progress;
+if (~keyboard_manager_start_keybind_customization($int0, $int1) = true) {
+    if (%keyboard_manager_keybind_system_in_progress > 0) {
+        ~toplevel_v2_keyboard_settings_entry_update($int2, $int3, 6);
+    }
+    ~toplevel_v2_keyboard_settings_entry_update($int0, $int1, 1);
+}

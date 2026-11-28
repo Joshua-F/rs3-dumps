@@ -1,0 +1,41 @@
+// 200
+[proc,requirements_check_fail](dbrow $dbrow0)(string)
+if ($dbrow0 = null) {
+    return("");
+}
+if (db_getrowtable($dbrow0) ! requirements) {
+    ~error("Invalid dbrow, pretending requirements are not met.");
+    return("This is unavailable right now.");
+}
+def_string $string0 = "";
+if (db_getfield($dbrow0, requirements:col0, 0) = true & map_members = false) {
+    $string0 = "Membership is required.";
+}
+if (db_getfieldcount($dbrow0, requirements:col1) > 0) {
+    $string0 = ~requirements_append($string0, ~requirements_check_skills($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col2) > 0) {
+    $string0 = ~requirements_append($string0, ~requirements_check_skills_base($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col3) > 0) {
+    $string0 = ~requirements_append($string0, ~requirements_check_quest_not_started($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col4) > 0) {
+    $string0 = ~requirements_append($string0, ~requirements_check_quest_complete($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col5) > 0) {
+    $string0 = ~requirements_append($string0, ~script17233($dbrow0));
+}
+if (db_getfield($dbrow0, requirements:col6, 0) ! -1) {
+    $string0 = ~requirements_append($string0, ~requirements_check_quest_points($dbrow0));
+}
+if (db_getfield($dbrow0, requirements:col7, 0) ! -1) {
+    $string0 = ~requirements_append($string0, ~requirements_check_combat_level($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col8) > 0) {
+    $string0 = ~requirements_append($string0, ~requirements_check_achievement_complete($dbrow0));
+}
+if (db_getfieldcount($dbrow0, requirements:col9) > 0) {
+    $string0 = ~requirements_append($string0, ~script17237($dbrow0));
+}
+return($string0);

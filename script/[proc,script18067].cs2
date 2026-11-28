@@ -1,9 +1,9 @@
 // 18067
 [proc,script18067](int $int0, component $component1, int $int2)(component, int, int)
-def_dbrow $dbrow3 = ~script17905($int0);
-def_int $int4 = ~script17903($int0);
+def_dbrow $dbrow3 = ~bp3_missions_get_dbrow_from_slot($int0);
+def_int $int4 = ~bp3_missions_get_progress_from_slot($int0);
 def_int $int5 = 0;
-def_int $int6 = ~script17902($int0);
+def_int $int6 = ~bp3_missions_get_expiry_from_slot($int0);
 if ($dbrow3 = null) {
     ~error("No cached mission found at slot <tostring($int0)>");
     return(null, -1, $int2);
@@ -29,7 +29,7 @@ def_int $int19 = 0;
 def_boolean $boolean20 = ~ironman_mode;
 def_component $component21 = null;
 def_int $int22 = -1;
-def_int $int23 = ~script17898(db_getfield(~script17905($int0), bp3_mission:col14, 0));
+def_int $int23 = ~bp3_get_mission_category_from_type(db_getfield(~bp3_missions_get_dbrow_from_slot($int0), bp3_mission:col14, 0));
 def_int $int24 = ~script17907($int0);
 if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
     $int2 = cc_param(bp3_accordion_content_height);
@@ -41,7 +41,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
     $int13 = calc($int13 + 1);
     ~cc_add_child_text($int0, $int13, 110, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 30, ^setsize_minus, ^setsize_abs, bp3_text_gold_cinzel_bold_16pt, db_getfield($dbrow3, bp3_mission:col0, 0));
     $int13 = calc($int13 + 1);
-    ~cc_add_child_text($int0, $int13, 110, 16, ^setpos_abs_left, ^setpos_abs_top, 0, 30, ^setsize_minus, ^setsize_abs, bp3_text_white_notosans_12pt, ~script18073($dbrow3));
+    ~cc_add_child_text($int0, $int13, 110, 16, ^setpos_abs_left, ^setpos_abs_top, 0, 30, ^setsize_minus, ^setsize_abs, bp3_text_white_notosans_12pt, ~bp3_get_aligned_task_text($dbrow3));
     $int13 = calc($int13 + 1);
     ~cc_add_child_text($int0, $int13, calc(if_getwidth($component1) / 2 - 60), 60, ^setpos_abs_left, ^setpos_abs_top, calc(if_getwidth($component1) / 3), 30, ^setsize_abs, ^setsize_abs, bp3_text_gold_cinzel_bold_16pt, "Rewards:");
     $int13 = calc($int13 + 1);
@@ -58,7 +58,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
         $int10 = db_getfield($dbrow3, bp3_mission:col11, 0);
         if ($int10 > 0 & playermember = true) {
             ~script17927;
-            ~script17950($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, bp3_mission_reward_keys_dummy, $int10);
+            ~cc_add_child_obj_highres($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, bp3_mission_reward_keys_dummy, $int10);
             ~script17954("<tostring($int10)> x Treasure Hunter Keys", 1);
             $int9 = calc($int9 + 36);
             $int13 = calc($int13 + 1);
@@ -66,7 +66,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
         }
         $stat11, $int12 = db_getfield($dbrow3, bp3_mission:col13, 0);
         if ($stat11 ! null & $int12 > 0) {
-            ~cc_add_child_graphic($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, ~script8894($stat11));
+            ~cc_add_child_graphic($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, ~group_parent_stat_to_graphic($stat11));
             ~script17954("<tostring(calc($int12 / 10))> x <enum(stat, string, stat_to_string, $stat11)> XP", 1);
             $int9 = calc($int9 + 36);
             $int13 = calc($int13 + 1);
@@ -85,7 +85,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
             } else {
                 $obj17, $int18, $int19 = db_getfield($dbrow3, bp3_mission:col10, $int15);
                 if ($boolean20 = false | $boolean20 = true & $int19 = 1) {
-                    ~script17950($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, oc_uncert($obj17), 1);
+                    ~cc_add_child_obj_highres($int0, $int13, calc(if_getwidth($component1) / 2 + $int9), 60, ^setpos_abs_left, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, oc_uncert($obj17), 1);
                     ~script17954("<tostring($int18)> x <oc_name($obj17)>", 1);
                     $int9 = calc($int9 + 36);
                     $int16 = calc($int16 + 1);
@@ -96,7 +96,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
         }
     }
     $int13 = calc($int13 + 1);
-    $string0, $string1 = ~script18072($dbrow3);
+    $string0, $string1 = ~bp3_get_task_text($dbrow3);
     $int5 = db_getfield($dbrow3, bp3_mission:col5, 0);
     if ($int4 < $int5) {
         ~cc_add_child_graphic($int0, $int13, 110, 62, ^setpos_abs_left, ^setpos_abs_top, 160, 26, ^setsize_abs, ^setsize_abs, container_progress_fill_runepass_task_1);
@@ -106,9 +106,9 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
         ~cc_add_child_text($int0, $int13, 110, 62, ^setpos_abs_left, ^setpos_abs_top, 160, 26, ^setsize_abs, ^setsize_abs, bp3_text_white_notosans_12pt, "<col=000000>Progress: </col><col=2EF8FF><tostring($int4)></col> / <col=2EF8FF><tostring($int5)></col>");
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     } else {
-        ~cc_add_child_button(101, $int0, 110, 62, ^setpos_abs_left, ^setpos_abs_top, 160, 26, ^setsize_abs, ^setsize_abs, ~script17989(22), "Claim");
+        ~cc_add_child_button(101, $int0, 110, 62, ^setpos_abs_left, ^setpos_abs_top, 160, 26, ^setsize_abs, ^setsize_abs, ~bp3_get_stylesheet(22), "Claim");
         ~script17954("Complete Mission", 0);
-        ~script7872(true, true, false, false);
+        ~cc_set_button_states(true, true, false, false);
         cc_setop(1, "Complete Mission");
         cc_setonop("script18086");
     }
@@ -125,7 +125,7 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
     }
     $int13 = calc($int13 + 1);
     if (db_getfield($dbrow3, bp3_mission:col6, 0) ! null) {
-        if (~script6431 = true) {
+        if (~is_mobile_client_or_if = true) {
             ~cc_add_child_graphic($int0, $int13, calc(if_getwidth($component1) - 40), 60, ^setpos_abs_left, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, bp3_mission_chain_icon_24px);
         } else {
             ~cc_add_child_graphic($int0, $int13, calc(if_getwidth($component1) - 55), 10, ^setpos_abs_left, ^setpos_abs_top, 12, 12, ^setsize_abs, ^setsize_abs, bp3_mission_chain_icon_24px);
@@ -133,11 +133,11 @@ if (cc_findbycategory($component1, calc($int23 + 40), 0) = 1) {
         ~script17954("This mission is part of a chain. Claiming on completion unlocks the next mission.", 1);
         $int13 = calc($int13 + 1);
     }
-    ~script18069($int0, $component1);
+    ~bp3_mission_tracking_update($int0, $component1);
     $int13 = calc($int13 + 1);
     ~cc_add_child_button_full(0, calc($int0 + 50), 8, 0, ^setpos_abs_left, ^setpos_abs_top, calc(if_getwidth($component1) - 16), 100, ^setsize_abs, ^setsize_abs, bp3_button_secondary, "", true, true, false, false);
     cc_setop(3, "Mission Information");
-    cc_setonop("script18070($int0, event_com, event_comsubid, cc_getlayer)");
+    cc_setonop("bp3_select_mission_button($int0, event_com, event_comsubid, cc_getlayer)");
     $component21 = cc_getlayer;
     $int22 = cc_getid;
     $int13 = calc($int13 + 1);

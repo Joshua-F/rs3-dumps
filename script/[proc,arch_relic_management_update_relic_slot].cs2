@@ -1,0 +1,23 @@
+// 14853
+[proc,arch_relic_management_update_relic_slot](int $int0, int $int1)
+def_dbrow $dbrow2 = ~arch_relic_loadout_slot_get_data(%arch_relic_management_loadout_selected, $int0);
+def_component $component3 = null;
+def_component $component4 = null;
+$component3, $component4 = ~arch_relic_management_get_relic_slot_background_components($int0);
+def_boolean $boolean5 = false;
+if ($dbrow2 = null) {
+    $boolean5 = true;
+}
+~arch_relic_management_update_relic_slot_info($int0);
+~static_3x3_button_disabled($component3, $component4, rs3tli_content_container, $boolean5);
+if (if_find($component4) = true) {
+    cc_setopbase(db_getfield($dbrow2, arch_relic:col1, 0));
+    cc_setopcursor(1, cursor_use);
+    if ($dbrow2 ! null) {
+        cc_setop(1, "Select");
+        cc_setop(2, "Unharness");
+    } else {
+        cc_setop(1, "");
+        cc_setop(2, "");
+    }
+}

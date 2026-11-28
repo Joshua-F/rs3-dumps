@@ -1,0 +1,33 @@
+// 18934
+[proc,settings_cat_available](dbrow $dbrow0)(boolean)
+switch_int (db_getfield($dbrow0, settings_category:col4, 0)) {
+    case 0 :
+        return(true);
+    case 1 :
+        if (~is_mobile_client_or_if = true) {
+            return(false);
+        }
+    case 2 :
+        if (~is_mobile_client_or_if = false) {
+            return(false);
+        }
+    case 4 :
+        if (clienttype ! enhanced_ios) {
+            return(false);
+        }
+    case 3 :
+        if (platformtype ! ^platformtype_steam) {
+            return(false);
+        }
+    case 5 :
+        if (~group_ironman_mode = false) {
+            return(false);
+        }
+    case 6 :
+        if (%league_active_player <= 0) {
+            return(false);
+        }
+    case default :
+        return(false);
+}
+return(true);

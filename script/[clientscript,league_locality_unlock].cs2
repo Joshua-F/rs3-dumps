@@ -1,0 +1,27 @@
+// 21050
+[clientscript,league_locality_unlock]
+def_int $int0 = 1;
+def_string $string0 = "";
+if (playermember = false) {
+    if (%league_locality_unlock_count >= 2) {
+        $int0 = 0;
+        $string0 = "You have unlocked the maximum number of free regions.";
+    }
+    if (~script20931(%league_locality_selected) = true) {
+        $int0 = 0;
+        $string0 = "You must be a member to access this region.";
+    }
+    if ($int0 = 0) {
+        if_sethide(false, league_parent_areas:warning_popup);
+        if_settext("<$string0><br>To continue your Leagues journey, please subscribe to RuneScape.", league_parent_areas:warning_popup_body_text);
+        if (~is_mobile_client_or_if = false) {
+            if_settext("Subscribe", league_parent_areas:warning_popup_button);
+        } else {
+            if_settext("Close", league_parent_areas:warning_popup_button);
+        }
+        return;
+    }
+}
+if (~league_locality_major_get_unlocked(%league_locality_selected) = false) {
+    ~league_locality_confirm_unlock_open;
+}

@@ -97,20 +97,20 @@ while ($int18 > 0) {
                 .cc_setgraphic("rs3_icon_slot_40px,0");
                 .cc_setsize($int9, $int9, ^setsize_abs, ^setsize_abs);
                 $string1 = append(~currency_name($dbrow4), ": <tostring_localised($int16, true)>");
-                ~script14990(2, $string1);
+                ~toplevel_v2_tooltip_set(2, $string1);
                 cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
                 cc_setposition(calc($int13 + 4), calc($int14 + 4), ^setpos_abs_left, ^setpos_abs_top);
                 if (db_getfield($dbrow4, currency_table:col4, 0) ! null) {
                     cc_setobject_nonum(db_getfield($dbrow4, currency_table:col4, 0), 1000);
-                    cc_setopbase("<~script4033(db_getfield($dbrow4, currency_table:col4, 0))><~currency_name($dbrow4)>");
+                    cc_setopbase("<~coltag_obj(db_getfield($dbrow4, currency_table:col4, 0))><~currency_name($dbrow4)>");
                 } else if (db_getfield($dbrow4, currency_table:col3, 0) ! null) {
                     cc_setgraphic(db_getfield($dbrow4, currency_table:col3, 0));
-                    cc_setopbase("<~script4033(currency_pouch_dummy)><~currency_name($dbrow4)>");
+                    cc_setopbase("<~coltag_obj(currency_pouch_dummy)><~currency_name($dbrow4)>");
                 }
                 cc_sendtofront;
                 .cc_create($component5, ^iftype_text, if_getnextsubid($component5));
                 .cc_setcolour(^white);
-                .cc_setonvartransmit("script12775(event_com, event_comsubid, $int0){toplevel_v2_skins_varp, currency_favourites_varp, currency_favourites_varp_2}");
+                .cc_setonvartransmit("currency_change_favourite(event_com, event_comsubid, $int0){toplevel_v2_skins_varp, currency_favourites_varp, currency_favourites_varp_2}");
                 .cc_setsize(40, 15, ^setsize_abs, ^setsize_abs);
                 .cc_setposition($int13, calc($int14 + $int10 - 15), ^setpos_abs_left, ^setpos_abs_top);
                 .cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
@@ -122,7 +122,7 @@ while ($int18 > 0) {
         $int0 = calc($int0 + 1);
     }
     $int14 = calc($int14 + ($int10 + $int8));
-    ~script9582(if_getparentlayer($component5), $int14, $int14);
+    ~rs3tli_accordion_group_layer_onload(if_getparentlayer($component5), $int14, $int14);
     if_setsize(0, if_getheight(currency:accordion_standard_group_layer), ^setsize_minus, ^setsize_abs, currency:accordion_standard_group_layer);
     if_setsize(0, if_getheight(currency:accordion_dnd_group_layer), ^setsize_minus, ^setsize_abs, currency:accordion_dnd_group_layer);
     if_setsize(0, if_getheight(currency:accordion_minigames_group_layer), ^setsize_minus, ^setsize_abs, currency:accordion_minigames_group_layer);

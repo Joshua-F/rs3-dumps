@@ -1,0 +1,34 @@
+// 7973
+[proc,combatv2_actionbar_padlock_onvartransmit](component $component0, int $int1)
+def_string $string0 = "Action bars are locked.<br>Click to unlock.";
+def_string $string1 = "Unlock action bars";
+if (%combatv2_actionbar_locked = 1) {
+    if ($int1 = 1) {
+        ~toplevel_v2_sound_event(12);
+    }
+    if (if_getgraphic($component0) = hud_combat_btn_locked_over) {
+    } else if (if_getgraphic($component0) = hud_combat_btn_unlocked_over) {
+        if_setgraphic(hud_combat_btn_locked_over, $component0);
+    } else if (if_getgraphic($component0) = hud_combat_btn_unlocked) {
+        if_setgraphic(hud_combat_btn_locked, $component0);
+    } else {
+    }
+} else {
+    $string0 = "Action bars are unlocked.<br>Click to lock.";
+    $string1 = "Lock action bars";
+    if ($int1 = 1) {
+        ~toplevel_v2_sound_event(13);
+    }
+    if (if_getgraphic($component0) = hud_combat_btn_locked_over) {
+        if_setgraphic(hud_combat_btn_unlocked_over, $component0);
+    } else if (if_getgraphic($component0) = hud_combat_btn_unlocked_over) {
+    } else if (if_getgraphic($component0) = hud_combat_btn_unlocked) {
+    } else {
+        if_setgraphic(hud_combat_btn_unlocked, $component0);
+    }
+}
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)", toplevel_v2_combat_bar:fullscreen_padlock);
+if_setonmouseleave("toplevel_v2_clear_tooltips", toplevel_v2_combat_bar:fullscreen_padlock);
+~toplevel_v2_clear_tooltips;
+if_setop(1, $string1, toplevel_v2_combat_bar:fullscreen_padlock);
+~combatv2_actionbar_slot_update_all(0, 0, 0, -1);

@@ -59,7 +59,7 @@ if ($inv1 = worn) {
     $int12 = 0;
 }
 def_int $int16 = ~bank_get_tab($int0);
-if (playermember = false & oc_members($obj8) = 0 & oc_members($obj6) = 1 & calc(~script5778 - ~script14294) <= 0) {
+if (playermember = false & oc_members($obj8) = 0 & oc_members($obj6) = 1 & calc(~bank_get_free_size - ~bank_nonmember_slots) <= 0) {
     ~bank_mes("You need to subscribe if you wish to store any more items in the bank.");
     return(false);
 }
@@ -74,7 +74,7 @@ def_int $int21 = 0;
 def_int $int22 = 0;
 def_int $int23 = 1;
 def_int $int24 = 0;
-$boolean4 = ~script5175($boolean4, $obj6);
+$boolean4 = ~bank_use_placeholders($boolean4, $obj6);
 if ($int12 = 1 | oc_stackable($obj6) = true) {
     $int20 = ~bank_find_inv($inv1, $obj13, 0);
     if ($int20 ! -1) {
@@ -100,7 +100,7 @@ if ($int23 = 0) {
         return(true);
     } else if ($int9 = 1 | $boolean17 = false) {
         if ($int18 = -1) {
-            ~script14365($int0, $obj6, $obj13, $int7, $inv1, $int2, $int3, $obj8, $obj11, $int9, $int12);
+            ~bank_swap_slots_external($int0, $obj6, $obj13, $int7, $inv1, $int2, $int3, $obj8, $obj11, $int9, $int12);
             ~script13016($inv1, $obj15, $obj8);
             ~script14248($inv1, $obj8, $obj6);
             return(true);
@@ -122,7 +122,7 @@ if ($int23 = 0) {
         }
         $int7 = ~bank_get_num($int0);
         ~script14362($int0, $int7, $obj6, $int10, $inv1, $int2, ~int_to_bool($int12), $boolean4);
-        ~script6961($int0, $obj6, $boolean4);
+        ~bank_slot_emptied($int0, $obj6, $boolean4);
         ~script13016($inv1, $obj15, $obj8);
         ~script14248($inv1, $obj8, $obj6);
         return(true);

@@ -150,8 +150,8 @@ while ($int32 < $int2) {
         $int18 = inv_getnum(grave_gravestone_contents, $int32);
         $int31 = $int32;
     }
-    $long0 = ~script17375($long0, ~script11466($obj17, ~script11472($int31), $int18, 2));
-    $long1 = ~script17375($long1, ~script11466($obj17, ~script11472($int31), $int18, 1));
+    $long0 = ~long_add_no_overflow($long0, ~death_get_item_value($obj17, ~death_get_client_var($int31), $int18, 2));
+    $long1 = ~long_add_no_overflow($long1, ~death_get_item_value($obj17, ~death_get_client_var($int31), $int18, 1));
     $int26, $int27 = ~death_build_object(106561545, death:protect_click, $obj17, $int18, $int26, $int27, $int31, $int32, $int15, $int0);
     $int32 = calc($int32 + 1);
 }
@@ -160,8 +160,8 @@ $int27 = 0;
 while ($int32 < $int3) {
     $obj17 = inv_getobj(grave_gravestone_contents, $int32);
     $int18 = inv_getnum(grave_gravestone_contents, $int32);
-    $long2, $long4 = ~script17092($long2, $long4, $obj17, ~script11472($int32), $int18, 2);
-    $long3 = ~script17375($long3, ~script11466($obj17, ~script11472($int32), $int18, 1));
+    $long2, $long4 = ~script17092($long2, $long4, $obj17, ~death_get_client_var($int32), $int18, 2);
+    $long3 = ~long_add_no_overflow($long3, ~death_get_item_value($obj17, ~death_get_client_var($int32), $int18, 1));
     $int26, $int27 = ~death_build_object(106561591, death:keep_click, $obj17, $int18, $int26, $int27, $int32, calc($int32 - $int2), $int15, $int0);
     $int32 = calc($int32 + 1);
 }
@@ -171,13 +171,13 @@ if ($int6 = 1 & $int14 < $int2) {
     $int32 = calc($int32 - $int14);
 }
 if ($int15 ! -1) {
-    $long5 = ~script17375($long5, ~script11466($obj11, ~script11472($int15), $int12, 1));
+    $long5 = ~long_add_no_overflow($long5, ~death_get_item_value($obj11, ~death_get_client_var($int15), $int12, 1));
     $int26, $int27 = ~death_build_object(106561538, death:lost_click, $obj11, $int12, $int26, $int27, $int30, $int30, $int15, $int0);
 }
 while ($int32 < $int4) {
     $obj17 = inv_getobj(grave_gravestone_contents, $int32);
     $int18 = inv_getnum(grave_gravestone_contents, $int32);
-    $long5 = ~script17375($long5, ~script11466($obj17, ~script11472($int32), $int18, 1));
+    $long5 = ~long_add_no_overflow($long5, ~death_get_item_value($obj17, ~death_get_client_var($int32), $int18, 1));
     $int26, $int27 = ~death_build_object(106561538, death:lost_click, $obj17, $int18, $int26, $int27, $int32, calc($int32 - $int3 + $int14), $int15, $int0);
     $int32 = calc($int32 + 1);
 }
@@ -210,7 +210,7 @@ while ($int32 < 50) {
     $obj17 = inv_getobj(death_overflow, $int32);
     $int18 = inv_getnum(death_overflow, $int32);
     $int26, $int27 = ~death_build_object(106561613, death:overflow_click, $obj17, $int18, $int26, $int27, $int32, $int32, 0, 0);
-    $long6 = ~script17375($long6, ~script11466($obj17, ~script11472($int32), $int18, 7));
+    $long6 = ~long_add_no_overflow($long6, ~death_get_item_value($obj17, ~death_get_client_var($int32), $int18, 7));
     $int32 = calc($int32 + 1);
 }
 def_long $long7 = $long2;
@@ -245,10 +245,10 @@ if (%death_price_transmit = 0) {
     if_setenabled(false, death:confirm_button);
 }
 if_settext($string6, death:reclaim_cost);
-def_long $long11 = ~script17375(~script17375($long3, $long5), %death_value_bob);
-def_long $long12 = ~script17375($long1, $long11);
-~script17096;
-~script17094($int0, $long12, $long11, $long2, $long4, $long9, $long10, $long7);
+def_long $long11 = ~long_add_no_overflow(~long_add_no_overflow($long3, $long5), %death_value_bob);
+def_long $long12 = ~long_add_no_overflow($long1, $long11);
+~death_info_panel_build;
+~death_cost_panel_build($int0, $long12, $long11, $long2, $long4, $long9, $long10, $long7);
 if_settext("Confirm", death:popup_confirm);
 if_settext("Yes", death:popup_yes);
 if_settext("No", death:popup_no);

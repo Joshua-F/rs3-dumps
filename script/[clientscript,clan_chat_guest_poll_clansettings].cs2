@@ -1,0 +1,16 @@
+// 4454
+[clientscript,clan_chat_guest_poll_clansettings](int $int0, component $component1, int $int2, component $component3, component $component4)
+if (activeclanchannel_find_listened = true) {
+    if_setontimer(null, $component1);
+    if_setonplayergrouptransmit("clan_chat_guest_list_refresh(-1, $component3)", $component1);
+    if_setonclanchanneltransmit("clan_chat_guest_list_refresh(-1, $component3)", $component1);
+    if_setonfriendtransmit("clan_chat_guest_list_refresh(-1, $component3)", $component1);
+    if_setonclansettingstransmit("clan_chat_guest_list_refresh(-1, $component3)", $component1);
+    ~clan_chat_guest_list_build(%guest_line_pos, $component3);
+} else {
+    if_setgraphic("aif_clanchat_icons,13", $component4);
+    if (calc(clientclock - $int2) > 200) {
+        ~clan_chat_guest_list_clear($component3);
+        if_setontimer("clan_chat_guest_poll_clansettings($int0, $component1, clientclock, $component3, $component4)", $component1);
+    }
+}

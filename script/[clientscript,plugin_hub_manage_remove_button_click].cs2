@@ -1,0 +1,13 @@
+// 21216
+[clientscript,plugin_hub_manage_remove_button_click](component $component0, int $int1, int $int2, string $string0)
+~plugin_hub_category_select_play_sound;
+~plugin_hub_navigation_gle(18, 2, %plugin_hub_category_id, $int2);
+if (~plugin_hub_manage_required_dependents_count($int2) > 0) {
+    ~info_box_component_draw("This plugin cannot be uninstalled as it is a required dependency for the following plugins:<br><~plugin_hub_manage_required_dependents_list($int2)>.<br><br>Please uninstall those first if you wish to continue.", $component0, $int1, 1);
+    return;
+}
+%plugin_hub_install_component = $component0;
+%plugin_hub_install_row_id = $int1;
+%plugin_hub_install_plugin_id = $int2;
+%plugin_hub_install_name = $string0;
+~toplevel_v2_confirm_popup_client_load(14);

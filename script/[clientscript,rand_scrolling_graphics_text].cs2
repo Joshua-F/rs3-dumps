@@ -1,0 +1,27 @@
+// 7527
+[clientscript,rand_scrolling_graphics_text](int $int0)
+def_int $int1 = calc(%rand_dnd_current_card - $int0);
+def_int $int2 = 0;
+if (%rand_dnd_interface_scrolling = true) {
+    return;
+}
+if ($int1 < 0) {
+    $int2 = calc($int0 - %rand_dnd_current_card);
+} else if ($int1 > 0) {
+    $int2 = $int1;
+}
+if ($int2 > 0) {
+    sound_vorbis_volume(championships_athletics_card_mouseover, 1, 0, 50);
+    if ($int1 > 0) {
+        if_setgraphic(~rand_dnd_get_selected_card(~rand_dnd_update_selected_card_preview(--%rand_dnd_current_card)), rand_dnd_card_preview:rand_dnd_chosen_card);
+        if_settext(~rand_dnd_get_card_name(~rand_dnd_update_selected_card_preview(%rand_dnd_current_card)), rand_dnd_card_preview:rand_dnd_card_name_text);
+        if_settext(~rand_dnd_card_info(~rand_dnd_update_selected_card_preview(%rand_dnd_current_card)), rand_dnd_card_preview:info_text);
+        if_setontimer("rand_dnd_card_preview_interface_move_timer(100, 0, $int2)", rand_dnd_card_preview:rand_dnd_cards_perm_layer);
+    } else {
+        if_setgraphic(~rand_dnd_get_selected_card(~rand_dnd_update_selected_card_preview(++%rand_dnd_current_card)), rand_dnd_card_preview:rand_dnd_chosen_card);
+        if_settext(~rand_dnd_get_card_name(~rand_dnd_update_selected_card_preview(%rand_dnd_current_card)), rand_dnd_card_preview:rand_dnd_card_name_text);
+        if_settext(~rand_dnd_card_info(~rand_dnd_update_selected_card_preview(%rand_dnd_current_card)), rand_dnd_card_preview:info_text);
+        if_setontimer("rand_dnd_card_preview_interface_move_timer(-100, 1, $int2)", rand_dnd_card_preview:rand_dnd_cards_perm_layer);
+    }
+    %rand_dnd_interface_scrolling = true;
+}

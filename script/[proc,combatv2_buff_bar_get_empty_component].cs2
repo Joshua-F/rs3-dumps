@@ -1,0 +1,24 @@
+// 11423
+[proc,combatv2_buff_bar_get_empty_component](component $component0, struct $struct1)(component)
+def_component $component2 = ~combatv2_buff_bar_get_inactive_component($component0);
+if ($component2 ! null) {
+    return($component2);
+}
+$component2 = ~script11424($component0);
+def_struct $struct3 = null;
+if ($component2 = null) {
+    return(null);
+}
+if (if_find($component2) = true) {
+    $struct3 = cc_param(combatv2_buff_struct);
+    if ($struct3 = null) {
+        return($component2);
+    }
+    if (~combatv2_buff_get_priority($struct3) > ~combatv2_buff_get_priority($struct1)) {
+        return(null);
+    }
+    cc_setparam(combatv2_buff_struct, null);
+    ~combatv2_buff_bar_remove_from_list($component2, 1);
+    return($component2);
+}
+return(null);

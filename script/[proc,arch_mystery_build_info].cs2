@@ -35,16 +35,16 @@ def_int $int23 = -1;
 while (++$int23 < calc($int17 + $int18)) {
     if ($int23 < $int17) {
         $dbrow19 = db_getfield($dbrow2, arch_mystery:col4, $int23);
-        $obj20 = ~script18962($dbrow19);
+        $obj20 = ~book_get_item($dbrow19);
         $string1 = ~book_get_title($dbrow19);
-        $int21 = ~script13022($dbrow19);
+        $int21 = ~book_check_unlock_state($dbrow19);
         $string4 = "Read";
         $graphic22 = "arch_icon_mysteries_lore,1";
     } else {
         $dbrow19 = db_getfield($dbrow2, arch_mystery:col5, calc($int23 - $int17));
-        $obj20 = ~script18968($dbrow19);
-        $string1 = ~script18967($dbrow19);
-        $int21 = ~script18965($dbrow19);
+        $obj20 = ~memory_get_item($dbrow19);
+        $string1 = ~memory_get_title($dbrow19);
+        $int21 = ~memory_check_unlock_state($dbrow19);
         $string4 = "Play";
         $graphic22 = "arch_icon_mysteries_lore,2";
     }
@@ -62,11 +62,11 @@ while (++$int23 < calc($int17 + $int18)) {
     if ($int21 = 1) {
         .cc_setopbase($string1);
         cc_setgraphic($graphic22);
-        cc_setonmouserepeat("script3876($string3, event_com, event_comsubid)");
+        cc_setonmouserepeat("toplevel_v2_text_tooltip_narrow($string3, event_com, event_comsubid)");
         .cc_setop(1, $string4);
         .cc_setopcursor(1, cursor_read);
     } else {
-        ~script3537($string3);
+        ~toplevel_v2_setup_platform_tooltip_cc($string3);
         .cc_clearops;
     }
     $int9 = calc($int9 + (20 + 1));

@@ -1,7 +1,7 @@
 // 1063
 [proc,quickchat_response_add](component $component0, chatphrase $chatphrase1, int $int2)
-def_component $component3 = enum(int, component, ~script8602($int2), 0);
-def_component $component4 = enum(int, component, ~script8603($int2), 0);
+def_component $component3 = enum(int, component, ~toplevel_v2_chat_quickchat_menu_enum($int2), 0);
+def_component $component4 = enum(int, component, ~toplevel_v2_chat_quickchat_menu_highlight_enum($int2), 0);
 cc_deleteall($component3);
 cc_deleteall($component4);
 cc_create($component0, ^iftype_text, 0);
@@ -10,32 +10,32 @@ cc_settextfont(museo_sans_11pt_regular);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 def_string $string0 = chatphrase_gettext($chatphrase1);
-if (~script8613($int2) = 1) {
-    $string0 = "From <~script8605($int2)>: <col=10F010><$string0>";
-} else if (~script8613($int2) = 2) {
-    $string0 = "[<col=6464A0><clan_getchatdisplayname><col=FFFFFF>] <~script8605($int2)>: <col=10F010><$string0>";
-} else if (~script8613($int2) = 8) {
+if (~toplevel_v2_get_quickchat_mode($int2) = 1) {
+    $string0 = "From <~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 2) {
+    $string0 = "[<col=6464A0><clan_getchatdisplayname><col=FFFFFF>] <~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 8) {
     if (activeclanchannel_find_affined(0) = true) {
-        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~script8605($int2)>: <col=10F010><$string0>";
+        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
     }
-} else if (~script8613($int2) = 10) {
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 10) {
     if (activeclanchannel_find_listened = true) {
-        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~script8605($int2)>: <col=10F010><$string0>";
+        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
     }
-} else if (~script8613($int2) = 13) {
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 13) {
     if (player_group_find = true) {
         $string0 = "[<col=6464A0><player_group_get_displayname><col=FFFFFF>]: <col=10F010><$string0>";
     }
-} else if (~script8613($int2) = 15) {
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 15) {
     if (player_group_find = true) {
         $string0 = "[<col=6464A0>(Team)<player_group_get_displayname><col=FFFFFF>]: <col=10F010><$string0>";
     }
-} else if (~script8613($int2) = 17) {
+} else if (~toplevel_v2_get_quickchat_mode($int2) = 17) {
     if (activeclanchannel_find_affined(1) = true) {
-        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~script8605($int2)>: <col=10F010><$string0>";
+        $string0 = "[<col=6464A0><activeclanchannel_getclanname><col=FFFFFF>] <~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
     }
 } else {
-    $string0 = "<~script8605($int2)>: <col=10F010><$string0>";
+    $string0 = "<~toplevel_v2_get_quickchat_name($int2)>: <col=10F010><$string0>";
 }
 cc_settext($string0);
 cc_settextshadow(true);
@@ -58,8 +58,8 @@ while ($int6 < $int5) {
     cc_setonop("quickchat_phrase($component0, $chatphrase10, 0, $int2)");
     cc_setopbase($string0);
     cc_setop(1, "Send: ");
-    cc_setonmouseover("script1082(0, $component4, $int7, $int2)");
-    cc_setonmouseleave("script1083(0, $component4, $int7, $int2)");
+    cc_setonmouseover("quickchat_menu_highlight_show(0, $component4, $int7, $int2)");
+    cc_setonmouseleave("quickchat_menu_highlight_hide(0, $component4, $int7, $int2)");
     if ($int6 < 10) {
         $string0 = "<col=F01010><tostring(calc(($int6 + 1) % 10))>. <col=FFFFFF><$string0>";
     }

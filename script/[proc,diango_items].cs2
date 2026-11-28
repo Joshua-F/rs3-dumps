@@ -19,7 +19,7 @@ def_int $int10 = 0;
 def_int $int11 = 36;
 def_int $int12 = 32;
 def_int $int13 = 44;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $int11 = 44;
     $int12 = 39;
     $int13 = 64;
@@ -32,11 +32,11 @@ while ($int5 < $int3) {
         $obj8 = enum(int, obj, trh_diango_recoverable_items, calc($int5 - $int2));
     }
     cc_create($component0, ^iftype_graphic, $int5);
-    if (~script14437($obj8, $int10) = true) {
+    if (~diango_item_vis($obj8, $int10) = true) {
         cc_setsize($int11, $int12, ^setsize_abs, ^setsize_abs);
         cc_setposition($int6, $int7, ^setpos_abs_left, ^setpos_abs_top);
-        $obj8 = ~script13794($obj8);
-        $int9 = ~script16585($obj8);
+        $obj8 = ~diango_get_obj_override($obj8);
+        $int9 = ~diango_get_quantity($obj8);
         cc_setobject($obj8, $int9);
         cc_setop(1, "Retrieve");
         switch_category (oc_category($obj8)) {
@@ -46,11 +46,11 @@ while ($int5 < $int3) {
         cc_setop(10, "Examine");
         cc_setonop("script1620(event_com, event_comsubid, 75, 0, 10)");
         cc_setoutline(1);
-        cc_setonmouserepeat("script5495($obj8)");
-        cc_setonmouseleave("script5495(null)");
+        cc_setonmouserepeat("tli_info_text_object($obj8)");
+        cc_setonmouseleave("tli_info_text_object(null)");
         cc_setparam(toplevel_v2_tooltip_mobile_tooltip_type, 0);
         cc_setparam(toplevel_v2_tooltip_mobile_item, $obj8);
-        ~script14420($obj8);
+        ~inv_set_opbase($obj8);
         $int6 = calc($int6 + $int13);
         if (calc($int6 + $int11) >= $int1) {
             $int6 = 8;

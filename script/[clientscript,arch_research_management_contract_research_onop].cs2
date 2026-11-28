@@ -1,0 +1,20 @@
+// 14887
+[clientscript,arch_research_management_contract_research_onop](int $int0, int $int1)
+if (%arch_research_management_popup_type ! 0) {
+    return;
+}
+def_int $int2 = ~arch_research_contract_get_state($int1);
+switch_int ($int0) {
+    case 1 :
+        if ($int2 = 0) {
+            return;
+        }
+    case 2 :
+        if (if_gethide(arch_research_management:panel_background_layer) = false) {
+            ~arch_research_management_toggle_panel;
+        }
+        if ($int2 ! 2) {
+            return;
+        }
+}
+~arch_research_management_update(%arch_research_management_research_list_selected_client, -2, 0);

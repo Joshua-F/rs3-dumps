@@ -13,8 +13,8 @@ type=layer
 width=1067
 height=600
 layer=root
-onload=script3777(runepass:yakboi)
-onvartransmit=script3777(runepass:yakboi){runepass_task_sets_completed, runepass_task_progress_0, runepass_task_progress_1}
+onload=runepass_update_yak(runepass:yakboi)
+onvartransmit=runepass_update_yak(runepass:yakboi){runepass_task_sets_completed, runepass_task_progress_0, runepass_task_progress_1}
 
 // 634:2
 [claim_listener]
@@ -22,7 +22,7 @@ type=layer
 width=1067
 height=600
 layer=root
-onvartransmit=script3652{runepass_rewards_claimed_base_members}
+onvartransmit=runepass_update_track_buttons{runepass_rewards_claimed_base_members}
 
 // 634:3
 [task_tracker_listener]
@@ -44,7 +44,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=root
-onvartransmit=script3635{runepass_task_sets_completed}
+onvartransmit=runepass_update_task_interface{runepass_task_sets_completed}
 
 // 634:6
 [close_listener]
@@ -216,8 +216,8 @@ layer=right_side
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script3618(event_com)
-onvartransmit=script3618(event_com){runepass_general_perm, runepass_availability}
+onload=runepass_hide_if_premium(event_com)
+onvartransmit=runepass_hide_if_premium(event_com){runepass_general_perm, runepass_availability}
 onop=runepass_open_shop
 
 // 634:28
@@ -678,7 +678,7 @@ transmitop=1,2
 op1=Select
 op2=Track
 opcursor0=cursor_use
-onop=script3649(0, runepass:task_a_info_on, runepass:task_a_info_off, runepass:task_b_info_on, runepass:task_b_info_off, event_op)
+onop=runepass_info_button_pressed(0, runepass:task_a_info_on, runepass:task_a_info_off, runepass:task_b_info_on, runepass:task_b_info_off, event_op)
 
 // 634:67
 [task_a_track_button]
@@ -762,7 +762,7 @@ transmitop=1,2
 op1=Select
 op2=Track
 opcursor0=cursor_use
-onop=script3649(1, runepass:task_b_info_on, runepass:task_b_info_off, runepass:task_a_info_on, runepass:task_a_info_off, event_op)
+onop=runepass_info_button_pressed(1, runepass:task_b_info_on, runepass:task_b_info_off, runepass:task_a_info_on, runepass:task_a_info_off, event_op)
 
 // 634:74
 [task_b_track_button]
@@ -1129,7 +1129,7 @@ opcursor0=cursor_use
 onload=cc_if_colour_swapper(runepass:skip_button, -1, 15329769)
 onmouseover=cc_if_colour_swapper(runepass:task_token_icon, -1, 0)
 onmouseleave=cc_if_colour_swapper(runepass:task_token_icon, -1, 15329769)
-onop=script3781
+onop=runepass_pressed_skip
 onclick=cc_if_colour_swapper(runepass:task_token_icon, -1, 0)
 
 // 634:106
@@ -1141,7 +1141,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=pass_skip
 graphic=runepass_autocomplete_button
-onload=script3779(event_com)
+onload=runepass_update_skip_button(event_com)
 onmouseover=cc_if_colour_swapper(event_com, -1, 0)
 onmouseleave=cc_if_colour_swapper(event_com, -1, 15329769)
 onclick=cc_if_colour_swapper(event_com, -1, 0)
@@ -1340,7 +1340,7 @@ text=Complete Task
 textalignh=centre
 textalignv=centre
 colour=0x672d05
-onload=script3636
+onload=runepass_update_skip_number
 
 // 634:124
 [com_124]
@@ -1784,7 +1784,7 @@ text=CLAIM TASK REWARDS
 textalignh=centre
 textalignv=centre
 colour=0x672d05
-onload=script3636
+onload=runepass_update_skip_number
 
 // 634:157
 [later_button]
@@ -1823,7 +1823,7 @@ text=CLAIM TASK REWARDS
 textalignh=centre
 textalignv=centre
 colour=0x672d05
-onload=script3636
+onload=runepass_update_skip_number
 
 // 634:160
 [claim_button]
@@ -1865,7 +1865,7 @@ text=Claim Task Rewards
 textalignh=centre
 textalignv=centre
 colour=0x672d05
-onload=script3636
+onload=runepass_update_skip_number
 
 // 634:163
 [cur_num_claim]
@@ -1921,7 +1921,7 @@ ymode=abs_centre
 layer=layer_4
 graphic=runepass_13_welcome_screen
 alpha=yes
-onload=script9814(event_com, null)
+onload=if_aspect_update_fill_setup(event_com, null)
 
 // 634:168
 [welcome_title_background]
@@ -2379,7 +2379,7 @@ heightmode=minus
 layer=content
 hide=yes
 noclickthrough=yes
-onvartransmit=script3618(runepass:shop_buy_pass){runepass_general_perm, runepass_availability}
+onvartransmit=runepass_hide_if_premium(runepass:shop_buy_pass){runepass_general_perm, runepass_availability}
 
 // 634:205
 [com_205]
@@ -2407,7 +2407,7 @@ width=1067
 height=543
 layer=layer_5
 graphic=runepass_shop_back
-onload=script9814(event_com, null)
+onload=if_aspect_update_fill_setup(event_com, null)
 
 // 634:208
 [shop_buy_10]
@@ -2626,8 +2626,8 @@ layer=shop
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script3618(event_com)
-onvartransmit=script3618(event_com){runepass_general_perm, runepass_availability}
+onload=runepass_hide_if_premium(event_com)
+onvartransmit=runepass_hide_if_premium(event_com){runepass_general_perm, runepass_availability}
 
 // 634:223
 [com_223]
@@ -2824,7 +2824,7 @@ text=Continue
 textalignh=centre
 textalignv=centre
 colour=0x672d05
-onload=script3636
+onload=runepass_update_skip_number
 
 // 634:238
 [confirm_purchase_cancel_text]
@@ -2951,7 +2951,7 @@ noclickthrough=yes
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onvartransmit=script12852{bonds_count_total_tradable_across_all_inv, bonds_count_total_untradable_across_all_inv}
+onvartransmit=runepass_update_bond_number{bonds_count_total_tradable_across_all_inv, bonds_count_total_untradable_across_all_inv}
 
 // 634:248
 [bonds_container_currency]
@@ -3176,7 +3176,7 @@ xmode=proportion_centre
 ymode=abs_centre
 layer=close_container
 graphic=button_close_mobile
-onload=script10389(event_com)
+onload=toplevel_v2_mobile_hide_layer(event_com)
 
 // 634:266
 [border]

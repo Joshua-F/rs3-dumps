@@ -1,6 +1,6 @@
 // 6184
 [proc,pop_ship_build_stats]
-if (%pop_ship_selected_var > ~script4186) {
+if (%pop_ship_selected_var > ~pop_port_ships_unlocked) {
     if_settext("No Ship", pop_ship:name_text);
     if_settext("0", pop_ship:speed_text);
     if_settext("0", pop_ship:graft_text);
@@ -14,7 +14,7 @@ if (%pop_ship_selected_var > ~script4186) {
     if_sethide(true, pop_ship:ram_layer);
     if_sethide(true, pop_ship:crew_manager_layer);
     if_sethide(true, pop_ship:crew_compare_layer);
-    ~script13971(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", true);
+    ~static_3x1_button_text_disabled(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", true);
     if_sethide(true, pop_ship:no_voyage_layer);
     if_sethide(true, pop_ship:active_voyage_layer);
     if_sethide(true, pop_ship:obsolete_layer);
@@ -63,14 +63,14 @@ if_sethide(true, pop_ship:deck1_layer);
 if_sethide(true, pop_ship:deck2_layer);
 if_sethide(true, pop_ship:rudder_layer);
 if_sethide(true, pop_ship:ram_layer);
-~script13971(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", true);
+~static_3x1_button_text_disabled(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", true);
 if_sethide(false, pop_ship:obscure_layer);
 if_sethide(false, pop_ship:underway_layer);
 if_sethide(false, pop_ship:complete_layer);
 if_sethide(false, pop_ship:success_layer);
 if_sethide(false, pop_ship:failure_layer);
 def_struct $struct0 = null;
-def_int $int1 = ~script2047;
+def_int $int1 = ~pop_voyage_selected_id;
 switch_int (%pop_ship_selected_var) {
     case 1 :
         if (~pop_ship_available(1) = 0) {
@@ -97,7 +97,7 @@ if (%pop_voyage_list_selected > 0 & $struct0 ! pop_voyage_0) {
     if_sethide(false, pop_ship:active_voyage_layer);
     if_sethide(false, pop_ship:obsolete_layer);
     if_sethide(true, pop_ship:no_voyage_layer);
-    ~script7254($struct0);
+    ~pop_ship_list_voyage($struct0);
 } else {
     if_sethide(true, pop_ship:active_voyage_layer);
     if_sethide(false, pop_ship:obsolete_layer);
@@ -147,14 +147,14 @@ if (%pop_ship_voyage_state > 0) {
     $struct0 = enum(int, struct, pop_voyage_list, $int1);
     if ($struct0 ! null & $struct0 ! pop_voyage_0) {
         $int7 = struct_param($struct0, pop_voyage_type);
-        $string5 = ~script2057($struct0, 0);
+        $string5 = ~pop_voyage_build_flavour($struct0, 0);
         if_settext($string5, pop_ship:voyage_flavour);
         if ($int7 = 13 & ($struct0 = pop_voyage_repairs | $struct0 = pop_voyage_repairs_mild | $struct0 = pop_voyage_repairs_heavy)) {
             if_sethide(false, pop_ship:ports_complete_damage_btn_layer);
-            if (~script17401 < calc(%pop_voyage_drydock_hours * 20000)) {
-                ~script13994(pop_ship:ports_complete_damage_btn_active_layer, null, rs3tli_3x3_button, "Finish repairs for <tostring(calc(%pop_voyage_drydock_hours * 20))>k", true);
+            if (~total_coins_int < calc(%pop_voyage_drydock_hours * 20000)) {
+                ~static_3x3_button_text_disabled(pop_ship:ports_complete_damage_btn_active_layer, null, rs3tli_3x3_button, "Finish repairs for <tostring(calc(%pop_voyage_drydock_hours * 20))>k", true);
             } else {
-                ~script13993(pop_ship:ports_complete_damage_btn_active_layer, null, rs3tli_3x3_button, "Finish repairs for <tostring(calc(%pop_voyage_drydock_hours * 20))>k");
+                ~static_3x3_button_text(pop_ship:ports_complete_damage_btn_active_layer, null, rs3tli_3x3_button, "Finish repairs for <tostring(calc(%pop_voyage_drydock_hours * 20))>k");
             }
         } else {
             if_sethide(true, pop_ship:ports_complete_damage_btn_layer);
@@ -288,27 +288,27 @@ if (%pop_ship_voyage_state > 0) {
                 }
                 $string7 = "Experience in <$string7>";
             }
-            if_setonmouserepeat("script8799($string7, event_com, -1)", pop_ship:reward_1_icon);
+            if_setonmouserepeat("toplevel_v2_text_tooltip_default($string7, event_com, -1)", pop_ship:reward_1_icon);
         }
         $int5 = struct_param($struct0, pop_voyage_reward2value);
         $string6 = tostring($int5);
         if ($int7 = 2 & $obj6 ! null) {
             if_setgraphic(oc_param($obj6, pop_crew_graphic), pop_ship:reward_2_icon);
             $string7 = "Unlock crewman: <oc_name($obj6)>";
-            if_setonmouserepeat("script8799($string7, event_com, -1)", pop_ship:reward_2_icon);
+            if_setonmouserepeat("toplevel_v2_text_tooltip_default($string7, event_com, -1)", pop_ship:reward_2_icon);
             $string6 = "";
         }
         if (compare($string6, "") ! 0 & compare($string6, "0") ! 0 & compare($string6, "-1") ! 0) {
             if_settext($string6, pop_ship:reward_2_text);
             $string7 = enum(int, string, pop_voyage_reward_names, $int3);
-            if_setonmouserepeat("script8799($string7, event_com, -1)", pop_ship:reward_2_icon);
+            if_setonmouserepeat("toplevel_v2_text_tooltip_default($string7, event_com, -1)", pop_ship:reward_2_icon);
         }
         $int5 = struct_param($struct0, pop_voyage_reward3value);
         $string6 = tostring($int5);
         if (compare($string6, "") ! 0 & compare($string6, "0") ! 0 & compare($string6, "-1") ! 0) {
             if_settext($string6, pop_ship:reward_3_text);
             $string7 = enum(int, string, pop_voyage_reward_names, $int4);
-            if_setonmouserepeat("script8799($string7, event_com, -1)", pop_ship:reward_3_icon);
+            if_setonmouserepeat("toplevel_v2_text_tooltip_default($string7, event_com, -1)", pop_ship:reward_3_icon);
         }
     }
 }
@@ -319,7 +319,7 @@ switch_int (%pop_ship_voyage_state) {
         if_sethide(false, pop_ship:deck2_layer);
         if_sethide(false, pop_ship:rudder_layer);
         if_sethide(false, pop_ship:ram_layer);
-        ~script13971(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", false);
+        ~static_3x1_button_text_disabled(pop_ship:crew_roster_open, null, rs3tli_neutral_button, "Edit Crew", false);
         if_sethide(true, pop_ship:obscure_layer);
     case 1 :
         if_sethide(true, pop_ship:active_voyage_layer);

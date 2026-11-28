@@ -1,0 +1,24 @@
+// 20561
+[clientscript,marketplace_bonus_xp_plus_click](int $int0)
+switch_int (random(4)) {
+    case 0 :
+        sound_vorbis_rate(market26_product_scroll_01, 1, 0, 150, 350);
+    case 1 :
+        sound_vorbis_rate(market26_product_scroll_02, 1, 0, 150, 350);
+    case 2 :
+        sound_vorbis_rate(market26_product_scroll_03, 1, 0, 150, 350);
+    case 3 :
+        sound_vorbis_rate(market26_product_scroll_04, 1, 0, 150, 350);
+}
+if (%marketplace_bonus_xp_current_choice < 1) {
+    ~info_box_active_player_warning("Please select a skill.");
+    return;
+}
+def_stat $stat1 = enum(int, stat, int_to_stat, %marketplace_bonus_xp_current_choice);
+def_int $int2 = ~marketplace_bonus_xp_cap_max_boosters($stat1);
+if (calc(%marketplace_bonus_xp_boosters_to_use + $int0) < $int2) {
+    %marketplace_bonus_xp_boosters_to_use = calc(%marketplace_bonus_xp_boosters_to_use + $int0);
+} else {
+    %marketplace_bonus_xp_boosters_to_use = $int2;
+}
+~marketplace_bonus_xp_reward_output_update;

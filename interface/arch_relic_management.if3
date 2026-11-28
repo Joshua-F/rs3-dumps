@@ -5,7 +5,7 @@ width=800
 height=450
 xmode=abs_centre
 ymode=abs_centre
-onload=script8420(arch_relic_management:mainmodal_window_background, arch_relic_management:mainmodal_window_border, arch_relic_management:mainmodal_window_content, arch_relic_management:mainmodal_window_close_button, "Relic Powers", toplevel_v2_default_main_modal_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(arch_relic_management:mainmodal_window_background, arch_relic_management:mainmodal_window_border, arch_relic_management:mainmodal_window_content, arch_relic_management:mainmodal_window_close_button, "Relic Powers", toplevel_v2_default_main_modal_skin_data, -1)
 
 // 691:1
 [mainmodal_window_background]
@@ -28,9 +28,9 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 layer=mainmodal_window
-onload=script14847
-onvartransmit=script14849{arch_relic_management_relic_slot_selected, arch_relic_management_relic_selected, arch_relic_management_loadout_selected, arch_relic_1, arch_relic_2, arch_relic_3, arch_relic_4, arch_main_4}
-oninvtransmit=script14848{inv, currency_pouch}
+onload=arch_relic_management_onload
+onvartransmit=arch_relic_management_onvar{arch_relic_management_relic_slot_selected, arch_relic_management_relic_selected, arch_relic_management_loadout_selected, arch_relic_1, arch_relic_2, arch_relic_3, arch_relic_4, arch_main_4}
+oninvtransmit=arch_relic_management_oninv{inv, currency_pouch}
 
 // 691:3
 [contents_layer]
@@ -83,7 +83,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_overview_monolith_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:9
 [relic_overview_monolith_content_layer]
@@ -111,7 +111,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_overview_currency_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:12
 [relic_overview_currency_content_layer]
@@ -152,7 +152,7 @@ heightmode=minus
 xmode=abs_centre
 layer=relic_loadout_frame_layer
 noclickthrough=yes
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:16
 [relic_loadout_container]
@@ -176,7 +176,7 @@ hide=yes
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script19821(0)
+onop=arch_relic_management_loadout_tab_onop(0)
 
 // 691:18
 [relic_loadout_footer_layer]
@@ -201,7 +201,7 @@ text=Loadout 1
 textalignh=centre
 textalignv=centre
 colour=0xffcb05
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:20
 [loadout_1_tab]
@@ -215,7 +215,7 @@ hide=yes
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script19821(1)
+onop=arch_relic_management_loadout_tab_onop(1)
 
 // 691:21
 [relic_loadout_currency_content_layer]
@@ -240,7 +240,7 @@ text=Loadout 2
 textalignh=centre
 textalignv=centre
 colour=0xffcb05
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:23
 [loadout_2_tab]
@@ -254,7 +254,7 @@ hide=yes
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script19821(2)
+onop=arch_relic_management_loadout_tab_onop(2)
 
 // 691:24
 [relic_loadout_activate_button_layer]
@@ -281,7 +281,7 @@ text=Loadout 3
 textalignh=centre
 textalignv=centre
 colour=0xffcb05
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:26
 [loadout_3_tab]
@@ -294,7 +294,7 @@ hide=yes
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script19821(3)
+onop=arch_relic_management_loadout_tab_onop(3)
 
 // 691:27
 [loadout_3_active_tab_text]
@@ -310,7 +310,7 @@ text=Loadout 4
 textalignh=centre
 textalignv=centre
 colour=0xffcb05
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:28
 [relic_slot_layer]
@@ -387,7 +387,7 @@ transmitop=1,2
 op1=Select
 op2=Unharness
 opcursor0=cursor_use
-onop=script14854(event_op, 1)
+onop=arch_relic_management_relic_slot_onop(event_op, 1)
 
 // 691:36
 [relic_slot_1_icon_layer]
@@ -435,7 +435,7 @@ text=No Relic Power
 textalignv=centre
 textshadow=yes
 maxlines=1
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:40
 [relic_slot_1_description]
@@ -457,7 +457,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_slot_1_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:42
 [relic_slot_1_icon_graphic]
@@ -520,7 +520,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_info_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:48
 [relic_info_header_layer]
@@ -546,7 +546,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_info_selected_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:51
 [relic_info_selected_icon_graphic]
@@ -600,8 +600,8 @@ transmitop=1
 opbase=Grid View
 op1=Select
 opcursor0=cursor_use
-onop=script14859(0)
-onmouserepeat=script8799("Grid View", event_com, event_comsubid)
+onop=arch_relic_management_view_mode_button_onop(0)
+onmouserepeat=toplevel_v2_text_tooltip_default("Grid View", event_com, event_comsubid)
 
 // 691:56
 [relic_info_grid_view_button_graphic]
@@ -623,8 +623,8 @@ transmitop=1
 opbase=List View
 op1=Select
 opcursor0=cursor_use
-onop=script14859(1)
-onmouserepeat=script8799("List View", event_com, event_comsubid)
+onop=arch_relic_management_view_mode_button_onop(1)
+onmouserepeat=toplevel_v2_text_tooltip_default("List View", event_com, event_comsubid)
 
 // 691:58
 [relic_info_list_view_button_graphic]
@@ -651,7 +651,7 @@ type=graphic
 widthmode=minus
 heightmode=minus
 layer=relic_info_grid_view_button_layer
-onload=script13914(event_com, mtxmgt_store_filter_view_mode_grid_icons)
+onload=static_1x1_icon(event_com, mtxmgt_store_filter_view_mode_grid_icons)
 
 // 691:61
 [relic_info_list_header_separator]
@@ -662,7 +662,7 @@ xmode=abs_centre
 ymode=abs_bottom
 layer=relic_info_list_header_layer
 colour=0x41555f
-onload=script8194(event_com, rs3_separator)
+onload=rs3_setup_rect(event_com, rs3_separator)
 
 // 691:62
 [relic_info_list_layer]
@@ -723,7 +723,7 @@ xmode=abs_centre
 ymode=abs_bottom
 layer=relic_info_list_layer
 colour=0x41555f
-onload=script8194(event_com, rs3_separator)
+onload=rs3_setup_rect(event_com, rs3_separator)
 
 // 691:69
 [relic_info_footer_layer]
@@ -790,7 +790,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=popup_window
 hide=yes
-onload=script8420(arch_relic_management:confirmation_window_background, arch_relic_management:confirmation_window_border, arch_relic_management:confirmation_window_content, arch_relic_management:confirmation_window_close_button, "Confirmation", toplevel_v2_default_main_modal_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(arch_relic_management:confirmation_window_background, arch_relic_management:confirmation_window_border, arch_relic_management:confirmation_window_content, arch_relic_management:confirmation_window_close_button, "Confirmation", toplevel_v2_default_main_modal_skin_data, -1)
 
 // 691:76
 [info_window]
@@ -801,7 +801,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=popup_window
 hide=yes
-onload=script8420(arch_relic_management:info_window_background, arch_relic_management:info_window_border, arch_relic_management:info_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(arch_relic_management:info_window_background, arch_relic_management:info_window_border, arch_relic_management:info_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
 
 // 691:77
 [unlock_window]
@@ -845,7 +845,7 @@ text=Ancient Power Unlocked
 textalignh=centre
 textalignv=centre
 textshadow=yes
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:81
 [unlock_info]
@@ -927,8 +927,8 @@ layer=unlock_window_content
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script13968(event_com, null, rs3tli_positive_button, "Continue")
-onop=script14867
+onload=static_3x1_button_text(event_com, null, rs3tli_positive_button, "Continue")
+onop=arch_relic_management_popup_close_button_onop
 
 // 691:87
 [mainmodal_window_border]
@@ -972,7 +972,7 @@ text=No Relic Power
 textalignv=centre
 textshadow=yes
 maxlines=1
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:91
 [relic_info_selected_description]
@@ -1037,7 +1037,7 @@ height=24
 xmode=abs_centre
 layer=relic_info_selected_side_layer
 hide=yes
-onload=script14459("Members", event_com, -1)
+onload=toplevel_v2_setup_platform_tooltip("Members", event_com, -1)
 
 // 691:97
 [relic_info_selected_info_button_layer]
@@ -1062,7 +1062,7 @@ xmode=abs_centre
 ymode=abs_bottom
 layer=relic_info_header_layer
 colour=0x41555f
-onload=script8194(event_com, rs3_separator)
+onload=rs3_setup_rect(event_com, rs3_separator)
 
 // 691:99
 [relic_overview_monolith_graphic]
@@ -1198,7 +1198,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_slot_2_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:112
 [relic_slot_2_icon_graphic]
@@ -1248,7 +1248,7 @@ text=No Relic Power
 textalignv=centre
 textshadow=yes
 maxlines=1
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:116
 [relic_slot_2_description]
@@ -1304,7 +1304,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=relic_slot_3_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:122
 [relic_slot_3_icon_graphic]
@@ -1354,7 +1354,7 @@ text=No Relic Power
 textalignv=centre
 textshadow=yes
 maxlines=1
-onload=script10496(event_com, event_comsubid, 0)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 0)
 
 // 691:126
 [relic_slot_3_description]
@@ -1376,7 +1376,7 @@ type=graphic
 widthmode=minus
 heightmode=minus
 layer=relic_info_list_view_button_layer
-onload=script13914(event_com, mtxmgt_store_filter_view_mode_list_icons)
+onload=static_1x1_icon(event_com, mtxmgt_store_filter_view_mode_list_icons)
 
 // 691:128
 [relic_info_selected_info_button_graphic]
@@ -1384,7 +1384,7 @@ type=graphic
 widthmode=minus
 heightmode=minus
 layer=relic_info_selected_info_button_layer
-onload=script13914(event_com, rs3tli_24px_icon_button)
+onload=static_1x1_icon(event_com, rs3tli_24px_icon_button)
 
 // 691:129
 [relic_info_selected_info_icon_graphic]
@@ -1394,7 +1394,7 @@ height=16
 xmode=abs_centre
 ymode=abs_centre
 layer=relic_info_selected_info_button_layer
-onload=script13914(event_com, rs3tli_worldmap_info_icons)
+onload=static_1x1_icon(event_com, rs3tli_worldmap_info_icons)
 
 // 691:130
 [relic_slot_2_background_control_layer]
@@ -1406,7 +1406,7 @@ transmitop=1,2
 op1=Select
 op2=Unharness
 opcursor0=cursor_use
-onop=script14854(event_op, 2)
+onop=arch_relic_management_relic_slot_onop(event_op, 2)
 
 // 691:131
 [relic_slot_3_background_control_layer]
@@ -1418,7 +1418,7 @@ transmitop=1,2
 op1=Select
 op2=Unharness
 opcursor0=cursor_use
-onop=script14854(event_op, 3)
+onop=arch_relic_management_relic_slot_onop(event_op, 3)
 
 // 691:132
 [info_window_background]
@@ -1489,7 +1489,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=confirmation_header_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:139
 [confirmation_header_content_layer]
@@ -1542,7 +1542,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=confirmation_relic_slot_2_layer
-onload=script10896(arch_relic_management:confirmation_relic_slot_2_background_build_layer, arch_relic_management:confirmation_relic_slot_2_background_control_layer, rs3tli_content_container)
+onload=static_3x3_button(arch_relic_management:confirmation_relic_slot_2_background_build_layer, arch_relic_management:confirmation_relic_slot_2_background_control_layer, rs3tli_content_container)
 
 // 691:144
 [confirmation_relic_slot_2_background_build_layer]
@@ -1594,7 +1594,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=confirmation_relic_slot_3_layer
-onload=script10896(arch_relic_management:confirmation_relic_slot_3_background_build_layer, arch_relic_management:confirmation_relic_slot_3_background_control_layer, rs3tli_content_container)
+onload=static_3x3_button(arch_relic_management:confirmation_relic_slot_3_background_build_layer, arch_relic_management:confirmation_relic_slot_3_background_control_layer, rs3tli_content_container)
 
 // 691:150
 [confirmation_relic_slot_3_background_build_layer]
@@ -1622,7 +1622,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=confirmation_footer_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 691:153
 [confirmation_window_border]
@@ -1640,7 +1640,7 @@ xmode=abs_right
 layer=confirmation_window
 transmitop=1
 op1=Close
-onop=script14867
+onop=arch_relic_management_popup_close_button_onop
 
 // 691:155
 [confirmation_footer_content_layer]
@@ -1677,7 +1677,7 @@ xmode=abs_centre
 ymode=abs_bottom
 layer=confirmation_footer_content_layer
 colour=0x41555f
-onload=script8194(event_com, rs3_separator)
+onload=rs3_setup_rect(event_com, rs3_separator)
 
 // 691:158
 [confirmation_cancel_button_layer]
@@ -1689,7 +1689,7 @@ height=27
 xmode=abs_centre
 ymode=abs_bottom
 layer=confirmation_footer_content_layer
-onload=script13968(arch_relic_management:confirmation_cancel_button_build_layer, arch_relic_management:confirmation_cancel_button_control_layer, rs3tli_neutral_button, "Cancel")
+onload=static_3x1_button_text(arch_relic_management:confirmation_cancel_button_build_layer, arch_relic_management:confirmation_cancel_button_control_layer, rs3tli_neutral_button, "Cancel")
 
 // 691:159
 [confirmation_confirm_button_layer]
@@ -1701,7 +1701,7 @@ height=27
 xmode=abs_centre
 ymode=abs_bottom
 layer=confirmation_footer_content_layer
-onload=script13968(arch_relic_management:confirmation_confirm_button_build_layer, arch_relic_management:confirmation_confirm_button_control_layer, rs3tli_positive_button, "Confirm")
+onload=static_3x1_button_text(arch_relic_management:confirmation_confirm_button_build_layer, arch_relic_management:confirmation_confirm_button_control_layer, rs3tli_positive_button, "Confirm")
 
 // 691:160
 [confirmation_confirm_button_build_layer]
@@ -1742,7 +1742,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=confirmation_relic_slot_1_layer
-onload=script10896(arch_relic_management:confirmation_relic_slot_1_background_build_layer, arch_relic_management:confirmation_relic_slot_1_background_control_layer, rs3tli_content_container)
+onload=static_3x3_button(arch_relic_management:confirmation_relic_slot_1_background_build_layer, arch_relic_management:confirmation_relic_slot_1_background_control_layer, rs3tli_content_container)
 
 // 691:164
 [confirmation_relic_slot_1_background_build_layer]
@@ -1777,7 +1777,7 @@ type=layer
 width=72
 height=72
 layer=confirmation_relic_slot_1_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:168
 [confirmation_relic_slot_1_icon_graphic]
@@ -1832,7 +1832,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=confirmation_relic_slot_3_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:173
 [confirmation_relic_slot_3_icon_graphic]
@@ -1903,7 +1903,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=confirmation_relic_slot_2_icon_layer
-onload=script10896(event_com, null, rs3tli_icon_slot)
+onload=static_3x3_button(event_com, null, rs3tli_icon_slot)
 
 // 691:179
 [confirmation_relic_slot_2_icon_graphic]
@@ -1986,7 +1986,7 @@ layer=confirmation_cancel_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script14867
+onop=arch_relic_management_popup_close_button_onop
 
 // 691:186
 [relic_info_selected_members_icon_graphic]
@@ -2079,7 +2079,7 @@ layer=relic_loadout_activate_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onop=script19822
+onop=arch_relic_management_activate_button_onop
 
 // 691:195
 [relic_loadout_currency_graphic]
@@ -2111,7 +2111,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_0_tab
-onload=script8103(event_com)
+onload=rs3tli_modal_tab_on_layer_onload(event_com)
 
 // 691:198
 [loadout_0_tab_over_layer]
@@ -2121,7 +2121,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_0_tab
-onload=script9645(event_com)
+onload=rs3tli_modal_tab_over_layer_onload(event_com)
 
 // 691:199
 [loadout_0_tab_hit_layer]
@@ -2131,7 +2131,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_0_tab
-onload=script9646(event_com)
+onload=rs3tli_modal_tab_hit_layer_onload(event_com)
 
 // 691:200
 [loadout_0_tab_selected_layer]
@@ -2142,7 +2142,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=loadout_0_tab
 hide=yes
-onload=script9647(event_com)
+onload=rs3tli_modal_tab_selected_layer_onload(event_com)
 
 // 691:201
 [loadout_0_tab_active_layer]
@@ -2150,7 +2150,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=loadout_0_tab
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 691:202
 [loadout_0_tab_text_layer]
@@ -2178,7 +2178,7 @@ text=Loadout 1
 textalignh=centre
 textalignv=centre
 colour=0xaed0e0
-onload=script9653(event_com)
+onload=rs3tli_modal_tab_text_onload(event_com)
 
 // 691:204
 [loadout_1_tab_on_layer]
@@ -2188,7 +2188,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_1_tab
-onload=script8103(event_com)
+onload=rs3tli_modal_tab_on_layer_onload(event_com)
 
 // 691:205
 [loadout_1_tab_over_layer]
@@ -2198,7 +2198,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_1_tab
-onload=script9645(event_com)
+onload=rs3tli_modal_tab_over_layer_onload(event_com)
 
 // 691:206
 [loadout_1_tab_hit_layer]
@@ -2208,7 +2208,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_1_tab
-onload=script9646(event_com)
+onload=rs3tli_modal_tab_hit_layer_onload(event_com)
 
 // 691:207
 [loadout_1_tab_selected_layer]
@@ -2219,7 +2219,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=loadout_1_tab
 hide=yes
-onload=script9647(event_com)
+onload=rs3tli_modal_tab_selected_layer_onload(event_com)
 
 // 691:208
 [loadout_1_tab_active_layer]
@@ -2227,7 +2227,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=loadout_1_tab
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 691:209
 [loadout_1_tab_text_layer]
@@ -2255,7 +2255,7 @@ text=Loadout 2
 textalignh=centre
 textalignv=centre
 colour=0xaed0e0
-onload=script9653(event_com)
+onload=rs3tli_modal_tab_text_onload(event_com)
 
 // 691:211
 [loadout_2_tab_on_layer]
@@ -2265,7 +2265,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_2_tab
-onload=script8103(event_com)
+onload=rs3tli_modal_tab_on_layer_onload(event_com)
 
 // 691:212
 [loadout_2_tab_over_layer]
@@ -2275,7 +2275,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_2_tab
-onload=script9645(event_com)
+onload=rs3tli_modal_tab_over_layer_onload(event_com)
 
 // 691:213
 [loadout_2_tab_hit_layer]
@@ -2285,7 +2285,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_2_tab
-onload=script9646(event_com)
+onload=rs3tli_modal_tab_hit_layer_onload(event_com)
 
 // 691:214
 [loadout_2_tab_selected_layer]
@@ -2296,7 +2296,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=loadout_2_tab
 hide=yes
-onload=script9647(event_com)
+onload=rs3tli_modal_tab_selected_layer_onload(event_com)
 
 // 691:215
 [loadout_2_tab_active_layer]
@@ -2304,7 +2304,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=loadout_2_tab
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 691:216
 [loadout_2_tab_text_layer]
@@ -2332,7 +2332,7 @@ text=Loadout 3
 textalignh=centre
 textalignv=centre
 colour=0xaed0e0
-onload=script9653(event_com)
+onload=rs3tli_modal_tab_text_onload(event_com)
 
 // 691:218
 [loadout_3_tab_on_layer]
@@ -2342,7 +2342,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_3_tab
-onload=script8103(event_com)
+onload=rs3tli_modal_tab_on_layer_onload(event_com)
 
 // 691:219
 [loadout_3_tab_over_layer]
@@ -2352,7 +2352,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_3_tab
-onload=script9645(event_com)
+onload=rs3tli_modal_tab_over_layer_onload(event_com)
 
 // 691:220
 [loadout_3_tab_hit_layer]
@@ -2362,7 +2362,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=loadout_3_tab
-onload=script9646(event_com)
+onload=rs3tli_modal_tab_hit_layer_onload(event_com)
 
 // 691:221
 [loadout_3_tab_selected_layer]
@@ -2373,7 +2373,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=loadout_3_tab
 hide=yes
-onload=script9647(event_com)
+onload=rs3tli_modal_tab_selected_layer_onload(event_com)
 
 // 691:222
 [loadout_3_tab_active_layer]
@@ -2381,7 +2381,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=loadout_3_tab
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 691:223
 [loadout_3_tab_text_layer]
@@ -2409,5 +2409,5 @@ text=Loadout 4
 textalignh=centre
 textalignv=centre
 colour=0xaed0e0
-onload=script9653(event_com)
+onload=rs3tli_modal_tab_text_onload(event_com)
 

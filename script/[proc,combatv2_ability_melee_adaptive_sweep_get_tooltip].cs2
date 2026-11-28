@@ -1,0 +1,16 @@
+// 15732
+[proc,combatv2_ability_melee_adaptive_sweep_get_tooltip](struct $struct0, string $string0, int $int1)(string)
+def_int $int2 = 135;
+def_int $int3 = 30;
+def_obj $obj4 = inv_getobj(worn, 3);
+def_int $int5 = 0;
+if (oc_param($obj4, combatv2_melee_weapon) = 1) {
+    $int5 = ~combatv2_ability_get_equipped_weapon_type($obj4);
+}
+switch_int ($int5) {
+}
+$string0 = "<$string0><br>- <~combatv2_ability_tooltip_damage_range_tostring($struct0, $int2, calc($int2 + $int3), 0, $int1)>.";
+if (~combatv2_buff_melee_bloodlust_is_unlocked = true) {
+    $string0 = "<$string0><br>- <~combatv2_buff_melee_bloodlust_generate_stacks_tostring(2)>";
+}
+return($string0);

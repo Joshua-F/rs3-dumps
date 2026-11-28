@@ -1,0 +1,11 @@
+// 16744
+[proc,login_setup_auth_checkbox](component $component0)
+if (%loginscreen_remember_auth = null) {
+    %loginscreen_remember_auth = true;
+}
+if (~is_mobile_client = true) {
+    %loginscreen_remember_auth = true;
+}
+~cc_add_checkbox($component0, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, checkbox_default, "Trust this computer for 30 days");
+~cc_set_checkbox_states(true, true, %loginscreen_remember_auth);
+cc_setonbuttonpressed("login_set_remember_auth($component0, cc_getid)");

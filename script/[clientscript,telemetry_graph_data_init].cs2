@@ -1,0 +1,19 @@
+// 12305
+[clientscript,telemetry_graph_data_init](int $int0)
+if ($int0 = 1 & (if_getnextsubid(toplevel_v2:graph_data_layer) ! 0 | if_getnextsubid(toplevel_v2:graph_data_fine_layer) ! 0)) {
+    return;
+}
+cc_deleteall(toplevel_v2:graph_data_layer);
+cc_deleteall(toplevel_v2:graph_data_fine_layer);
+~telemetry_graph_data_reset;
+if_sethide(true, toplevel_v2:graph_data_layer);
+if_sethide(true, toplevel_v2:graph_data_fine_layer);
+if (~telemetry_member = 0) {
+    return;
+}
+if (%varclientbit_30618 = 0) {
+    ~telemetry_graph_change_focus(1, 0);
+} else {
+    %telemetry_graph_ids_changed = max(%telemetry_graph_ids_changed, 1);
+}
+if_setontimer("telemetry_graph_data_update", toplevel_v2:graph_listener);

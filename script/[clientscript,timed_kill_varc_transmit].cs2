@@ -1,0 +1,10 @@
+// 801
+[clientscript,timed_kill_varc_transmit]
+switch_int (%boss_instance_current_boss_client) {
+    case 999, 2017, 1000, 1001 :
+        ~timed_kill_time_countdown_update(%boss_instance_client_fight_length, %boss_instance_client_fight_length);
+        if_setontimer("timed_kill_timer_countdown(clientclock, %boss_instance_client_fight_length)", timed_kill:time_text);
+    case default :
+        ~timed_kill_time_update(%boss_instance_client_timer_elapsed);
+        if_setontimer("timed_kill_timer(clientclock)", timed_kill:time_text);
+}

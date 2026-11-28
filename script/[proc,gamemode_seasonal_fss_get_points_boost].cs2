@@ -1,0 +1,19 @@
+// 16843
+[proc,gamemode_seasonal_fss_get_points_boost](int $int0)(int)
+if (~script249 = false | ~gamemode_seasonal_fss_player_is_active = false) {
+    return(0);
+}
+def_int $int1 = 0;
+if (%gamemode_seasonal_fss_points_boost_tier = 1) {
+    $int1 = 10;
+} else if (%gamemode_seasonal_fss_points_boost_tier = 2) {
+    $int1 = 25;
+}
+switch_int ($int0) {
+    case 0 :
+        return(scale(~baselifepoints, 100, $int1));
+    case 1 :
+        return(scale(~basemaxprayerpoints_no_boost, 100, $int1));
+    case 2 :
+        return(scale(~script16855, 100, $int1));
+}

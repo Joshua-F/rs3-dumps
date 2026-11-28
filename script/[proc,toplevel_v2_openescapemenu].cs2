@@ -1,0 +1,30 @@
+// 8177
+[proc,toplevel_v2_openescapemenu]
+if (%toplevel_v2_edit_mode = true) {
+    if (%toplevel_v2_hud_hidden = 0) {
+        mes("You can't do that in Edit Mode.");
+    }
+    return;
+}
+if (%cutscene_status > 0) {
+    mes("You can't do that right now.");
+    return;
+}
+if (~is_mobile_client_or_if = true & ~script14439 = true) {
+    return;
+}
+if (worldlist_fetch = false) {
+}
+if_sethide(false, toplevel_v2:escape_menu);
+if_sethide(true, escape_menu:logout_popup);
+if_sethide(true, escape_menu_mobile:logout_popup);
+~toplevel_v2_sound_event(9);
+~keyboard_manager_request_control(1, 1);
+~toplevel_v2_escapemenu_switch_mode(1);
+if (~is_mobile_client_or_if = true) {
+    ~mobile_fullscreen_interface_open(true);
+    ~enable_gamescreen(false);
+    ~escape_menu_mobile_setup_player_name;
+} else {
+    ~intern_notes_redraw_dynamic_notes(escape_menu:parents_intern_notes);
+}

@@ -1,0 +1,19 @@
+// 6539
+[proc,loot_find_open_child_window]()(int)
+def_int $int0 = ~toplevel_v2_child_is_open(2);
+if ($int0 ! -1) {
+    return($int0);
+}
+if (~is_mobile_client_or_if = false) {
+    return(-1);
+}
+def_int $int1 = 0;
+def_int $int2 = 0;
+while ($int1 < 30) {
+    $int2 = ~script2384($int1, 1);
+    if (~toplevel_v2_child_is_open($int2) ! -1) {
+        return($int2);
+    }
+    $int1 = calc($int1 + 1);
+}
+return(-1);

@@ -1,0 +1,27 @@
+// 8575
+[proc,prayer_quick_load_presets](component $component0)
+if (%prayer_quick_number_of_presets = 0) {
+    if_sethide(true, prayer_quick_preset_interface:scrollbar_layer);
+} else {
+    if_sethide(false, prayer_quick_preset_interface:scrollbar_layer);
+}
+cc_deleteall(prayer_quick_preset_interface:preset_button_layer);
+cc_deleteall(prayer_quick_preset_interface:preset_name_layer);
+cc_deleteall(prayer_quick_preset_interface:preset_rubbish_btn_layer);
+cc_deleteall(prayer_quick_preset_interface:preset_ability_layer);
+cc_deleteall(prayer_quick_preset_interface:preset_edit_btn_layer);
+def_int $int1 = 0;
+def_int $int2 = 0;
+while ($int1 = 0) {
+    if (~prayer_quick_preset_lookup($int2) = 0) {
+        ~prayer_quick_create_new_preset_button($int2);
+        $int1 = 1;
+    } else {
+        ~prayer_quick_create_preset_button($int2);
+        ~prayer_quick_ability_icons($int2);
+    }
+    if (++$int2 > 9) {
+        $int1 = 1;
+        return;
+    }
+}

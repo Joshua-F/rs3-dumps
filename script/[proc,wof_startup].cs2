@@ -2,13 +2,13 @@
 [proc,wof_startup]
 %wof_slot_spinner = 0;
 def_int $int0 = 82116608;
-def_int $int1 = max(0, ~script6950);
+def_int $int1 = max(0, ~wof_get_spin_count_client);
 def_string $string0 = "Whether to use a single key, or to use one after another.";
 def_struct $struct2 = ~trh_promo_current;
 if (platformtype ! ^platformtype_default & platformtype ! ^platformtype_jagex) {
     if_setsize(48, 48, ^setsize_abs, ^setsize_abs, wheel_of_fortune:wheel_close_button_layer);
     if_setposition(1, 1, ^setpos_abs_right, ^setpos_abs_top, wheel_of_fortune:wheel_close_button_layer);
-    if_setonclick("script7774($string0, wheel_of_fortune:multi_wrapper, -1, 0)", wheel_of_fortune:multi_wrapper);
+    if_setonclick("info_box_component_draw($string0, wheel_of_fortune:multi_wrapper, -1, 0)", wheel_of_fortune:multi_wrapper);
 }
 switch_struct ($struct2) {
     case trh87_promo :
@@ -40,9 +40,9 @@ if (%wof_reward_slot > 0 | %wof_result_slot_client > 0) {
 } else {
     ~wof_show_wheel;
 }
-~script3904;
+~trh_paintover_apply_all;
 %wof_result_slot_client = -1;
-if_setonvarctransmit("script5880{wof_rsspintoken_balance}", wheel_of_fortune:spins_left_text);
-if_setonvartransmit("script5880{wof_main_5, wof_main_8}", wheel_of_fortune:spins_left_text);
+if_setonvarctransmit("wof_spins_left_ontransmit{wof_rsspintoken_balance}", wheel_of_fortune:spins_left_text);
+if_setonvartransmit("wof_spins_left_ontransmit{wof_main_5, wof_main_8}", wheel_of_fortune:spins_left_text);
 %wof_in_progress = 0;
-~script5881;
+~wof_spins_left_ontransmit;

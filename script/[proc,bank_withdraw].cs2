@@ -12,7 +12,7 @@ if (%bankcert = 1 & $inv3 ! worn) {
         $boolean7 = true;
     }
 }
-$boolean6 = ~script5175($boolean6, $obj0);
+$boolean6 = ~bank_use_placeholders($boolean6, $obj0);
 def_int $int8 = 0;
 def_int $int9 = 0;
 if ($inv3 = worn) {
@@ -69,7 +69,7 @@ if ($inv3 = worn) {
 }
 if ($inv3 = inv) {
     if ($obj0 = coins & ~bank_in_wilderness = 0) {
-        $int8 = ~script17405($int1);
+        $int8 = ~pouch_itemspace2_int($int1);
     } else if ($boolean7 = true) {
         $int8 = ~bank_sideinv_itemspace($inv3, oc_cert($obj0), $int1, inv_size($inv3));
     } else {
@@ -82,7 +82,7 @@ if ($int8 >= $int1) {
     ~bank_mes("You don't have enough inventory space.");
     return(false);
 }
-if (~script6486 = true) {
+if (~bank_withdraw_loading_group_storage = true) {
     ~bank_error_sound;
     ~bank_mes("You can't do that whilst opening Group Ironman Storage.");
     return(false);
@@ -109,7 +109,7 @@ if (oc_hasvarobj($obj0) = false) {
         }
     }
     if ($int1 = $int5) {
-        ~script6961($int2, $obj0, $boolean6);
+        ~bank_slot_emptied($int2, $obj0, $boolean6);
     }
 } else {
     if ($int2 = -1) {
@@ -122,7 +122,7 @@ if (oc_hasvarobj($obj0) = false) {
     if (--$int1 > 0) {
         ~script6795($int2, $obj0, $inv3, $int1, $boolean6);
     } else {
-        ~script6961($int2, $obj0, $boolean6);
+        ~bank_slot_emptied($int2, $obj0, $boolean6);
     }
 }
 if ($int8 > 0) {

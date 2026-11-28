@@ -1,0 +1,14 @@
+// 17315
+[clientscript,trh192_play_default_anim](component $component0, int $int1, int $int2, string $string0)
+if ($int1 <= 0) {
+    ~trh192_target_progress_update_target($int2, $string0);
+    if ($component0 = trh192_overlay:character_model) {
+        %trh192_character_firing_animation_occuring = 0;
+        if_setnpcmodel(~trh192_get_character_npc(0), trh192_overlay:character_model);
+        if_setmodelanim(trh192_looting_range_idle, $component0);
+    }
+    if_setontimer(null, $component0);
+    %trh192_trueshot_firing = 0;
+} else {
+    if_setontimer("trh192_play_default_anim($component0, calc($int1 - 1), $int2, $string0)", $component0);
+}

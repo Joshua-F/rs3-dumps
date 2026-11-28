@@ -1,0 +1,14 @@
+// 19518
+[proc,group_ironman_storage_build_positions](int $int0)
+if (%bank_searchmode_client = true) {
+    ~group_ironman_storage_show_search(%bank_lastsearchstring, $int0);
+} else if (%bank_filter ! 0) {
+    switch_int (%bank_filter) {
+        case default :
+            ~group_ironman_storage_filter_simple(%bank_filter, $int0);
+        case 4, 1 :
+            ~group_ironman_storage_filter_complex(%bank_filter, $int0);
+    }
+} else {
+    ~group_ironman_storage_show_all;
+}

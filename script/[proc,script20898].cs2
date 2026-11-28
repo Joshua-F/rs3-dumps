@@ -25,17 +25,17 @@ def_int $int9 = 50;
 def_int $int10 = calc(50 / 2 - 32 / 2);
 def_int $int11 = calc($int8 - 36 - 5 * 2);
 if (%stock_search_history_1 ! null) {
-    $int5, $int6 = ~script20899($component1, $int5, $int6, $int9, "Recent searches:");
-    $int5, $int6, $int4 = ~script20900($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_1, $int10, $int11, 1);
-    $int5, $int6, $int4 = ~script20900($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_2, $int10, $int11, 1);
-    $int5, $int6, $int4 = ~script20900($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_3, $int10, $int11, 1);
+    $int5, $int6 = ~stock_search_add_header($component1, $int5, $int6, $int9, "Recent searches:");
+    $int5, $int6, $int4 = ~stock_search_add_button($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_1, $int10, $int11, 1);
+    $int5, $int6, $int4 = ~stock_search_add_button($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_2, $int10, $int11, 1);
+    $int5, $int6, $int4 = ~stock_search_add_button($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, %stock_search_history_3, $int10, $int11, 1);
 }
 def_int $int12 = 0;
 def_int $int13 = inv_size(stock_favourites);
 if (inv_freespace(stock_favourites) < $int13) {
-    $int5, $int6 = ~script20899($component1, $int5, $int6, $int9, "Favourites:");
+    $int5, $int6 = ~stock_search_add_header($component1, $int5, $int6, $int9, "Favourites:");
     while ($int12 < $int13) {
-        $int5, $int6, $int4 = ~script20900($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, inv_getobj(stock_favourites, $int12), $int10, $int11, 2);
+        $int5, $int6, $int4 = ~stock_search_add_button($component1, $component2, $int5, $int6, $int8, $int9, %stock_offeritem, inv_getobj(stock_favourites, $int12), $int10, $int11, 2);
         $int12 = calc($int12 + 1);
     }
 }
@@ -52,6 +52,6 @@ if ($int0 = 1) {
 } else {
     %stock_search_scroll_pos = if_getscrolly($component3);
 }
-~script11702(%stock_search_height, %stock_search_scroll_pos);
+~embedded_objdialog_scrollbar(%stock_search_height, %stock_search_scroll_pos);
 if_setonvartransmit("script20897{stock_search_history_1, stock_search_history_2, stock_search_history_3}", $component3);
 return(true);

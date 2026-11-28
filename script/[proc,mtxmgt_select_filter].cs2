@@ -1,0 +1,14 @@
+// 10653
+[proc,mtxmgt_select_filter](int $int0, int $int1)
+%mtxmgt_selected_filter = $int0;
+if ($int1 = 1) {
+    ~mtxmgt_clear_all_lists;
+    ~mtxmgt_build_list(%mtxmgt_selected_tab_subcat, %mtxmgt_show_all, 0, %mtxmgt_search_save);
+}
+def_component $component2 = enum(int, component, mtxmgt_subcat_lists, %mtxmgt_selected_tab_subcat);
+if (%mtxmgt_selected_category ! 2) {
+    ~mtxmgt_move_selection(%mtxmgt_last_selected_component, %mtxmgt_last_selected_comsubid);
+} else if ($component2 ! null) {
+    ~mtxmgt_move_selection(%mtxmgt_last_selected_component, %mtxmgt_last_selected_comsubid);
+}
+~mtxmgt_filters_hide_list;

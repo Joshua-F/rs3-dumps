@@ -1,0 +1,14 @@
+// 14504
+[proc,collection_get_collected_count](dbrow $dbrow0)(int)
+if ($dbrow0 = null) {
+    return(0);
+}
+def_int $int1 = 0;
+def_int $int2 = db_getfieldcount($dbrow0, collection:col13);
+def_int $int3 = -1;
+while (++$int3 < $int2) {
+    if (~collection_get_item_amount_by_index($dbrow0, $int3) > 0) {
+        $int1 = calc($int1 + 1);
+    }
+}
+return($int1);

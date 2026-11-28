@@ -39,13 +39,13 @@ def_int $int31 = -1;
 def_int $int32 = -1;
 def_int $int33 = if_getscrolly($component16);
 def_int $int34 = 19;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $int34 = 27;
 }
 def_int $int35 = calc($int34 * $int30);
 def_int $int36 = if_getheight($component16);
 def_int $int37 = if_getwidth($component4);
-def_int $int38 = ~script3365($component23);
+def_int $int38 = ~if_getx_absolute($component23);
 def_string $string3 = "Temporarily leave your clan chat channel";
 if ($int0 <= -1) {
     $int0 = if_getx($component4);
@@ -54,10 +54,10 @@ $int0 = max(0, min($int0, calc(if_getwidth($component23) - $int37)));
 if ($int0 > 0) {
     %clan_line_pos = $int0;
 }
-def_int $int39 = calc($int0 + $int38 - ~script3365($component9));
-def_int $int40 = calc(if_getwidth($component11) - ($int0 + ($int38 - ~script3365($component11)) + $int37));
+def_int $int39 = calc($int0 + $int38 - ~if_getx_absolute($component9));
+def_int $int40 = calc(if_getwidth($component11) - ($int0 + ($int38 - ~if_getx_absolute($component11)) + $int37));
 def_int $int41 = 0;
-if (player_group_find = true & ~script10281(~script10275) = true) {
+if (player_group_find = true & ~group_is_recruiter(~group_get_my_slot) = true) {
     $int41 = 1;
 }
 def_int $int42 = 0;
@@ -67,9 +67,9 @@ if (activeclanchannel_getuserrank($int2) >= activeclanchannel_getrankkick) {
 if_setposition($int0, 0, ^setpos_abs_left, ^setpos_abs_centre, $component4);
 if_sethide(false, $component4);
 ~script4470($component5, $component6);
-~script5395($component7, $component8);
-if_setonmouserepeat("script8799($string3, event_com, event_comsubid)", $component22);
-if_setonmouseleave("script8805", $component22);
+~clan_chat_show_check_resources_button($component7, $component8);
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string3, event_com, event_comsubid)", $component22);
+if_setonmouseleave("toplevel_v2_clear_tooltips", $component22);
 if_setop(1, "Leave Clan Chat channel", $component22);
 if_setsize($int40, 0, ^setsize_abs, ^setsize_minus, $component11);
 if_setsize($int40, 0, ^setsize_abs, ^setsize_minus, $component12);
@@ -80,8 +80,8 @@ if_settext("<col=EE7600><activeclanchannel_getclanname></col> - <tostring($int30
 if_setgraphic("aif_clanchat_icons,12", $component21);
 if (activeclansettings_find_affined(0) = true) {
     $string1 = "Clan size: <tostring(activeclansettings_getaffinedcount)>";
-    if_setonmouserepeat("script8799($string1, event_com, event_comsubid)", $component20);
-    if_setonmouseleave("script8805", $component20);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_default($string1, event_com, event_comsubid)", $component20);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", $component20);
 }
 def_struct $struct43 = ~clan_cup_visible;
 def_int $int44 = 0;
@@ -99,8 +99,8 @@ if ($struct43 ! null) {
         case 1 :
             $string2 = "There are <tostring(calc(struct_param($struct43, clan_cup_start_runeday) - date_runeday))> day(s) until the next Clan Cup: <struct_param($struct43, clan_cup_name)>! Press the trophy for more information.";
     }
-    if_setonmouserepeat("script8799($string2, event_com, event_comsubid)", $component25);
-    if_setonmouseleave("script8805", $component25);
+    if_setonmouserepeat("toplevel_v2_text_tooltip_default($string2, event_com, event_comsubid)", $component25);
+    if_setonmouseleave("toplevel_v2_clear_tooltips", $component25);
 } else {
     if_sethide(true, $component25);
 }
@@ -118,16 +118,16 @@ while ($int26 < $int30) {
     }
     $int29 = calc($int26 * $int34);
     if (cc_find($component10, $int27) = true) {
-        ~script455($int29, activeclanchannel_getuserrank($int27), $int32);
+        ~clan_shared_set_rank($int29, activeclanchannel_getuserrank($int27), $int32);
     }
     if (cc_find($component9, $int27) = true) {
-        ~script454($string4, $string0, $int39, $int29, $int41, $int42);
+        ~clan_shared_set_name($string4, $string0, $int39, $int29, $int41, $int42);
     }
     if (cc_find($component12, $int27) = true & .cc_find($component11, $int27) = true) {
-        ~script459($int40, $int29, activeclanchannel_getuserworld($int27), $component11, $component1);
+        ~clan_shared_set_world($int40, $int29, activeclanchannel_getuserworld($int27), $component11, $component1);
     }
     if (cc_find($component13, $int27) = true) {
-        ~script460($int29);
+        ~clan_shared_set_button($int29);
     }
     $int26 = calc($int26 + 1);
 }
@@ -160,12 +160,12 @@ if (%clan_chat_selected_slot >= 0) {
         }
     } else {
         if_sethide(false, $component18);
-        ~script4628($component1);
+        ~clan_list_popout_button_close($component1);
     }
 }
 if (%clan_chat_selected_slot < 0 & if_find($component19) = true & cc_getwidth > 1) {
     if_sethide(false, $component18);
-    ~script4628($component1);
+    ~clan_list_popout_button_close($component1);
 }
 if ($int35 > $int36) {
     ~rs3_scrollbar_vertical($component17, $component16);

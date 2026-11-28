@@ -1,0 +1,12 @@
+// 9929
+[proc,toplevel_v2_ribbon_button_count]()(int)
+if (%toplevel_v2_legacy_interface = 1) {
+    return(~toplevel_v2_get_ribbon_legacy_button_count);
+}
+if (~is_mobile_client_or_if = true) {
+    return(8);
+}
+if (if_find(toplevel_v2_ribbon:ribbon_root) = true) {
+    return(cc_param(ribbon_last_drawn_count));
+}
+return(0);

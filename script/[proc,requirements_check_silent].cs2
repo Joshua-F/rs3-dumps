@@ -1,0 +1,40 @@
+// 17248
+[proc,requirements_check_silent](dbrow $dbrow0)(boolean)
+if ($dbrow0 = null) {
+    return(true);
+}
+if (db_getrowtable($dbrow0) ! requirements) {
+    ~error("Invalid dbrow, pretending requirements are not met.");
+    return(false);
+}
+if (db_getfield($dbrow0, requirements:col0, 0) = true & map_members = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col1) > 0 & ~requirements_check_silent_skills($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col2) > 0 & ~requirements_check_silent_skills_base($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col3) > 0 & ~requirements_check_silent_quest_not_started($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col4) > 0 & ~requirements_check_silent_quest_complete($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col5) > 0 & ~script17252($dbrow0) = false) {
+    return(false);
+}
+if (db_getfield($dbrow0, requirements:col6, 0) ! -1 & ~requirements_check_silent_quest_points($dbrow0) = false) {
+    return(false);
+}
+if (db_getfield($dbrow0, requirements:col7, 0) ! -1 & ~requirements_check_silent_combat_level($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col8) > 0 & ~requirements_check_silent_achievement_complete($dbrow0) = false) {
+    return(false);
+}
+if (db_getfieldcount($dbrow0, requirements:col9) > 0 & ~script17256($dbrow0) = false) {
+    return(false);
+}
+return(true);

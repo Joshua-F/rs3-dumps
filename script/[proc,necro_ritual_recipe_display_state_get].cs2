@@ -1,0 +1,84 @@
+// 17523
+[proc,necro_ritual_recipe_display_state_get](dbrow $dbrow0)(boolean)
+if ($dbrow0 = null) {
+    return(false);
+}
+def_boolean $boolean1 = false;
+def_int $int2 = 0;
+switch_dbrow ($dbrow0) {
+    case default :
+        if (%quest_necromancy_tutorial_main < 70) {
+            return(false);
+        }
+    case quest_necromancy_tutorial_ritual_recipe_makeshift_communion :
+        if (%quest_necromancy_tutorial_main > 50) {
+            return(false);
+        }
+    case necro_ritual_recipe_lesser_ensoul_material :
+        if (%quest_necromancy_city_smith_main = 15 | %quest_necromancy_tutorial_main < 70) {
+            return(false);
+        }
+    case quest_necromancy_city_smith_recipe_ensoul_material :
+        if (%quest_necromancy_city_smith_main ! 15) {
+            return(false);
+        }
+    case quest_necromancy_harbinger_recipe_empower_vessel :
+        if (%quest_necromancy_harbinger_main ! 45) {
+            return(false);
+        }
+    case quest_necromancy_city_band_recipe_ensoul_trumpet :
+        if (%quest_necromancy_city_band_trumpet_subquest ! 2) {
+            return(false);
+        }
+    case quest_vorkath_recipe_soulfarer_um :
+        if (%quest_vorkath_main ! 47) {
+            return(false);
+        }
+    case quest_vorkath_recipe_soulfarer_ungael :
+        if (%quest_vorkath_main ! 56) {
+            return(false);
+        }
+    case life_death_ritual_recipe_ensoul_moonstone :
+        if (~script19066 = false) {
+            return(false);
+        }
+    case necro_ritual_recipe_ensoul_slayer_helm :
+        if (%slayer_helmet_necromancy_attachment_unlocked = 1) {
+            return(false);
+        }
+    case quest_desert_finale_recipe_ritual_ungael :
+        if (%quest_desert_finale_main ! 108) {
+            return(false);
+        }
+    case quest_desert_finale_recipe_ritual_um :
+        if (%quest_desert_finale_main ! 120) {
+            return(false);
+        }
+}
+$boolean1, $int2 = ~necro_ritual_req_check_hidden($dbrow0);
+if (~necro_ritual_recipe_to_recipe_hidden_get($dbrow0) = true & $boolean1 = false) {
+    return(false);
+}
+if (%necro_ritual_recipe_selection_filter_locked = 1) {
+    return(true);
+}
+def_boolean $boolean3 = true;
+def_string $string0 = "";
+$boolean3, $string0 = ~necro_ritual_req_check_site_size($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_site_location($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_levels($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_quests($dbrow0);
+if ($boolean3 = false) {
+    return(false);
+}
+$boolean3, $string0 = ~necro_ritual_req_check_custom($dbrow0);
+return($boolean3);

@@ -3,10 +3,10 @@
 def_int $int3 = chatphrase_getdynamiccommandcount($chatphrase1);
 def_int $int4 = 0;
 if ($int3 > 0) {
-    while (~script8631($int2) < $int3 & ~script8631($int2) < 10) {
-        $int4 = chatphrase_getdynamiccommand($chatphrase1, ~script8631($int2));
+    while (~toplevel_v2_get_quickchat_phrase_count($int2) < $int3 & ~toplevel_v2_get_quickchat_phrase_count($int2) < 10) {
+        $int4 = chatphrase_getdynamiccommand($chatphrase1, ~toplevel_v2_get_quickchat_phrase_count($int2));
         if ($int4 = 0) {
-            ~script1044($chatphrase1, $int2);
+            ~quickchat_phrase_listdialog($chatphrase1, $int2);
             return;
         }
         if ($int4 = 1) {
@@ -21,7 +21,7 @@ if ($int3 > 0) {
             ~quickchat_phrase_countdialog($chatphrase1, $int2);
             return;
         }
-        ~script8632($int2, calc(~script8631($int2) + 1));
+        ~toplevel_v2_set_quickchat_phrase_count($int2, calc(~toplevel_v2_get_quickchat_phrase_count($int2) + 1));
     }
 }
 ~quickchat_phrase_send($chatphrase1, $int2);

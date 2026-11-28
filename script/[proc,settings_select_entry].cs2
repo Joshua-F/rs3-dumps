@@ -1,7 +1,7 @@
 // 2514
 [proc,settings_select_entry](int $int0)
 def_int $int1 = 1023;
-def_int $int2 = ~script20385;
+def_int $int2 = ~settings_get_last_master_category;
 def_dbrow $dbrow3 = enum(int, dbrow, settings_all_categories, $int0);
 def_dbrow $dbrow4 = null;
 def_int $int5 = db_getfieldcount($dbrow3, settings_category:col3);
@@ -14,11 +14,11 @@ if ($int5 > 0) {
             case default :
                 $int6 = $int5;
             case 1 :
-                if (~script6431 = false) {
+                if (~is_mobile_client_or_if = false) {
                     $int6 = $int5;
                 }
             case 2 :
-                if (~script6431 = true) {
+                if (~is_mobile_client_or_if = true) {
                     $int6 = $int5;
                 }
             case 4 :
@@ -30,7 +30,7 @@ if ($int5 > 0) {
                     $int6 = $int5;
                 }
             case 5 :
-                if (~script19316 = false) {
+                if (~group_ironman_mode = false) {
                     $int6 = $int5;
                 }
             case 6 :
@@ -46,7 +46,7 @@ if ($int5 > 0) {
 } else {
     $int1 = ~settings_find_master($dbrow3);
 }
-~script20383($int1);
-~script20384($int0);
+~settings_set_last_master_category($int1);
+~settings_set_last_category($int0);
 %settings_struct_selected = null;
 %settings_slider_selected = null;

@@ -1,0 +1,28 @@
+// 20599
+[proc,marketplace_featured_carousel_draw_price](dbrow $dbrow0, component $component1, component $component2, component $component3)
+if_sethide(true, $component1);
+def_dbrow $dbrow4 = db_getfield($dbrow0, marketplace_featured_data:col9, 0);
+def_graphic $graphic5 = null;
+def_struct $struct6 = null;
+def_int $int7 = -1;
+def_int $int8 = -1;
+def_boolean $boolean9 = true;
+def_int $int10 = 0;
+$boolean9, $int10 = ~marketplace_featured_available_check($dbrow0);
+if ($dbrow4 ! null & $boolean9 = true) {
+    $struct6 = db_getfield($dbrow4, marketplace_store_item:col6, 0);
+    if ($struct6 ! null) {
+        $int7 = db_getfield($dbrow4, marketplace_store_item:col7, 0);
+        $graphic5 = ~marketplace_get_currency_icon($int7);
+        if ($int7 ! -1) {
+            $int8 = ~marketplace_get_price($struct6, $int7);
+        }
+        if ($int8 ! -1) {
+            if ($graphic5 ! null) {
+                if_setgraphic($graphic5, $component2);
+            }
+            if_settext(tostring_localised($int8, true), $component3);
+            if_sethide(false, $component1);
+        }
+    }
+}

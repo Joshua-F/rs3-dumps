@@ -1,0 +1,35 @@
+// 10693
+[clientscript,divdnd_activate_countdown](component $component0)
+def_component $component1 = null;
+def_component $component2 = null;
+def_component $component3 = null;
+def_int $int4 = 12;
+switch_component ($component0) {
+    case divdnd_overlay:memories1_button :
+        if (%divdnd_double_points = 0 | if_gethide(divdnd_overlay:memories1_countdown) = false) {
+            return;
+        }
+        $component1 = divdnd_overlay_timer:timer_memories_1;
+        $component2 = divdnd_overlay:memories1_countdown;
+        $component3 = divdnd_overlay:memories1_countdown_text;
+        $int4 = 24;
+    case divdnd_overlay:memories2_button :
+        if (%divdnd_immunity = 0 | if_gethide(divdnd_overlay:memories2_countdown) = false) {
+            return;
+        }
+        $component1 = divdnd_overlay_timer:timer_memories_2;
+        $component2 = divdnd_overlay:memories2_countdown;
+        $component3 = divdnd_overlay:memories2_countdown_text;
+    case divdnd_overlay:robots1_button :
+        if (%divdnd_enemy_points = 0 | if_gethide(divdnd_overlay:robots1_countdown) = false) {
+            return;
+        }
+        $component1 = divdnd_overlay_timer:timer_robots1;
+        $component2 = divdnd_overlay:robots1_countdown;
+        $component3 = divdnd_overlay:robots1_countdown_text;
+    case default :
+        return;
+}
+if_sethide(false, $component2);
+if_settext(tostring($int4), $component3);
+if_setontimer("divdnd_countdown_timer($component1, $component2, $component3, $int4, 1)", $component1);

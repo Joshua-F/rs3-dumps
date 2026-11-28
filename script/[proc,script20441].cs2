@@ -10,7 +10,7 @@ if ($int1 = 0) {
     $boolean4 = false;
 } else if ($int0 ! %anniversary_skillcapes_current_focus) {
     $string2 = "Focus on <$string0> to earn shards towards your <$string1>!";
-    if (%anniversary_skillcapes_current_focus ! 0 & ~script20432($int0, ~script20424($int0)) = 1) {
+    if (%anniversary_skillcapes_current_focus ! 0 & ~script20432($int0, ~anniversary_skillcapes_event_get_skill_dbrow($int0)) = 1) {
         $string2 = "<$string2> <col=EB2F2F>Changing your focussed skill will remove all upgrade shards.";
     }
     $boolean4 = true;
@@ -35,8 +35,8 @@ if (if_find(timed_event:anniversary_skillcapes_selected_cape_layer) = true) {
     }
 }
 if ($obj3 ! null) {
-    ~script3536("Left: Regular skillcape.<br>Right: Inverted skillcape.", timed_event:icon_holder_capes, -1);
+    ~toplevel_v2_setup_platform_tooltip("Left: Regular skillcape.<br>Right: Inverted skillcape.", timed_event:icon_holder_capes, -1);
 } else {
-    ~script16247(timed_event:icon_holder_capes, -1);
+    ~toplevel_v2_clear_platform_tooltip(timed_event:icon_holder_capes, -1);
 }
 if_sethide(~negate_bool($boolean4), timed_event:anniversary_skillcapes_focus_button);

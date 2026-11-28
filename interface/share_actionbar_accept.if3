@@ -43,7 +43,7 @@ height=96
 xmode=abs_centre
 ymode=abs_centre
 layer=confirm_layer
-onload=script8420(share_actionbar_accept:confirm_share_window_background, share_actionbar_accept:confirm_share_window_border, share_actionbar_accept:confirm_share_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(share_actionbar_accept:confirm_share_window_background, share_actionbar_accept:confirm_share_window_border, share_actionbar_accept:confirm_share_window_content, null, "", toplevel_v2_bespoke_window_skin_data, -1)
 
 // 574:4
 [accept_share_window]
@@ -53,7 +53,7 @@ width=167
 height=280
 widthmode=minus
 ymode=abs_centre
-onload=script8420(share_actionbar_accept:accept_share_window_background, share_actionbar_accept:accept_share_window_border, share_actionbar_accept:accept_share_window_content, share_actionbar_accept:accept_share_window_close_button, "Action bar offer", toplevel_v2_default_main_modal_skin_data, 1007)
+onload=toplevel_v2_draw_window_skin(share_actionbar_accept:accept_share_window_background, share_actionbar_accept:accept_share_window_border, share_actionbar_accept:accept_share_window_content, share_actionbar_accept:accept_share_window_close_button, "Action bar offer", toplevel_v2_default_main_modal_skin_data, 1007)
 
 // 574:5
 [accept_share_window_background]
@@ -149,7 +149,7 @@ width=266
 height=72
 xmode=abs_centre
 layer=actionbar_layer
-onload=script6986(574)
+onload=combatv2_actionbar_onload(574)
 onvartransmit=script164(share_actionbar_accept:revolutions_highlight){combatv2_generic_base_var_1}
 
 // 574:13
@@ -241,9 +241,9 @@ xmode=abs_centre
 ymode=abs_centre
 layer=actionbar_scroller
 graphic=rs3_hud_combat_set_display
-onmouseleave=script8805
-onop=script7024(event_com, event_op)
-onmouserepeat=script8799("Switch the action bar", event_com, event_comsubid)
+onmouseleave=toplevel_v2_clear_tooltips
+onop=combatv2_customise_modifier_keybind(event_com, event_op)
+onmouserepeat=toplevel_v2_text_tooltip_default("Switch the action bar", event_com, event_comsubid)
 
 // 574:21
 [fullscreen_arrow_text]
@@ -261,8 +261,8 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xb37a2f
-onload=script7009(event_com)
-onvartransmit=script7009(event_com){combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1}
+onload=combatv2_actionbar_update_arrow_text(event_com)
+onvartransmit=combatv2_actionbar_update_arrow_text(event_com){combatv2_actionbar_current_bar_base_var_1, combatv2_actionbar_current_bar_base_var_1}
 
 // 574:22
 [fullscreen_down_arrow]
@@ -278,7 +278,7 @@ transmitop=1
 op1=Previous
 onmouseover=graphic_swapper(event_com, "rs3_btn_set_selection,3")
 onmouseleave=graphic_swapper(event_com, "rs3_btn_set_selection,1")
-onmouserepeat=script8799("Switch to the previous action bar", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Switch to the previous action bar", event_com, event_comsubid)
 
 // 574:23
 [fullscreen_up_arrow]
@@ -295,7 +295,7 @@ transmitop=1
 op1=Next
 onmouseover=graphic_swapper(event_com, "rs3_btn_set_selection,3")
 onmouseleave=graphic_swapper(event_com, "rs3_btn_set_selection,1")
-onmouserepeat=script8799("Switch to the next action bar", event_com, event_comsubid)
+onmouserepeat=toplevel_v2_text_tooltip_default("Switch to the next action bar", event_com, event_comsubid)
 
 // 574:24
 [positive_button_on_layer]
@@ -305,7 +305,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=accept_share_button_layer
-onload=script7041(event_com)
+onload=rs3tli_positive_button_on_layer_onload(event_com)
 
 // 574:25
 [positive_button_over_layer]
@@ -315,7 +315,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=accept_share_button_layer
-onload=script7042(event_com)
+onload=rs3tli_positive_button_over_layer_onload(event_com)
 
 // 574:26
 [positive_button_hit_layer]
@@ -325,7 +325,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=accept_share_button_layer
-onload=script7044(event_com)
+onload=rs3tli_positive_button_hit_layer_onload(event_com)
 
 // 574:27
 [positive_button_selected_layer]
@@ -336,7 +336,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=accept_share_button_layer
 hide=yes
-onload=script7047(event_com)
+onload=rs3tli_positive_button_selected_layer_onload_nohide(event_com)
 
 // 574:28
 [accept_share_button]
@@ -347,7 +347,7 @@ layer=accept_share_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 574:29
 [positive_button_disabled_layer]
@@ -358,7 +358,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=accept_share_button_layer
 hide=yes
-onload=script7060(event_com)
+onload=rs3tli_positive_button_disabled_layer_onload_nohide(event_com)
 
 // 574:30
 [positive_button_text_layer]
@@ -384,7 +384,7 @@ text=Accept
 textalignh=centre
 textalignv=centre
 colour=0x000000
-onload=script7061(event_com)
+onload=rs3tli_positive_button_text_onload(event_com)
 
 // 574:32
 [negative_button_on_layer]
@@ -394,7 +394,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_share_button_layer
-onload=script7275(event_com)
+onload=rs3tli_negative_button_on_layer_onload(event_com)
 
 // 574:33
 [negative_button_over_layer]
@@ -404,7 +404,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_share_button_layer
-onload=script7276(event_com)
+onload=rs3tli_negative_button_over_layer_onload(event_com)
 
 // 574:34
 [negative_button_hit_layer]
@@ -414,7 +414,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_share_button_layer
-onload=script7277(event_com)
+onload=rs3tli_negative_button_hit_layer_onload(event_com)
 
 // 574:35
 [negative_button_selected_layer]
@@ -425,7 +425,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=reject_share_button_layer
 hide=yes
-onload=script7445(event_com)
+onload=rs3tli_negative_button_selected_layer_onload_nohide(event_com)
 
 // 574:36
 [reject_share_button]
@@ -436,7 +436,7 @@ layer=reject_share_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 574:37
 [negative_button_disabled_layer]
@@ -447,7 +447,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=reject_share_button_layer
 hide=yes
-onload=script7572(event_com)
+onload=rs3tli_negative_button_disabled_layer_onload_nohide(event_com)
 
 // 574:38
 [negative_button_text_layer]
@@ -473,7 +473,7 @@ text=Reject
 textalignh=centre
 textalignv=centre
 colour=0x000000
-onload=script7601(event_com)
+onload=rs3tli_negative_button_text_onload(event_com)
 
 // 574:40
 [confirm_share_window_background]
@@ -523,7 +523,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=confirm_ow_button_layer
-onload=script7041(event_com)
+onload=rs3tli_positive_button_on_layer_onload(event_com)
 
 // 574:45
 [confirm_ow_over_layer]
@@ -533,7 +533,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=confirm_ow_button_layer
-onload=script7042(event_com)
+onload=rs3tli_positive_button_over_layer_onload(event_com)
 
 // 574:46
 [confirm_ow_button_hit_layer]
@@ -543,7 +543,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=confirm_ow_button_layer
-onload=script7044(event_com)
+onload=rs3tli_positive_button_hit_layer_onload(event_com)
 
 // 574:47
 [confirm_ow_button_selected_layer]
@@ -554,7 +554,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=confirm_ow_button_layer
 hide=yes
-onload=script7047(event_com)
+onload=rs3tli_positive_button_selected_layer_onload_nohide(event_com)
 
 // 574:48
 [confirm_ow_button]
@@ -565,7 +565,7 @@ layer=confirm_ow_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 574:49
 [confirm_ow_button_text_layer]
@@ -591,7 +591,7 @@ text=Yes
 textalignh=centre
 textalignv=centre
 colour=0x000000
-onload=script7061(event_com)
+onload=rs3tli_positive_button_text_onload(event_com)
 
 // 574:51
 [reject_ow_button_on_layer]
@@ -601,7 +601,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_ow_button_layer
-onload=script7275(event_com)
+onload=rs3tli_negative_button_on_layer_onload(event_com)
 
 // 574:52
 [reject_ow_button_over_layer]
@@ -611,7 +611,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_ow_button_layer
-onload=script7276(event_com)
+onload=rs3tli_negative_button_over_layer_onload(event_com)
 
 // 574:53
 [reject_ow_button_hit_layer]
@@ -621,7 +621,7 @@ heightmode=minus
 xmode=abs_centre
 ymode=abs_centre
 layer=reject_ow_button_layer
-onload=script7277(event_com)
+onload=rs3tli_negative_button_hit_layer_onload(event_com)
 
 // 574:54
 [reject_ow_button_selected_layer]
@@ -632,7 +632,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=reject_ow_button_layer
 hide=yes
-onload=script7445(event_com)
+onload=rs3tli_negative_button_selected_layer_onload_nohide(event_com)
 
 // 574:55
 [reject_ow_button]
@@ -643,7 +643,7 @@ layer=reject_ow_button_layer
 transmitop=1
 op1=Select
 opcursor0=cursor_use
-onload=script4213(event_com)
+onload=aif_set_default_cursor(event_com)
 
 // 574:56
 [reject_ow_button_text_layer]
@@ -669,7 +669,7 @@ text=NO
 textalignh=centre
 textalignv=centre
 colour=0x000000
-onload=script7601(event_com)
+onload=rs3tli_negative_button_text_onload(event_com)
 
 // 574:58
 [share_checkbox_selected_layer]
@@ -679,7 +679,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=share_checkbox_layer
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 574:59
 [share_checkbox_selected_disabled_layer]
@@ -689,7 +689,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_checkbox_layer
-onload=script7757(event_com)
+onload=rs3_checkbox_selected_disabled_layer_onload(event_com)
 
 // 574:60
 [share_checkbox_deselected_layer]
@@ -699,7 +699,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_checkbox_layer
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 574:61
 [share_checkbox_deselected_disabled_layer]
@@ -709,7 +709,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_checkbox_layer
-onload=script7758(event_com)
+onload=rs3_checkbox_deselected_disabled_layer_onload(event_com)
 
 // 574:62
 [button_holder_1]
@@ -765,7 +765,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:67
 [white_flash_rect_1]
@@ -821,8 +821,8 @@ ymode=abs_centre
 layer=button_holder_1
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:72
 [button_holder_2]
@@ -879,7 +879,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:77
 [white_flash_rect_2]
@@ -935,8 +935,8 @@ ymode=abs_centre
 layer=button_holder_2
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:82
 [button_holder_3]
@@ -993,7 +993,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:87
 [white_flash_rect_3]
@@ -1049,8 +1049,8 @@ ymode=abs_centre
 layer=button_holder_3
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:92
 [button_holder_4]
@@ -1107,7 +1107,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:97
 [white_flash_rect_4]
@@ -1163,8 +1163,8 @@ ymode=abs_centre
 layer=button_holder_4
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:102
 [button_holder_5]
@@ -1221,7 +1221,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:107
 [white_flash_rect_5]
@@ -1277,8 +1277,8 @@ ymode=abs_centre
 layer=button_holder_5
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:112
 [button_holder_6]
@@ -1335,7 +1335,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:117
 [white_flash_rect_6]
@@ -1391,8 +1391,8 @@ ymode=abs_centre
 layer=button_holder_6
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:122
 [button_holder_7]
@@ -1449,7 +1449,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:127
 [white_flash_rect_7]
@@ -1505,8 +1505,8 @@ ymode=abs_centre
 layer=button_holder_7
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:132
 [button_holder_8]
@@ -1562,7 +1562,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:137
 [white_flash_rect_8]
@@ -1618,8 +1618,8 @@ ymode=abs_centre
 layer=button_holder_8
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:142
 [button_holder_9]
@@ -1676,7 +1676,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:147
 [white_flash_rect_9]
@@ -1732,8 +1732,8 @@ ymode=abs_centre
 layer=button_holder_9
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:152
 [button_holder_10]
@@ -1790,7 +1790,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:157
 [white_flash_rect_10]
@@ -1846,8 +1846,8 @@ ymode=abs_centre
 layer=button_holder_10
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:162
 [button_holder_11]
@@ -1904,7 +1904,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:167
 [white_flash_rect_11]
@@ -1960,8 +1960,8 @@ ymode=abs_centre
 layer=button_holder_11
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:172
 [button_holder_12]
@@ -2018,7 +2018,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:177
 [white_flash_rect_12]
@@ -2074,8 +2074,8 @@ ymode=abs_centre
 layer=button_holder_12
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:182
 [button_holder_13]
@@ -2226,7 +2226,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:196
 [white_flash_rect_13]
@@ -2282,8 +2282,8 @@ ymode=abs_centre
 layer=button_holder_13
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 
 // 574:201
 [button_holder_bg_14]
@@ -2329,7 +2329,7 @@ transmitop=1
 candrop=yes
 op1=Use
 opcursor0=cursor_use
-ondragcomplete=script7001(event_com, event_comsubid, event_com2)
+ondragcomplete=combatv2_actionbar_dragcomplete(event_com, event_comsubid, event_com2)
 
 // 574:205
 [white_flash_rect_14]
@@ -2385,6 +2385,6 @@ ymode=abs_centre
 layer=button_holder_14
 colour=0xc8c8c8
 trans=255
-onmouseover=script7016(event_com, 1)
-onmouseleave=script7016(event_com, 0)
+onmouseover=combatv2_actionbar_slot_highlight(event_com, 1)
+onmouseleave=combatv2_actionbar_slot_highlight(event_com, 0)
 

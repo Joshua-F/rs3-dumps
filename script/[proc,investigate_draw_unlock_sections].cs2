@@ -1,0 +1,39 @@
+// 5671
+[proc,investigate_draw_unlock_sections]
+cc_deleteall(investigate:unlocks);
+def_enum $enum0 = struct_param(%investigation, investigate_chapter_sections);
+def_int $int1 = 0;
+if ($enum0 = null) {
+    return;
+}
+$int1 = enum(int, int, $enum0, %investigation_chapter);
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+while ($int2 < $int1) {
+    if (calc($int2 + 1) = %investigation_selected_section) {
+        $int6 = 1;
+    } else {
+        $int6 = 0;
+    }
+    $int5 = ~dynamic_3x3_button_selected(investigate:unlocks, investigate:unlocks_click_layer, rs3tli_3x3_icon_button, $int3, $int4, 36, 46, $int5, false, "", $int6);
+    if (cc_find(investigate:unlocks_click_layer, $int2) = true) {
+        cc_setonop("investigate_select_section(%investigation, %investigation_chapter, calc($int2 + 1), event_op)");
+        if (~investigate_is_section_unlocked(%investigation, %investigation_chapter, calc($int2 + 1)) = 1) {
+            cc_setop(2, "Replay");
+            cc_setonmouserepeat("toplevel_v2_text_tooltip_default(~investigate_get_section_title(%investigation, %investigation_chapter, calc($int2 + 1)), event_com, event_comsubid)");
+            ~script4512(investigate:unlocks, 28, 41, calc($int3 + 4), calc($int4 + 2), ~investigate_get_graphic(%investigation, %investigation_chapter, calc($int2 + 1)));
+        } else {
+            cc_setonmouserepeat("toplevel_v2_text_tooltip_default(\"???\", event_com, event_comsubid)");
+            ~script4512(investigate:unlocks, 18, 18, calc($int3 + 8), calc($int4 + 13), "rs3_icon_lock_18px,0");
+        }
+    }
+    if (calc(++$int2 % 8) = 0) {
+        $int3 = 0;
+        $int4 = calc($int4 + 48);
+    } else {
+        $int3 = calc($int3 + 38);
+    }
+}

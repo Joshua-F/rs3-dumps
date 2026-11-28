@@ -24,8 +24,8 @@ def_int $int8 = 0;
 def_dbrow $dbrow9 = null;
 switch_int (%skillguide_skill_clicked) {
     case 22 :
-        $dbfilter7 = ~script20816;
-        $int8 = ~script20818($dbfilter7);
+        $dbfilter7 = ~construction_house_furniture_get_skillguide_dbfilter;
+        $int8 = ~construction_house_furniture_get_skillguide_count($dbfilter7);
 }
 def_int $int10 = calc($int6 + $int8);
 def_int $intarray0(calc($int10 + 1));
@@ -124,7 +124,7 @@ if ($int13 > $int12) {
     }
     $int1 = 0;
     while ($int11 < $int6) {
-        $int3, $boolean21 = ~script16268($int11, $int10, $int3, $boolean21, enum(int, struct, $enum5, $int11), null, $int12, $int13, 0);
+        $int3, $boolean21 = ~skillguide_initialise_entry($int11, $int10, $int3, $boolean21, enum(int, struct, $enum5, $int11), null, $int12, $int13, 0);
         $int11 = calc($int11 + 1);
     }
     if ($dbfilter7 ! null & $int8 > 0) {
@@ -133,7 +133,7 @@ if ($int13 > $int12) {
                 unknown_command_77($dbfilter7, construction_house_furniture:col0, true);
                 $dbrow9 = db_findnext;
                 while ($dbrow9 ! null) {
-                    $int3, $boolean21 = ~script16268($int11, $int10, $int3, $boolean21, null, $dbrow9, $int12, $int13, 0);
+                    $int3, $boolean21 = ~skillguide_initialise_entry($int11, $int10, $int3, $boolean21, null, $dbrow9, $int12, $int13, 0);
                     $int11 = calc($int11 + 1);
                     $dbrow9 = db_findnext;
                 }
@@ -159,10 +159,10 @@ if ($int13 > $int12) {
 }
 if_sethide(false, skillguide:main_content_scrollbar_layer);
 $int11 = 0;
-$int3 = ~script6346(%skillguide_skill_clicked, %skillguide_filter_clicked, $int3);
+$int3 = ~skillguide_intro_box(%skillguide_skill_clicked, %skillguide_filter_clicked, $int3);
 if_sethide(true, skillguide:new_unlocks_layer);
 while ($int11 < $int6) {
-    $int3, $boolean21 = ~script16268($int11, $int10, $int3, $boolean21, enum(int, struct, $enum5, $int11), null, 0, 120, %skill_guide_hide_members_entrys);
+    $int3, $boolean21 = ~skillguide_initialise_entry($int11, $int10, $int3, $boolean21, enum(int, struct, $enum5, $int11), null, 0, 120, %skill_guide_hide_members_entrys);
     $intarray0($int11) = $int11;
     $int11 = calc($int11 + 1);
 }
@@ -172,14 +172,14 @@ if ($dbfilter7 ! null & $int8 > 0) {
             unknown_command_77($dbfilter7, construction_house_furniture:col0, true);
             $dbrow9 = db_findnext;
             while ($dbrow9 ! null) {
-                $int3, $boolean21 = ~script16268($int11, $int10, $int3, $boolean21, null, $dbrow9, 0, 120, %skill_guide_hide_members_entrys);
+                $int3, $boolean21 = ~skillguide_initialise_entry($int11, $int10, $int3, $boolean21, null, $dbrow9, 0, 120, %skill_guide_hide_members_entrys);
                 $intarray0($int11) = $int11;
                 $int11 = calc($int11 + 1);
                 $dbrow9 = db_findnext;
             }
     }
 }
-%skillguide_filter_clicked = ~script12842(%skillguide_skill_clicked);
+%skillguide_filter_clicked = ~skillguide_get_default_filter(%skillguide_skill_clicked);
 $intarray0($int10) = -1;
 ~script17567(intarray0, skillguide:content_layer, 0, calc($int10 - 1));
 $int11 = 0;

@@ -1,0 +1,12 @@
+// 16814
+[proc,minigame_ability_start_cooldown_timer](dbrow $dbrow0)
+if ($dbrow0 = null) {
+    return;
+}
+if (db_getrowtable($dbrow0) ! minigame_ability) {
+    return;
+}
+def_component $component1 = db_getfield($dbrow0, minigame_ability:col3, 0);
+def_component $component2 = db_getfield($dbrow0, minigame_ability:col4, 0);
+def_component $component3 = db_getfield($dbrow0, minigame_ability:col5, 0);
+if_setontimer("minigame_ability_update_cooldown_timer($dbrow0, $component1, $component2, $component3)", $component1);

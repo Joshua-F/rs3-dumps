@@ -53,13 +53,13 @@ def_int $int42 = 0;
 def_int $int43 = 0;
 def_int $int44 = 0;
 if (clanprofile_find = true) {
-    $int12, $int13, $int14, $int16, $int17, $int15 = ~script4797;
+    $int12, $int13, $int14, $int16, $int17, $int15 = ~clan_build_upkeep_costs;
     while ($int3 <= 31) {
         $int4 = ~script4790($int3);
         if ($int4 > 0) {
             $graphic32, $string0, $int33, $int34, $int35, $int36, $int37, $int38 = ~clan_build_job_info($int4);
             $int6, $int7, $int8, $int10, $int11, $int9 = ~clan_build_job_cost($int4, $int33);
-            $int5 = ~script4975($int4);
+            $int5 = ~clan_stronghold_main_job_id_to_job_type($int4);
             if ($int5 = 3) {
                 $int18 = calc($int18 + $int6);
                 $int19 = calc($int19 + $int7);
@@ -67,7 +67,7 @@ if (clanprofile_find = true) {
                 $int22 = calc($int22 + $int10);
                 $int23 = calc($int23 + $int11);
                 $int21 = calc($int21 + $int9);
-                $int6, $int7, $int8, $int10, $int11, $int9 = ~script4793($int36, $int37);
+                $int6, $int7, $int8, $int10, $int11, $int9 = ~clan_build_get_partial_payment($int36, $int37);
                 $int26 = calc($int26 + $int6);
                 $int27 = calc($int27 + $int7);
                 $int28 = calc($int28 + $int8);
@@ -128,16 +128,16 @@ if (clanprofile_find = true) {
         }
         $int42 = calc($int42 + 1);
     }
-    ~script4866(1, %clan_stronghold_timber, $int12, $int18, $int26, $int43);
-    ~script4866(2, %clan_stronghold_stone, $int13, $int19, $int27, $int43);
-    ~script4866(3, %clan_stronghold_charcoal, 0, 0, 0, $int43);
-    ~script4866(4, %clan_stronghold_ore, 0, 0, 0, $int43);
-    ~script4866(5, %clan_stronghold_bars, $int14, $int20, $int28, $int43);
-    ~script4866(6, %clan_stronghold_precious_ore, 0, 0, 0, $int43);
-    ~script4866(7, %clan_stronghold_precious_bars, $int15, $int21, $int29, $int43);
-    ~script4866(8, %clan_stronghold_cloth, $int17, $int23, $int31, $int43);
-    ~script4866(9, %clan_stronghold_rations, $int16, $int22, $int30, $int43);
-    ~script4866(10, %clan_stronghold_minions, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(1, %clan_stronghold_timber, $int12, $int18, $int26, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(2, %clan_stronghold_stone, $int13, $int19, $int27, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(3, %clan_stronghold_charcoal, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(4, %clan_stronghold_ore, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(5, %clan_stronghold_bars, $int14, $int20, $int28, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(6, %clan_stronghold_precious_ore, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(7, %clan_stronghold_precious_bars, $int15, $int21, $int29, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(8, %clan_stronghold_cloth, $int17, $int23, $int31, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(9, %clan_stronghold_rations, $int16, $int22, $int30, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(10, %clan_stronghold_minions, 0, 0, 0, $int43);
     if_settext($string1, clan_stronghold_main_resources:primary_target_txt);
     switch_int (%clan_stronghold_main_selected_resource) {
         case 1 :
@@ -195,24 +195,24 @@ if (clanprofile_find = true) {
         if_sethide(true, clan_stronghold_main_resources:resource_details_select_text);
         if_settext(enum(int, string, clan_resources_int2string, %clan_stronghold_main_selected_resource), clan_stronghold_main_resources:resource_name);
         if_settext($string1, clan_stronghold_main_resources:resource_details_amount_txt);
-        if (~script5956(%clan_stronghold_main_selected_resource) = 1 | ~script5956(%clan_stronghold_main_selected_resource) = 2) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 1 | ~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 2) {
             if_setgraphic("aif_checkbox_small,1", clan_stronghold_main_resources:lock_on_target_checkbox);
             if_setgraphic("aif_checkbox_small,3", clan_stronghold_main_resources:manual_lock_checkbox);
         }
-        if (~script5956(%clan_stronghold_main_selected_resource) = 3) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 3) {
             if_setgraphic("aif_checkbox_small,1", clan_stronghold_main_resources:manual_lock_checkbox);
             if_setgraphic("aif_checkbox_small,3", clan_stronghold_main_resources:lock_on_target_checkbox);
         }
-        if (~script5956(%clan_stronghold_main_selected_resource) = 0) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 0) {
             if_setgraphic("aif_checkbox_small,3", clan_stronghold_main_resources:manual_lock_checkbox);
             if_setgraphic("aif_checkbox_small,3", clan_stronghold_main_resources:lock_on_target_checkbox);
         }
         $string3 = "Toggle whether this skill plot will lock when the resource target is reached. It will automatically unlock once all resource targets are hit.";
-        if_setonmouserepeat("script8799($string3, event_com, event_comsubid)", clan_stronghold_main_resources:lock_on_target_checkbox);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string3, event_com, event_comsubid)", clan_stronghold_main_resources:lock_on_target_checkbox);
         $string3 = "Toggle whether this skill plot is locked. If this is checked, the plot will stay locked until manually unlocked.";
-        if_setonmouserepeat("script8799($string3, event_com, event_comsubid)", clan_stronghold_main_resources:manual_lock_checkbox);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string3, event_com, event_comsubid)", clan_stronghold_main_resources:manual_lock_checkbox);
         if (%clan_stronghold_primary_goal = %clan_stronghold_main_selected_resource) {
-            if (~script5224(-1) = 1) {
+            if (~clan_permission_cangather(-1) = 1) {
                 if_setgraphic("aif_checkbox_small,0", clan_stronghold_main_resources:primary_target_checkbox_graphic);
                 $string3 = "Toggle whether this resource is the primary resource target.";
                 if_setop(1, "Make Primary Target", clan_stronghold_main_resources:primary_target_checkbox_graphic);
@@ -221,7 +221,7 @@ if (clanprofile_find = true) {
                 $string3 = "You do not have permission from your clan to set the primary resource target.";
                 if_setop(1, "", clan_stronghold_main_resources:primary_target_checkbox_graphic);
             }
-        } else if (~script5224(-1) = 1) {
+        } else if (~clan_permission_cangather(-1) = 1) {
             if (~script5214(%clan_stronghold_main_selected_resource) <= %clan_stronghold_tier) {
                 if_setgraphic("aif_checkbox_small,4", clan_stronghold_main_resources:primary_target_checkbox_graphic);
                 $string3 = "Toggle whether this resource is the primary resource target.";
@@ -236,10 +236,10 @@ if (clanprofile_find = true) {
             $string3 = "You do not have permission from your clan to set the primary resource target.";
             if_setop(1, "", clan_stronghold_main_resources:primary_target_checkbox_graphic);
         }
-        if_setonmouserepeat("script8799($string3, event_com, event_comsubid)", clan_stronghold_main_resources:primary_target_checkbox_graphic);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string3, event_com, event_comsubid)", clan_stronghold_main_resources:primary_target_checkbox_graphic);
         if_sethide(false, clan_stronghold_main_resources:set_resource_target_button_disabled_layer);
-        if_setonmouserepeat("script8799($string5, event_com, event_comsubid)", clan_stronghold_main_resources:set_resource_target_button_active_layer);
-        if (~script5224(-1) = 1) {
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string5, event_com, event_comsubid)", clan_stronghold_main_resources:set_resource_target_button_active_layer);
+        if (~clan_permission_cangather(-1) = 1) {
             if (~script5214(%clan_stronghold_main_selected_resource) <= %clan_stronghold_tier) {
                 if_sethide(true, clan_stronghold_main_resources:set_resource_target_button_disabled_layer);
             } else {
@@ -250,7 +250,7 @@ if (clanprofile_find = true) {
             if_sethide(false, clan_stronghold_main_resources:set_resource_target_button_disabled_layer);
             $string4 = "You do not have permission from your clan to set resource targets.";
         }
-        if_setonmouserepeat("script8799($string4, event_com, event_comsubid)", clan_stronghold_main_resources:set_resource_target_button_disabled_layer);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string4, event_com, event_comsubid)", clan_stronghold_main_resources:set_resource_target_button_disabled_layer);
     } else {
         if_sethide(true, clan_stronghold_main_resources:resource_details_panel);
         if_sethide(false, clan_stronghold_main_resources:resource_details_select_text);

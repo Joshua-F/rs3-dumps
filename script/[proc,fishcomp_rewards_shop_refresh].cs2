@@ -81,7 +81,7 @@ if ($int4 = 0 | %fishcomp_fish_tokens < $int4) {
     if_sethide(true, fishcomp_rewards_shop:raw_fish_icon_button_resize_disabled_layer);
 }
 def_string $string0 = "Noted raw fish appropriate for your Fishing level:<br>";
-def_int $int8 = calc(~script7721 - %fishcomp_telebanks);
+def_int $int8 = calc(~fishcomp_telebank_max - %fishcomp_telebanks);
 if (%fishcomp_reward_shop_item = 1) {
     if ($obj0 ! null) {
         $string0 = "<$string0><tostring($int1)>x <oc_name($obj0)><br>";
@@ -107,19 +107,19 @@ if (%fishcomp_reward_shop_item = 9) {
 def_string $string1 = "This tackle box holds:<br>";
 def_int $int9 = 0;
 def_int $int10 = calc(%fishcomp_reward_tackle_box_level + 1);
-if (~script2189($int10, 0) = 1) {
+if (~fishcomp_reward_slot_available($int10, 0) = 1) {
     $int9 = calc($int9 + 1);
 }
-if (~script2189($int10, 1) = 1) {
+if (~fishcomp_reward_slot_available($int10, 1) = 1) {
     $int9 = calc($int9 + 1);
 }
-if (~script2189($int10, 2) = 1) {
+if (~fishcomp_reward_slot_available($int10, 2) = 1) {
     $int9 = calc($int9 + 1);
 }
-if (~script2189($int10, 3) = 1) {
+if (~fishcomp_reward_slot_available($int10, 3) = 1) {
     $int9 = calc($int9 + 1);
 }
-if (~script2189($int10, 4) = 1) {
+if (~fishcomp_reward_slot_available($int10, 4) = 1) {
     $int9 = calc($int9 + 1);
 }
 if ($int9 = 1) {
@@ -128,13 +128,13 @@ if ($int9 = 1) {
     $string1 = "<$string1><tostring($int9)> fishing tools<br>";
 }
 def_int $int11 = 0;
-if (~script2189($int10, 5) = 1) {
+if (~fishcomp_reward_slot_available($int10, 5) = 1) {
     $int11 = calc($int11 + 1);
 }
-if (~script2189($int10, 6) = 1) {
+if (~fishcomp_reward_slot_available($int10, 6) = 1) {
     $int11 = calc($int11 + 1);
 }
-if (~script2189($int10, 7) = 1) {
+if (~fishcomp_reward_slot_available($int10, 7) = 1) {
     $int11 = calc($int11 + 1);
 }
 if ($int11 = 1) {
@@ -143,10 +143,10 @@ if ($int11 = 1) {
     $string1 = "<$string1><tostring($int11)> stacks of <tostring(~script6261($int10))> bait<br>";
 }
 def_int $int12 = 0;
-if (~script2189($int10, 8) = 1) {
+if (~fishcomp_reward_slot_available($int10, 8) = 1) {
     $int12 = calc($int12 + 1);
 }
-if (~script2189($int10, 9) = 1) {
+if (~fishcomp_reward_slot_available($int10, 9) = 1) {
     $int12 = calc($int12 + 1);
 }
 if ($int12 = 1) {
@@ -155,7 +155,7 @@ if ($int12 = 1) {
     $string1 = "<$string1><tostring($int12)> fishing gloves<br>";
 }
 def_int $int13 = 0;
-if (~script2189($int10, 10) = 1) {
+if (~fishcomp_reward_slot_available($int10, 10) = 1) {
     $int13 = calc($int13 + 1);
 }
 if ($int13 = 1) {
@@ -263,13 +263,13 @@ if (%fishcomp_unlocked_outfit_boots = 1) {
 }
 switch_int (%fishcomp_rewards_shop_extras_tab) {
     case 0 :
-        ~script11504(fishcomp_rewards_shop:fish_tab_selected_layer, fishcomp_rewards_shop:raw_fish_outer_layer);
+        ~fishcomp_choose_extras_tab(fishcomp_rewards_shop:fish_tab_selected_layer, fishcomp_rewards_shop:raw_fish_outer_layer);
     case 1 :
-        ~script11504(fishcomp_rewards_shop:buff_tab_selected_layer, fishcomp_rewards_shop:buff_outer_layer);
+        ~fishcomp_choose_extras_tab(fishcomp_rewards_shop:buff_tab_selected_layer, fishcomp_rewards_shop:buff_outer_layer);
 }
 switch_int (%fishcomp_rewards_shop_tackle_tab) {
     case 0 :
-        ~script11506(fishcomp_rewards_shop:box_tab_selected_layer, fishcomp_rewards_shop:tackle_box_layer);
+        ~fishcomp_choose_tackle_tab(fishcomp_rewards_shop:box_tab_selected_layer, fishcomp_rewards_shop:tackle_box_layer);
     case 1 :
-        ~script11506(fishcomp_rewards_shop:reset_tab_selected_layer, fishcomp_rewards_shop:tackle_box_reset_layer);
+        ~fishcomp_choose_tackle_tab(fishcomp_rewards_shop:reset_tab_selected_layer, fishcomp_rewards_shop:tackle_box_reset_layer);
 }

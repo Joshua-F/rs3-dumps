@@ -1,0 +1,25 @@
+// 10164
+[proc,construction_house_furniture_portal_nexus_move_active](int $int0, int $int1)
+def_int $int2 = ~construction_house_furniture_portal_nexus_get_slots_available;
+if ($int1 < 0 | $int1 >= $int2) {
+    $int1 = ~construction_house_furniture_portal_nexus_get_next_free_slot;
+    if ($int1 = -1) {
+        $int1 = calc($int2 - 1);
+    } else {
+        $int1 = max(0, calc($int1 - 1));
+    }
+}
+def_int $int3 = ~construction_house_furniture_portal_nexus_get_entry($int0);
+if ($int0 < $int1) {
+    while ($int0 < $int1) {
+        ~construction_house_furniture_portal_nexus_set_entry($int0, ~construction_house_furniture_portal_nexus_get_entry(calc($int0 + 1)));
+        $int0 = calc($int0 + 1);
+    }
+    ~construction_house_furniture_portal_nexus_set_entry($int1, $int3);
+} else if ($int0 > $int1) {
+    while ($int0 > $int1) {
+        ~construction_house_furniture_portal_nexus_set_entry($int0, ~construction_house_furniture_portal_nexus_get_entry(calc($int0 - 1)));
+        $int0 = calc($int0 - 1);
+    }
+    ~construction_house_furniture_portal_nexus_set_entry($int1, $int3);
+}

@@ -1,0 +1,80 @@
+// 19276
+[proc,trh_dungeon_crawl_build_dungeon_option](int $int0)
+def_int $int1 = 0;
+def_component $component2 = null;
+def_component $component3 = null;
+def_component $component4 = null;
+def_component $component5 = null;
+def_component $component6 = null;
+def_component $component7 = null;
+def_component $component8 = null;
+switch_int ($int0) {
+    case 1 :
+        $int1 = %trh_dungeon_crawl_dungeon_option_1_id;
+        $component2 = trh_dungeon_crawl_overlay:dungeon_option_1_token_graphic;
+        $component3 = trh_dungeon_crawl_overlay:dungeon_option_1_button_layer;
+        $component4 = trh_dungeon_crawl_overlay:dungeon_option_1_button_graphic;
+        $component5 = trh_dungeon_crawl_overlay:dungeon_option_1_title_text;
+        $component6 = trh_dungeon_crawl_overlay:dungeon_option_1_subtitle_text;
+        $component7 = trh_dungeon_crawl_overlay:dungeon_option_1_npc_model;
+        $component8 = trh_dungeon_crawl_overlay:dungeon_option_1_rewards_grid;
+    case 2 :
+        $int1 = %trh_dungeon_crawl_dungeon_option_2_id;
+        $component2 = trh_dungeon_crawl_overlay:dungeon_option_2_token_graphic;
+        $component3 = trh_dungeon_crawl_overlay:dungeon_option_2_button_layer;
+        $component4 = trh_dungeon_crawl_overlay:dungeon_option_2_button_graphic;
+        $component5 = trh_dungeon_crawl_overlay:dungeon_option_2_title_text;
+        $component6 = trh_dungeon_crawl_overlay:dungeon_option_2_subtitle_text;
+        $component7 = trh_dungeon_crawl_overlay:dungeon_option_2_npc_model;
+        $component8 = trh_dungeon_crawl_overlay:dungeon_option_2_rewards_grid;
+}
+if ($int1 = 0) {
+    return;
+}
+def_dbrow $dbrow9 = ~trh_dungeon_crawl_dungeon_get_dbrow($int1);
+def_dbrow $dbrow10 = db_getfield($dbrow9, trh_dungeon_crawl_dungeon:col1, 0);
+def_string $string0 = db_getfield($dbrow9, trh_dungeon_crawl_dungeon:col2, 0);
+def_graphic $graphic11 = db_getfield($dbrow10, trh_dungeon_crawl_theme:col3:0, 0);
+def_graphic $graphic12 = db_getfield($dbrow10, trh_dungeon_crawl_theme:col3:1, 0);
+if_sethide(true, $component2);
+if_setopbase("<col=00FFFF><$string0></col>", $component3);
+if ($int0 = %trh_dungeon_crawl_dungeon_option_selected) {
+    if_setgraphic(db_getfield($dbrow10, trh_dungeon_crawl_theme:col3:2, 0), $component4);
+    if_setonmouseover(null, $component3);
+    if_setonmouseleave(null, $component3);
+} else {
+    if (if_getgraphic($component4) ! $graphic12) {
+        if_setgraphic($graphic11, $component4);
+    }
+    if_setonmouseover("graphic_swapper($component4, $graphic12)", $component3);
+    if_setonmouseleave("graphic_swapper($component4, $graphic11)", $component3);
+}
+if ($int0 = 2) {
+    if_sethflip(true, $component4);
+}
+if_settext($string0, $component5);
+def_int $int13 = db_getfieldcount($dbrow9, trh_dungeon_crawl_dungeon:col3);
+def_dbrow $dbrow14 = null;
+def_int $int15 = 0;
+def_int $int16 = -1;
+while (++$int16 < $int13) {
+    $dbrow14 = db_getfield($dbrow9, trh_dungeon_crawl_dungeon:col3, $int16);
+    if (db_getrowtable($dbrow14) = trh_dungeon_crawl_map) {
+        $int15 = calc($int15 + (db_getfieldcount($dbrow14, trh_dungeon_crawl_map:col5) - 1));
+    }
+}
+if_settext("Keys required: <tostring($int15)>", $component6);
+~script19221(db_getfield($dbrow14, trh_dungeon_crawl_boss_encounter:col3, 0), $component7);
+if (if_find($component7) = true) {
+    cc_setmodelangle(cc_getmodelxof, cc_getmodelyof, cc_getmodelangle_x, cc_getmodelangle_y, cc_getmodelangle_z, scale(250, 100, cc_getmodelzoom));
+    cc_setposition(0, -10, ^setpos_abs_centre, ^setpos_abs_centre);
+}
+def_int $int17 = db_getfieldcount($dbrow9, trh_dungeon_crawl_dungeon:col4);
+def_int $int18 = 1;
+def_int $int19 = 0;
+while (++$int19 <= 8) {
+    $int18 = db_getfield($dbrow9, trh_dungeon_crawl_dungeon:col4, calc($int19 - 1));
+    ~if_add_child_layer($component8, $int19, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 35, 43, ^setsize_abs, ^setsize_abs);
+    ~cc_add_child_graphic($int19, 2, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, ~script227($int18));
+    ~toplevel_v2_setup_platform_tooltip_cc(~trh_prize_rarity_tostring($int18));
+}

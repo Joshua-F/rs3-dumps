@@ -7,7 +7,7 @@ if (%xpdisplay_dont_show_popups = 1) {
     return;
 }
 if ($int0 = 0) {
-    if (~script12082 = 1) {
+    if (~xp_display_is_initialised = 1) {
         if_setonstattransmit("xp_onstattransmit(1)", xp_popup:xp_popup_listener_layer);
         if_setonvarctransmit("xp_onstattransmit(1){new_pet_size}", xp_popup:xp_popup_listener_layer);
     } else {
@@ -28,7 +28,7 @@ while ($int6 < enum_getoutputcount(int_to_stat)) {
         if ($int5 ! 0) {
             $int2 = calc($int2 + 1);
             if (~script11891($stat4, enum(stat, int, stat_to_statcap, $stat4)) = 0 | ~script10888($int6) = 0) {
-                ~script12083($int6);
+                ~xp_display_show_ring($int6);
             }
             $int3 = calc($int3 + $int5);
         }
@@ -37,7 +37,7 @@ while ($int6 < enum_getoutputcount(int_to_stat)) {
 def_int $int7 = calc((%new_pet_size - %old_pet_size) / 10);
 if ($int7 ! 0) {
     $int2 = calc($int2 + 1);
-    ~script12083(100);
+    ~xp_display_show_ring(100);
 }
 if ($int2 = 0) {
     return;
@@ -50,7 +50,7 @@ if (if_gethide(toplevel_v2:xp_popup_text_window) = false) {
     if (%xpdisplay_isbonus > 0 & ($int7 = 0 | $int2 > 1)) {
         $int9 = calc(%xpdisplay_isbonus % 10);
         if ($int9 > 0) {
-            $string0 = "(<tostring_localised(calc(%xpdisplay_isbonus / 10), true)><~script8002><tostring($int9)> bonus xp)";
+            $string0 = "(<tostring_localised(calc(%xpdisplay_isbonus / 10), true)><~string_local_decimal><tostring($int9)> bonus xp)";
         } else {
             $string0 = "(<tostring_localised(calc(%xpdisplay_isbonus / 10), true)> bonus xp)";
         }
@@ -58,7 +58,7 @@ if (if_gethide(toplevel_v2:xp_popup_text_window) = false) {
     if ($int7 ! 0 & %mtx_pet_bonus_xp > 0 & $int2 = 1) {
         $int9 = calc(%mtx_pet_bonus_xp % 10);
         if ($int9 > 0) {
-            $string1 = "(<tostring_localised(calc(%mtx_pet_bonus_xp / 10), true)><~script8002><tostring($int9)> bonus)";
+            $string1 = "(<tostring_localised(calc(%mtx_pet_bonus_xp / 10), true)><~string_local_decimal><tostring($int9)> bonus)";
         } else {
             $string0 = "(<""> bonus)";
         }

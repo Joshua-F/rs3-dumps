@@ -4,7 +4,7 @@ if_settext($string0, clan_noticeboard:event_text);
 if_setgraphic("aif_notetabs,1", $component1);
 if (%clan_guest_noticeboard_open = 0) {
     if ($clanforumqfc0 ! null) {
-        if_setonop("script4330($clanforumqfc0)", clan_noticeboard:qfc_button);
+        if_setonop("clan_goto_qfc($clanforumqfc0)", clan_noticeboard:qfc_button);
         if_setop(1, "Select", clan_noticeboard:qfc_button);
         if_sethide(false, clan_noticeboard:qfc_button_layer);
     } else {
@@ -12,7 +12,7 @@ if (%clan_guest_noticeboard_open = 0) {
         if_sethide(true, clan_noticeboard:qfc_button_layer);
     }
     if (activeclansettings_find_listened = true) {
-        if (~script9357(activeclansettings_getaffinedrank(activeclansettings_getaffinedslot(removetags(chat_playername_unfiltered)))) = 1) {
+        if (~clan_permission_can_broadcast_event_nofind(activeclansettings_getaffinedrank(activeclansettings_getaffinedslot(removetags(chat_playername_unfiltered)))) = 1) {
             if_sethide(false, clan_noticeboard:broadcast_button_layer);
         } else {
             if_sethide(true, clan_noticeboard:broadcast_button_layer);

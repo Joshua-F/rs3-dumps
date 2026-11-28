@@ -1,0 +1,38 @@
+// 10691
+[proc,divdnd_update_charges](component $component0)
+def_int $int1 = 0;
+def_string $string0 = "";
+def_component $component2 = null;
+switch_component ($component0) {
+    case divdnd_overlay:memories1 :
+        $int1 = %divdnd_charges_double;
+        $string0 = "Activate double points.";
+        $component2 = divdnd_overlay:memories1_text;
+    case divdnd_overlay:memories2 :
+        $int1 = %divdnd_charges_immunity;
+        $string0 = "Activate immunity.";
+        $component2 = divdnd_overlay:memories2_text;
+    case divdnd_overlay:robots1 :
+        $int1 = %divdnd_charges_enemy_points;
+        $string0 = "Activate double points.";
+        $component2 = divdnd_overlay:robots1_text;
+    case divdnd_overlay:robots2 :
+        $int1 = %divdnd_charges_enemy_aoe;
+        $string0 = "Subdue all automatons.";
+        $component2 = divdnd_overlay:robots2_text;
+}
+if ($component2 = null) {
+    return;
+}
+if ($int1 = 0) {
+    $string0 = append($string0, "<br>0 charges.");
+    ~divdnd_toggle_button($component0, true);
+} else {
+    ~divdnd_toggle_button($component0, false);
+    if ($int1 = 1) {
+        $string0 = append($string0, "<br>1 charge.");
+    } else {
+        $string0 = append($string0, "<br><tostring($int1)> charges.");
+    }
+}
+if_settext($string0, $component2);

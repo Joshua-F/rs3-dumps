@@ -25,7 +25,7 @@ if (%xp_reward_item = trh30_roaming_store_credit_dummy) {
         $string1 = "<br><col=EECC00>Highly sought after</col>";
     }
 } else if (%xp_reward_item = psr_xpblock_dummy) {
-    if (~script17262($int4) = ^false) {
+    if (~psr_xpblock_get($int4) = ^false) {
         $struct7 = rs3_icon_holder_action_on;
         $struct8 = rs3_icon_holder_action_selected;
         $struct9 = rs3_icon_holder_action_over;
@@ -94,9 +94,9 @@ if ($boolean5 = false) {
     $string0 = "<$string0> - Unavailable";
     cc_settrans(150);
 } else if (%xp_reward_item = trh30_store_credit_dummy | %xp_reward_item = trh30_roaming_store_credit_dummy) {
-    $string0 = "<$string0> - <tostring_localised(calc(~script11151($stat0) / 10), true)> Bonus XP<$string1>";
+    $string0 = "<$string0> - <tostring_localised(calc(~bonus_xp_get_values($stat0) / 10), true)> Bonus XP<$string1>";
 }
-if_setonmouserepeat("script8799($string0, event_com, event_comsubid)", $component1);
+if_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)", $component1);
 if_setop(1, "Choose", $component1);
 if_setopbase(enum(stat, string, stat_to_string, $stat0), $component1);
 if_setonop("xp_reward_choose($stat0, $int4, $component1, $component3)", $component1);

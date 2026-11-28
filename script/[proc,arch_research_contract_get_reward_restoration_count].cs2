@@ -1,0 +1,24 @@
+// 14667
+[proc,arch_research_contract_get_reward_restoration_count](int $int0)(int)
+def_dbrow $dbrow1 = ~arch_research_contract_get_research_data($int0);
+def_int $int2 = ~arch_research_contract_get_research_variant($int0);
+def_int $int3 = ~arch_research_contract_get_research_level($int0);
+if ($dbrow1 = null) {
+    return(0);
+}
+def_int $int4 = 0;
+def_int $int5 = ~arch_research_get_base_duration($dbrow1, $int2);
+def_int $int6 = min(24, calc($int5 / 6000));
+def_int $int7 = 5;
+if (~arch_research_contract_check_perk($int0, 4) = 1) {
+    $int7 = 20;
+}
+def_int $int8 = -1;
+while (++$int8 < $int6) {
+    if ($int8 = 0 & calc($int5 / 6000) >= 2 & ~arch_research_contract_check_perk($int0, 3) = 1) {
+        $int4 = calc($int4 + 1);
+    } else if (randominc(100) < $int7) {
+        $int4 = calc($int4 + 1);
+    }
+}
+return($int4);

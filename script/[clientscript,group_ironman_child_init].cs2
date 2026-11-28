@@ -1,0 +1,13 @@
+// 19398
+[clientscript,group_ironman_child_init]
+def_component $component0 = group_ironman_child:listener_clan;
+def_component $component1 = group_ironman_child:listener_worldlist_fetch;
+if_setonclantransmit("group_ironman_child_redraw", $component0);
+if_setonclansettingstransmit("group_ironman_child_redraw", $component0);
+if_setonclanchanneltransmit("group_ironman_child_redraw", $component0);
+if_setonvartransmit("group_ironman_child_redraw{ironman, group_ironman_cache_p1_last_online_time, group_ironman_cache_p2_last_online_time, group_ironman_cache_p3_last_online_time, group_ironman_cache_p4_last_online_time, group_ironman_cache_p5_last_online_time, group_ironman_cache_synch_base_1}", $component0);
+if_setontimer("group_ironman_child_redraw_timer", $component0);
+if (worldlist_fetch = false) {
+    if_setontimer("group_ironman_child_worldlist_fetch(event_com)", $component1);
+}
+~group_ironman_child_redraw;

@@ -37,7 +37,7 @@ cc_settext($string0);
 cc_settextfont(museo_sans_13pt_regular);
 cc_settextshadow(true);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
-~script2731($component1, 1, 1);
+~toplevel_v2_text_colour($component1, 1, 1);
 def_int $int9 = if_getnextsubid($component1);
 if_setonmouseover("script629($int0)", $component1);
 if_setonmouseleave("script631($int0)", $component1);
@@ -48,11 +48,11 @@ if (stockmarket_isofferempty($int0, 0) = true) {
     if_setonmouserepeat(null, $component1);
     if ($int0 >= 3 & playermember = false) {
         ~rs3_background_panel($component2, rs3_content_container_inactive);
-        ~script2731($component1, 1, 5);
+        ~toplevel_v2_text_colour($component1, 1, 5);
     }
 } else {
     if_setop(1, "View Offer", $component1);
-    if_setonop("script20889(event_op, $int0)", $component1);
+    if_setonop("sm_offersummary_op(event_op, $int0)", $component1);
     $string0 = "View offer";
     if_setonmouserepeat("script10009($string0, event_com, event_comsubid)", $component1);
     if (stockmarket_isofferfinished($int0, 0) = false) {
@@ -105,12 +105,12 @@ if (stockmarket_isofferempty($int0, 0) = true) {
         .cc_settext("Submitting...");
         .cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     } else {
-        ~script652($int11, $int12, calc($int3 - 14), 18, $int0, $component1, $int9, 0, 1, 1);
+        ~sm_draw_progress_bar($int11, $int12, calc($int3 - 14), 18, $int0, $component1, $int9, 0, 1, 1);
     }
     if (stockmarket_isofferfinished($int0, 0) = true) {
         $string4 = "Collect and repeat offer";
         if_setonmouseover("script1256(event_com)", $component14);
-        if_setonmouserepeat("script8799($string4, event_com, event_comsubid)", $component14);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string4, event_com, event_comsubid)", $component14);
         if_setonmouseleave("script1257(event_com)", $component14);
         if_setonclick("script1257(event_com)", $component14);
         if_setgraphic(aif_cust_avatar_return_item, $component14);
@@ -119,7 +119,7 @@ if (stockmarket_isofferempty($int0, 0) = true) {
     } else {
         $string4 = "Abort offer";
         if_setonmouseover("script617(event_com)", $component14);
-        if_setonmouserepeat("script8799($string4, event_com, event_comsubid)", $component14);
+        if_setonmouserepeat("toplevel_v2_text_tooltip_default($string4, event_com, event_comsubid)", $component14);
         if_setonmouseleave("script618(event_com)", $component14);
         if_setonclick("script618(event_com)", $component14);
         if_setgraphic("rs3_btn_close_24px,0", $component14);
@@ -139,12 +139,12 @@ if (stockmarket_isofferempty($int0, 0) = true) {
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
     cc_setobject($obj8, $int6);
     $string0 = tostring_localised($int6, true);
-    cc_setonmouserepeat("script5495($obj8)");
-    cc_setonmouseleave("script5495(null)");
+    cc_setonmouserepeat("tli_info_text_object($obj8)");
+    cc_setonmouseleave("tli_info_text_object(null)");
     $int9 = calc($int9 + 1);
     cc_create($component1, ^iftype_text, $int9);
     cc_setposition(48, 30, ^setpos_abs_left, ^setpos_abs_top);
-    $string0 = ~script18300($obj8);
+    $string0 = ~stockmarket_oc_name($obj8);
     $int17 = calc($int3 - 53);
     $int16 = parawidth($string0, $int17, museo_sans_11pt_regular_multiline);
     if ($int16 > $int17) {
@@ -157,7 +157,7 @@ if (stockmarket_isofferempty($int0, 0) = true) {
     }
     $int9 = calc($int9 + 1);
     $int4 = calc(paraheight($string0, $int17, museo_sans_11pt_regular_multiline) * 14);
-    $string0 = ~script18300($obj8);
+    $string0 = ~stockmarket_oc_name($obj8);
     if ($int4 < 56) {
         $int4 = 56;
     }
@@ -179,7 +179,7 @@ if (stockmarket_isofferempty($int0, 0) = true) {
         cc_settext($string2);
     } else {
         cc_settext($string3);
-        cc_setonmouserepeat("script8799($string2, $component1, $int9)");
+        cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string2, $component1, $int9)");
     }
     $int9 = calc($int9 + 1);
     cc_create($component1, ^iftype_graphic, $int9);

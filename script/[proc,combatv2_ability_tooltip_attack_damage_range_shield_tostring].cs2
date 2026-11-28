@@ -1,0 +1,14 @@
+// 21111
+[proc,combatv2_ability_tooltip_attack_damage_range_shield_tostring](struct $struct0, int $int1, int $int2, int $int3, int $int4, int $int5)(string)
+def_int $int6 = %combatv2_shield_armour;
+if ($int1 = 0) {
+    $int1 = ~combatv2_ability_get_attack_type($struct0);
+}
+def_string $string0 = ~combatv2_attack_type_tostring_damage($int1, 1);
+if ($int4 = 1) {
+    $string0 = "bonus <$string0>";
+}
+if ($int5 = 1 & $int6 > 0) {
+    return("<col=ffffff><tostring_localised(scale($int2, 100, $int6), true)>-<tostring_localised(calc(scale($int2, 100, $int6) + scale(calc($int3 - $int2), 100, $int6)), true)></col> (<col=ffffff><tostring($int2)>%-<tostring($int3)>%</col><sprite=14902>) <$string0>");
+}
+return("<col=ffffff><tostring($int2)>%-<tostring($int3)>%</col><sprite=14902> <$string0>");

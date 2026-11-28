@@ -5,21 +5,21 @@ def_int $int5 = 2;
 def_string $string0 = "";
 def_string $string1 = "";
 if ($int3 = 0) {
-    $string0 = "<enum(stat, string, stat_to_string, $stat2)>: <tostring(~script11861($stat2))>/<tostring(~script11860($stat2))>";
+    $string0 = "<enum(stat, string, stat_to_string, $stat2)>: <tostring(~vtlvl_stat($stat2))>/<tostring(~vtlvl_stat_base_actual($stat2))>";
     $string1 = tostring_localised(stat_visible_xp_actual($stat2), true);
 } else {
-    $string0 = "<enum(stat, string, stat_to_string, $stat2)>: <tostring(~script11865($stat2))>/<tostring(~script11864($stat2))>";
+    $string0 = "<enum(stat, string, stat_to_string, $stat2)>: <tostring(~vtlvl_player_inspect_stat($stat2))>/<tostring(~vtlvl_player_inspect_stat_base_actual($stat2))>";
     $string1 = tostring_localised(~player_inspect_get_xp($stat2), true);
 }
 def_string $string2 = "";
 def_string $string3 = "";
-def_enum $enum6 = ~script12289($stat2);
+def_enum $enum6 = ~stat_to_xp_curve($stat2);
 def_int $int7 = enum(stat, int, stat_to_statcap, $stat2);
-def_int $int8 = ~script3158($stat2);
+def_int $int8 = ~vtlvl_stat_to_statcap($stat2);
 if (%option_virtuallvl = 1) {
-    if ($int3 = 0 & ~script11862($stat2) < $int8) {
-        $string2 = tostring_localised(enum(int, int, $enum6, calc(~script11862($stat2) + 1)), true);
-        $string3 = tostring_localised(calc(enum(int, int, $enum6, calc(~script11862($stat2) + 1)) - stat_visible_xp_actual($stat2)), true);
+    if ($int3 = 0 & ~vtlvl_stat_base_actual_nocheck($stat2) < $int8) {
+        $string2 = tostring_localised(enum(int, int, $enum6, calc(~vtlvl_stat_base_actual_nocheck($stat2) + 1)), true);
+        $string3 = tostring_localised(calc(enum(int, int, $enum6, calc(~vtlvl_stat_base_actual_nocheck($stat2) + 1)) - stat_visible_xp_actual($stat2)), true);
         $int5 = 4;
     }
 } else if ($int3 = 0 & stat_base_actual($stat2) < $int7) {
@@ -55,7 +55,7 @@ if ($int3 = 0) {
 def_string $string6 = "";
 def_int $int16 = 0;
 def_fontmetrics $fontmetrics17 = notosans_12;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $fontmetrics17 = struct_param(enum(int, struct, minimenu_skin, %minimenu_skin), minimenu_font);
     $int15 = calc(enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics17) + 3);
 }
@@ -184,7 +184,7 @@ if ($int18 = 1) {
     $int24 = max($int24, calc(parawidth($string8, 190, $fontmetrics17) + 10));
     $int20 = max($int20, $int24);
 }
-if ($int3 = 0 & (stat_base_actual($stat2) < $int7 | %option_virtuallvl = 1 & ~script11862($stat2) < $int8)) {
+if ($int3 = 0 & (stat_base_actual($stat2) < $int7 | %option_virtuallvl = 1 & ~vtlvl_stat_base_actual_nocheck($stat2) < $int8)) {
     $int22 = parawidth("Next level:", 190, $fontmetrics17);
     $int23 = parawidth($string2, 190, $fontmetrics17);
     $int24 = calc($int22 + 3 + $int23);
@@ -216,8 +216,8 @@ if ($int16 > 0) {
     $int20 = max($int20, $int24);
 }
 if (cc_find($component0, $int1) = true) {
-    $int22 = calc(cc_getx + ~script8407($component0));
-    $int23 = calc(cc_gety + ~script8408($component0) + 27);
+    $int22 = calc(cc_getx + ~if_getx_absolute_toplevel_v2($component0));
+    $int23 = calc(cc_gety + ~if_gety_absolute_toplevel_v2($component0) + 27);
 }
 if (calc($int22 + $int20 + 10) > if_getwidth(toplevel_v2:viewport)) {
     $int22 = calc(if_getwidth(toplevel_v2:viewport) - ($int20 + 24));
@@ -234,7 +234,7 @@ def_int $int31 = -1;
 def_int $int32 = -1;
 def_int $int33 = -1;
 def_int $int34 = 6;
-if (~script6431 = true) {
+if (~is_mobile_client_or_if = true) {
     $int22 = 0;
     $int23 = 0;
     $int20 = calc($int20 + 10);
@@ -345,7 +345,7 @@ cc_settext($string1);
 $int27 = calc($int27 + $int15);
 def_int $int36 = 0;
 def_int $int37 = 0;
-if ($int3 = 0 & (stat_base_actual($stat2) < $int7 | %option_virtuallvl = 1 & ~script11862($stat2) < $int8)) {
+if ($int3 = 0 & (stat_base_actual($stat2) < $int7 | %option_virtuallvl = 1 & ~vtlvl_stat_base_actual_nocheck($stat2) < $int8)) {
     cc_create($component4, ^iftype_text, if_getnextsubid($component4));
     cc_setposition(calc($int22 + $int34), calc($int23 + $int27), ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize($int20, $int15, ^setsize_abs, ^setsize_abs);

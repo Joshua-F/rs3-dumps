@@ -22,7 +22,7 @@ def_int $intarray1(4);
 def_int $int10 = 0;
 while ($int8 < $int6) {
     $struct7 = enum(int, struct, $enum5, $int8);
-    if (~script17266($struct7) = true) {
+    if (~lobby_banner_show($struct7) = true) {
         $structarray0($int9) = $struct7;
         $int9 = calc($int9 + 1);
     }
@@ -33,7 +33,7 @@ if ($int9 = 0) {
     $int8 = 0;
     while ($int8 < $int6) {
         $struct7 = enum(int, struct, motw_banners_sgs_default, $int8);
-        if (~script17266($struct7) = true) {
+        if (~lobby_banner_show($struct7) = true) {
             $structarray0($int9) = $struct7;
             $int9 = calc($int9 + 1);
         }
@@ -47,7 +47,7 @@ if ($int9 = 0) {
 } else {
     $struct7 = $structarray0(random($int9));
 }
-if (~script17266(motw_banner_secondary_charity_2025) = true & random(2) = 0) {
+if (~lobby_banner_show(motw_banner_secondary_charity_2025) = true & random(2) = 0) {
     $struct7 = motw_banner_secondary_charity_2025;
 }
 switch_int (map_lang) {
@@ -155,7 +155,7 @@ switch_int (struct_param($struct7, motw_onclick)) {
         }
         $int10 = 1;
         if_setop(1, "Select", $component0);
-        if_setonop("script13252", $component0);
+        if_setonop("lobby_entergame_onop", $component0);
     case 3 :
         if (string_length($string0) = 0) {
             $string0 = "Marketplace";
@@ -178,7 +178,7 @@ switch_int (struct_param($struct7, motw_onclick)) {
         }
         $int10 = 1;
         if_setop(1, "Select", $component0);
-        if_setonop("script13252", $component0);
+        if_setonop("lobby_entergame_onop", $component0);
     case 5 :
         if (string_length($string0) = 0) {
             $string0 = "Marketplace";
@@ -212,7 +212,7 @@ switch_int (struct_param($struct7, motw_onclick)) {
             ~script13264(14, 1, $int4);
         } else {
             if_setop(1, "Select", $component0);
-            if_setonop("script15228(19)", $component0);
+            if_setonop("web_open_page(19)", $component0);
         }
         if_setonclick("script9036", $component0);
     case 14 :
@@ -261,7 +261,7 @@ cc_create($component2, ^iftype_text, $int11++);
 if (%mtxmgt_total_loyaltypoints > -1) {
     cc_settext(tostring(%mtxmgt_total_loyaltypoints));
 }
-cc_setonvarctransmit("script10050(event_com, event_comsubid, 2){mtxmgt_total_loyaltypoints}");
+cc_setonvarctransmit("lobby_currency_varctransmit(event_com, event_comsubid, 2){mtxmgt_total_loyaltypoints}");
 cc_setposition($int13, 0, ^setpos_abs_left, ^setpos_abs_bottom);
 cc_setsize(calc($int12 / 2 - $int13), 32, ^setsize_abs, ^setsize_abs);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
@@ -272,13 +272,13 @@ cc_settextshadow(true);
 .cc_setgraphic(rs3_icon_general_store_loyalty);
 .cc_setsize(34, 35, ^setsize_abs, ^setsize_abs);
 .cc_setposition(calc(cc_getx - 20 - .cc_getwidth / 2), -1, ^setpos_abs_left, ^setpos_abs_bottom);
-.cc_setonmouserepeat("script8799($string4, event_com, event_comsubid)");
+.cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string4, event_com, event_comsubid)");
 $string4 = "Runecoins";
 cc_create($component2, ^iftype_text, $int11++);
 if (%mtxmgt_total_runecoins > -1) {
     cc_settext(tostring(%mtxmgt_total_runecoins));
 }
-cc_setonvarctransmit("script10050(event_com, event_comsubid, 3){mtxmgt_total_runecoins}");
+cc_setonvarctransmit("lobby_currency_varctransmit(event_com, event_comsubid, 3){mtxmgt_total_runecoins}");
 cc_setposition(calc($int12 / 2 + $int13), 0, ^setpos_abs_left, ^setpos_abs_bottom);
 cc_setsize(calc($int12 / 2 - $int13), 32, ^setsize_abs, ^setsize_abs);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
@@ -289,4 +289,4 @@ cc_settextshadow(true);
 .cc_setgraphic(rs3_icon_general_store_runecoin);
 .cc_setsize(34, 35, ^setsize_abs, ^setsize_abs);
 .cc_setposition(calc(cc_getx - 20 - .cc_getwidth / 2), -1, ^setpos_abs_left, ^setpos_abs_bottom);
-.cc_setonmouserepeat("script8799($string4, event_com, event_comsubid)");
+.cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string4, event_com, event_comsubid)");

@@ -1,0 +1,14 @@
+// 18071
+[proc,bp3_select_mission_button](int $int0, component $component1, int $int2)
+if (%bp3_mission_list_selected_component ! null & cc_find(%bp3_mission_list_selected_component, %bp3_mission_list_selected_component_id) = true) {
+    ~cc_set_button_states(true, true, true, false);
+    ~cc_set_stylesheet(~bp3_get_stylesheet(24));
+}
+if (cc_find($component1, $int2) = true) {
+    %bp3_missions_interface_mission_slot_selected = $int0;
+    %bp3_mission_list_selected_component = $component1;
+    %bp3_mission_list_selected_component_id = $int2;
+    ~cc_set_button_states(true, true, true, true);
+    ~cc_set_stylesheet(~bp3_get_stylesheet(24));
+}
+~bp3_draw_selected_mission($int0);

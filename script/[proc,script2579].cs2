@@ -1,7 +1,7 @@
 // 2579
 [proc,script2579](obj $obj0, int $int1, struct $struct2, component $component3, component $component4, int $int5)(int)
 def_int $int6 = 0;
-$int6 = ~script7960($obj0, mining);
+$int6 = ~obj_use_skill_level_required($obj0, mining);
 def_dbrow $dbrow7 = oc_param($obj0, mining_pickaxe_stat_data);
 def_int $int8 = 0;
 def_int $int9 = 0;
@@ -19,10 +19,10 @@ if ($dbrow7 ! null) {
 }
 def_obj $obj12 = ~script14090(bronze_pickaxe);
 def_obj $obj13 = inv_getobj(worn, 3);
-if ($obj13 ! null & $obj12 ! null & ~script7960($obj13, mining) > ~script7960($obj12, mining)) {
+if ($obj13 ! null & $obj12 ! null & ~obj_use_skill_level_required($obj13, mining) > ~obj_use_skill_level_required($obj12, mining)) {
     $obj12 = $obj13;
 }
-def_int $int14 = ~script7960($obj12, mining);
+def_int $int14 = ~obj_use_skill_level_required($obj12, mining);
 def_int $int15 = 0;
 def_int $int16 = 0;
 def_int $int17 = 0;
@@ -47,7 +47,7 @@ if ($obj12 = null) {
 } else {
     $string0 = get_col_tag($int1);
 }
-$int5 = ~script7235("Level : <$string0><tostring($int6)></col>", "", $struct2, $component3, $component4, $int5);
+$int5 = ~optext_add_property_string("Level : <$string0><tostring($int6)></col>", "", $struct2, $component3, $component4, $int5);
 def_string $string1 = "";
 if ($dbrow7 ! null) {
     $string1 = "Mining damage : ";
@@ -71,7 +71,7 @@ if ($dbrow7 ! null) {
         $string0 = get_col_tag($int1);
     }
     $string1 = append($string1, "<$string0><tostring($int9)></col>");
-    $int5 = ~script7235($string1, "", $struct2, $component3, $component4, $int5);
+    $int5 = ~optext_add_property_string($string1, "", $struct2, $component3, $component4, $int5);
     if ($obj12 = null) {
         $string0 = "<col=00ff00>";
     } else if ($int10 > $int17) {
@@ -81,6 +81,6 @@ if ($dbrow7 ! null) {
     } else {
         $string0 = get_col_tag($int1);
     }
-    $int5 = ~script7235("Rock penetration : <$string0><tostring($int10)></col>", "", $struct2, $component3, $component4, $int5);
+    $int5 = ~optext_add_property_string("Rock penetration : <$string0><tostring($int10)></col>", "", $struct2, $component3, $component4, $int5);
 }
 return($int5);

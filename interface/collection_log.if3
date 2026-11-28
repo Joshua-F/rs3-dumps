@@ -28,7 +28,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 xmode=abs_centre
-onload=script8420(collection_log:mainmodal_window_background, collection_log:mainmodal_window_border, collection_log:mainmodal_window_content, collection_log:mainmodal_window_close_button, "Collection Log", toplevel_v2_default_main_modal_skin_data, 1040)
+onload=toplevel_v2_draw_window_skin(collection_log:mainmodal_window_background, collection_log:mainmodal_window_border, collection_log:mainmodal_window_content, collection_log:mainmodal_window_close_button, "Collection Log", toplevel_v2_default_main_modal_skin_data, 1040)
 
 // 656:4
 [mainmodal_window_background]
@@ -51,7 +51,7 @@ widthmode=minus
 heightmode=minus
 xmode=abs_centre
 layer=mainmodal_window
-onload=script14769
+onload=collection_log_onload
 
 // 656:6
 [collection_list_layer]
@@ -67,7 +67,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=collection_list_layer
-onload=script10896(event_com, null, rs3tli_content_panel)
+onload=static_3x3_button(event_com, null, rs3tli_content_panel)
 
 // 656:8
 [info_layer]
@@ -110,8 +110,8 @@ layer=info_header_build_layer
 graphic="rs3_icon_lobby_favorite_large,0"
 transmitop=1
 op1=Favourite
-onvartransmit=script14774{itemlog_favourite}
-onmouserepeat=script3876("Favourite - Load this category the next time you load this log.", event_com, -1)
+onvartransmit=collection_log_update_favourite{itemlog_favourite}
+onmouserepeat=toplevel_v2_text_tooltip_narrow("Favourite - Load this category the next time you load this log.", event_com, -1)
 
 // 656:13
 [options_graphic]
@@ -127,8 +127,8 @@ transmitop=1
 op1=Options
 onmouseover=graphic_swapper(event_com, "rs3_icon_settings_23px,1")
 onmouseleave=graphic_swapper(event_com, "rs3_icon_settings_23px,0")
-onop=script14776(false)
-onmouserepeat=script3876("Share Options", event_com, -1)
+onop=collection_log_options_onop(false)
+onmouserepeat=toplevel_v2_text_tooltip_narrow("Share Options", event_com, -1)
 
 // 656:14
 [options_window_layer]
@@ -295,7 +295,7 @@ height=16
 xmode=abs_right
 ymode=abs_centre
 layer=share_local_layer
-onvartransmit=script14777(collection_log:share_local_checkbox_selected_layer, collection_log:share_local_checkbox_deselected_layer){itemlog_main_unprotected}
+onvartransmit=collection_log_toggle_checkbox(collection_log:share_local_checkbox_selected_layer, collection_log:share_local_checkbox_deselected_layer){itemlog_main_unprotected}
 
 // 656:33
 [share_local_checkbox_selected_layer]
@@ -305,7 +305,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=share_local_checkbox
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 656:34
 [share_local_checkbox_deselected_layer]
@@ -315,7 +315,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_local_checkbox
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 656:35
 [share_local_text]
@@ -333,7 +333,7 @@ text=Local chat
 textalignv=centre
 textshadow=yes
 colour=0x7592a0
-onload=script10496(event_com, event_comsubid, 3)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 3)
 
 // 656:36
 [share_local_graphic]
@@ -354,7 +354,7 @@ height=16
 xmode=abs_right
 ymode=abs_centre
 layer=share_clan_layer
-onvartransmit=script14777(collection_log:share_clan_checkbox_selected_layer, collection_log:share_clan_checkbox_deselected_layer){itemlog_main_unprotected}
+onvartransmit=collection_log_toggle_checkbox(collection_log:share_clan_checkbox_selected_layer, collection_log:share_clan_checkbox_deselected_layer){itemlog_main_unprotected}
 
 // 656:38
 [share_clan_checkbox_selected_layer]
@@ -364,7 +364,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=share_clan_checkbox
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 656:39
 [share_clan_checkbox_deselected_layer]
@@ -374,7 +374,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_clan_checkbox
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 656:40
 [share_clan_text]
@@ -392,7 +392,7 @@ text=Clan chat
 textalignv=centre
 textshadow=yes
 colour=0x7592a0
-onload=script10496(event_com, event_comsubid, 3)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 3)
 
 // 656:41
 [share_clan_graphic]
@@ -413,7 +413,7 @@ height=16
 xmode=abs_right
 ymode=abs_centre
 layer=share_friends_layer
-onvartransmit=script14777(collection_log:share_friends_checkbox_selected_layer, collection_log:share_friends_checkbox_deselected_layer){itemlog_main_unprotected}
+onvartransmit=collection_log_toggle_checkbox(collection_log:share_friends_checkbox_selected_layer, collection_log:share_friends_checkbox_deselected_layer){itemlog_main_unprotected}
 
 // 656:43
 [share_friends_checkbox_selected_layer]
@@ -423,7 +423,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=share_friends_checkbox
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 656:44
 [share_friends_checkbox_deselected_layer]
@@ -433,7 +433,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_friends_checkbox
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 656:45
 [share_friends_text]
@@ -451,7 +451,7 @@ text=Friends chat
 textalignv=centre
 textshadow=yes
 colour=0x7592a0
-onload=script10496(event_com, event_comsubid, 3)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 3)
 
 // 656:46
 [share_friends_graphic]
@@ -471,7 +471,7 @@ height=169
 xmode=abs_centre
 ymode=abs_centre
 layer=options_window_layer
-onload=script8420(collection_log:options_window_background, collection_log:options_window_frame, collection_log:options_window_content, collection_log:options_window_close_button, "", toplevel_v2_bespoke_window_skin_data, -1)
+onload=toplevel_v2_draw_window_skin(collection_log:options_window_background, collection_log:options_window_frame, collection_log:options_window_content, collection_log:options_window_close_button, "", toplevel_v2_bespoke_window_skin_data, -1)
 
 // 656:48
 [options_window_background]
@@ -565,7 +565,7 @@ heightmode=minus
 layer=options_window
 transmitop=1
 op1=Close
-onop=script14776(true)
+onop=collection_log_options_onop(true)
 
 // 656:57
 [share_guest_clan_background]
@@ -584,7 +584,7 @@ height=16
 xmode=abs_right
 ymode=abs_centre
 layer=share_guest_clan_layer
-onvartransmit=script14777(collection_log:share_guest_clan_checkbox_selected_layer, collection_log:share_guest_clan_checkbox_deselected_layer){itemlog_main_unprotected}
+onvartransmit=collection_log_toggle_checkbox(collection_log:share_guest_clan_checkbox_selected_layer, collection_log:share_guest_clan_checkbox_deselected_layer){itemlog_main_unprotected}
 
 // 656:59
 [share_guest_clan_checkbox_selected_layer]
@@ -594,7 +594,7 @@ height=16384
 widthmode=proportion
 heightmode=proportion
 layer=share_guest_clan_checkbox
-onload=script7755(event_com)
+onload=rs3_checkbox_selected_layer_onload(event_com)
 
 // 656:60
 [share_guest_clan_checkbox_deselected_layer]
@@ -604,7 +604,7 @@ height=16391
 widthmode=proportion
 heightmode=proportion
 layer=share_guest_clan_checkbox
-onload=script7756(event_com)
+onload=rs3_checkbox_deselected_layer_onload(event_com)
 
 // 656:61
 [share_guest_clan_text]
@@ -622,7 +622,7 @@ text=Guest clan chat
 textalignv=centre
 textshadow=yes
 colour=0x7592a0
-onload=script10496(event_com, event_comsubid, 3)
+onload=toplevel_v2_text_colour(event_com, event_comsubid, 3)
 
 // 656:62
 [share_guest_clan_graphic]

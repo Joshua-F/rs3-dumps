@@ -1,0 +1,48 @@
+// 20257
+[proc,league_parent_relics_add_relic_details](dbrow $dbrow0, int $int1, int $int2, int $int3, int $int4, boolean $boolean5, int $int6)(int)
+def_dbrow $dbrow7 = db_getfield($dbrow0, league_relic_tier:col1, $int2);
+def_boolean $boolean8 = ~league_relic_active($dbrow7);
+def_boolean $boolean9 = ~negate_bool(~script20142($int1));
+$boolean9 = ~league_parent_relics_get_disabled_override($dbrow0, $int2, $boolean9);
+def_int $int10 = 1;
+def_string $string0 = db_getfield($dbrow7, league_relic:col0, 0);
+def_graphic $graphic11 = db_getfield($dbrow7, league_relic:col7, 0);
+def_graphic $graphic12 = ~script21089($dbrow0, $int2);
+def_graphic $graphic13 = ~script21090($dbrow0, $int2);
+def_int $int14 = 17064;
+def_int $int15 = 0;
+if ($int6 = 0) {
+    $int15 = 12;
+}
+if ($boolean8 = true) {
+    $graphic12 = ~script21091($dbrow0, $int2);
+    $graphic13 = ~script21092($dbrow0, $int2);
+} else {
+    $int10 = 0;
+    if ($boolean9 = true) {
+        $graphic11 = db_getfield($dbrow7, league_relic:col8, 0);
+    }
+}
+if ($boolean9 = true & $boolean8 = false) {
+    $graphic12 = ~script21093($dbrow0, $int2);
+    $graphic13 = ~script21094($dbrow0, $int2);
+}
+~cc_add_child_graphic(calc($int1 + 100), $int2, 0, 4, ^setpos_abs_centre, ^setpos_abs_top, 66, 60, ^setsize_abs, ^setsize_abs, $graphic12);
+~league_relic_set_ops($string0, $int1, $int2, $int6);
+cc_setonmouseover("cc_graphic_swapper(event_com, event_comsubid, $graphic13)");
+cc_setonmouseleave("cc_graphic_swapper(event_com, event_comsubid, $graphic12)");
+~cc_add_child_graphic(0, $int3++, 0, 14, ^setpos_abs_centre, ^setpos_abs_top, 40, 40, ^setsize_abs, ^setsize_abs, $graphic11);
+if ($boolean9 = true & $boolean8 = false) {
+    cc_settrans(128);
+}
+switch_int ($int6) {
+    case 2 :
+        ~cc_add_child_graphic(0, $int3++, 4, -10, ^setpos_abs_right, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_calendar_navigation_flipped_24px,0");
+    case 3 :
+        ~cc_add_child_graphic(0, $int3++, 4, -10, ^setpos_abs_left, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_calendar_navigation_24px,0");
+}
+~cc_add_child_text(0, $int3++, 0, 2, ^setpos_abs_centre, ^setpos_abs_bottom, calc($int15 + 4), 32, ^setsize_minus, ^setsize_abs, text_label_standard, $string0);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 16);
+cc_setmaxlines(2);
+~league_parent_relics_set_text_colour($boolean8, $boolean9);
+return($int3);

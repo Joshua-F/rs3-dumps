@@ -1,0 +1,20 @@
+// 16813
+[clientscript,minigame_ability_update_cooldown_timer](dbrow $dbrow0, component $component1, component $component2, component $component3)
+if ($dbrow0 = null) {
+    return;
+}
+if (db_getrowtable($dbrow0) ! minigame_ability) {
+    return;
+}
+if (~minigame_ability_can_use($dbrow0) = false) {
+    return;
+}
+def_int $int4 = ~minigame_ability_time_remaining_get($dbrow0);
+if ($int4 < 0) {
+    if_sethide(true, $component2);
+    if_setontimer(null, $component1);
+    ~minigame_ability_build_ability_button($dbrow0, true);
+} else {
+    if_sethide(false, $component2);
+    if_settext(tostring(calc($int4 / 10 + 1)), $component3);
+}

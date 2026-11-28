@@ -1,0 +1,16 @@
+// 8512
+[proc,chat_v2_start_pm](int $int0, string $string0)
+if (string_length($string0) <= 0 & string_length(%friendtomessage) <= 0) {
+    if (~is_mobile_client_or_if = true) {
+        mes_typed(~script8526(19), 0, "Tap and hold a friend's name and select the Message option to start a private chat.");
+    } else {
+        mes_typed(~script8526(19), 0, "Right-click a friend's name and select the Message option to start a private chat.");
+    }
+    return;
+}
+~chat_v2_mobile_open_overlay($int0);
+$int0 = ~chat_v2_valid_pm_window($int0);
+~toplevel_v2_set_chat_input_channel($int0, 100);
+~chat_v2_set_chat_window($int0);
+%friendtomessage = $string0;
+~chat_v2_start_message($int0);

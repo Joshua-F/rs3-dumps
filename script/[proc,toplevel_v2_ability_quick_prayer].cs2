@@ -1,0 +1,18 @@
+// 7477
+[proc,toplevel_v2_ability_quick_prayer](int $int0, struct $struct1, int $int2)(int)
+def_int $int3 = struct_param($struct1, combatv2_quick_prayer_id);
+def_enum $enum4 = combatv2_enum_of_all_prayers;
+def_struct $struct5 = null;
+def_int $int6 = -1;
+if ($int3 >= 0 & ~prayer_quick_preset_lookup($int3) > 0) {
+    if (~prayer_quick_preset_lookup_prayerbook($int3) = 1) {
+        $enum4 = combatv2_enum_of_all_curses;
+    }
+    while (++$int6 < enum_getoutputcount($enum4)) {
+        $struct5 = ~script9101(enum(int, struct, $enum4, $int6));
+        if (~prayer_quick_lookup_prayer($int3, struct_param($struct5, prayer_quick_prayer_id)) = ^true) {
+            $int0 = ~toplevel_v2_ability_tooltip_draw_requirements("", struct_param($struct5, combatv2_ability_icon), null, "", ~toplevel_v2_ability_tooltip_requirement($int0, $int2));
+        }
+    }
+}
+return($int0);

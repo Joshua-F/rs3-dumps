@@ -1,0 +1,28 @@
+// 1108
+[proc,marketplace_featured_unavailable_setup]
+def_int $int0 = 0;
+def_int $int1 = 0;
+if (~league_in_league = true) {
+    if_settext("", marketplace_featured:unavailable_text);
+    if_setgraphic(~script10060, marketplace_featured:unavailable_graphic);
+    $int0, $int1 = if_getgraphicdimensions(marketplace_featured:unavailable_graphic);
+    if_setaspect($int0, $int1, marketplace_featured:unavailable_graphic);
+    if_setsize(if_getwidth(marketplace_featured:unavailable_graphic), 450, ^setsize_abs, ^setsize_abs, marketplace_featured:unavailable_graphic);
+    if_sethide(true, marketplace_featured:spinner_layer);
+    if_sethide(false, marketplace_featured:unavailable_button);
+    if_setposition(-75, 60, ^setpos_abs_centre, ^setpos_abs_bottom, marketplace_featured:unavailable_button);
+    if_setsize(300, 30, ^setsize_abs, ^setsize_abs, marketplace_featured:unavailable_button);
+    if_settext("Open world select", marketplace_featured:unavailable_button);
+    return;
+}
+if_setgraphic(null, marketplace_featured:unavailable_graphic);
+if_sethide(true, marketplace_featured:unavailable_button);
+if (store_status = 2) {
+    if_settext("The Marketplace is currently unavailable. Please try again soon.", marketplace_featured:unavailable_text);
+    if_sethide(true, marketplace_featured:spinner_layer);
+} else {
+    if_settext("The Marketplace is currently initialising. Please wait.", marketplace_featured:unavailable_text);
+    if_sethide(false, marketplace_featured:spinner_layer);
+    if_scriptqueue_clear(marketplace_featured:universe);
+    if_scriptqueue_add(50, "marketplace_featured_ready_check", marketplace_featured:universe);
+}

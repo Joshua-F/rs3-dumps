@@ -1,0 +1,18 @@
+// 11562
+[clientscript,trh55_astromancer_init]
+if (%trh55_astromancer_unlocked = 0) {
+    return;
+}
+def_graphic $graphic0 = null;
+if_sethide(false, trh55_world_event:astromancer_layer);
+if_setgraphic("trh55_btn_astromancer,0", trh55_world_event:astromancer_graphic_unlocked);
+$graphic0 = "trh55_btn_astromancer,1";
+if_setonmouseover("trh55_set_graphic(5, $graphic0)", trh55_world_event:astromancer_graphic_unlocked);
+$graphic0 = "trh55_btn_astromancer,0";
+if_setonmouseleave("trh55_set_graphic(5, $graphic0)", trh55_world_event:astromancer_graphic_unlocked);
+if_setontimer("trh55_astromancer_progress_bar", trh55_world_event:astromancer_progress_bar_layer);
+if_settext(tostring(%trh55_astromancer_currency), trh55_world_event:astromancer_amount);
+~trh55_update_stars;
+if (if_gethide(trh55_world_event:astromancer_sparkle_1) = false) {
+    if_setontimer("trh55_effect_duration", trh55_world_event:astromancer_sparkle_4);
+}

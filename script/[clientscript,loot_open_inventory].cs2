@@ -1,0 +1,19 @@
+// 11413
+[clientscript,loot_open_inventory]
+~keyboard_manager_set_system_control(70, 1);
+def_int $int0 = ~loot_find_open_child_window;
+if ($int0 ! -1) {
+    %loot_inventory_open = 1;
+    %loot_previous_active_window = $int0;
+} else {
+    %loot_inventory_open = 0;
+    ~toplevel_v2_child_force_open(2);
+    return;
+}
+if (%loot_previous_active_window = 2) {
+    return;
+} else if (~is_mobile_client_or_if = true) {
+    ~toplevel_v2_child_force_open(2);
+} else {
+    ~toplevel_v2_child_bring_to_front(2);
+}

@@ -1,0 +1,19 @@
+// 2930
+[clientscript,settings_cat_onop](int $int0)
+def_int $int1 = ~settings_get_last_category;
+def_int $int2 = ~settings_get_last_master_category;
+if ($int0 = $int1) {
+    return;
+}
+if ($int0 = $int2) {
+    %settings_collapsed = calc(1 - %settings_collapsed);
+} else {
+    %settings_collapsed = 0;
+}
+if_settext("", settings:search_input);
+~settings_select_entry($int0);
+if (~toplevel_v2_is_parent_open(9, 6) = true) {
+    ~settings_cat_build(%settings_accessibility_last_master_category, %settings_accessibility_last_category, 1);
+} else {
+    ~settings_cat_build(%settings_last_master_category, %settings_last_category, 1);
+}

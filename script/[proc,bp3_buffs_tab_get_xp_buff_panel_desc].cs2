@@ -1,0 +1,32 @@
+// 18106
+[proc,bp3_buffs_tab_get_xp_buff_panel_desc](dbrow $dbrow0, int $int1, stat $stat2, int $int3)(string)
+def_string $string0 = "";
+if ($int1 > 0) {
+    if ($stat2 = null) {
+        $string0 = "You are earning <col=2EF8FF>+<tostring_localised($int1, true)>%</col> base XP in all <enum(int, string, stat_type_to_string, $int3)> skills.";
+    } else {
+        $string0 = "You are earning <col=2EF8FF>+<tostring_localised($int1, true)>%</col> base XP in all <enum(int, string, stat_type_to_string, $int3)> skills (excluding <enum(stat, string, stat_to_string, $stat2)>).";
+    }
+} else {
+    $string0 = "You do not currently have this buff.";
+}
+def_int $int4 = 0;
+def_int $int5 = 0;
+$int4, $int5 = ~script18103($dbrow0);
+def_int $int6 = calc($int4 + $int5);
+if (~bp3_is_premium(~bp3_get_current_pass) = true) {
+    if ($int6 > 0) {
+        $string0 = append($string0, "<br><br>You can earn <col=2EF8FF>+<tostring_localised($int6, true)>%</col> more from the pass.");
+    }
+} else if ($int4 > 0) {
+    if ($int5 > 0) {
+        $string0 = append($string0, "<br><br>You can earn <col=2EF8FF>+<tostring_localised($int4, true)>%</col> more from the pass (<col=2EF8FF>+<tostring_localised($int6, true)>%</col> with the Premier Hero Pass).");
+    } else {
+        $string0 = append($string0, "<br><br>You can earn <col=2EF8FF>+<tostring_localised($int4, true)>%</col> more from the pass.");
+    }
+} else if ($int5 > 0) {
+    $string0 = append($string0, "<br><br>You can earn <col=2EF8FF>+<tostring_localised($int5, true)>%</col> more from the pass with the Premier Hero Pass.");
+}
+$string0 = append($string0, "<br><br>");
+$string0 = append($string0, "Expires at the end of this pass.");
+return($string0);

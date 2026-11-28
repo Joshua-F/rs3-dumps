@@ -7,7 +7,7 @@ def_int $int8 = calc($int1 % $int6 / 2);
 def_int $int9 = calc(15 + $int1 / 2 * (255 + 15));
 def_int $int10 = 15;
 if ($int1 = 0) {
-    ~script18126($component0);
+    ~big_window_rewardshop_build_reset($component0);
 }
 if ($int7 = 1) {
     $int10 = calc($int10 + (15 + 205));
@@ -26,7 +26,7 @@ def_struct $struct13 = null;
 def_int $int14 = 0;
 $struct12, $struct13, $int14 = ~script326($struct3);
 def_npc $npc15 = null;
-def_boolean $boolean16 = ~script13501($struct3);
+def_boolean $boolean16 = ~rewardshop_check_reduced($struct3);
 cc_create($component0, ^iftype_graphic, $int5++);
 cc_setgraphic(mtx_store_package_small_background_table);
 cc_setaspect(cc_getgraphicdimensions);
@@ -74,21 +74,21 @@ if (struct_param($struct3, rewardshop_icon) ! null) {
             cc_setposition($int18, $int19, ^setpos_abs_left, ^setpos_abs_top);
             cc_setsize(120, 120, ^setsize_abs, ^setsize_abs);
         } else {
-            ~error("rewardshop struct: <~script13337($struct3)> has param rewardshop_draw_model, but is not a pet or has an override specified.");
+            ~error("rewardshop struct: <~rewardshop_item_name($struct3)> has param rewardshop_draw_model, but is not a pet or has an override specified.");
         }
     } else {
         cc_create($component0, ^iftype_graphic, $int5);
-        $obj11 = ~script14453($struct3, $obj11);
+        $obj11 = ~rewardshop_override_display_obj($struct3, $obj11);
         cc_setobject_highres($obj11);
         cc_setposition($int18, $int19, ^setpos_abs_left, ^setpos_abs_top);
         cc_setsize(120, 120, ^setsize_abs, ^setsize_abs);
     }
 }
 $int5 = calc($int5 + 1);
-def_string $string0 = ~script13337($struct3);
+def_string $string0 = ~rewardshop_item_name($struct3);
 def_int $int20 = struct_param($struct3, rewardshop_obj_count);
 $string0 = ~script325($int20, $string0, true, 0);
-$string0 = ~script3930($string0, calc(255 - 10), 2, cinzel_15pt_bold);
+$string0 = ~crop_text($string0, calc(255 - 10), 2, cinzel_15pt_bold);
 cc_create($component0, ^iftype_text, $int5);
 cc_settext($string0);
 cc_settextfont(cinzel_15pt_bold);
@@ -98,7 +98,7 @@ cc_setposition(calc($int9 + 5), calc($int10 + scale(205, 100, 55)), ^setpos_abs_
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 10);
 $int5 = calc($int5 + 1);
 cc_create($component0, ^iftype_text, $int5);
-def_int $int21 = ~script9095($struct3, $boolean16);
+def_int $int21 = ~rewardshop_item_get_cost($struct3, $boolean16);
 if (playermember = false & struct_param($struct3, rewardshop_cost_f2p) > 0) {
     $int21 = struct_param($struct3, rewardshop_cost_f2p);
 }

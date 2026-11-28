@@ -1,0 +1,34 @@
+// 18256
+[proc,challenge_update_objective_button](struct $struct0, int $int1, component $component2, component $component3)
+def_int $int4 = 1;
+def_string $string0 = "";
+def_int $int5 = 0;
+def_string $string1 = "";
+def_string $string2 = "";
+switch_component ($component2) {
+    case jobs_main:reroll_button :
+        $int4, $string0 = ~challenge_verify_reroll_button($struct0, $int1);
+        if_settext("<tostring(10)> vis wax", $component3);
+    case jobs_main:extend_button :
+        $int4, $string0 = ~challenge_verify_extend_button($struct0, $int1);
+        if_settext("<tostring(25)> vis wax", $component3);
+    case jobs_main:currency_button :
+        $int4, $string0, $int5, $string1 = ~challenge_verify_currency_button($struct0, $int1);
+        if_settext($string1, $component3);
+        if_setobject(challenge_currency, $int5, jobs_main:currency_object);
+    case default :
+        return;
+}
+def_boolean $boolean6 = false;
+if ($int4 = 1) {
+    $boolean6 = true;
+}
+if_clearops($component2);
+if_setenabled($boolean6, $component2);
+if_setop(1, if_gettext($component2), $component2);
+~script16248($string0, $component3, -1);
+~toplevel_v2_clear_platform_tooltip($component2, -1);
+def_boolean $boolean7 = ~is_mobile_client_or_if;
+if (($boolean7 = true & $boolean6 = false | $boolean7 = false) & string_length($string0) > 0) {
+    ~toplevel_v2_setup_platform_tooltip($string0, $component2, -1);
+}
