@@ -1,13 +1,21 @@
 // 14437
 [proc,script14437](obj $obj0, int $int1)(boolean)
-if ($int1 = 0) {
-    if (~diango_get_unlocked($obj0) = 0) {
-        return(false);
-    }
-} else if (~diango_get_trh_unlocked($obj0) = 0) {
+if ($int1 = 2 & %qps_unlocks_hub_6 = 0) {
     return(false);
 }
+switch_int ($int1) {
+    case 1 :
+        if (~diango_get_trh_unlocked($obj0) = 0) {
+            return(false);
+        }
+    case default :
+        if (~diango_get_unlocked($obj0) = 0) {
+            return(false);
+        }
+}
 switch_int (%holiday_items_tab) {
+    case 6 :
+        return(enum_hasoutput(obj, qps_storage_chest_items, $obj0));
     case default :
         return(true);
     case 1 :

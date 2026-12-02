@@ -1,0 +1,27 @@
+// 21477
+[proc,script21477](quest $quest0)(string, string)
+def_string $string0 = "";
+if (quest_param($quest0, quest_series) ! 42) {
+    $string0 = enum(int, string, ql4_quest_categories_series, quest_param($quest0, quest_series));
+    if (quest_param($quest0, quest_series_number) > 0) {
+        switch_int (map_lang) {
+            case 0 :
+                $string0 = "<$string0> #<tostring(quest_param($quest0, quest_series_number))>.";
+            case 2 :
+                $string0 = "<$string0> n°<tostring(quest_param($quest0, quest_series_number))>.";
+            case default :
+                $string0 = "<$string0> <tostring(quest_param($quest0, quest_series_number))>.";
+        }
+    }
+    $string0 = "<$string0> (<enum(int, string, ql4_quest_categories_age, quest_param($quest0, quest_age))>.)";
+    if (string_length(quest_param($quest0, quest_release_note)) > 0) {
+        $string0 = "<$string0><br><quest_param($quest0, quest_release_note)>";
+    }
+    return("Quest Series & Age:", $string0);
+} else {
+    $string0 = "<enum(int, string, ql4_quest_categories_age, quest_param($quest0, quest_age))>.";
+    if (string_length(quest_param($quest0, quest_release_note)) > 0) {
+        $string0 = "<$string0> (<quest_param($quest0, quest_release_note)>)";
+    }
+    return("Age:", $string0);
+}

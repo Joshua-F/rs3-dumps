@@ -1,0 +1,22 @@
+// 21387
+[clientscript,script21387](int $int0)
+~script21346(%varclientbit_14888, 11);
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int0, 0) = 1) {
+    $int1 = cc_getx;
+    $int2 = cc_gety;
+    $int3 = cc_getwidth;
+    $int4 = cc_getheight;
+} else {
+    return;
+}
+def_int $int5 = if_getscrollx(adventure_guide_journey_main:journey_scroll_layer);
+def_int $int6 = if_getscrolly(adventure_guide_journey_main:journey_scroll_layer);
+def_int $int7 = max(0, calc(if_getscrollwidth(adventure_guide_journey_main:journey_scroll_layer) - if_getwidth(adventure_guide_journey_main:journey_scroll_layer)));
+def_int $int8 = max(0, calc(if_getscrollheight(adventure_guide_journey_main:journey_scroll_layer) - if_getheight(adventure_guide_journey_main:journey_scroll_layer)));
+def_int $int9 = ~clamp(calc($int1 + $int3 / 2 - if_getwidth(adventure_guide_journey_main:journey_scroll_layer) / 2), 0, $int7);
+def_int $int10 = ~clamp(calc($int2 + $int4 / 2 - if_getheight(adventure_guide_journey_main:journey_scroll_layer) / 2), 0, $int8);
+if_setontimer("script21388($int0, $int5, $int6, $int9, $int10, 0)", adventure_guide_journey_main:journey_scroll_events);

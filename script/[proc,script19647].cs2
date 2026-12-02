@@ -1,0 +1,20 @@
+// 19647
+[proc,script19647](achievement $achievement0)(dbrow)
+if ($achievement0 = null) {
+    return(null);
+}
+if (achievement_subcat($achievement0) ! quests & achievement_subcat($achievement0) ! miniquests) {
+    return(null);
+}
+def_dbfilter $dbfilter1 = db_filter_unknown(db_filter_value(adventure_guide_node:col10, null, ^filterop_eq, 0));
+unknown_command_77($dbfilter1, adventure_guide_node:col0, true);
+def_dbrow $dbrow2 = db_findnext;
+def_quest $quest3 = null;
+while ($dbrow2 ! null) {
+    $quest3 = db_getfield($dbrow2, adventure_guide_node:col10, 0);
+    if ($quest3 ! null & quest_param($quest3, quest_achievement) = $achievement0 & ~script6769($dbrow2) = true) {
+        return($dbrow2);
+    }
+    $dbrow2 = db_findnext;
+}
+return(null);

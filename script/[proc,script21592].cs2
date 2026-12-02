@@ -1,0 +1,42 @@
+// 21592
+[proc,script21592](obj $obj0, int $int1, string $string0, enum $enum2, int $int3)(int)
+def_string $string1 = "<sprite=21341> ";
+$int3 = ~script21579("Planting", $int3);
+def_string $string2 = "<$string1><tostring($int1)> x <oc_name($obj0)> in <$string0>";
+if ($obj0 = starbloom_flower_seed) {
+    $string2 = append($string2, "<br><$string1>Also requires 1 x <oc_name(battlestaff)>");
+}
+$int3 = ~script21580($string2, $int3);
+def_int $int4 = 0;
+def_string $string3 = "";
+$int4, $string3 = ~script21298($enum2, -1, $obj0);
+if ($int4 > 0) {
+    $string3 = ~script3382(-1, calc($int4 / 60), calc($int4 % 60), -1, 1, 0);
+}
+if (string_length($string3) > 0) {
+    $int3 = ~script21579("Growth time", $int3);
+    $int3 = ~script21580("<$string1><$string3>", $int3);
+}
+def_int $int5 = 1;
+if ($obj0 = spirit_tree_seed | $obj0 = plantpot_spirit_tree_sapling) {
+    $int5 = 3;
+}
+def_int $int6 = 0;
+def_obj $obj7 = null;
+def_int $int8 = 0;
+def_string $string4 = "";
+while ($int6 < $int5) {
+    $obj7, $int8 = ~script21297($obj0, $int6);
+    if ($obj7 ! null) {
+        if (string_length($string4) > 0) {
+            $string4 = append($string4, "<br>");
+        }
+        $string4 = append($string4, "<$string1><tostring($int8)> x <oc_name($obj7)>");
+    }
+    $int6 = calc($int6 + 1);
+}
+if (string_length($string4) > 0) {
+    $int3 = ~script21579("Protection payment", $int3);
+    $int3 = ~script21580($string4, $int3);
+}
+return($int3);

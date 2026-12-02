@@ -1,12 +1,19 @@
 // 2244
-[proc,script2244]()(int)
-if (%qps_shop_selected_reward_index < %qps_shop_next_reward_index) {
-    return(~script12422(1, 1, 65536));
+[proc,script2244]
+if (~script6354(combatv2_legacy_side:revolution_buttons) = false) {
+    return;
 }
-def_enum $enum0 = qps_if_reward_qp;
-if (~script3825 = true) {
-    $enum0 = qps_if_reward_qp_league;
+def_int $int0 = 0;
+def_int $int1 = 0;
+if (~script1931 = true) {
+    if_sethide(false, combatv2_legacy_side:revolution_buttons);
+    if (%combatv2_auto_revolution_profile = 1) {
+        $int1 = 1;
+    } else {
+        $int0 = 1;
+    }
+} else {
+    if_sethide(true, combatv2_legacy_side:revolution_buttons);
 }
-def_int $int1 = enum(int, int, $enum0, %qps_shop_selected_reward_index);
-def_int $int2 = enum(int, int, $enum0, calc(%qps_shop_selected_reward_index - 1));
-return(~script12422(calc(%qp - $int2), calc($int1 - $int2), 65536));
+~script3215(combatv2_legacy_side:button5, $int0);
+~script3215(combatv2_legacy_side:button7, $int1);

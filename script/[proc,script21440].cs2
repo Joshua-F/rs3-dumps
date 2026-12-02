@@ -1,0 +1,98 @@
+// 21440
+[proc,script21440](int $int0, component $component1, int $int2, dbrow $dbrow3, boolean $boolean4)
+def_int $int5 = db_getfield($dbrow3, adventure_guide_node:col0, 0);
+def_string $string0 = "";
+def_string $string1 = "";
+def_string $string2 = "";
+def_boolean $boolean6 = true;
+def_int $int7 = 0;
+cc_deleteall($component1);
+$string0 = "Pin Step";
+$string1 = "<sprite=31687><nbsp><$string0>";
+$string2 = "Pin the step to the activity tracker.";
+if ($int5 < 0 | $boolean4 = true) {
+    $boolean6 = false;
+    $int7 = 0;
+} else {
+    $boolean6 = true;
+    if (~script8229(13, $int5) ! -1) {
+        $string0 = "Unpin Step";
+        $string1 = "<sprite=31690><nbsp><$string0>";
+        $string2 = "Unpin the step from the activity tracker.";
+        $int7 = 1;
+    }
+}
+~if_add_child_button_full($component1, 0, 0, 0, 4, ^setpos_abs_left, ^setpos_abs_bottom, 8028, 27, ^setsize_rel, ^setsize_abs, button_cornered_neutral, $string1, $boolean6, true, false, false);
+cc_setop(1, $string0);
+cc_setonmouserepeat("script8799($string2, event_com, event_comsubid)");
+def_int $int8 = 13;
+def_int $int9 = $int5;
+def_boolean $boolean10 = false;
+if ($int0 = 81592331) {
+    $int8 = 12;
+    if (%adventure_guide_client_path_dbrow ! null & db_getrowtable(%adventure_guide_client_path_dbrow) = adventure_guide_path) {
+        $int9 = db_getfield(%adventure_guide_client_path_dbrow, adventure_guide_path:col0, 0);
+        $boolean10 = ~script15967(%adventure_guide_client_path_dbrow);
+    } else {
+        $int9 = -1;
+        $boolean10 = true;
+    }
+} else {
+    $int8 = 11;
+    $int9 = ~script3822(%varclientbit_14892, %varclientbit_14888);
+    if (~script17431(~script3824($int9), 2) >= 100) {
+        $boolean10 = true;
+    }
+}
+switch_int ($int8) {
+    case 11 :
+        $string0 = "Pin Tier";
+        $string1 = "<sprite=31687><nbsp><$string0>";
+        $string2 = "Pin the tier to the activity tracker.";
+    case 12 :
+        $string0 = "Pin Path";
+        $string1 = "<sprite=31687><nbsp><$string0>";
+        $string2 = "Pin the path to the activity tracker.";
+}
+if ($int9 = -1 | $boolean10 = true) {
+    $boolean6 = false;
+    $int7 = 0;
+} else {
+    $boolean6 = true;
+    if (~script8229($int8, $int9) ! -1) {
+        switch_int ($int8) {
+            case 11 :
+                $string0 = "Unpin Tier";
+                $string1 = "<sprite=31690><nbsp><$string0>";
+                $string2 = "Unpin the tier from the activity tracker.";
+            case 12 :
+                $string0 = "Unpin Path";
+                $string1 = "<sprite=31690><nbsp><$string0>";
+                $string2 = "Unpin the path from the activity tracker.";
+        }
+        $int7 = 1;
+    } else {
+        $int7 = 0;
+    }
+}
+~if_add_child_button_full($component1, 0, 1, 0, 4, ^setpos_abs_right, ^setpos_abs_bottom, 8028, 27, ^setsize_rel, ^setsize_abs, button_cornered_neutral, $string1, $boolean6, true, false, false);
+cc_setop(1, $string0);
+cc_setonmouserepeat("script8799($string2, event_com, event_comsubid)");
+$string1 = "Directions";
+$string2 = "Set a trail to the destination.";
+if (~script10678($dbrow3) = false) {
+    $boolean6 = false;
+    $int7 = 0;
+} else if (%adventure_guide_tracked_node = $dbrow3 | $boolean4 = true) {
+    $boolean6 = false;
+    $int7 = 1;
+} else {
+    $boolean6 = true;
+    $int7 = 0;
+}
+~if_add_child_button_full($component1, 0, 2, 0, 33, ^setpos_abs_centre, ^setpos_abs_bottom, 0, 27, ^setsize_minus, ^setsize_abs, button_action_positive, $string1, $boolean6, true, false, false);
+cc_setop(1, "Set Trail");
+cc_setonop("script21441(event_com, event_comsubid, $dbrow3)");
+cc_setonmouserepeat("script8799($string2, event_com, event_comsubid)");
+if_setposition(0, 8, ^setpos_abs_centre, ^setpos_abs_bottom, $component1);
+if_setsize(20, $int2, ^setsize_minus, ^setsize_abs, $component1);

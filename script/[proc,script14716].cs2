@@ -1,15 +1,113 @@
 // 14716
-[proc,script14716](int $int0, string $string0)
-.cc_create(skillguide:image_layer, ^iftype_text, if_getnextsubid(skillguide:image_layer));
-.cc_setposition(105, calc($int0 + 18), ^setpos_abs_left, ^setpos_abs_top);
-if (stringwidth($string0, museo_sans_13pt_regular) <= 455) {
-    .cc_settextfont(museo_sans_13pt_regular);
-} else {
-    .cc_settextfont(museo_sans_11pt_regular);
+[proc,script14716](int $int0, struct $struct1, dbrow $dbrow2, int $int3)
+if ($struct1 = null) {
+    return;
 }
+def_string $string0 = struct_param($struct1, skillguide_extra_req);
+def_string $string1 = "Also requires: ";
+def_int $int4 = struct_param($struct1, skillguide_extra_req_combat);
+def_string $string2 = "";
+def_var_int $var_int5 = null;
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_stat $stat9 = null;
+def_int $int10 = 0;
+def_quest $quest11 = null;
+def_string $string3 = "";
+def_int $int12 = -1;
+def_int $int13 = 0;
+if ($dbrow2 ! null) {
+    switch_dbtable (db_getrowtable($dbrow2)) {
+        case invent_blueprint_table :
+            if (db_getfieldcount($dbrow2, invent_blueprint_table:col13) > 0) {
+                if (string_length($string0) > 0) {
+                    $string0 = append($string0, ", ");
+                }
+                $string0 = append($string0, "<~script12051($dbrow2, 0)> Technology");
+            }
+    }
+}
+if ($int4 > 0) {
+    if (string_length($string0) > 0) {
+        $string0 = append($string0, ", ");
+    }
+    if (~comlevel >= $int4) {
+        $string0 = append($string0, "<str><tostring($int4)> Combat</str>");
+    } else {
+        $string0 = append($string0, "<tostring($int4)> Combat");
+    }
+}
+while (++$int13 <= 3) {
+    $string2, $var_int5, $int6, $stat9, $int10 = ~script21604($struct1, $int13);
+    $int7 = 0;
+    $int8 = 1;
+    if ($var_int5 ! null & $int6 > 0) {
+        $int7 = 1;
+        if (var_reference_get($var_int5) < $int6) {
+            $int8 = 0;
+        }
+    }
+    if ($stat9 ! null & $int10 > 0) {
+        $int7 = 1;
+        if (stat_base($stat9) < $int10) {
+            $int8 = 0;
+        }
+    }
+    if (string_length($string2) > 0 & $int7 = 1) {
+        if (string_length($string0) > 0) {
+            $string0 = append($string0, ", ");
+        }
+        if ($int8 = 1) {
+            $string0 = append($string0, "<str><$string2></str>");
+        } else {
+            $string0 = append($string0, $string2);
+        }
+    }
+}
+$int13 = 0;
+while (++$int13 <= 3) {
+    $stat9, $int10 = ~script21605($struct1, $int13);
+    if ($stat9 ! null & $int10 > 0) {
+        if (string_length($string0) > 0) {
+            $string0 = append($string0, ", ");
+        }
+        if (stat_base($stat9) >= $int10) {
+            $string0 = append($string0, "<str><~script21267($stat9)> <tostring($int10)> <enum(stat, string, stat_to_string, $stat9)></str>");
+        } else {
+            $string0 = append($string0, "<~script21267($stat9)> <tostring($int10)> <enum(stat, string, stat_to_string, $stat9)>");
+        }
+    }
+}
+$int13 = 0;
+while (++$int13 <= 3) {
+    $quest11 = ~script21606($struct1, $int13);
+    if ($quest11 ! null) {
+        $string3 = ~quest_name($quest11);
+        if (string_length($string0) > 0) {
+            $string0 = append($string0, ", ");
+        }
+        if (~script18522($quest11) = true) {
+            $string0 = append($string0, "<str><sprite=22471> <$string3></str>");
+        } else {
+            $string0 = append($string0, "<sprite=22471> <$string3>");
+        }
+    }
+}
+if (string_length($string0) = 0) {
+    return;
+}
+$string0 = append($string1, $string0);
+.cc_create(skillguide:entry_list_image_layer, ^iftype_text, if_getnextsubid(skillguide:entry_list_image_layer));
+.cc_setposition(109, calc($int0 + 22), ^setpos_abs_left, ^setpos_abs_top);
+.cc_settextfont(museo_sans_11pt_regular);
 .cc_settextshadow(true);
 .cc_settext($string0);
-.cc_setcolour(0xdb9000);
+if ($int3 = 1) {
+    .cc_setcolour(~script10495(5));
+} else {
+    .cc_setcolour(~script10495(3));
+}
 .cc_settextalign(^settextalign_centre, ^settextalign_centre, 13);
 .cc_setmaxlines(1);
-.cc_setsize(455, 16, ^setsize_abs, ^setsize_abs);
+.cc_setsize(455, 22, ^setsize_abs, ^setsize_abs);

@@ -1,0 +1,94 @@
+// 21659
+[proc,script21659](component $component0, component $component1, int $int2, int $int3, int $int4, int $int5)(int)
+def_int $int6 = ~script8224($int5);
+if ($int6 <= 0) {
+    return($int2);
+}
+def_int $int7 = ~script8226($int5);
+def_achievement $achievement8 = ~script15324($int5);
+def_string $string0 = ~activity_tracker_get_title($int6, $int7, $achievement8);
+def_int $int9 = calc(35 + 4);
+def_int $int10 = 0;
+def_graphic $graphic11 = "achievement_icon_pinned_14px,2";
+def_graphic $graphic12 = "achievement_icon_pinned_14px,1";
+def_int $int13 = ~script9534($int6);
+def_int $int14 = 0;
+def_int $int15 = 0;
+def_int $int16 = 0;
+def_string $string1 = "";
+def_string $string2 = "";
+$string1, $string2 = ~activity_tracker_get_desc($int6, $int7, $int4, $achievement8);
+def_string $string3 = "";
+if (testbit($int13, 1) = ^true) {
+    $string3 = ~script9536($int6, $int7, $achievement8);
+    if (string_length($string1) > 0) {
+        $string1 = "<$string1><br><$string3>";
+    } else {
+        $string1 = $string3;
+    }
+}
+~if_add_child_layer($component1, $int5, 0, 0, $int2, ^setpos_abs_centre, ^setpos_abs_top, 0, 100, ^setsize_minus, ^setsize_abs);
+cc_clearops;
+cc_setop(1, "Show Info");
+cc_setop(6, "Remove");
+~script16109($int5, 1, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, $int5, false);
+~script12591(4, toplevel_v2_window_data_cheevo_tracker);
+~cc_add_child_layer($int5, 2, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, 0, 40, ^setsize_minus, ^setsize_abs);
+~cc_add_child_graphic($int5, 3, 2, 0, ^setpos_abs_left, ^setpos_abs_centre, 35, 35, ^setsize_abs, ^setsize_abs, null);
+~script9082($int6, $int7, $achievement8, $int4);
+~script9097($int6, $int7, $achievement8, $int4);
+~cc_add_child_graphic($int5, 4, 0, 0, ^setpos_abs_left, ^setpos_abs_centre, 35, 35, ^setsize_abs, ^setsize_abs, null);
+~script3562($int6, $int7, $achievement8, $int4);
+~cc_add_child_graphic($int5, 5, 2, 2, ^setpos_abs_right, ^setpos_abs_top, 14, 14, ^setsize_abs, ^setsize_abs, $graphic11);
+cc_setonmouseover("graphic_swapper_dynamic(event_com, event_comsubid, $graphic12)");
+cc_setonmouseleave("graphic_swapper_dynamic(event_com, event_comsubid, $graphic11)");
+cc_setnoclickthrough(true);
+cc_setop(10, "Remove");
+~cc_add_child_text($int5, 6, $int9, 7, ^setpos_abs_left, ^setpos_abs_top, calc($int9 + 14), 26, ^setsize_minus, ^setsize_abs, text_title_window, $string0);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 13);
+cc_setmaxlines(2);
+~script21664($int6, $int7, $achievement8);
+cc_find_parent;
+cc_find_parent;
+~cc_add_child_line($int5, 7, 4, 40, ^setpos_abs_left, ^setpos_abs_top, 8, 0, ^setsize_minus, ^setsize_abs, ~script10495(7));
+~cc_add_child_line($int5, 8, 5, 41, ^setpos_abs_left, ^setpos_abs_top, 8, 0, ^setsize_minus, ^setsize_abs, ~script10495(8));
+if (testbit($int13, 0) = ^true) {
+    $int14, $int15, $int16 = ~script9535($int6, $int7, $achievement8);
+    if ($int16 >= 0) {
+        ~script17601($int5, 9, 0, 40, ^setpos_abs_centre, ^setpos_abs_top, 8, 5, ^setsize_minus, ^setsize_abs, groupbox_progress_bar_back_5px, "");
+        ~script17601($int5, 10, 0, 0, ^setpos_abs_left, ^setpos_abs_centre, scale($int16, 100, 16384), 0, ^setsize_rel, ^setsize_minus, groupbox_progress_bar_fill_5px_green, "");
+        cc_setnoclickthrough(false);
+        ~script9129($int6, $int7, $achievement8);
+        cc_find_parent;
+        cc_find_parent;
+        if ($int14 > 0 & $int15 > 0) {
+            $string3 = "Progress: <tostring($int14)>/<tostring($int15)>";
+            ~cc_add_child_text($int5, 11, 0, 40, ^setpos_abs_centre, ^setpos_abs_top, 8, 5, ^setsize_minus, ^setsize_abs, text_body_default, "");
+            cc_setonmouserepeat("script3876($string3, event_com, event_comsubid)");
+        }
+    }
+}
+def_int $int17 = ~script20478($string1, calc($int3 - 8), text_body_default, 0);
+~cc_add_child_text($int5, 12, 0, 49, ^setpos_abs_centre, ^setpos_abs_top, 8, max(1, $int17), ^setsize_minus, ^setsize_abs, text_body_default, $string1);
+if (compare(removetags($string1), removetags($string2)) ! 0) {
+    $string2 = ~script21457(~script12292($string2));
+    cc_setonmouserepeat("script21764($string2, event_com, event_comsubid)");
+}
+~script9124($int6, $int7, $achievement8, $int4);
+~cc_add_child_layer($int5, 13, 0, calc(49 + 4 + $int17), ^setpos_abs_centre, ^setpos_abs_top, 8, calc(49 + 4 + $int17 + 4), ^setsize_minus, ^setsize_minus);
+cc_setnoclickthrough(true);
+cc_setop(1, "Show Info");
+~script21532($component0, if_getparentlayer(cc_getparentlayer));
+switch_int ($int6) {
+    case 11 :
+        $int17 = calc($int17 + ~script21660($int7, $int5, calc($int3 - 8)));
+    case 12 :
+        $int17 = calc($int17 + ~script21661($int7, $int5, calc($int3 - 8)));
+    case default :
+        cc_sethide(true);
+}
+if (cc_findbycategory($component1, $int5, 0) = 1) {
+    $int17 = calc($int17 + 49 + 4);
+    cc_setsize(0, $int17, ^setsize_minus, ^setsize_abs);
+}
+return(calc($int2 + $int17 + 4));

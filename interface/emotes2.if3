@@ -1,16 +1,17 @@
 // 590:0
 [world]
 type=layer
-height=34
+height=32
 widthmode=minus
 heightmode=minus
+xmode=abs_centre
 layer=main_layer
 
 // 590:1
 [transmog]
 type=layer
-width=19
-height=4
+x=2
+width=18
 widthmode=minus
 heightmode=minus
 layer=world
@@ -18,29 +19,14 @@ hide=yes
 onvartransmit=script6253(emotes2:transmog, 15103)
 
 // 590:2
-[bottom_line]
-type=layer
-y=31
-height=2
-widthmode=minus
-ymode=abs_bottom
-layer=main_layer
-onload=script349(event_com)
-
-// 590:3
-[layer_1]
-type=layer
-heightmode=minus
-layer=menu_bar_new
-
-// 590:4
 [toggle_display_new]
 type=layer
 width=24
 heightmode=minus
+ymode=abs_centre
 layer=menu_bar_new
 
-// 590:5
+// 590:3
 [toggle_displaymode]
 type=button
 height=6
@@ -54,14 +40,14 @@ text.fontmono=no
 text.textalignh=centre
 text.textalignv=centre
 text.textshadow=yes
-stylesheet=button_default
+stylesheet=button_icon_neutral
 transmitop=1
 opbase=Displaymode
 op1=Toggle
 onload=stylesheet_set(event_com)
 onbuttonpressed=script13019(emotes2:sort_graphic)
 
-// 590:6
+// 590:4
 [sort_graphic]
 type=graphic
 width=20
@@ -72,7 +58,7 @@ layer=toggle_display_new
 graphic="emotes_locked,1"
 onvartransmit=script13020(event_com)
 
-// 590:7
+// 590:5
 [emotes_category]
 type=list
 height=6
@@ -100,7 +86,7 @@ event24=yes
 onload=script3391(event_com)
 onselectionchanged=script3553(event_com, emotes2:emotes_filter, event_mousex, event_mousey)
 
-// 590:8
+// 590:6
 [emotes_filter]
 type=list
 height=6
@@ -128,38 +114,29 @@ event24=yes
 onload=script3552(event_com)
 onselectionchanged=script13155(event_com, event_mousex, event_mousey)
 
-// 590:9
-[layer_2]
-type=layer
-heightmode=minus
-layer=menu_bar_new
-
-// 590:10
+// 590:7
 [scrollbar]
 type=layer
-y=2
 width=16
-height=2
 heightmode=minus
 xmode=abs_right
 layer=world
 
-// 590:11
+// 590:8
 [main]
 type=layer
 x=2
-y=4
-width=19
-height=4
+width=18
 widthmode=minus
 heightmode=minus
 layer=world
 onload=emotes2_setup_vartransmit(event_com, emotes2:scrollbar)
 
-// 590:12
+// 590:9
 [overhead]
 type=grid
-width=16
+x=2
+width=18
 widthmode=minus
 heightmode=minus
 layer=world
@@ -171,47 +148,58 @@ layoutparams_mode=yes
 onload=script18270(event_com)
 onvartransmit=script18271(event_com){emote_access, mtxmgt_unlock_bitset_52, mtxmgt_unlock_bitset_53}
 
-// 590:13
+// 590:10
 [main_layer]
 type=layer
 widthmode=minus
 heightmode=minus
 
-// 590:14
-[layer_3]
+// 590:11
+[footer_layer]
 type=layer
-height=30
+height=32
 widthmode=minus
 xmode=abs_centre
 ymode=abs_bottom
 layer=main_layer
 
-// 590:15
+// 590:12
+[footer_separator_layer]
+type=layer
+height=2
+widthmode=minus
+xmode=abs_centre
+layer=footer_layer
+onload=script349(event_com)
+
+// 590:13
 [cat_listener]
 type=layer
 width=1
 height=1
 ymode=abs_bottom
-layer=layer_3
+layer=footer_layer
 onvartransmit=script6461(emotes2:emotes_category, emotes2:emotes_filter){emotes2_var}
 
-// 590:16
+// 590:14
 [filter_listener]
 type=layer
 width=1
 height=1
 ymode=abs_bottom
-layer=layer_3
+layer=footer_layer
 onvartransmit=script13175(emotes2:emotes_filter){emotes2_var}
 
-// 590:17
+// 590:15
 [menu_bar_new]
 type=panel
+width=6
+height=2
 widthmode=minus
 heightmode=minus
 xmode=abs_centre
 ymode=abs_bottom
-layer=layer_3
+layer=footer_layer
 noclickthrough=yes
 isvertical=no
 childspacing=5

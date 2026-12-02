@@ -1,15 +1,34 @@
 // 19716
-[clientscript,script19716](int $int0, struct $struct1, dbrow $dbrow2, int $int3, int $int4)
-def_component $component5 = marketplace_preview:load_preview;
-def_component $component6 = marketplace_preview:preview_dragger;
-def_component $component7 = marketplace_preview:preview_panel_main_layer;
-def_component $component8 = marketplace_preview:preview_anim_layer;
+[clientscript,script19716](int $int0, int $int1, struct $struct2, dbrow $dbrow3, int $int4, int $int5)
+def_component $component6 = marketplace_preview:load_preview;
+def_component $component7 = marketplace_preview:preview_dragger;
+def_component $component8 = marketplace_preview:preview_panel_main_layer;
+def_component $component9 = marketplace_preview:preview_anim_layer;
+def_npc $npc10 = null;
+def_struct $struct11 = null;
 switch_int ($int0) {
     case 4 :
-        ~script18695($struct1, $component5, $component6, $component8, $component7, $component5, 50, $dbrow2, $int3);
+        ~script18695($struct2, $component6, $component7, $component9, $component8, $component6, 50, $dbrow3, $int4);
     case 2 :
+    case 5 :
+        if ($int1 = 1) {
+            $struct11 = enum(struct, struct, mtxmgt_pets_struct_structinfo, $struct2);
+            switch_int ($int4) {
+                case 0 :
+                    $npc10 = struct_param($struct11, mtxmgt_pet_baby_npc);
+                case 1 :
+                    $npc10 = struct_param($struct11, mtxmgt_pet_juvi_npc);
+                case 2 :
+                    $npc10 = struct_param($struct11, mtxmgt_pet_adult_npc);
+            }
+            ~script4442($npc10, ~script17961($npc10, $struct2));
+            ~script19031(%mtxmgt_colour_last_selected, marketplace_preview:pet_layer);
+        } else {
+            error("Variant button selected for an unsupported pet subcategory <tostring($int1)>.");
+            return;
+        }
     case default :
         error("Variant button selected for an unsupported category <tostring($int0)>.");
         return;
 }
-~script20076($int4, $int3);
+~script20076($int5, $int4);

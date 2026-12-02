@@ -1,0 +1,31 @@
+// 21357
+[proc,script21357](dbrow $dbrow0, int $int1, int $int2, int $int3, dbrow $dbrow4, int $int5, int $int6, int $int7, int $int8)
+def_boolean $boolean9 = false;
+def_boolean $boolean10 = ~equal_int_bool($int7, 2);
+switch_dbrow ($dbrow4) {
+    case null :
+        return;
+    case adventure_guide_node_last_tier_golden_path_complete :
+        $boolean9 = ~script18986($int1);
+        ~script21358($boolean9, $boolean10, $int3, $int5);
+        return;
+    case adventure_guide_node_journey_end :
+        if ($int2 = 0) {
+            if (var_reference_get(db_getfield($dbrow0, adventure_guide_tier:col2, 0)) = 1) {
+                $boolean9 = true;
+            }
+            if (~script17431($dbrow0, 0) >= 100) {
+                $boolean9 = true;
+            }
+            ~script21358($boolean9, $boolean10, $int3, $int5);
+            return;
+        }
+        ~script21365($dbrow0, $int1, $int5, $int6, $dbrow4, $int7);
+        return;
+    case default :
+        if (db_getrowtable($dbrow4) = adventure_guide_tier) {
+            ~script21367($dbrow4, $int5, 0);
+            return;
+        }
+}
+~script21359($dbrow4, $int2, $int3, $int5, $int6, $int7, 0, $int8);

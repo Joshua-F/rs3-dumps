@@ -1,21 +1,18 @@
 // 1427:0
 [joinleave_button_layer]
 type=layer
-x=5
-y=3
 width=24
 height=24
-ymode=abs_bottom
+ymode=abs_centre
 layer=button_layer
 
 // 1427:1
 [chatsettings_button_layer]
 type=layer
-x=32
-y=3
+x=27
 width=24
 height=24
-ymode=abs_bottom
+ymode=abs_centre
 layer=button_layer
 
 // 1427:2
@@ -66,10 +63,10 @@ widthmode=minus
 heightmode=minus
 layer=chatsettings_button_layer
 transmitop=1
-op1=Open Settings
+op1=Friends Chat Settings
 onload=script4213(event_com)
 onmouseleave=script8805
-onmouserepeat=script8799("Friends Chat settings<br>Here you can adjust the settings<br>for your own Friends Chat channel.", event_com, event_comsubid)
+onmouserepeat=script8799("Friends Chat Settings<br>Here you can adjust the settings for your own Friends Chat channel.", event_com, event_comsubid)
 
 // 1427:7
 [1x1_button_disabled_layer_1]
@@ -130,7 +127,7 @@ widthmode=minus
 heightmode=minus
 layer=joinleave_button_layer
 transmitop=1
-op1=Join Chat
+op1=Join Friends Chat channel
 onload=script4213(event_com)
 onmouseleave=script8805
 onmouserepeat=script8799("Join / leave a Friends Chat channel", event_com, event_comsubid)
@@ -156,7 +153,7 @@ xmode=abs_centre
 layer=info_layer
 textfont=museo_sans_11pt_regular
 fontmono=no
-text=To join a channel, use the button in the bottom-left, then enter the name of the player whose channel you wish to chat in.<br><br>Once in a Friends Chat channel, you can talk by starting your chat with an /.
+text=To join a Friends Chat channel, use the join button and then enter the name of the player whose channel you wish to chat in.<br><br>Once in a channel, you can talk by starting your chat with /.
 textalignh=centre
 textalignv=centre
 textshadow=yes
@@ -164,7 +161,7 @@ textshadow=yes
 // 1427:15
 [channeldetails]
 type=text
-height=30
+height=15
 widthmode=minus
 xmode=abs_centre
 layer=wrapper
@@ -174,9 +171,25 @@ textlineheight=15
 textalignh=centre
 textalignv=centre
 textshadow=yes
-colour=0xff9b00
+onload=script10496(event_com, event_comsubid, 0)
 
 // 1427:16
+[friendcount_text]
+type=text
+y=15
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=wrapper
+textfont=museo_sans_11pt_regular
+fontmono=no
+textlineheight=15
+textalignh=centre
+textalignv=centre
+textshadow=yes
+maxlines=2
+
+// 1427:17
 [background]
 type=rectangle
 y=30
@@ -188,120 +201,122 @@ colour=0x000000
 fill=yes
 trans=150
 
-// 1427:17
+// 1427:18
 [scrolling_layer]
 type=layer
-y=30
 width=16
-height=60
+height=64
 widthmode=minus
 heightmode=minus
-layer=wrapper
-
-// 1427:18
-[clanlistscrollbar]
-type=layer
-y=30
-width=16
-height=60
-heightmode=minus
-xmode=abs_right
+ymode=abs_centre
 layer=wrapper
 
 // 1427:19
-[clanlist_drag]
+[clanlistscrollbar]
 type=layer
-x=31
-y=30
-width=72
-height=60
-widthmode=minus
+width=16
+height=64
 heightmode=minus
+xmode=abs_right
+ymode=abs_centre
 layer=wrapper
 
 // 1427:20
 [info_layer]
 type=layer
-y=30
-height=60
+width=10
+height=64
 widthmode=minus
 heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
 layer=wrapper
 
 // 1427:21
-[friendschat_show_context_menu_button_layer]
-type=layer
-x=5
-y=3
-width=24
-height=24
-ymode=abs_bottom
-layer=wrapper
-hide=yes
-
-// 1427:22
-[button_layer]
-type=layer
-height=30
-widthmode=minus
-ymode=abs_bottom
-layer=wrapper
-noclickthrough=yes
-
-// 1427:23
 [favourite_chat_button_layer]
 type=layer
-x=59
-y=3
+x=54
 width=24
 height=24
-ymode=abs_bottom
+ymode=abs_centre
 layer=button_layer
 
-// 1427:24
-[top_icons_layer]
-type=layer
-x=5
-y=3
-width=51
-height=24
-xmode=abs_right
-ymode=abs_bottom
-layer=wrapper
-
-// 1427:25
-[friendcount_text]
-type=text
-x=87
-y=3
-width=147
-height=24
-widthmode=minus
-ymode=abs_bottom
-layer=wrapper
-textfont=museo_sans_11pt_regular
-fontmono=no
-textalignv=centre
-textshadow=yes
-maxlines=2
-
-// 1427:26
-[bottom_line]
-type=layer
-y=30
-height=2
-widthmode=minus
-ymode=abs_bottom
-layer=wrapper
-onload=script349(event_com)
-
-// 1427:27
+// 1427:22
 [wrapper]
 type=layer
 widthmode=minus
 heightmode=minus
 
+// 1427:23
+[header_separator_layer]
+type=layer
+y=30
+height=2
+widthmode=minus
+xmode=abs_centre
+layer=wrapper
+onload=script349(event_com)
+
+// 1427:24
+[footer_layer]
+type=layer
+height=32
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=wrapper
+noclickthrough=yes
+
+// 1427:25
+[footer_separator_layer]
+type=layer
+height=2
+widthmode=minus
+xmode=abs_centre
+layer=footer_layer
+onload=script349(event_com)
+
+// 1427:26
+[footer_content_layer]
+type=layer
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=footer_layer
+
+// 1427:27
+[button_layer]
+type=layer
+width=6
+height=24
+widthmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=footer_content_layer
+noclickthrough=yes
+
 // 1427:28
+[friendschat_show_context_menu_button_layer]
+type=layer
+width=24
+height=24
+ymode=abs_centre
+layer=footer_content_layer
+hide=yes
+
+// 1427:29
+[top_icons_layer]
+type=layer
+width=6
+height=24
+widthmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=footer_content_layer
+
+// 1427:30
 [top_line]
 type=layer
 y=30
@@ -310,24 +325,26 @@ widthmode=minus
 layer=wrapper
 onload=script349(event_com)
 
-// 1427:29
+// 1427:31
 [clanlist]
 type=layer
-x=6
-width=6
+x=8
+width=8
 widthmode=minus
 heightmode=minus
 layer=scrolling_layer
-onload=friends_chat_onload(event_com, 93519890, 1427)
+onload=friends_chat_onload(event_com, 93519891, 1427)
 
-// 1427:30
+// 1427:32
 [rank_layer]
 type=layer
+x=2
+width=2
 widthmode=minus
 heightmode=minus
 layer=scrolling_layer
 
-// 1427:31
+// 1427:33
 [world_icon_layer]
 type=layer
 widthmode=minus
@@ -335,7 +352,7 @@ heightmode=minus
 xmode=abs_right
 layer=scrolling_layer
 
-// 1427:32
+// 1427:34
 [world_layer]
 type=layer
 widthmode=minus
@@ -343,7 +360,7 @@ heightmode=minus
 xmode=abs_right
 layer=scrolling_layer
 
-// 1427:33
+// 1427:35
 [world_text_layer]
 type=layer
 widthmode=minus
@@ -351,7 +368,17 @@ heightmode=minus
 xmode=abs_right
 layer=scrolling_layer
 
-// 1427:34
+// 1427:36
+[clanlist_drag]
+type=layer
+x=62
+width=4
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=scrolling_layer
+
+// 1427:37
 [drag_layer]
 type=layer
 x=40
@@ -367,21 +394,18 @@ op10=
 dragrenderbehaviour=1
 ondragcomplete=friends_chat_drag(event_mousex, 1427)
 
-// 1427:35
-[sep]
-type=graphic
-width=2
+// 1427:38
+[sep_1]
+type=rectangle
+width=1
 heightmode=minus
 xmode=abs_centre
+ymode=abs_centre
 layer=drag_layer
-graphic=friends_line
-tiling=yes
-trans=179
-colour=0xffffffff
-transmitop=10
-op10=  
+colour=0xffffff
+onload=script10496(event_com, -1, 8)
 
-// 1427:36
+// 1427:39
 [loot_button]
 type=graphic
 width=24
@@ -398,15 +422,17 @@ ontimer=loot_ontimer(event_com)
 onop=loot_toggle_client(event_op, event_com)
 onmouserepeat=script8799("Toggle LootShare", event_com, event_comsubid)
 
-// 1427:37
+// 1427:40
 [kick_button_layer]
 type=layer
+x=27
 width=24
 height=24
+xmode=abs_right
 ymode=abs_centre
 layer=top_icons_layer
 
-// 1427:38
+// 1427:41
 [joinleave_button_graphic]
 type=graphic
 width=17
@@ -416,7 +442,7 @@ ymode=abs_centre
 layer=joinleave_button_active_layer
 graphic="aif_clanchat_icons,13"
 
-// 1427:39
+// 1427:42
 [chatsettings_button_graphic]
 type=graphic
 width=17
@@ -426,7 +452,7 @@ ymode=abs_centre
 layer=chatsettings_button_active_layer
 graphic="aif_clanchat_icons,1"
 
-// 1427:40
+// 1427:43
 [1x1_button_on_layer_2]
 type=layer
 widthmode=minus
@@ -436,7 +462,7 @@ ymode=abs_centre
 layer=kick_button_layer
 onload=script9992(event_com)
 
-// 1427:41
+// 1427:44
 [1x1_button_over_layer_2]
 type=layer
 widthmode=minus
@@ -446,7 +472,7 @@ ymode=abs_centre
 layer=kick_button_layer
 onload=script9993(event_com)
 
-// 1427:42
+// 1427:45
 [1x1_button_hit_layer_2]
 type=layer
 widthmode=minus
@@ -456,7 +482,7 @@ ymode=abs_centre
 layer=kick_button_layer
 onload=script9994(event_com)
 
-// 1427:43
+// 1427:46
 [1x1_button_selected_layer_2]
 type=layer
 widthmode=minus
@@ -467,7 +493,7 @@ layer=kick_button_layer
 hide=yes
 onload=script9996(event_com)
 
-// 1427:44
+// 1427:47
 [kick_button_active_layer]
 type=layer
 widthmode=minus
@@ -479,7 +505,7 @@ onload=script4213(event_com)
 onmouseleave=script8805
 onmouserepeat=script8799("Temporarily kick & ban a player.", event_com, event_comsubid)
 
-// 1427:45
+// 1427:48
 [kick_button_graphic]
 type=graphic
 width=17
@@ -489,7 +515,7 @@ ymode=abs_centre
 layer=kick_button_active_layer
 graphic="aif_clanchat_icons,10"
 
-// 1427:46
+// 1427:49
 [1x1_button_disabled_layer_2]
 type=layer
 widthmode=minus
@@ -500,7 +526,7 @@ layer=kick_button_layer
 hide=yes
 onload=script9998(event_com)
 
-// 1427:47
+// 1427:50
 [1x1_button_on_layer_3]
 type=layer
 widthmode=minus
@@ -510,7 +536,7 @@ ymode=abs_centre
 layer=friendschat_show_context_menu_button_layer
 onload=script9992(event_com)
 
-// 1427:48
+// 1427:51
 [1x1_button_over_layer_3]
 type=layer
 widthmode=minus
@@ -520,7 +546,7 @@ ymode=abs_centre
 layer=friendschat_show_context_menu_button_layer
 onload=script9993(event_com)
 
-// 1427:49
+// 1427:52
 [1x1_button_hit_layer_3]
 type=layer
 widthmode=minus
@@ -530,7 +556,7 @@ ymode=abs_centre
 layer=friendschat_show_context_menu_button_layer
 onload=script9994(event_com)
 
-// 1427:50
+// 1427:53
 [1x1_button_selected_layer_3]
 type=layer
 widthmode=minus
@@ -541,7 +567,7 @@ layer=friendschat_show_context_menu_button_layer
 hide=yes
 onload=script9996(event_com)
 
-// 1427:51
+// 1427:54
 [friendschat_show_context_menu_button_active_layer]
 type=layer
 widthmode=minus
@@ -553,7 +579,7 @@ onload=script4213(event_com)
 onmouseleave=script8805
 onmouserepeat=script8799("Expand friend chat actions", event_com, event_comsubid)
 
-// 1427:52
+// 1427:55
 [friends_show_context_menu_button_gfx]
 type=graphic
 width=16
@@ -563,7 +589,7 @@ ymode=abs_centre
 layer=friendschat_show_context_menu_button_active_layer
 graphic=rs3_chat_filter_dropdown
 
-// 1427:53
+// 1427:56
 [1x1_button_disabled_layer_3]
 type=layer
 widthmode=minus
@@ -574,7 +600,7 @@ layer=friendschat_show_context_menu_button_layer
 hide=yes
 onload=script9998(event_com)
 
-// 1427:54
+// 1427:57
 [1x1_button_on_layer_4]
 type=layer
 widthmode=minus
@@ -584,7 +610,7 @@ ymode=abs_centre
 layer=favourite_chat_button_layer
 onload=script9992(event_com)
 
-// 1427:55
+// 1427:58
 [1x1_button_over_layer_4]
 type=layer
 widthmode=minus
@@ -594,7 +620,7 @@ ymode=abs_centre
 layer=favourite_chat_button_layer
 onload=script9993(event_com)
 
-// 1427:56
+// 1427:59
 [1x1_button_hit_layer_4]
 type=layer
 widthmode=minus
@@ -604,7 +630,7 @@ ymode=abs_centre
 layer=favourite_chat_button_layer
 onload=script9994(event_com)
 
-// 1427:57
+// 1427:60
 [1x1_button_selected_layer_4]
 type=layer
 widthmode=minus
@@ -615,20 +641,19 @@ layer=favourite_chat_button_layer
 hide=yes
 onload=script9996(event_com)
 
-// 1427:58
+// 1427:61
 [favourite_chat_button_active_layer]
 type=layer
 widthmode=minus
 heightmode=minus
 layer=favourite_chat_button_layer
 transmitop=1
-op1=Open
-opcursor0=cursor_open
+op1=Favourite Channels
 onload=script4213(event_com)
 onmouseleave=script8805
-onmouserepeat=script8799("Opens or sets up your favourite chats.", event_com, event_comsubid)
+onmouserepeat=script8799("Opens or sets up your favourite channels.", event_com, event_comsubid)
 
-// 1427:59
+// 1427:62
 [favourite_chat_button_graphic]
 type=graphic
 width=14
@@ -638,7 +663,7 @@ ymode=abs_centre
 layer=favourite_chat_button_active_layer
 graphic="achievement_icon_favourites_14px,4"
 
-// 1427:60
+// 1427:63
 [1x1_button_disabled_layer_4]
 type=layer
 widthmode=minus

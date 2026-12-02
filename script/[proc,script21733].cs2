@@ -1,0 +1,72 @@
+// 21733
+[proc,script21733](component $component0, int $int1, enum $enum2, int $int3)
+if (if_gethide(toplevel_v2:context_menu_layer) = false & ~script6354(toplevel_v2_parents_quickchildren:border_layer) = true) {
+    return;
+}
+if (~script15532(0) = true | %toplevel_v2_legacy_interface = 1) {
+    return;
+}
+if (%toplevel_v2_window_being_dragged ! -1) {
+    return;
+}
+if ($enum2 = null | $component0 = null) {
+    return;
+}
+def_int $int4 = enum_getoutputcount($enum2);
+if ($int4 = 0) {
+    return;
+}
+def_int $int5 = 1;
+if ($enum2 = toplevel_v2_parent_social_children) {
+    $int5 = 2;
+    if (~script19316 = false) {
+        $int4 = calc($int4 - 2);
+    }
+    if (%toplevel_v2_chat_style = 1) {
+        $int4 = calc($int4 - 6);
+    }
+}
+def_int $int6 = calc($int4 / $int5);
+if (calc($int4 % $int5) > 0) {
+    $int6 = calc($int6 + 1);
+}
+def_int $int7 = calc($int6 * 32 + ($int6 - 1) * 4 + 16);
+def_int $int8 = calc($int5 * 32 + ($int5 - 1) * 4 + 16);
+def_int $int9 = 0;
+def_int $int10 = -8;
+def_int $int11 = 2;
+def_component $component12 = toplevel_v2_ribbon:ribbon_root;
+if ($int3 = 1) {
+    $component12 = toplevel_v2_ribbon_extra:all;
+}
+if (if_getwidth($component12) < if_getheight($component12)) {
+    $int9 = 3;
+}
+if (%toplevel_v2_active_skinset = 1) {
+    if ($int9 = 0) {
+        $int7 = calc($int6 * 32 + 8);
+        $int8 = calc(32 * $int5 + 8);
+    } else {
+        $int7 = calc($int6 * 32 + 8);
+        $int8 = calc(32 * $int5 + 8);
+    }
+    $int10 = -11;
+    $int11 = 2;
+}
+if (cc_find($component0, $int1) = true) {
+    if ($int9 = 0) {
+        $int9 = ~script8788($int8, $int7, $component0, $int1, $int9, $int10, $int11);
+    } else {
+        $int9 = ~script8788($int7, $int8, $component0, $int1, $int9, $int11, $int10);
+    }
+} else {
+    return;
+}
+if_opensubclient(toplevel_v2:context_menu_content_layer, toplevel_v2_parents_quickchildren);
+~script8421(toplevel_v2_parents_quickchildren:background_layer, toplevel_v2_parents_quickchildren:border_layer, toplevel_v2_parents_quickchildren:content_layer, null, "", toplevel_v2_bespoke_window_skin_data, -1, 0, null, toplevel_v2_window_data_ribbon);
+if (if_find(toplevel_v2_parents_quickchildren:quickchild) = true) {
+    cc_setparam(toplevel_v2_quickchildren_current, $enum2);
+    cc_setparam(toplevel_v2_quickchildren_direction, $int9);
+}
+~script8153($enum2, $int9);
+%varclientbit_50046 = $int9;

@@ -1,0 +1,29 @@
+// 21471
+[proc,script21471](component $component0)
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+if (if_find(toplevel_v2_loot:background) = false) {
+    return;
+}
+$int1 = if_getwidth($component0);
+$int2 = if_getheight($component0);
+if ($int1 <= 0 | $int2 <= 0) {
+    return;
+}
+$int5, $int6 = if_getgraphicdimensions(toplevel_v2_loot:background);
+if ($int5 <= 0 | $int6 <= 0) {
+    $int5 = 200;
+    $int6 = 200;
+}
+$int3 = min(200, $int1);
+$int4 = scale($int3, $int5, $int6);
+if ($int4 > $int2) {
+    $int4 = $int2;
+    $int3 = scale($int4, $int6, $int5);
+}
+if_setsize($int3, $int4, ^setsize_abs, ^setsize_abs, toplevel_v2_loot:background);
+if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, toplevel_v2_loot:background);

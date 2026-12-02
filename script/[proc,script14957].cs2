@@ -1,16 +1,27 @@
 // 14957
 [proc,script14957](obj $obj0)(string)
 def_string $string0 = "";
+def_string $string1 = "";
+def_int $int1 = 0;
+def_dbrow $dbrow2 = null;
+def_int $int3 = -1;
 $string0 = "<tostring_localised(inv_total(arch_material_storage, $obj0), true)> x <oc_name($obj0)>";
-def_dbrow $dbrow1 = oc_param($obj0, arch_excavation_data);
-if ($dbrow1 ! null) {
-    if (stat_base(archaeology) < db_getfield($dbrow1, arch_excavation:col4, 0)) {
-        $string0 = "<$string0><br><br><col=FF0000>Requires: <tostring_localised(db_getfield($dbrow1, arch_excavation:col4, 0), true)> Archaeology</col>";
+def_dbrow $dbrow4 = oc_param($obj0, arch_excavation_data);
+if ($dbrow4 ! null) {
+    if (stat_base(archaeology) < db_getfield($dbrow4, arch_excavation:col4, 0)) {
+        $string0 = "<$string0><br><br><col=FF0000>Requires: <tostring_localised(db_getfield($dbrow4, arch_excavation:col4, 0), true)> Archaeology</col>";
     } else {
-        $string0 = "<$string0><br><br>Requires: <tostring_localised(db_getfield($dbrow1, arch_excavation:col4, 0), true)> Archaeology";
+        $string0 = "<$string0><br><br>Requires: <tostring_localised(db_getfield($dbrow4, arch_excavation:col4, 0), true)> Archaeology";
     }
-    if (db_getfield($dbrow1, arch_excavation:col1, 0) = 2) {
-        $string0 = "<$string0><br><br><~script14789($dbrow1)>";
+    if (db_getfield($dbrow4, arch_excavation:col1, 0) = 2) {
+        $int1 = db_find_with_count(arch_site:col17, $dbrow4);
+        while (++$int3 < $int1) {
+            $dbrow2 = db_findnext;
+            if ($dbrow2 ! null) {
+                $string1 = append($string1, "<br>- <db_getfield($dbrow2, arch_site:col2, 0)>");
+            }
+        }
+        $string0 = "<$string0><br><br>Material cache locations:<$string1>";
     }
 }
 return($string0);

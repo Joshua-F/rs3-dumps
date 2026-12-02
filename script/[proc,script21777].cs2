@@ -1,0 +1,32 @@
+// 21777
+[proc,script21777](struct $struct0, int $int1, int $int2, int $int3)(string)
+def_quest $quest4 = null;
+def_struct $struct5 = null;
+if ($int2 < 60) {
+    if ($int3 <= 1) {
+        return("");
+    }
+    return("Level <tostring($int3)> <enum(int, string, statstring, $int2)>");
+}
+if ($int2 = 61) {
+    $quest4 = enum(int, quest, ql4_quests, $int3);
+    if ($quest4 ! null) {
+        return("Complete '<~quest_name($quest4)>'");
+    }
+}
+if ($int2 = 60) {
+    $struct5 = ~task_get_data($int3);
+    if ($struct5 ! null) {
+        return("Complete '<struct_param($struct5, task_name)>'");
+    }
+}
+if ($int2 = 62) {
+    if (struct_param($struct0, task_unique_id) = 3047 & $int1 = 1) {
+        return("");
+    }
+    if (struct_param($struct0, task_unique_id) = 881 & $int1 = 2) {
+        return("");
+    }
+    return(removetags(~task_special_requirements(struct_param($struct0, task_unique_id), $int1)));
+}
+return("");

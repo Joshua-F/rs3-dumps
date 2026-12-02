@@ -1,6 +1,17 @@
 // 2523
 [proc,settings_get_disabled](struct $struct0)(boolean)
+if ((struct_param($struct0, settings_actionbar_binding_style_id) > 0 | struct_param($struct0, settings_actionbar_sync_category) > 0) & %option_actionbar_style_disabled = 1) {
+    return(true);
+}
 switch_struct ($struct0) {
+    case settings_mouseovertext_options :
+        if (%option_optext_disabled = 1) {
+            return(true);
+        }
+    case settings_windows_chat_fullscreen_hide_chat_background :
+        if (%option_chat_fullscreen_dialogue = 0) {
+            return(true);
+        }
     case settings_actionbar_2, settings_actionbar_3, settings_actionbar_4, settings_actionbar_5, settings_actionbar_mobile_main, settings_actionbar_mobile_revo :
         if (~script15532(0) = true) {
             return(true);
@@ -25,6 +36,10 @@ switch_struct ($struct0) {
         if (~script2539 = false) {
             return(true);
         }
+    case settings_separator_skill_poh_1 :
+        if (stat_base(construction) < 63 & %poh_aqua_prawnperk_t3_2 = 0 & %poh_aqua_prawnperk_t5_4 = 0) {
+            return(true);
+        }
     case settings_prawn_balls :
         if (stat_base(construction) < 63) {
             return(true);
@@ -37,16 +52,12 @@ switch_struct ($struct0) {
         if (%poh_aqua_prawnperk_t5_4 = 0) {
             return(true);
         }
-    case settings_aloot_use_area_loot, settings_aloot_force_single :
-        if (%loot_use_inventory = 0) {
-            return(true);
-        }
     case settings_aloot_valuedropdown :
-        if (%loot_use_inventory = 0 | playermember = false | %loot_by_monetary = 0) {
+        if (playermember = false | %loot_by_monetary = 0) {
             return(true);
         }
     case settings_aloot_value, settings_aloot_armour_weapons, settings_aloot_ammo, settings_aloot_combat_consumable, settings_aloot_construction_materials, settings_aloot_loot_runes, settings_aloot_prayer_items, settings_aloot_smithing_items, settings_aloot_farming_items, settings_aloot_herblore_items, settings_aloot_crafting_materials :
-        if (%loot_use_inventory = 0 | playermember = false) {
+        if (playermember = false) {
             return(true);
         }
     case settings_beam_default :
@@ -151,7 +162,7 @@ switch_struct ($struct0) {
         } else if (%combatv2_combat_mode ! 1) {
             return(true);
         }
-    case settings_fishing_brutal :
+    case settings_separator_skill_other_fishing, settings_fishing_brutal :
         if (%brut_fishing_s = 0) {
             return(true);
         }

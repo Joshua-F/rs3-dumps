@@ -7,33 +7,19 @@ if ($dbrow3 = null) {
 }
 ~script20387;
 if (db_getfieldcount($dbrow3, settings_category:col3) = 0) {
-    switch_int (db_getfield($dbrow3, settings_category:col4, 0)) {
-        case 1 :
-            if (%toplevel_v2_mobile_interface = 1) {
-                return(~script2511);
-            }
-        case 2 :
-            if (%toplevel_v2_mobile_interface = 0) {
-                return(~script2511);
-            }
-        case 4 :
-            if (clienttype ! enhanced_ios) {
-                return(~script2511);
-            }
-        case 3 :
-            if (platformtype ! ^platformtype_steam) {
-                return(~script2511);
-            }
-        case 5 :
-            if (~script19316 = false) {
-                return(~script2511);
-            }
-        case 6 :
-            if (%league_active_player <= 0) {
-                return(~script2511);
-            }
+    if (~script18934($dbrow3) = false) {
+        return(~script2511);
     }
     return(~settings_validate_master($dbrow2, $dbrow3, $int0), $int1);
 }
-$dbrow3 = db_getfield($dbrow3, settings_category:col3, 0);
-return($int1, enum_getreverseindex(dbrow, int, settings_all_categories, $dbrow3, 0));
+def_int $int4 = 0;
+def_int $int5 = db_getfieldcount($dbrow3, settings_category:col3);
+def_dbrow $dbrow6 = null;
+while ($int4 < $int5) {
+    $dbrow6 = db_getfield($dbrow3, settings_category:col3, $int4);
+    if (~script18934($dbrow6) = true) {
+        return($int1, enum_getreverseindex(dbrow, int, settings_all_categories, $dbrow6, 0));
+    }
+    $int4 = calc($int4 + 1);
+}
+return(~script2511);

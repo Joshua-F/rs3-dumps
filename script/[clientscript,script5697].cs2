@@ -1,28 +1,47 @@
 // 5697
 [clientscript,script5697](int $int0, struct $struct1, dbrow $dbrow2)
-def_string $string0 = ~skillguide_info($struct1, $dbrow2);
-if (string_length($string0) <= 0) {
+if (~script21602($struct1) = false & $dbrow2 = null) {
+    return;
+}
+if (if_gethide(skillguide:entry_list_tooltip_layer) = false) {
+    if_sethide(true, skillguide:entry_list_tooltip_layer);
     return;
 }
 def_int $int3 = 0;
 def_int $int4 = 0;
-def_fontmetrics $fontmetrics5 = museo_sans_11pt_regular;
-if (cc_find(skillguide:content_layer, $int0) = true) {
-    if (if_gethide(skillguide:tooltip_layer) = true) {
-        $int4 = calc(cc_getheight + cc_gety - 5);
-        if (~script6431 = true) {
-            if_settextfont(museo_sans_13pt_regular, skillguide:tooltip_text);
-            $fontmetrics5 = museo_sans_13pt_regular;
-        }
-        $int3 = calc(max(paraheight($string0, 500, $fontmetrics5), 1) * 12 + 30);
-        if_settext($string0, skillguide:tooltip_text);
-        if_setsize(590, $int3, ^setsize_abs, ^setsize_abs, skillguide:tooltip_layer);
-        if (calc($int4 + $int3 - if_getscrolly(skillguide:main_content_layer)) > if_getheight(skillguide:main_content_layer)) {
-            $int4 = calc(cc_gety - ($int3 - 10));
-        }
-        if_setposition(if_getx(skillguide:tooltip_layer), $int4, ^setpos_abs_left, ^setpos_abs_top, skillguide:tooltip_layer);
-        if_sethide(false, skillguide:tooltip_layer);
-    } else {
-        if_sethide(true, skillguide:tooltip_layer);
+if (cc_find(skillguide:entry_list_content_layer, $int0) = true) {
+    $int3 = cc_gety;
+    $int4 = calc($int3 + cc_getheight - 5);
+}
+def_int $int5 = if_getscrolly(skillguide:entry_list_scroll_layer);
+def_int $int6 = max(1, calc(if_getheight(skillguide:entry_list_scroll_layer) - 8));
+def_int $int7 = calc($int5 + $int6);
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 8;
+if_sethide(false, skillguide:entry_list_tooltip_layer);
+if_setsize(0, calc($int10 * 2), ^setsize_minus, ^setsize_minus, skillguide:entry_list_tooltip_scroll_layer);
+$int8 = ~script21578($struct1, $dbrow2);
+$int9 = min($int8, $int6);
+if_setsize(if_getwidth(skillguide:entry_list_tooltip_layer), $int9, ^setsize_abs, ^setsize_abs, skillguide:entry_list_tooltip_layer);
+if ($int8 > $int9) {
+    if_setsize(16, calc($int10 * 2), ^setsize_minus, ^setsize_minus, skillguide:entry_list_tooltip_scroll_layer);
+    $int8 = ~script21578($struct1, $dbrow2);
+}
+if_setsize(0, $int8, ^setsize_minus, ^setsize_abs, skillguide:entry_list_tooltip_content_layer);
+if_setscrollpos(0, 0, skillguide:entry_list_tooltip_scroll_layer);
+if_setscrollsize(0, max(0, calc($int8 - $int10 * 2)), skillguide:entry_list_tooltip_scroll_layer);
+~rs3_scrollbar_vertical(skillguide:entry_list_tooltip_scrollbar_layer, skillguide:entry_list_tooltip_scroll_layer);
+if ($int8 > $int9) {
+    if_sethide(false, skillguide:entry_list_tooltip_scrollbar_layer);
+} else {
+    if_sethide(true, skillguide:entry_list_tooltip_scrollbar_layer);
+}
+if (calc($int4 + $int9) > $int7) {
+    $int4 = calc($int3 - $int9 + 10);
+    if ($int4 < $int5) {
+        $int4 = $int3;
     }
 }
+$int4 = max($int5, min($int4, calc($int7 - $int9)));
+if_setposition(if_getx(skillguide:entry_list_tooltip_layer), $int4, ^setpos_abs_left, ^setpos_abs_top, skillguide:entry_list_tooltip_layer);

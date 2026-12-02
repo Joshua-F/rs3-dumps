@@ -27,9 +27,10 @@ def_struct $struct23 = null;
 def_enum $enum24 = null;
 def_int $int25 = 0;
 def_int $int26 = 0;
-def_struct $struct27 = null;
-def_boolean $boolean28 = false;
-def_int $int29 = 0;
+def_dbrow $dbrow27 = null;
+def_int $int28 = 0;
+def_boolean $boolean29 = false;
+def_int $int30 = 0;
 cc_deleteall($component12);
 cc_deleteall($component14);
 ~script10084("Brightness", $int4, $int7, $component12, 28);
@@ -39,7 +40,8 @@ if_setposition(calc(cc_getx - 4), cc_gety, ^setpos_abs_left, ^setpos_abs_top, $c
 if_setsize(calc(cc_getwidth + 4), cc_getheight, ^setsize_abs, ^setsize_abs, $component18);
 if_setsize(126, 19, ^setsize_abs, ^setsize_abs, $component17);
 if_setposition(calc(cc_getx + (cc_getwidth - if_getwidth($component17)) + 5), calc(cc_gety + 3), ^setpos_abs_left, ^setpos_abs_top, $component17);
-~rs3_background_panel($component18, rs3_content_container_active);
+cc_deleteall($component18);
+~cc_add_rect($component18, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, rect_light);
 $int7 = calc($int7 + (28 + 3));
 $int9 = $int7;
 ~loginscreen_brightness($component15, $component16);
@@ -53,19 +55,17 @@ while ($int22 < $int19) {
             if (cc_find($component12, $int11) = true) {
                 cc_setcolour(~script10495(3));
             }
-            $boolean28 = true;
+            $boolean29 = true;
             if (struct_param($struct23, graphics_options_hide_if_disabled) = true) {
-                $int29 = 1;
+                $int30 = 1;
             } else {
-                $int29 = 0;
+                $int30 = 0;
             }
-            $struct27 = rs3tli_content_panel_dark_grey;
         } else {
-            $boolean28 = false;
-            $int29 = 0;
-            $struct27 = rs3tli_content_panel_blue;
+            $boolean29 = false;
+            $int30 = 0;
         }
-        if ($int29 = 0) {
+        if ($int30 = 0) {
             if ($int4 = 0) {
                 $int4 = 1;
                 $int7 = $int10;
@@ -92,12 +92,27 @@ while ($int22 < $int19) {
                     cc_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
                     cc_setsize(calc(cc_getwidth - $int20 - 4), cc_getheight, ^setsize_abs, ^setsize_abs);
             }
-            ~script10410($component14, null, $struct27, $int5, $int7, $int6, $int8, -1, false, "");
+            $int28 = calc($int7 / (28 + 3));
+            if ($int4 = 1) {
+                $int28 = calc($int28 + 1);
+            }
+            $dbrow27 = rect_light;
+            if (calc($int28 % 2) = 1) {
+                $dbrow27 = rect_dark;
+            }
+            ~cc_add_rect($component14, if_getnextsubid($component14), $int5, $int7, ^setpos_abs_left, ^setpos_abs_top, $int6, $int8, ^setsize_abs, ^setsize_abs, $dbrow27);
+            if ($boolean29 = true) {
+                $dbrow27 = rect_disabled_overlay_light;
+                if (calc($int28 % 2) = 1) {
+                    $dbrow27 = rect_disabled_overlay_dark;
+                }
+                ~cc_add_rect($component14, if_getnextsubid($component14), $int5, $int7, ^setpos_abs_left, ^setpos_abs_top, $int6, $int8, ^setsize_abs, ^setsize_abs, $dbrow27);
+            }
             switch_enum ($enum24) {
                 case ogl_top_on_off, ogl_top_dof, ogl_top_yes_no :
-                    $int25, $int26 = ~dynamic_checkbox_create_disable($component12, $component13, calc($int5 + $int6 - 3 - 18), calc($int7 + 4), $int26, $int21, $boolean28);
+                    $int25, $int26 = ~dynamic_checkbox_create_disable($component12, $component13, calc($int5 + $int6 - 3 - 18), calc($int7 + 4), $int26, $int21, $boolean29);
                 case default :
-                    $int25, $int26 = ~dynamic_dropdown_create_disable($component12, $component13, calc($int5 + $int6 - $int20 - 2), calc($int7 + 2), $int20, $int26, $enum24, null, "", $int21, 0, $boolean28);
+                    $int25, $int26 = ~dynamic_dropdown_create_disable($component12, $component13, calc($int5 + $int6 - $int20 - 2), calc($int7 + 2), $int20, $int26, $enum24, null, "", $int21, 0, $boolean29);
             }
             $int7 = calc($int7 + (28 + 3));
             if ($int4 = 1) {
@@ -109,10 +124,10 @@ while ($int22 < $int19) {
     }
     $int22 = calc($int22 + 1);
 }
-def_int $int30 = calc(if_gety(graphics_options_v2_client:advanced_layer) + if_gety(graphics_options_v2_client:advanced_build_area) + max($int9, $int10));
+def_int $int31 = calc(if_gety(graphics_options_v2_client:advanced_layer) + if_gety(graphics_options_v2_client:advanced_build_area) + max($int9, $int10));
 switch_int ($int3) {
     case 0, 4 :
-        $int30 = calc(if_gety(loginscreen_graphics_options:mainmodal_window_content) + $int30 + 10);
-        if_setsize(if_getwidth(loginscreen_graphics_options:contents), $int30, ^setsize_abs, ^setsize_abs, loginscreen_graphics_options:contents);
+        $int31 = calc(if_gety(loginscreen_graphics_options:mainmodal_window_content) + $int31 + 10);
+        if_setsize(if_getwidth(loginscreen_graphics_options:contents), $int31, ^setsize_abs, ^setsize_abs, loginscreen_graphics_options:contents);
         if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, loginscreen_graphics_options:contents);
 }

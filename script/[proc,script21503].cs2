@@ -1,0 +1,28 @@
+// 21503
+[proc,script21503](quest $quest0, int $int1)(quest, int)
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = -1;
+def_quest $quest5 = null;
+if ($quest0 = null) {
+    return(null, 0);
+}
+$int2 = quest_questreq_count($quest0);
+if ($int1 < $int2) {
+    $quest5 = quest_questreq($quest0, $int1);
+    if ($quest5 ! null & quest_param($quest5, quest_disabled) = false) {
+        return($quest5, 1);
+    }
+    return(null, 0);
+}
+$int3 = calc($int1 - $int2 + 1);
+if ($int3 >= 1 & $int3 <= 12) {
+    $int4 = ~script21512($quest0, $int3);
+    if ($int4 > 0) {
+        $quest5 = enum(int, quest, ql4_quests, $int4);
+        if ($quest5 ! null & quest_param($quest5, quest_disabled) = false) {
+            return($quest5, 2);
+        }
+    }
+}
+return(null, 0);

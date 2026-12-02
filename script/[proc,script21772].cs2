@@ -1,0 +1,70 @@
+// 21772
+[proc,script21772]
+def_component $component0 = text_tooltip:tooltip_dynamic_text;
+def_int $int1 = cc_param(toplevel_v2_tooltip_param_int0);
+db_find(activity_site:col0, $int1);
+def_dbrow $dbrow2 = db_findnext;
+if ($dbrow2 = null) {
+    return;
+}
+def_struct $struct3 = db_getfield($dbrow2, activity_site:col1, 0);
+if ($struct3 = null) {
+    return;
+}
+def_int $int4 = db_getfield($dbrow2, activity_site:col2, 0);
+def_int $int5 = calc(200 + 50);
+if (~script6431 = true) {
+    $int5 = 300;
+}
+def_string $string0 = "";
+def_string $string1 = "";
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 1;
+while ($int8 <= 20) {
+    $int6, $int7 = ~script21776($struct3, $int8);
+    if ($int6 ! 0) {
+        $string1 = ~script21777($struct3, $int8, $int6, $int7);
+        if (string_length($string1) > 0) {
+            if (~script21778($struct3, $int8, $int6, $int7) = true) {
+                $string1 = "<str><$string1></str>";
+            }
+            $string0 = "<$string0><$string1><br>";
+        }
+    }
+    $int8 = calc($int8 + 1);
+}
+def_string $string2 = struct_param($struct3, group_bespoke_req);
+if ($struct3 = task_barb_assault | $struct3 = task_conquest) {
+    $string2 = "";
+}
+if (string_length($string2) > 0) {
+    $string0 = "<$string0><$string2><br>";
+}
+def_string $string3 = struct_param($struct3, dndtracker_full_description);
+if (string_length($string3) = 0) {
+    $string3 = struct_param($struct3, task_details_extended);
+}
+if (string_length($string3) = 0) {
+    $string3 = struct_param($struct3, task_details);
+}
+def_string $string4 = struct_param($struct3, task_rewards);
+if (string_length($string4) = 0) {
+    $string4 = struct_param($struct3, group_reward_bespoke);
+}
+def_int $int9 = ~script14747($component0, 0, 0, $int5, struct_param($struct3, task_name), -1, 0);
+$int9 = ~script14748($component0, 0, $int9);
+def_int $int10 = 0;
+if (string_length($string3) > 0) {
+    $int9 = ~script21773($component0, $int9, $int5, ++$int10, $string3);
+}
+if (string_length($string0) > 0) {
+    $int9 = ~script21774($component0, $int9, $int5, ++$int10, $string0);
+}
+if ($int4 > 0) {
+    $int9 = ~script21773($component0, $int9, $int5, ++$int10, "Minimum players: <tostring($int4)>");
+}
+if (string_length($string4) > 0) {
+    $int9 = ~script21773($component0, $int9, $int5, ++$int10, $string4);
+}
+if_setsize($int5, calc($int9 - 2), ^setsize_abs, ^setsize_abs, $component0);

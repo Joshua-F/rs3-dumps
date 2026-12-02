@@ -1,4 +1,10 @@
 // 8035
 [proc,script8035](int $int0, int $int1)(boolean)
-def_struct $struct2 = enum(int, struct, combatv2_actionbar_binding_dropdown_id_to_setting, $int0);
+if ($int0 < 0 | $int0 >= db_getfieldcount(settings_category_action_bar, settings_category:col2)) {
+    return(false);
+}
+def_struct $struct2 = db_getfield(settings_category_action_bar, settings_category:col2, $int0);
+if (struct_param($struct2, settings_actionbar_binding_style_id) <= 0) {
+    return(false);
+}
 return(~script8036($struct2, $int1));

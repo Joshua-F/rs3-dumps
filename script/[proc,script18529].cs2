@@ -37,7 +37,9 @@ switch_quest ($quest0) {
     case family_crest :
         $string2 = ~script18526(magic, 59);
     case default :
-        $string0 = ~quest_name($quest0);
-        ~error("<$string0> has param=quest_suggested_special,^true but no special case in [proc,ql4_suggested_special].");
+        if (quest_param($quest0, quest_suggested_special) = true) {
+            $string0 = ~quest_name($quest0);
+            ~error("<$string0> has param=quest_suggested_special,^true but no special case in [proc,ql4_suggested_special].");
+        }
 }
 return($string1, $string2);

@@ -5,44 +5,84 @@ def_component $component2 = null;
 def_component $component3 = null;
 def_component $component4 = null;
 $component1, $component2, $component3, $component4 = ~script12594($int0);
+if ($int0 = 0 & if_hassuboverlay($component2, toplevel_v2_loot) = true) {
+    ~script11409(toplevel_v2_loot:content_layer);
+    return;
+}
 def_component $component5 = null;
 def_component $component6 = null;
 def_component $component7 = null;
-$component5, $component6, $component7 = ~script16548($int0);
-def_int $int8 = 33;
-def_int $int9 = 4;
-def_int $int10 = 4;
-def_int $int11 = 24;
-def_int $int12 = 18;
-def_fontmetrics $fontmetrics13 = notosans_12;
-if (~script6431 = true) {
-    $int9 = 8;
-    $int8 = 42;
-    $int11 = 32;
-    $int12 = 22;
-    $fontmetrics13 = notosans_14;
+def_component $component8 = null;
+def_component $component9 = null;
+def_component $component10 = null;
+def_int $int11 = -1;
+def_int $int12 = -1;
+$component5, $component6, $component7, $component8, $component9 = ~script16548($int0);
+if ($int0 = 0) {
+    $component10, $int11, $int12 = ~script21692;
 }
-if_setsize(0, $int8, ^setsize_minus, ^setsize_abs, $component3);
-$int10 = ~script16549($component5, $int11, $int9, $int10, ^setpos_abs_left);
-$int10 = ~script16549($component6, $int11, $int9, $int10, ^setpos_abs_left);
-$int10 = ~script16549($component7, $int11, $int9, 4, ^setpos_abs_right);
-def_int $int14 = calc(if_getheight($component1) - if_getheight($component3));
+def_int $int13 = 32;
+def_int $int14 = 4;
+def_int $int15 = 4;
+def_int $int16 = 24;
+def_int $int17 = 18;
+def_fontmetrics $fontmetrics18 = notosans_12;
+if (~script6431 = true) {
+    $int14 = 8;
+    $int13 = 42;
+    $int16 = 32;
+    $int17 = 22;
+    $fontmetrics18 = notosans_14;
+}
+if_setsize(0, $int13, ^setsize_minus, ^setsize_abs, $component3);
+if_setonvartransmit(null, $component3);
+$int15 = ~script16549($component5, $int16, $int14, $int15, ^setpos_abs_left);
+if ($component5 ! null) {
+    if_setop(1, "Open", droplog:open_parent_button_click);
+    if_setonop("telemetry_open_parent(3)", droplog:open_parent_button_click);
+    ~script21693(droplog:open_parent_button_click, "Open drop log");
+}
+$int15 = ~script16549($component6, $int16, $int14, $int15, ^setpos_abs_left);
+$int15 = ~script16549($component7, $int16, $int14, 4, ^setpos_abs_right);
+if ($component6 ! null) {
+    if_setop(1, "Loot", droplog:loot_button_click);
+    ~script21693(droplog:loot_button_click, "Open nearby loot");
+    ~script21701(0, 0);
+    if_setonmouseover("script21700(0, 1)", droplog:loot_button);
+    if_setonmouseleave("script21700(0, 0)", droplog:loot_button);
+}
+if ($component7 ! null) {
+    if_setop(1, "Reset", droplog:reset_button_click);
+}
+if ($int0 = 0) {
+    ~script21693(droplog:reset_button_click, "Reset drop log");
+}
+if ($component8 ! null) {
+    if_sethide(true, $component8);
+}
+if ($component9 ! null) {
+    if_sethide(true, $component9);
+}
+if ($component10 ! null) {
+    if_sethide(true, $component10);
+}
+def_int $int19 = calc(if_getheight($component1) - if_getheight($component3));
 cc_deleteall($component2);
-def_int $int15 = calc(18 + 5);
-def_obj $obj16 = null;
-def_int $int17 = calc(100 - inv_freespace(droplog));
+def_int $int20 = calc(18 + 5);
+def_obj $obj21 = null;
+def_int $int22 = calc(100 - inv_freespace(droplog));
 if_sethide(true, $component4);
 if_setscrollsize(0, 0, $component2);
 if_setscrollpos(0, 0, $component2);
-def_int $int18 = calc($int17 * ($int12 + 0) + 25);
-if ($int18 > if_getheight($component2)) {
-    if_setscrollsize(0, $int18, $component2);
-    if_setsize(if_getwidth($component4), $int14, ^setsize_abs, ^setsize_abs, $component4);
+def_int $int23 = calc($int22 * ($int17 + 0) + 25);
+if ($int23 > if_getheight($component2)) {
+    if_setscrollsize(0, $int23, $component2);
+    if_setsize(if_getwidth($component4), $int19, ^setsize_abs, ^setsize_abs, $component4);
     ~rs3_scrollbar_vertical($component4, $component2);
     if_sethide(false, $component4);
-    if_setsize(if_getwidth($component4), $int14, ^setsize_minus, ^setsize_abs, $component2);
+    if_setsize(if_getwidth($component4), $int19, ^setsize_minus, ^setsize_abs, $component2);
 } else {
-    if_setsize(0, $int14, ^setsize_minus, ^setsize_abs, $component2);
+    if_setsize(0, $int19, ^setsize_minus, ^setsize_abs, $component2);
 }
 cc_create($component2, ^iftype_rectangle, if_getnextsubid($component2));
 cc_setfill(true);
@@ -52,20 +92,20 @@ cc_setsize(0, 18, ^setsize_minus, ^setsize_abs);
 if ($int0 = 0) {
     ~script12591(6, toplevel_v2_window_data_droplog);
 }
-def_int $int19 = parawidth("888W", 1000, $fontmetrics13);
-def_int $int20 = 0;
-def_int $int21 = %telemetry_show_precise_values;
-if ($int21 = 1) {
-    $int20 = parawidth("2,088,888,888", 1000, $fontmetrics13);
-    if (if_getwidth($component2) < calc($int20 + 5 + 5 + 5 + parawidth("...", 1000, $fontmetrics13))) {
-        $int21 = 0;
+def_int $int24 = parawidth("888W", 1000, $fontmetrics18);
+def_int $int25 = 0;
+def_int $int26 = %telemetry_show_precise_values;
+if ($int26 = 1) {
+    $int25 = parawidth("2,088,888,888", 1000, $fontmetrics18);
+    if (if_getwidth($component2) < calc($int25 + 5 + 5 + 5 + parawidth("...", 1000, $fontmetrics18))) {
+        $int26 = 0;
     } else {
-        $int19 = $int20;
+        $int24 = $int25;
     }
 }
 cc_create($component2, ^iftype_text, if_getnextsubid($component2));
-cc_settextfont($fontmetrics13);
-cc_setsize(calc(15 + $int19), 18, ^setsize_minus, ^setsize_abs);
+cc_settextfont($fontmetrics18);
+cc_setsize(calc(15 + $int24), 18, ^setsize_minus, ^setsize_abs);
 cc_setposition(5, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setcolour(~script10495(3));
@@ -73,9 +113,9 @@ cc_settextshadow(true);
 cc_setonvartransmit("script8429(event_com, event_comsubid){telemetry_setup}");
 ~script11909($component2, cc_getid);
 cc_create($component2, ^iftype_text, if_getnextsubid($component2));
-cc_setsize($int19, 18, ^setsize_abs, ^setsize_abs);
-cc_settextfont($fontmetrics13);
-if ($int21 = 1) {
+cc_setsize($int24, 18, ^setsize_abs, ^setsize_abs);
+cc_settextfont($fontmetrics18);
+if ($int26 = 1) {
     cc_settext("Quantity");
 } else {
     cc_settext("Qty");
@@ -85,29 +125,29 @@ if (cc_getwidth < parawidth(cc_gettext, 1000, cc_getfontmetrics)) {
     cc_settext(~script3930(cc_gettext, cc_getwidth, 1, cc_getfontmetrics));
 }
 cc_setposition(5, 0, ^setpos_abs_right, ^setpos_abs_top);
-def_int $int22 = cc_getx;
+def_int $int27 = cc_getx;
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setcolour(~script10495(3));
 cc_settextshadow(true);
-def_int $int23 = 0;
+def_int $int28 = 0;
 def_string $string0 = "";
-while ($int17 >= 0) {
-    $obj16 = inv_getobj(droplog, $int17);
-    if ($obj16 ! null) {
-        ~script14400($component2, 0, $int12, 0, $int15, true, $int17);
+while ($int22 >= 0) {
+    $obj21 = inv_getobj(droplog, $int22);
+    if ($obj21 ! null) {
+        ~script14400($component2, 0, $int17, 0, $int20, true, $int22);
         cc_settrans(128);
-        ~script9885($component2, ~script3930("<~script500(~script3709($int17))><oc_name($obj16)>", max(0, calc($int22 - 10)), 1, $fontmetrics13), 5, $int15, max(0, calc($int22 - 10)), $int12);
-        if (compare(oc_name($obj16), cc_gettext) ! 0) {
-            cc_setonmouserepeat("script3876(oc_name($obj16), event_com, event_comsubid)");
+        ~script9885($component2, ~script3930("<~script500(~script3709($int22))><oc_name($obj21)>", max(0, calc($int27 - 10)), 1, $fontmetrics18), 5, $int20, max(0, calc($int27 - 10)), $int17);
+        if (compare(oc_name($obj21), cc_gettext) ! 0) {
+            cc_setonmouserepeat("script3876(oc_name($obj21), event_com, event_comsubid)");
         }
-        $int23 = inv_getnum(droplog, $int17);
-        if ($int21 = 1) {
-            $string0 = "<~script500(~script3709($int17))><tostring_localised($int23, true)>";
+        $int28 = inv_getnum(droplog, $int22);
+        if ($int26 = 1) {
+            $string0 = "<~script500(~script3709($int22))><tostring_localised($int28, true)>";
         } else {
-            $string0 = "<~script500(~script3709($int17))><~script11478($int23)>";
+            $string0 = "<~script500(~script3709($int22))><~script11478($int28)>";
         }
-        ~script9885($component2, $string0, $int22, $int15, $int19, $int12);
-        $int15 = calc($int15 + $int12 + 0);
+        ~script9885($component2, $string0, $int27, $int20, $int24, $int17);
+        $int20 = calc($int20 + $int17 + 0);
     }
-    $int17 = calc($int17 - 1);
+    $int22 = calc($int22 - 1);
 }

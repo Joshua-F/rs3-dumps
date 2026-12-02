@@ -1,0 +1,17 @@
+// 21699
+[proc,script21699](string $string0)
+def_int $int0 = 0;
+def_int $int1 = 0;
+def_int $int2 = 0;
+if (if_find(droplog:loot_value) = false) {
+    return;
+}
+if (if_find(droplog:loot_value_graphic) = true) {
+    $int0 = if_getwidth(droplog:loot_value_graphic);
+}
+if (if_find(droplog:loot_value_text) = true) {
+    $int1 = calc(stringwidth($string0, if_getfontmetrics(droplog:loot_value_text)) + 2);
+    if_setsize($int1, if_getheight(droplog:loot_value_text), ^setsize_abs, ^setsize_abs, droplog:loot_value_text);
+}
+$int2 = calc($int0 + $int1);
+if_setsize($int2, if_getheight(droplog:loot_value), ^setsize_abs, ^setsize_abs, droplog:loot_value);

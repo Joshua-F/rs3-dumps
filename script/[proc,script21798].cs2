@@ -1,0 +1,84 @@
+// 21798
+[proc,script21798](dbrow $dbrow0)(int)
+def_int $int1 = 8;
+def_string $string0 = "";
+def_string $string1 = "<br><sprite=21341> ";
+def_string $string2 = "<sprite=21341> ";
+$int1 = ~script21579("Requirements", $int1);
+$string0 = append($string0, "<$string2>Ritual site (<~necro_ritual_site_tier_to_string_get(~script17507($dbrow0))>)");
+if (db_getfieldcount($dbrow0, necro_ritual_recipe:col10) = 1) {
+    $string0 = append($string0, "<$string1><~script17510($dbrow0)>");
+}
+$string0 = append($string0, "<$string1><tostring(~script17513($dbrow0))> component durability");
+def_npc $npc2 = null;
+def_int $int3 = ~script17512($dbrow0);
+def_int $int4 = -1;
+while (++$int4 < $int3) {
+    $npc2, $int3 = ~script17511($dbrow0, $int4);
+    $string0 = append($string0, "<$string1><tostring($int3)> <~necro_ritual_component_npc_to_name_get($npc2)>");
+}
+$string0 = append($string0, "<$string1><tostring(~script17527($dbrow0))> light sources");
+$int1 = ~script21580($string0, $int1);
+$int1 = ~script21579("Focus", $int1);
+def_obj $obj5 = null;
+def_int $int6 = 0;
+def_int $int7 = ~script17505($dbrow0);
+$int4 = -1;
+$string0 = "";
+while (++$int4 < $int7) {
+    if (string_length($string0) > 0) {
+        $string0 = append($string0, "<br>");
+    }
+    $obj5, $int6 = ~script17504($dbrow0, -1, $int4);
+    $string0 = append($string0, "<$string2><tostring($int6)> <oc_name($obj5)>");
+}
+$int1 = ~script21580($string0, $int1);
+$int1 = ~script21579("Output", $int1);
+def_stat $stat8 = null;
+def_int $int9 = 0;
+def_obj $obj10 = null;
+def_int $int11 = 0;
+def_obj $obj12 = null;
+def_string $string3 = "";
+def_int $int13 = 0;
+def_int $int14 = db_getfieldcount($dbrow0, necro_ritual_recipe:col14);
+def_int $int15 = 0;
+def_int $int16 = db_getfieldcount($dbrow0, necro_ritual_recipe:col13);
+def_int $int17 = 0;
+def_int $int18 = db_getfieldcount($dbrow0, necro_ritual_recipe:col15);
+def_int $int19 = db_getfield($dbrow0, necro_ritual_recipe:col1, 0);
+$int4 = -1;
+$string0 = "";
+while (++$int4 < $int14) {
+    if (string_length($string0) > 0) {
+        $string0 = append($string0, "<br>");
+    }
+    $stat8, $int9 = ~script17514($dbrow0, $int4);
+    $string0 = append($string0, "<$string2><tostring(calc($int9 / 10))> <enum(stat, string, stat_to_string, $stat8)> XP");
+}
+$int4 = -1;
+while (++$int4 < $int16) {
+    if (string_length($string0) > 0) {
+        $string0 = append($string0, "<br>");
+    }
+    $obj10, $int15 = ~script17515($dbrow0, $int4);
+    if ($obj10 ! null) {
+        $string0 = append($string0, "<$string2><tostring($int15)> <oc_name($obj10)>");
+    }
+}
+$int4 = -1;
+while (++$int4 < $int18) {
+    if (string_length($string0) > 0) {
+        $string0 = append($string0, "<br>");
+    }
+    $int11, $obj12, $int17 = ~script17516($dbrow0, $int4);
+    if ($obj12 ! null) {
+        $string0 = append($string0, "<$string2><tostring($int17)> <oc_name($obj12)>");
+    }
+}
+$string3 = ~script17517($dbrow0);
+if (string_length($string3) > 0) {
+    $string0 = append($string0, "<$string1><$string3>");
+}
+$int1 = ~script21580($string0, $int1);
+return($int1);

@@ -1,6 +1,11 @@
 // 20820
 [proc,script20820](dbrow $dbrow0)(boolean)
 if (db_getfield($dbrow0, construction_house_furniture:col10, 0) ! 0) {
-    return(true);
+    switch_int (db_getfield($dbrow0, construction_house_furniture:col6, 0)) {
+        case default :
+            return(true);
+        case 8, 10, 24, 11, 6 :
+            return(false);
+    }
 }
 return(false);

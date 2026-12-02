@@ -1,0 +1,124 @@
+// 21482
+[clientscript,script21482](component $component0)
+if_setonresize(null, $component0);
+if (string_length(%ql4_timeline_graph_search) > 0) {
+    ~script21489;
+    return;
+}
+def_component $component1 = quest_journal:text_scrolling_layer;
+def_component $component2 = quest_journal:scrollbar_layer;
+def_enum $enum3 = ql4_quests;
+def_int $int4 = 373;
+def_int $int5 = %ql4_timeline_graph_section;
+def_int $int6 = %ql4_timeline_graph_scan_id;
+def_int $int7 = %ql4_timeline_graph_current_y;
+def_int $int8 = %ql4_timeline_graph_row;
+def_int $int9 = %ql4_timeline_graph_header_done;
+def_int $int10 = %ql4_timeline_graph_root_id;
+def_int $int11 = 0;
+def_int $int12 = 20;
+def_int $int13 = max(300, calc(if_getwidth($component1) - 40));
+def_quest $quest14 = null;
+def_quest $quest15 = null;
+def_quest $quest16 = null;
+def_int $int17 = 0;
+def_int $int18 = 0;
+def_int $int19 = 0;
+def_int $int20 = 0;
+def_int $int21 = 0;
+def_int $int22 = 0;
+def_int $int23 = 0;
+def_int $int24 = 0;
+def_boolean $boolean25 = false;
+def_boolean $boolean26 = false;
+def_string $string0 = %ql4_timeline_graph_path;
+def_string $string1 = %ql4_timeline_graph_seen;
+def_string $string2 = "";
+if ($int9 = 0) {
+    if ($int8 = 0) {
+        $int7 = ~script21492($component1, 10, $int7, $int13);
+    }
+    ~script21491($component1, 10, $int7, $int5, $int13, 1, 0);
+    $int7 = calc($int7 + 26);
+    $int9 = 1;
+}
+while ($int10 = -1 & $int6 <= $int4) {
+    $quest14 = enum(int, quest, $enum3, $int6);
+    if ($quest14 ! null & quest_param($quest14, quest_disabled) = false) {
+        $int17 = ~script21511($quest14);
+        if ($int17 = $int5) {
+            $int10 = quest_param($quest14, quest_id);
+            $string0 = "";
+        }
+    }
+    $int6 = calc($int6 + 1);
+}
+if ($int10 ! -1) {
+    $quest15 = enum(int, quest, ql4_quests, $int10);
+    while ($quest15 ! null & $boolean26 = false & $int11 < $int12) {
+        $quest16, $int19, $int20, $boolean25 = ~script21505($quest15, $string0);
+        if ($quest16 = null) {
+            $boolean26 = true;
+        } else {
+            $int21 = quest_param($quest16, quest_id);
+            $int22 = quest_questreq_count($quest16);
+            $string2 = "|<tostring($int21)>|";
+            $int24 = 0;
+            if (string_indexof_string($string1, $string2, 0) ! -1) {
+                if ($int20 >= 3 & $int19 = 1) {
+                    $int24 = 1;
+                    $int19 = 3;
+                }
+            } else {
+                $string1 = append($string1, $string2);
+            }
+            $int7 = ~script21508($component1, $int8, $quest16, $int20, $int19, $int5, $int7, $int13);
+            $int8 = calc($int8 + 1);
+            if ($int24 = 0 & $boolean25 = false) {
+                $int7, $int8, $int23 = ~script21510($component1, $int8, $quest16, calc($int20 + 1), $int5, $int7, $int13);
+                $int11 = calc($int11 + $int23);
+            }
+            if ($int24 = 1) {
+                $string0, $boolean26 = ~script21506($quest15, $string0, true);
+            } else {
+                $string0, $boolean26 = ~script21506($quest15, $string0, $boolean25);
+            }
+            $int11 = calc($int11 + 1);
+        }
+    }
+    if ($boolean26 = true) {
+        $int10 = -1;
+        $string0 = "";
+    }
+}
+if ($int10 ! -1 | $int6 <= $int4) {
+    %ql4_timeline_graph_section = $int5;
+    %ql4_timeline_graph_scan_id = $int6;
+    %ql4_timeline_graph_current_y = $int7;
+    %ql4_timeline_graph_row = $int8;
+    %ql4_timeline_graph_header_done = $int9;
+    %ql4_timeline_graph_root_id = $int10;
+    %ql4_timeline_graph_path = $string0;
+    %ql4_timeline_graph_seen = $string1;
+    if_setonresize("script21482(event_com)", $component1);
+    if_setontimer("script21483(event_com)", $component1);
+} else {
+    $int18 = ~script21513($int5);
+    if ($int18 > 0) {
+        $string0 = "";
+        %ql4_timeline_graph_section = $int18;
+        %ql4_timeline_graph_scan_id = 0;
+        %ql4_timeline_graph_current_y = calc($int7 + 10);
+        %ql4_timeline_graph_row = $int8;
+        %ql4_timeline_graph_header_done = 0;
+        %ql4_timeline_graph_root_id = -1;
+        %ql4_timeline_graph_path = $string0;
+        %ql4_timeline_graph_seen = $string1;
+        if_setonresize("script21482(event_com)", $component1);
+        if_setontimer("script21483(event_com)", $component1);
+    } else {
+        if_setontimer(null, $component1);
+        if_setscrollsize(if_getwidth($component1), calc($int7 + 20), $component1);
+        ~rs3_scrollbar_vertical($component2, $component1);
+    }
+}

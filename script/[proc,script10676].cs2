@@ -1,0 +1,26 @@
+// 10676
+[proc,script10676](dbrow $dbrow0)(graphic, obj)
+if (~script6769($dbrow0) = false) {
+    return(null, null);
+}
+def_obj $obj1 = db_getfield($dbrow0, adventure_guide_node:col6, 0);
+if ($obj1 ! null) {
+    return(null, $obj1);
+}
+def_stat $stat2 = db_getfield($dbrow0, adventure_guide_node:col20, 0);
+if ($stat2 ! null) {
+    return(enum(stat, graphic, staticon_medium, $stat2), null);
+}
+def_graphic $graphic3 = db_getfield($dbrow0, adventure_guide_node:col5, 0);
+if ($graphic3 ! null) {
+    return($graphic3, null);
+}
+def_achievement $achievement4 = db_getfield($dbrow0, adventure_guide_node:col9, 0);
+if ($achievement4 ! null) {
+    return(achievement_sprite($achievement4), null);
+}
+def_quest $quest5 = db_getfield($dbrow0, adventure_guide_node:col10, 0);
+if ($quest5 ! null) {
+    return(~quest_icon($quest5), null);
+}
+return(null, null);

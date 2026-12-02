@@ -14,6 +14,7 @@ if (%loginscreen_lastmenu ! 3 & %loginscreen_lastmenu ! 4 & %loginscreen_lastmen
 if_sethide(true, loginscreen:driver_warning);
 if_sethide(true, loginscreen:32bit_warning);
 if_sethide(true, loginscreen:launcher_warning);
+if_sethide(true, loginscreen:single_sign_on);
 if_sethide(true, loginscreen:options_firstrun);
 if_closesubclient(loginscreen:options_firstrun);
 if_sethide(true, loginscreen:tncs_layer);
@@ -115,15 +116,18 @@ switch_int ($int0) {
         ~script15676;
         ~login_setfocus(13);
         ~script15687(13);
-        if (~is_mobile_client = false) {
+        if (~is_mobile_client = false | unknown_command_2338 = 4) {
+            if_sethide(true, loginscreen:sso_dropdown);
             if_settext("Welcome!", loginscreen:sso_welcome_text);
+            if (string_length(sso_displayname) = 0) {
+                if_settext("", loginscreen:sso_name);
+            } else {
+                if_settext("You are currently signed in as:<br><col=ffffff><sso_displayname></col>", loginscreen:sso_name);
+            }
         } else {
             if_settext("Welcome back!", loginscreen:sso_welcome_text);
-        }
-        if (string_length(sso_displayname) = 0) {
             if_settext("", loginscreen:sso_name);
-        } else {
-            if_settext("You are currently signed in as:<br><col=ffffff><sso_displayname></col>", loginscreen:sso_name);
+            ~script21469;
         }
     case 3 :
         sound_vorbis_volume(equip_baxe, 1, 0, 180);

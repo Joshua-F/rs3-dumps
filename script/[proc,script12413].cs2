@@ -1,0 +1,28 @@
+// 12413
+[proc,script12413](achievement $achievement0)(int)
+def_int $int1 = 0;
+def_dbrow $dbrow2 = null;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_achievement $achievement6 = null;
+def_category $category7 = null;
+def_obj $obj8 = null;
+while ($int1 <= 12) {
+    db_find(area_task_set:col0, $int1);
+    $dbrow2 = db_findnext;
+    if ($dbrow2 ! null) {
+        $int3 = db_getfield($dbrow2, area_task_set:col2, 0);
+        $int5 = db_getfieldcount($dbrow2, area_task_set:col3);
+        $int4 = 0;
+        while ($int4 < $int5) {
+            $achievement6, $category7, $obj8 = db_getfield($dbrow2, area_task_set:col3, $int4);
+            if ($achievement6 = $achievement0) {
+                return(calc($int3 + $int4));
+            }
+            $int4 = calc($int4 + 1);
+        }
+    }
+    $int1 = calc($int1 + 1);
+}
+return(-1);

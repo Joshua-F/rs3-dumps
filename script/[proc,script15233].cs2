@@ -10,6 +10,15 @@ switch_int (clientoption_get(^clientoption_language)) {
         $enum1 = chat_v2_urls_pt;
 }
 def_string $string0 = enum(int, string, $enum1, $int0);
-if ((~script6431 = false | ~script6431 = true & enum_hasoutput(int, chat_v2_urls_mobile_whitelist, $int0) = true) & string_length($string0) > 0) {
-    openurlraw($string0, false);
+if (~script6431 = false | ~script6431 = true & enum_hasoutput(int, chat_v2_urls_mobile_whitelist, $int0) = true) {
+    switch_int ($int0) {
+        case 509 :
+            if (~script6431 = false) {
+                openurl("billing_core", $string0, true);
+            }
+            return;
+    }
+    if (string_length($string0) > 0) {
+        openurlraw($string0, false);
+    }
 }

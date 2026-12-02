@@ -1,0 +1,25 @@
+// 17430
+[proc,script17430](dbrow $dbrow0)(int)
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = -1;
+def_int $int6 = 0;
+def_int $int7 = db_getfieldcount($dbrow0, adventure_guide_journey:col2);
+def_dbrow $dbrow8 = null;
+while ($int6 < $int7) {
+    $dbrow8 = db_getfield($dbrow0, adventure_guide_journey:col2, $int6);
+    $int1, $int2, $int3, $int4 = ~script17429($dbrow8);
+    if ($int3 ! $int4) {
+        return($int6);
+    }
+    if ($int1 ! $int2) {
+        $int5 = $int6;
+    }
+    $int6 = calc($int6 + 1);
+}
+if ($int5 = -1) {
+    $int5 = calc($int7 - 1);
+}
+return($int5);

@@ -1,43 +1,47 @@
 // 1924
-[proc,script1924](component $component0, component $component1, int $int2, int $int3, struct $struct4, int $int5, int $int6, int $int7, int $int8, int $int9, boolean $boolean10)
-def_int $int11 = if_getnextsubid($component0);
-def_int $int12 = calc($int2 + 1);
-def_string $string0 = struct_param($struct4, qps_if_node_title);
-def_graphic $graphic13 = container_unlock_qps_inactive;
-def_graphic $graphic14 = struct_param($struct4, qps_if_graphic);
-switch_int ($int3) {
-    case 0 :
-        if (bitcount(%qps_unlocks_armour) >= $int12) {
-            $graphic13 = container_unlock_qps_active;
-        }
-    case 1 :
-        if (bitcount(%qps_unlocks_pet) >= $int12) {
-            $graphic13 = container_unlock_qps_active;
-        }
-    case 2 :
-        if (bitcount(%qps_unlocks_hub) >= $int12) {
-            $graphic13 = container_unlock_qps_active;
-        }
-    case 3 :
-        if (struct_param($struct4, qps_if_node_cost) < %qp) {
-            $graphic13 = container_unlock_qps_active;
-        }
+[proc,script1924](obj $obj0, int $int1, int $int2, int $int3, int $int4, int $int5)(int, int)
+if ($int2 <= 0 & $int1 ! 2) {
+    return(0, 0);
 }
-cc_create($component0, ^iftype_graphic, $int11);
-if ($boolean10 = false) {
-    cc_setonvartransmit("script1925($component0, $int11++, 2, $int3, $int2, $struct4){qps_unlocks_armour, qps_unlocks_pet, qps_unlocks_hub, qps_general_use_var}");
+def_int $int6 = 2650;
+def_int $int7 = calc(96 * 100);
+def_int $int8 = calc($int4 - 4);
+def_int $int9 = $int3;
+def_int $int10 = 0;
+def_int $int11 = 0;
+def_int $int12 = oc_param($obj0, combatv2_weapon_level_override);
+def_int $int13 = 0;
+def_int $int14 = 0;
+if ($int5 = 1) {
+    $int6 = 3975;
+    $int7 = calc(144 * 100);
+    if ($int1 = 2 & oc_param($obj0, combatv2_charged_thrown) ! 1 & oc_param($obj0, weapon_category) ! combatv2_weapon_chargebow) {
+        $int7 = calc(48 * 100);
+    }
 }
-cc_setsize($int7, $int8, ^setsize_abs, ^setsize_abs);
-cc_setposition($int5, $int6, ^setpos_abs_left, ^setpos_abs_top);
-cc_setgraphic($graphic13);
-cc_sethide($boolean10);
-cc_create($component0, ^iftype_graphic, $int11++);
-cc_setsize(calc($int7 - $int9 * 2), calc($int8 - $int9 * 2), ^setsize_abs, ^setsize_abs);
-cc_setposition(calc($int5 + $int9), calc($int6 + $int9), ^setpos_abs_left, ^setpos_abs_top);
-cc_setgraphic($graphic14);
-def_int $int15 = if_getnextsubid($component1);
-cc_create($component1, ^iftype_text, $int15);
-cc_setsize($int7, $int8, ^setsize_abs, ^setsize_abs);
-cc_setposition($int5, $int6, ^setpos_abs_left, ^setpos_abs_top);
-cc_setop(1, $string0);
-cc_setonmouserepeat("script3876($string0, event_com, event_comsubid)");
+$int7 = calc($int7 + $int8 * $int6);
+$int10 = calc(($int2 * 100 + $int7 / 2) / $int7);
+$int11 = scale($int7, 100, $int10);
+if ($int12 > 0) {
+    $int9 = $int12;
+} else if ($int10 > 0 & $int2 >= $int11 & $int2 <= calc($int11 + 1)) {
+    $int9 = $int10;
+}
+if ($int1 = 2) {
+    if ($int9 <= 0) {
+        return(0, 0);
+    }
+    $int14 = enum(int, int, combatv2_1h_speed4_damagevalues, $int9);
+    if ($int5 = 1) {
+        $int14 = scale($int14, 100, 150);
+    }
+    return($int14, $int9);
+}
+$int13 = scale(calc($int8 * ($int6 * $int9)), 100, 1);
+$int14 = max(0, calc($int2 - $int13));
+if ($int5 = 1) {
+    $int14 = scale($int14, 15, 10);
+    $int14 = calc($int14 / 10);
+    $int14 = calc(scale($int14, 100, 150) * 10);
+}
+return($int14, $int9);

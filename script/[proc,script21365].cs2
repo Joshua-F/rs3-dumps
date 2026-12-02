@@ -1,0 +1,53 @@
+// 21365
+[proc,script21365](dbrow $dbrow0, int $int1, int $int2, int $int3, dbrow $dbrow4, int $int5)
+def_graphic $graphic6 = null;
+def_graphic $graphic7 = null;
+def_graphic $graphic8 = null;
+def_graphic $graphic9 = null;
+def_graphic $graphic10 = null;
+def_graphic $graphic11 = null;
+def_graphic $graphic12 = null;
+def_boolean $boolean13 = false;
+def_int $int14 = 0;
+def_int $int15 = 9342606;
+$graphic8, $graphic9, $graphic10, $graphic11, $graphic12 = db_getfield($dbrow0, adventure_guide_tier:col6, 0);
+if (var_reference_get(db_getfield($dbrow0, adventure_guide_tier:col2, 0)) = 1 | ~script17431($dbrow0, 0) >= 100) {
+    $int14 = 1;
+}
+switch_int ($int5) {
+    case 0 :
+        return;
+    case 1 :
+        $graphic6 = milestone_graphic_background_wings_disabled;
+        $graphic7 = milestone_graphic_background_wings_disabled_over;
+        $graphic8 = $graphic11;
+        $graphic9 = $graphic12;
+        $graphic10 = $graphic12;
+    case 3 :
+        $graphic6 = milestone_graphic_background_wings_disabled;
+        $graphic7 = milestone_graphic_background_wings_disabled_over;
+        $graphic8 = $graphic11;
+        $graphic9 = $graphic11;
+        $graphic10 = $graphic11;
+    case 2 :
+        $graphic6 = milestone_graphic_background_wings_active;
+        $graphic7 = milestone_graphic_background_wings_active_over;
+        $int15 = 15777401;
+        $boolean13 = true;
+        if ($int2 = $int3) {
+            $graphic6 = milestone_graphic_background_wings_active_selected;
+            $graphic8 = $graphic10;
+        }
+}
+~cc_add_child_graphic($int2, 8, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, $graphic6);
+~script21366($int2, $dbrow4, $boolean13, $graphic6, $graphic7, $graphic8, $graphic9);
+~cc_add_child_graphic($int2, 18, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, $graphic8);
+cc_setaspect(128, 128);
+cc_settiling(false);
+~script21366($int2, $dbrow4, $boolean13, $graphic6, $graphic7, $graphic8, $graphic9);
+~script20481($int2, 14, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, text_title_section, tostring(calc($int1 + 1)), $int15, ^settextalign_centre, ^settextalign_centre);
+~script21366($int2, $dbrow4, $boolean13, $graphic6, $graphic7, $graphic8, $graphic9);
+if ($int14 = 1) {
+    ~cc_add_child_graphic($int2, 19, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, milestone_graphic_complete);
+    ~script21366($int2, $dbrow4, $boolean13, $graphic6, $graphic7, $graphic8, $graphic9);
+}

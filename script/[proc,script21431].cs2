@@ -1,0 +1,234 @@
+// 21431
+[proc,script21431](int $int0, component $component1, component $component2, component $component3, component $component4, component $component5, component $component6, dbrow $dbrow7, dbrow $dbrow8, int $int9)(int)
+def_int $int10 = ~script21426;
+def_int $int11 = calc($int10 - 20);
+def_int $int12 = max(0, calc($int10 - 24 - $int9));
+def_quest $quest13 = db_getfield($dbrow7, adventure_guide_node:col10, 0);
+def_achievement $achievement14 = db_getfield($dbrow7, adventure_guide_node:col9, 0);
+def_struct $struct15 = db_getfield($dbrow7, adventure_guide_node:col11, 0);
+def_dbrow $dbrow16 = db_getfield($dbrow7, adventure_guide_node:col8, 0);
+def_stat $stat17 = db_getfield($dbrow7, adventure_guide_node:col20, 0);
+def_var_int $var_int18 = db_getfield($dbrow7, adventure_guide_node:col16, 0);
+def_int $int19 = db_getfield($dbrow7, adventure_guide_node:col17, 0);
+def_int $int20 = db_getfield($dbrow7, adventure_guide_node:col22, 0);
+def_int $int21 = db_getfield($dbrow7, adventure_guide_node:col23, 0);
+def_int $int22 = 0;
+def_int $int23 = 0;
+$int22, $int23 = db_getfield($dbrow7, adventure_guide_node:col24, 0);
+def_boolean $boolean24 = db_getfield($dbrow7, adventure_guide_node:col4, 0);
+def_dbrow $dbrow25 = null;
+def_int $int26 = 0;
+def_int $int27 = db_getfield($dbrow7, adventure_guide_node:col21, 0);
+def_int $int28 = 0;
+def_int $int29 = 0;
+def_int $int30 = 0;
+def_int $int31 = 0;
+def_int $int32 = 0;
+def_int $int33 = 0;
+def_int $int34 = stringwidth("Recommended Training", museo_sans_13pt_bold);
+def_int $int35 = 0;
+def_int $int36 = 0;
+def_int $int37 = 0;
+def_int $int38 = 0;
+def_int $int39 = 0;
+def_string $string0 = "";
+def_string $string1 = "";
+def_string $string2 = "";
+def_enum $enum40 = null;
+def_int $int41 = db_getfieldcount($dbrow7, adventure_guide_node:col19);
+def_int $int42 = 0;
+def_boolean $boolean43 = ~script19644($dbrow7);
+if ($stat17 ! null & $boolean24 = true) {
+    db_find(adventure_guide_skill_training:col0, $stat17);
+    $dbrow25 = db_findnext;
+    $int26 = stat_base($stat17);
+    $int28 = $int26;
+    if ($int27 > 0) {
+        $int28 = min($int26, $int27);
+    }
+}
+def_int $int44 = calc(8 + 62);
+~script21440($int0, $component2, 62, $dbrow7, $boolean43);
+cc_deleteall($component3);
+cc_deleteall($component4);
+cc_deleteall($component5);
+def_boolean $boolean45 = true;
+if ($quest13 ! null) {
+    $int37 = ~script21438($component3, $component1, $component4, $component5, $dbrow7, $int11, $int9, $int44, $boolean43);
+    $int38 = ~script21442($component4, $quest13, $int12, $dbrow7);
+    if_setparam_int(rs3tli_component_initial_height, $int38, $component4);
+    if_setparam_int(rs3tli_component_initial_pos_y, $int37, $component4);
+    if_setscrollsize(0, $int38, $component4);
+    if_setscrollpos(0, 0, $component4);
+    ~script19620($component5, $component4, $int38, null, -1, 0, 0, 0);
+} else if ($dbrow16 ! null) {
+    switch_dbtable (db_getrowtable($dbrow16)) {
+        case adventure_guide_path :
+            ~script21392($dbrow16, %varclientbit_14894, adventure_guide_journey_main:path_layer, adventure_guide_journey_main:path_suboverlay);
+            $boolean45 = false;
+            ~script21429($int0, $component1, $component2, $component3, $component4, $component5, $component6);
+        case default :
+            ~error("Dbrow has missing plug-in!");
+    }
+} else {
+    $int37 = ~script21438($component3, $component1, $component4, $component5, $dbrow7, $int11, $int9, $int44, $boolean43);
+    ~if_add_child_panel($component4, 0, $int39++, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, true, 0);
+    $int38 = 0;
+    $int39, $int33 = ~script21432($dbrow7, $int39, $int12);
+    $int38 = calc($int38 + $int33);
+    $string0 = ~script10267($dbrow7, 1);
+    if (string_length($string0) > 0) {
+        $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+        $int38 = calc($int38 + $int33);
+    }
+    if ($boolean43 = false) {
+        if ($stat17 ! null) {
+            $string0 = "<tostring_localised(stat_visible_xp_actual($stat17), true)>/<tostring_localised(enum(int, int, ~script12289($stat17), db_getfield($dbrow7, adventure_guide_node:col21, 0)), true)> XP";
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+            $int38 = calc($int38 + $int33);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        } else if ($int20 > 0) {
+            $string0 = "<tostring_localised(~script12432, true)>/<tostring_localised($int20, true)>";
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+            $int38 = calc($int38 + $int33);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        } else if ($int21 > 0) {
+            $string0 = "<tostring_localised(~script13952, true)>/<tostring_localised($int21, true)>";
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+            $int38 = calc($int38 + $int33);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        } else if ($int22 > 0 & $int23 > 0) {
+            $string0 = "<tostring_localised(~script13953($int23), true)>/<tostring_localised($int22, true)> skills at level <tostring($int23)>";
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+            $int38 = calc($int38 + $int33);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        } else if ($var_int18 ! null & $int19 > 1) {
+            $string0 = "<tostring_localised(var_reference_get($var_int18), true)>/<tostring_localised($int19, true)>";
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+            $int38 = calc($int38 + $int33);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        }
+        if ($achievement14 ! null) {
+            $int35, $int36 = ~script15414($dbrow7);
+            if ($int36 > 1) {
+                $string0 = "<tostring_localised($int35, true)>/<tostring_localised($int36, true)>";
+                $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Progress:</col>");
+                $int38 = calc($int38 + $int33);
+                $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+                $int38 = calc($int38 + $int33);
+            } else {
+                $int39, $int38 = ~script21444($achievement14, $int12, $int39, $int38);
+            }
+        }
+        $string0 = db_getfield($dbrow7, adventure_guide_node:col3, 0);
+        if (string_length($string0) > 0) {
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        }
+    }
+    if ($struct15 ! null) {
+        $string0 = "<col=F0BE79>Boss Information</col>";
+        $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, $string0);
+        $int38 = calc($int38 + $int33);
+        $string0 = "<col=F0BE79>Recommended Combat Level:</col> <tostring(struct_param($struct15, bslay_combat_req))>";
+        $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+        $int38 = calc($int38 + $int33);
+        $string0 = "<col=F0BE79>Recommended Group Size:</col> <tostring(struct_param($struct15, bslay_group_size))>";
+        $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+        $int38 = calc($int38 + $int33);
+        $string0 = "<col=F0BE79>Closest Lodestone:</col> <struct_param(enum(int, struct, thas_index_to_struct, struct_param($struct15, bslay_lod_coord)), combatv2_ability_name)>";
+        $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+        $int38 = calc($int38 + $int33);
+        $string0 = struct_param($struct15, cheevo_details);
+        if (string_length($string0) > 0) {
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        }
+        $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Requirements</col>");
+        $int38 = calc($int38 + $int33);
+        $string0 = ~cheevo_requirements_response($struct15);
+        if (string_length($string0) = 0) {
+            $string0 = "There are no special requirements.";
+        }
+        $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+        $int38 = calc($int38 + $int33);
+        $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Special Rewards</col>");
+        $int38 = calc($int38 + $int33);
+        $enum40 = struct_param($struct15, bslay_boss_spec_drops);
+        $int33 = 0;
+        if ($enum40 ! null) {
+            $int39, $int33 = ~script21435($component4, $int39, $int12, $int38, 4, $enum40, null);
+        }
+        if ($int33 = 0) {
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, "There are no special rewards listed.");
+        }
+        $int38 = calc($int38 + $int33);
+    }
+    if ($int41 > 0) {
+        $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, "<col=F0BE79>Eligible Drops</col>");
+        $int38 = calc($int38 + $int33);
+        $int39, $int33 = ~script21435($component4, $int39, $int12, $int38, 4, null, $dbrow7);
+        $int38 = calc($int38 + $int33);
+    }
+    if ($dbrow25 ! null & $boolean24 = true) {
+        $int29 = db_getfieldcount($dbrow25, adventure_guide_skill_training:col1);
+        $int30 = calc($int29 - 1);
+        $int42 = 0;
+        while ($int30 >= 0) {
+            $int31 = db_getfield($dbrow25, adventure_guide_skill_training:col1:0, $int30);
+            $int32 = db_getfield($dbrow25, adventure_guide_skill_training:col1:1, $int30);
+            if ($int28 >= $int31) {
+                if ($int42 = 0) {
+                    $string0 = "Recommended training suggestions are based on your current skill level (level <tostring($int26)>) and capped at this step's target (level <tostring($int27)>). The highest available level band is shown first.";
+                    $int39, $int33 = ~script21436($int39, $int12, 10, $int34, $string0);
+                    $int38 = calc($int38 + $int33);
+                    $int42 = 1;
+                }
+                $string2 = db_getfield($dbrow25, adventure_guide_skill_training:col1:2, $int30);
+                $int32 = min($int32, $int27);
+                if ($int31 = $int32) {
+                    $string2 = "Level <tostring($int32)>+: <$string2>";
+                } else {
+                    $string2 = "Level <tostring($int31)>-<tostring($int32)>: <$string2>";
+                }
+                $int39, $int33 = ~script21437($int39, $int12, 4, $string2);
+                $int38 = calc($int38 + $int33);
+            }
+            $int30 = calc($int30 - 1);
+        }
+    }
+    if ($dbrow7 = adventure_guide_node_journey_end & $dbrow8 ! null) {
+        $boolean43 = ~int_to_bool(var_reference_get(db_getfield($dbrow8, adventure_guide_tier:col2, 0)));
+        $int26 = db_getfield($dbrow8, adventure_guide_tier:col5, 0);
+        if ($int26 > 0) {
+            if ($boolean43 = true) {
+                $string0 = "<col=F0BE79>Title unlocked:</col>";
+            } else {
+                $string0 = "<col=F0BE79>Title unlocked upon completion:</col>";
+            }
+            $int39, $int33 = ~script21434($int39, $int12, 0, 10, text_body_emphasis, $string0);
+            $int38 = calc($int38 + $int33);
+            $string0 = ~player_title_get($int26, %player_title_enum_gender);
+            $int39, $int33 = ~script21434($int39, $int12, 0, 4, text_body_default, $string0);
+            $int38 = calc($int38 + $int33);
+        }
+    }
+    $int38 = calc($int38 + 12);
+    if (.cc_find($component4, 0) = true) {
+        .cc_setsize(0, $int38, ^setsize_minus, ^setsize_abs);
+    }
+    if_setparam_int(rs3tli_component_initial_height, $int38, $component4);
+    if_setparam_int(rs3tli_component_initial_pos_y, $int37, $component4);
+    if_setscrollsize(0, $int38, $component4);
+    if_setscrollpos(0, 0, $component4);
+    ~script19620($component5, $component4, $int38, null, -1, 0, 0, 0);
+}
+if ($component6 ! null) {
+    if_sethide($boolean45, $component6);
+}
+return($int38);

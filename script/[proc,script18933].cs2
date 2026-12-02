@@ -13,8 +13,39 @@ def_int $int19 = 1;
 def_int $int20 = struct_param($struct3, control_type);
 def_string $string0 = struct_param($struct3, settings_desc);
 def_string $string1 = struct_param($struct3, settings_label);
-def_int $int21 = ~script2973($struct3);
-$int21 = ~script2524($struct3, $int21);
+def_int $int21 = 0;
+def_int $int22 = 0;
+def_string $string2 = "";
+def_int $int23 = struct_param($struct3, settings_actionbar_preset_id);
+def_int $int24 = 0;
+if ($struct3 = settings_cycle_target_forward) {
+    $int24 = 19;
+} else if ($struct3 = settings_cycle_target_backward) {
+    $int24 = 20;
+} else if ($struct3 = settings_cycle_target_direct) {
+    $int24 = 21;
+}
+def_int $int25 = calc($int8 - 4 - 155);
+def_int $int26 = 0;
+if ($int23 > 0) {
+    $int26 = ~script17470($int23);
+    if ($int26 > 0) {
+        $string1 = enum(int, string, settings_action_bar_names, $int26);
+    } else {
+        $string1 = "Action Bar Preset <tostring($int23)>";
+    }
+    $string0 = "Keybind:";
+}
+if ($struct3 = settings_windows_lock_customisation) {
+    $int21, $int22 = ~script8825(20, 0);
+    $string2 = ~script8213($int21, $int22, 0, 0);
+    if (string_length($string2) = 0) {
+        $string2 = "Unbound";
+    }
+    $string1 = "<$string1> (<$string2>)";
+}
+def_int $int27 = ~script2973($struct3);
+$int27 = ~script2524($struct3, $int27);
 switch_int ($int20) {
     case 3 :
         $int10 = calc($int8 - 25);
@@ -29,12 +60,22 @@ switch_int ($int20) {
     case 4, 9 :
         $int10 = calc($int8 - 200 - 7);
         $int16 = calc($int10 - 8);
+        if ($int23 > 0) {
+            $int10 = calc(4 + 52);
+            $int16 = calc($int8 - 2 * 4);
+        }
         $int15 = ~script20478($string0, $int16, text_body_default, 0);
         $int17 = ~script20478($string1, $int16, text_subtitle_body, 0);
         $int14 = max(calc($int15 + max(calc($int17 + 8), 25)), 28);
         $int13 = 200;
+        if ($int23 > 0 & ~script6431 = false) {
+            $int13 = min($int13, calc($int25 - $int10 - 58));
+        }
         $int12 = 24;
         $int11 = calc($int7 + $int14 / 2 - 11);
+        if ($int23 > 0) {
+            $int11 = calc($int7 + 4 + $int17);
+        }
         $int18 = 0;
     case 5 :
         $int10 = 5;
@@ -48,6 +89,9 @@ switch_int ($int20) {
         $int18 = 0;
     case 1000, 1001, 1002, 10 :
         $int10 = calc($int8 - 200 - 7);
+        if ($int24 > 0) {
+            $int10 = calc($int8 - 155 - 7);
+        }
         $int16 = calc($int10 - 8);
         $int15 = ~script20478($string0, $int16, text_body_default, 0);
         $int17 = ~script20478($string1, $int16, text_subtitle_body, 0);
@@ -87,23 +131,51 @@ switch_int ($int20) {
     case default :
         $int18 = 0;
 }
+if ($int23 > 0) {
+    $int14 = max(calc($int14 + 40), calc($int17 + 2 * 4 + 24 + 38));
+}
 if ($int20 ! 11 & $int20 ! 2) {
     if ($boolean9 = false) {
         ~script2682($component0, $int8, $int14, 0, $int7, true, $int6);
         ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4), ^setpos_abs_left, ^setpos_abs_top, $int16, $int17, ^setsize_abs, ^setsize_abs, text_subtitle_body, $string1);
-        ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, $int16, $int15, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+        if ($int23 > 0 & ~script6431 = false) {
+            ~cc_add_text($component0, if_getnextsubid($component0), calc($int25 - 58), calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, 55, 24, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+            ~script21540($int23, $int25, calc($int7 + 4 + $int17));
+        }
+        if ($int23 > 0) {
+            ~cc_add_text($component0, if_getnextsubid($component0), 4, $int11, ^setpos_abs_left, ^setpos_abs_top, 48, 24, ^setsize_abs, ^setsize_abs, text_body_default, "Name:");
+        }
+        if ($int24 > 0) {
+            ~script21540($int24, $int10, $int11);
+        }
+        if ($int23 <= 0) {
+            ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, $int16, $int15, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+        }
     } else {
         ~cc_add_rect_struct($component0, $int8, $int14, 0, $int7, true, rs3_rect_disabled);
         ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4), ^setpos_abs_left, ^setpos_abs_top, $int16, $int17, ^setsize_abs, ^setsize_abs, text_subtitle_body, $string1);
         cc_setcolour(~script10495(5));
-        ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, $int16, $int15, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+        if ($int23 > 0) {
+            ~cc_add_text($component0, if_getnextsubid($component0), calc($int25 - 58), calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, 55, 24, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+        } else {
+            ~cc_add_text($component0, if_getnextsubid($component0), 4, calc($int7 + 4 + $int17), ^setpos_abs_left, ^setpos_abs_top, $int16, $int15, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+        }
         cc_setcolour(~script10495(5));
+        if ($int23 > 0) {
+            ~cc_add_text($component0, if_getnextsubid($component0), 4, $int11, ^setpos_abs_left, ^setpos_abs_top, 48, 24, ^setsize_abs, ^setsize_abs, text_body_default, "Name:");
+            cc_setcolour(~script10495(5));
+        }
     }
     $int6 = calc($int6 + 1);
 }
-~script2830($component0, $component1, $component2, $struct3, $int10, $int11, $int13, $int12, $int4, $int5, $int21, $boolean9);
+if ($int24 = 0) {
+    ~script2830($component0, $component1, $component2, $struct3, $int10, $int11, $int13, $int12, $int4, $int5, $int27, $boolean9);
+}
 if ($int18 = 1 & cc_findbycategory($component1, $int4, $int5) = 1) {
     cc_setsize(calc($int8 - 2 * 4), $int14, ^setsize_abs, ^setsize_abs);
     cc_setposition(4, $int7, ^setpos_abs_left, ^setpos_abs_top);
+}
+if ($int23 > 0) {
+    ~script21549($int23, calc($int7 + $int14 - 38), $int8);
 }
 return(calc($int7 + $int14 + 10));

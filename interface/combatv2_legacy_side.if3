@@ -97,7 +97,7 @@ onmouserepeat=script8799("Adopt a defensive combat stance.", event_com, event_co
 // 1503:8
 [buttons]
 type=layer
-y=50
+y=59
 width=150
 height=102
 xmode=abs_centre
@@ -105,77 +105,108 @@ layer=tooltip_bound
 onload=script9878
 
 // 1503:9
-[title]
-type=text
-x=44
-y=1
-width=50
-height=26
+[layer_1]
+type=layer
 widthmode=minus
-textfont=verdana_11pt_regular
-fontmono=no
-text=%1
-textlineheight=12
-textalignh=centre
-textalignv=centre
-textshadow=yes
-colour=0xed9d3b
-onload=script9869(event_com)
-oninvtransmit=script9869(event_com){worn}
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+noclickthrough=yes
 
 // 1503:10
-[combat_level]
+[title]
 type=text
-x=44
-y=26
-width=50
-height=12
+width=72
+height=35
 widthmode=minus
-textfont=verdana_11pt_regular
+xmode=abs_centre
+layer=layer_1
+textfont=notosans_14
 fontmono=no
-text=Combat Lvl: %1
+text=Unarmed
 textalignh=centre
 textalignv=centre
 textshadow=yes
-colour=0xed9d3b
-onload=script9871(event_com)
-oninvtransmit=script9871(event_com){worn}
-onstattransmit=script9871(event_com){hitpoints, summoning, defence, attack, strength, ranged, magic, prayer}
-onvarctransmit=script9871(event_com){comlevel_potential_varc}
+onload=script9869(event_com)
+oninvtransmit=script9869(event_com){worn}
 
 // 1503:11
 [combat_icon]
 type=graphic
 x=6
 y=6
-width=32
-height=32
+width=24
+height=24
+layer=layer_1
+hide=yes
 graphic=aif_combat_icon
 transmitop=1
 op1=Sheathe/Unsheathe Weapon
 onmouseleave=script8805
 
 // 1503:12
+[tooltip_bound]
+type=layer
+y=-1
+height=361
+widthmode=minus
+layer=layer_1
+oninvtransmit=script9878{worn}
+onvarctransmit=script12619{barbassault_interface}
+
+// 1503:13
+[revolution_buttons]
+type=layer
+y=222
+width=150
+height=74
+xmode=abs_centre
+layer=tooltip_bound
+
+// 1503:14
 [sp_attack_listener]
 type=layer
 widthmode=minus
 heightmode=minus
+layer=layer_1
 onload=script11345(combatv2_legacy_side:sp_attack_grey_layer, combatv2_legacy_side:title)
 oninvtransmit=script9873(combatv2_legacy_side:sp_attack_grey_layer){worn}
 
-// 1503:13
+// 1503:15
+[combat_level]
+type=text
+y=34
+width=72
+height=16
+widthmode=minus
+xmode=abs_centre
+layer=layer_1
+textfont=notosans_12
+fontmono=no
+text=Combat Lvl: 3
+textalignh=centre
+textalignv=centre
+textshadow=yes
+onload=script9871(event_com)
+oninvtransmit=script9871(event_com){worn}
+onstattransmit=script9871(event_com){hitpoints, summoning, defence, attack, strength, ranged, magic, prayer}
+onvarctransmit=script9871(event_com){comlevel_potential_varc}
+
+// 1503:16
 [sp_attack_button]
 type=layer
-y=222
+y=346
 width=150
 height=30
 xmode=abs_centre
+layer=layer_1
+hide=yes
 transmitop=1
 op1=Toggle Special Attack
 onload=script4406(event_com, 1, cursor_use)
 
-// 1503:14
-[com_14]
+// 1503:17
+[com_17]
 type=graphic
 width=12
 height=30
@@ -183,7 +214,7 @@ ymode=abs_centre
 layer=sp_attack_button
 graphic="aif_progress_bar_frame_2,0"
 
-// 1503:15
+// 1503:18
 [sp_attack]
 type=graphic
 width=12
@@ -194,8 +225,8 @@ layer=sp_attack_button
 graphic="aif_progress_bar_frame_2,0"
 hflip=yes
 
-// 1503:16
-[com_16]
+// 1503:19
+[com_19]
 type=graphic
 width=24
 height=30
@@ -207,7 +238,7 @@ graphic="aif_progress_bar_frame_2,1"
 tiling=yes
 hflip=yes
 
-// 1503:17
+// 1503:20
 [green_large_progress_value_bounds_layer]
 type=layer
 x=6
@@ -219,7 +250,7 @@ layer=sp_attack_button
 onload=script9874(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text)
 onvartransmit=script9874(combatv2_legacy_side:green_large_progress_value_layer, combatv2_legacy_side:sa_text){sa_energy}
 
-// 1503:18
+// 1503:21
 [green_large_progress_value_layer]
 type=layer
 height=16384
@@ -228,8 +259,8 @@ heightmode=proportion
 ymode=abs_centre
 layer=green_large_progress_value_bounds_layer
 
-// 1503:19
-[com_19]
+// 1503:22
+[com_22]
 type=graphic
 width=6
 height=19
@@ -237,8 +268,8 @@ ymode=abs_centre
 layer=green_large_progress_value_layer
 graphic="aif_progress_bar_green_fill_2,0"
 
-// 1503:20
-[com_20]
+// 1503:23
+[com_23]
 type=graphic
 width=6
 height=19
@@ -247,10 +278,10 @@ ymode=abs_centre
 layer=green_large_progress_value_layer
 graphic="aif_progress_bar_green_fill_2,2"
 
-// 1503:21
-[com_21]
+// 1503:24
+[com_24]
 type=graphic
-width=12
+width=6
 height=19
 widthmode=minus
 xmode=abs_centre
@@ -259,7 +290,7 @@ layer=green_large_progress_value_layer
 graphic="aif_progress_bar_green_fill_2,1"
 tiling=yes
 
-// 1503:22
+// 1503:25
 [green_large_progress_text_layer]
 type=layer
 width=16384
@@ -272,7 +303,7 @@ layer=sp_attack_button
 onload=script9875(combatv2_legacy_side:sa_text)
 onvartransmit=script9875(combatv2_legacy_side:sa_text){sa_attack}
 
-// 1503:23
+// 1503:26
 [sa_text]
 type=text
 width=12
@@ -282,24 +313,25 @@ heightmode=proportion
 xmode=abs_centre
 ymode=abs_centre
 layer=green_large_progress_text_layer
-textfont=verdana_11pt_regular
+textfont=notosans_bold_12
 fontmono=no
 text=0%
 textalignh=centre
 textalignv=centre
+textshadow=yes
 colour=0xd5d9d3
 onload=script4210(event_com, museo_sans_11pt_regular, ^white, 0)
 onvartransmit=script9875(event_com){combatv2_next_ability}
 
-// 1503:24
+// 1503:27
 [sp_attack_grey_layer]
 type=layer
 widthmode=minus
 heightmode=minus
 layer=sp_attack_button
 
-// 1503:25
-[com_25]
+// 1503:28
+[com_28]
 type=rectangle
 y=-1
 width=12
@@ -313,26 +345,26 @@ colour=0x615a5a
 fill=yes
 trans=80
 
-// 1503:26
-[tooltip_bound]
+// 1503:29
+[tooltip]
 type=layer
-height=261
-widthmode=minus
-oninvtransmit=script9878{worn}
-onvarctransmit=script12619{barbassault_interface}
+x=13
+y=-1
+width=50
+height=50
+layer=tooltip_bound
 
-// 1503:27
+// 1503:30
 [barbassault_buttons]
 type=layer
-y=50
+y=59
 width=150
 height=102
 xmode=abs_centre
 layer=tooltip_bound
-hide=yes
 oninvtransmit=script9878{worn}
 
-// 1503:28
+// 1503:31
 [barbassault_button1_back]
 type=graphic
 width=70
@@ -343,7 +375,7 @@ onload=script9882(event_com, 3)
 onmouseleave=deltooltip(combatv2_legacy_side:tooltip)
 onvartransmit=script9882(event_com, 3){combatv2_temp_varp1}
 
-// 1503:29
+// 1503:32
 [barbassault_icon1]
 type=graphic
 y=5
@@ -352,7 +384,7 @@ height=24
 xmode=abs_centre
 layer=barbassault_button1
 
-// 1503:30
+// 1503:33
 [barbassault_text1]
 type=text
 y=30
@@ -366,7 +398,7 @@ textalignh=centre
 textshadow=yes
 colour=0xff981f
 
-// 1503:31
+// 1503:34
 [barbassault_button2_back]
 type=graphic
 width=70
@@ -376,7 +408,7 @@ graphic="combatboxes_large,0"
 onload=script9882(event_com, 1)
 onvartransmit=script9882(event_com, 1){combatv2_temp_varp1}
 
-// 1503:32
+// 1503:35
 [barbassault_icon2]
 type=graphic
 y=5
@@ -385,7 +417,7 @@ height=24
 xmode=abs_centre
 layer=barbassault_button2
 
-// 1503:33
+// 1503:36
 [barbassault_text2]
 type=text
 y=30
@@ -399,7 +431,7 @@ textalignh=centre
 textshadow=yes
 colour=0xff981f
 
-// 1503:34
+// 1503:37
 [barbassault_button3_back]
 type=graphic
 width=70
@@ -409,7 +441,7 @@ graphic="combatboxes_large,0"
 onload=script9882(event_com, 2)
 onvartransmit=script9882(event_com, 2){combatv2_temp_varp1}
 
-// 1503:35
+// 1503:38
 [barbassault_icon3]
 type=graphic
 y=5
@@ -419,7 +451,7 @@ xmode=abs_centre
 layer=barbassault_button3
 graphic="combaticons,5"
 
-// 1503:36
+// 1503:39
 [barbassault_text3]
 type=text
 y=30
@@ -433,7 +465,7 @@ textalignh=centre
 textshadow=yes
 colour=0xff981f
 
-// 1503:37
+// 1503:40
 [button1]
 type=layer
 width=70
@@ -444,7 +476,7 @@ op1=Select
 opcursor0=cursor_use
 onmouseleave=script8805
 
-// 1503:38
+// 1503:41
 [button1_back]
 type=graphic
 width=70
@@ -455,7 +487,7 @@ onload=script9880(event_com, 0)
 onvartransmit=script9880(event_com, 0){com_mode}
 oninvtransmit=script9880(event_com, 0){worn}
 
-// 1503:39
+// 1503:42
 [icon1]
 type=graphic
 y=5
@@ -464,20 +496,23 @@ height=24
 xmode=abs_centre
 layer=button1
 
-// 1503:40
+// 1503:43
 [text1]
 type=text
-y=30
-height=13
+y=2
+width=4
+height=16
 widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
 layer=button1
-textfont=p11_full
+textfont=notosans_12
 fontmono=no
 textalignh=centre
+textalignv=centre
 textshadow=yes
-colour=0xff981f
 
-// 1503:41
+// 1503:44
 [button2]
 type=layer
 width=70
@@ -490,7 +525,7 @@ opcursor0=cursor_use
 onmouseleave=script8805
 onmouserepeat=script8799("Gain Strength XP in combat.", event_com, event_comsubid)
 
-// 1503:42
+// 1503:45
 [button2_back]
 type=graphic
 width=70
@@ -501,7 +536,7 @@ onload=script9880(event_com, 1)
 onvartransmit=script9880(event_com, 1){com_mode}
 oninvtransmit=script9880(event_com, 1){worn}
 
-// 1503:43
+// 1503:46
 [icon2]
 type=graphic
 y=5
@@ -511,21 +546,24 @@ xmode=abs_centre
 layer=button2
 graphic="combaticons,5"
 
-// 1503:44
+// 1503:47
 [text2]
 type=text
-y=30
-height=13
+y=2
+width=4
+height=16
 widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
 layer=button2
-textfont=p11_full
+textfont=notosans_12
 fontmono=no
 text=Strength
 textalignh=centre
+textalignv=centre
 textshadow=yes
-colour=0xff981f
 
-// 1503:45
+// 1503:48
 [button3]
 type=layer
 width=70
@@ -538,7 +576,7 @@ opcursor0=cursor_use
 onmouseleave=script8805
 onmouserepeat=script8799("Gain Defence XP in combat.", event_com, event_comsubid)
 
-// 1503:46
+// 1503:49
 [button3_back]
 type=graphic
 width=70
@@ -549,7 +587,7 @@ onload=script9880(event_com, 2)
 onvartransmit=script9880(event_com, 2){com_mode}
 oninvtransmit=script9880(event_com, 2){worn}
 
-// 1503:47
+// 1503:50
 [icon3]
 type=graphic
 y=5
@@ -558,32 +596,27 @@ height=24
 xmode=abs_centre
 layer=button3
 
-// 1503:48
+// 1503:51
 [text3]
 type=text
-y=30
-height=13
+y=2
+width=4
+height=16
 widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
 layer=button3
-textfont=p11_full
+textfont=notosans_12
 fontmono=no
 text=Defence
 textalignh=centre
+textalignv=centre
 textshadow=yes
-colour=0xff981f
 
-// 1503:49
-[tooltip]
-type=layer
-x=13
-width=50
-height=50
-layer=tooltip_bound
-
-// 1503:50
+// 1503:52
 [auto_retaliate]
 type=layer
-y=162
+y=170
 width=150
 height=46
 xmode=abs_centre
@@ -594,7 +627,7 @@ onmouseleave=script8805
 onvartransmit=script11373{option_nodef}
 onop=script9876
 
-// 1503:51
+// 1503:53
 [optnodef]
 type=graphic
 width=150
@@ -603,24 +636,37 @@ layer=auto_retaliate
 graphic="combatboxes_very_large,0"
 onop=script9876
 
-// 1503:52
+// 1503:54
 [auto_text]
 type=text
-x=36
-y=2
-width=112
-height=42
+x=2
+width=42
+height=4
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
 layer=auto_retaliate
-textfont=verdana_11pt_regular
+textfont=notosans_12
 fontmono=no
-text=Auto Retaliate <br>(Off)
+text=Auto Retaliate
 textlineheight=14
 textalignh=centre
 textalignv=centre
 textshadow=yes
-colour=0xff981f
 
-// 1503:53
+// 1503:55
+[auto_icon]
+type=graphic
+x=8
+width=26
+height=26
+ymode=abs_centre
+layer=auto_retaliate
+noclickthrough=yes
+graphic=rs3_hud_combat_bar_icon_autoattack_on
+
+// 1503:56
 [barbassault_button1_back_tiny]
 type=graphic
 width=38
@@ -632,7 +678,7 @@ onload=script9882(event_com, 3)
 onmouseleave=deltooltip(combatv2_legacy_side:tooltip)
 onvartransmit=script9882(event_com, 3){combatv2_temp_varp1}
 
-// 1503:54
+// 1503:57
 [barbassault_icon1_tiny]
 type=graphic
 width=34
@@ -641,7 +687,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=barbassault_button1_tiny
 
-// 1503:55
+// 1503:58
 [barbassault_button2_back_tiny]
 type=graphic
 width=38
@@ -651,7 +697,7 @@ graphic="combatboxes_large,0"
 onload=script9882(event_com, 1)
 onvartransmit=script9882(event_com, 1){combatv2_temp_varp1}
 
-// 1503:56
+// 1503:59
 [barbassault_icon2_tiny]
 type=graphic
 width=34
@@ -660,7 +706,7 @@ xmode=abs_centre
 ymode=abs_centre
 layer=barbassault_button2_tiny
 
-// 1503:57
+// 1503:60
 [barbassault_button3_back_tiny]
 type=graphic
 width=38
@@ -670,7 +716,7 @@ graphic="combatboxes_large,0"
 onload=script9882(event_com, 2)
 onvartransmit=script9882(event_com, 2){combatv2_temp_varp1}
 
-// 1503:58
+// 1503:61
 [barbassault_icon3_tiny]
 type=graphic
 width=34
@@ -679,4 +725,121 @@ xmode=abs_centre
 ymode=abs_centre
 layer=barbassault_button3_tiny
 graphic="combaticons,5"
+
+// 1503:62
+[revolution_title]
+type=text
+height=16
+widthmode=minus
+xmode=abs_centre
+layer=revolution_buttons
+textfont=notosans_12
+fontmono=no
+text=Auto Revolution
+textalignh=centre
+textalignv=centre
+textshadow=yes
+
+// 1503:63
+[revolution_single]
+type=layer
+y=22
+width=70
+height=46
+layer=revolution_buttons
+transmitop=1
+op1=Select
+opcursor0=cursor_use
+onmouseleave=script8805
+onmouserepeat=script8799("Set Auto Revolution's bar to single-target abilities.", event_com, event_comsubid)
+
+// 1503:64
+[button5]
+type=graphic
+width=70
+height=46
+layer=revolution_single
+graphic="combatboxes_large,0"
+onload=script9880(event_com, 0)
+onvartransmit=script9880(event_com, 0){com_mode}
+oninvtransmit=script9880(event_com, 0){worn}
+
+// 1503:65
+[icon4]
+type=graphic
+y=5
+width=24
+height=24
+xmode=abs_centre
+layer=revolution_single
+graphic=ability_icon_tooltip_target_single
+
+// 1503:66
+[text4]
+type=text
+y=12
+width=4
+height=16
+widthmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=revolution_single
+textfont=notosans_12
+fontmono=no
+text=Single
+textalignh=centre
+textalignv=centre
+textshadow=yes
+
+// 1503:67
+[revolution_aoe]
+type=layer
+y=22
+width=70
+height=46
+xmode=abs_right
+layer=revolution_buttons
+transmitop=1
+op1=Select
+opcursor0=cursor_use
+onmouseleave=script8805
+onmouserepeat=script8799("Set Auto Revolution's bar to multi-target abilities.", event_com, event_comsubid)
+
+// 1503:68
+[button7]
+type=graphic
+width=70
+height=46
+layer=revolution_aoe
+graphic="combatboxes_large,0"
+onload=script9880(event_com, 1)
+onvartransmit=script9880(event_com, 1){com_mode}
+oninvtransmit=script9880(event_com, 1){worn}
+
+// 1503:69
+[icon5]
+type=graphic
+y=5
+width=24
+height=24
+xmode=abs_centre
+layer=revolution_aoe
+graphic=ability_icon_tooltip_target_multiple
+
+// 1503:70
+[text5]
+type=text
+y=13
+width=4
+height=16
+widthmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=revolution_aoe
+textfont=notosans_12
+fontmono=no
+text=Multi
+textalignh=centre
+textalignv=centre
+textshadow=yes
 

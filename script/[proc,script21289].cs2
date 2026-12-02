@@ -1,0 +1,32 @@
+// 21289
+[proc,script21289](dbrow $dbrow0, int $int1)(int)
+def_int $int2 = ~script8229(11, $int1);
+if ($int2 = -1) {
+    return(-1);
+}
+def_int $int3 = ~script21281($int2);
+def_int $int4 = db_getfieldcount($dbrow0, adventure_guide_tier:col9);
+if ($int3 < 0 | $int3 >= $int4) {
+    $int3 = -1;
+}
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_dbrow $dbrow7 = null;
+def_int $int8 = -1;
+def_int $int9 = 0;
+def_int $int10 = 0;
+while ($int9 < $int4) {
+    $int5, $int6, $int6, $int6, $int6, $int6, $int6, $dbrow7 = db_getfield($dbrow0, adventure_guide_tier:col9, $int9);
+    $dbrow7 = db_getfield($dbrow0, adventure_guide_tier:col9:7, $int9);
+    if ($int5 ! 0 & db_getfield($dbrow7, adventure_guide_node:col0, 0) >= 0 & ~script6769($dbrow7) = true) {
+        if ($int3 = -1 | $int3 = $int10) {
+            return(db_getfield($dbrow7, adventure_guide_node:col0, 0));
+        }
+        $int10 = calc($int10 + 1);
+        if (~script19644($dbrow7) = false) {
+            $int8 = db_getfield($dbrow7, adventure_guide_node:col0, 0);
+        }
+    }
+    $int9 = calc($int9 + 1);
+}
+return($int8);

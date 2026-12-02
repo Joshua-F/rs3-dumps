@@ -1,0 +1,22 @@
+// 21409
+[proc,script21409]
+def_component $component0 = adventure_guide_journey_main:main;
+def_dbrow $dbrow1 = null;
+def_int $int2 = 0;
+def_int $int3 = if_getwidth($component0);
+def_int $int4 = if_getheight($component0);
+def_int $int5 = 0;
+def_int $int6 = 0;
+if (cc_find($component0, 0) = true) {
+    $dbrow1 = cc_param(rs3tli_component_dbrow);
+    $int5 = cc_param(rs3tli_component_initial_width);
+    $int6 = cc_param(rs3tli_component_initial_height);
+}
+if ($dbrow1 = null | $int3 <= 64 | $int4 <= 160) {
+    return;
+}
+if ($int5 = $int3 & $int6 = $int4) {
+    return;
+}
+$int2 = ~script7231(db_getfield($dbrow1, adventure_guide_tier:col0, 0), $dbrow1);
+~script21407($dbrow1, $int2);

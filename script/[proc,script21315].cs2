@@ -1,0 +1,25 @@
+// 21315
+[proc,script21315](component $component0, int $int1, int $int2, string $string0, enum $enum3, enum $enum4, enum $enum5, int $int6)(int)
+def_int $int7 = 0;
+def_int $int8 = enum_getoutputcount($enum3);
+def_graphic $graphic9 = null;
+def_int $int10 = 0;
+if (cc_findbycategory($component0, $int1, 1) = 0) {
+    ~if_add_child_text($component0, $int1, 0, 0, $int2, ^setpos_abs_left, ^setpos_abs_top, 0, 13, ^setsize_minus, ^setsize_abs, text_subtitle_body, $string0);
+    ~if_add_child_dropdown($component0, $int1, 1, 0, calc($int2 + 17), ^setpos_abs_left, ^setpos_abs_top, 0, 24, ^setsize_minus, ^setsize_abs, dropdown_default);
+    cc_setonselectionchanged("script21310(event_comsubid, event_mousex, event_mousey)");
+    cc_list_addentry(0, "All", null);
+    while ($int7 < $int8) {
+        $int10 = enum(int, int, $enum3, $int7);
+        if ($enum5 ! null) {
+            $graphic9 = enum(int, graphic, $enum5, $int10);
+        }
+        cc_list_addentry($int10, enum(int, string, $enum4, $int10), $graphic9);
+        $int7 = calc($int7 + 1);
+    }
+}
+if (cc_findbycategory($component0, $int1, 1) = 1 & cc_list_exists($int6) = true) {
+    cc_list_clearselection;
+    cc_list_setisselected($int6, true, false);
+}
+return(calc($int2 + 49));

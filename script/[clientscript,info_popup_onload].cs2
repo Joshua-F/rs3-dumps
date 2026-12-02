@@ -1,24 +1,44 @@
 // 14708
-[clientscript,info_popup_onload](graphic $graphic0, obj $obj1, string $string0, string $string1, string $string2)
+[clientscript,info_popup_onload](graphic $graphic0, graphic $graphic1, obj $obj2, string $string0, string $string1, string $string2)
 if (~is_mobile_client = true & if_gethide(toplevel_v2_mobile:chat_panel) = false) {
     if_sethide(true, info_popup:bespoke_window);
     return;
 }
 if_sethide(false, info_popup:bespoke_window);
-def_int $int2 = 0;
+if ($graphic0 = null) {
+    if_setsize(8, 24, ^setsize_minus, ^setsize_abs, info_popup:title);
+} else {
+    if_setsize(48, 24, ^setsize_minus, ^setsize_abs, info_popup:title);
+}
+def_int $int3 = 222;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
 if (string_length($string1) > 0) {
-    $int2 = paraheight($string1, 300, museo_sans_13pt_bold);
+    $int4 = calc(18 * paraheight($string1, $int3, museo_sans_13pt_bold));
+    $int6 = calc($int4 + 2 * 4);
 }
-if_setsize(300, calc(92 + $int2 * 20), ^setsize_abs, ^setsize_abs, info_popup:bespoke_window);
-if ($graphic0 ! null) {
-    if_setgraphic($graphic0, info_popup:graphic);
+if (string_length($string2) > 0) {
+    $int5 = calc(16 * paraheight($string2, $int3, museo_sans_11pt_regular));
+    $int5 = calc($int5 + 4);
 }
-if ($obj1 ! null) {
-    if_setobject_nonum($obj1, 1, info_popup:obj);
-    if ($graphic0 = null) {
+if ($graphic1 ! null) {
+    $int7 = 58;
+    if_setgraphic($graphic1, info_popup:graphic);
+}
+if ($obj2 ! null) {
+    $int7 = 58;
+    if_setobject_highres($obj2, info_popup:obj);
+    if ($graphic1 = null) {
         ~script13959(info_popup:graphic, rs3tli_inv_icon_slot_large, false);
     }
 }
+if_setsize(calc(2 * 4 + $int7), $int4, ^setsize_minus, ^setsize_abs, info_popup:subtitle);
+if_setsize(calc(2 * 4 + $int7), $int6, ^setsize_minus, ^setsize_minus, info_popup:description);
+def_int $int8 = min(200, max(112, calc(40 + 4 + $int6 + $int5)));
+if_setsize(300, $int8, ^setsize_abs, ^setsize_abs, info_popup:bespoke_window);
+if_setgraphic($graphic0, info_popup:title_graphic);
 if_settext($string0, info_popup:title);
 if_settext($string1, info_popup:subtitle);
 if_settext($string2, info_popup:description);

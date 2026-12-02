@@ -1,0 +1,16 @@
+// 20033
+[proc,script20033](dbrow $dbrow0, dbrow $dbrow1)(int)
+if ($dbrow0 = null | $dbrow1 = null) {
+    return(255);
+}
+def_int $int2 = db_getfieldcount($dbrow0, adventure_guide_tier:col9);
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+while ($int3 < $int2) {
+    $dbrow4 = db_getfield($dbrow0, adventure_guide_tier:col9:7, $int3);
+    if (~script6769($dbrow4) = true & $dbrow4 = $dbrow1) {
+        return($int3);
+    }
+    $int3 = calc($int3 + 1);
+}
+return(255);

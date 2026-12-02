@@ -12,6 +12,7 @@ def_int $int8 = 0;
 def_int $int9 = 0;
 def_int $int10 = 0;
 def_int $int11 = 0;
+def_int $int12 = 0;
 if (%tut_gui_allowtransmit = true) {
     if (~script15532(0) = false) {
         return;
@@ -55,6 +56,18 @@ if (%tut_gui_allowtransmit = true) {
         if_sethide(true, mobile_settings_button:world_map_button);
         if_sethide(true, toplevel_v2_combat_bar_mobile:combat_toggle);
         if ($boolean3 = true) {
+            if (~tut_is = 6) {
+                if (if_find(tut6_controls:content) = true) {
+                    if_sethide(true, tut6_controls:content);
+                }
+                $int12 = 300;
+                if (%mobile_interface_mode = 1) {
+                    $int12 = 200;
+                }
+                if (if_getheight(toplevel_v2:cheevo_tracker_window) ! $int12) {
+                    ~script15869;
+                }
+            }
             if_sethide(false, mobile_settings_button:minimap_tween_layer);
             if_sethide(false, mobile_settings_button:minimap_button);
             if_sethide(false, mobile_settings_button:compass_layer);
@@ -75,11 +88,8 @@ if (%tut_gui_allowtransmit = true) {
         if (%keyboard_manager_primary_enum ! keyboard_manager_tutorial) {
             ~script8836(keyboard_manager_tutorial);
         }
-        if_sethide(true, toplevel_v2_minimap:world_map);
-        if_sethide(true, toplevel_v2_minimap:xp_tracker);
-        if_sethide(true, toplevel_v2_minimap:slayer_counter);
-        if_sethide(true, toplevel_v2_minimap_classic:xp_tracker);
-        if_sethide(true, toplevel_v2_minimap_classic:slayer_counter);
+        ~script21805($boolean3, $boolean4);
+        if_sethide(true, toplevel_v2:chat_window);
         if (~script9932(1003) = true) {
             $struct6 = ~script10405(1003);
         }
@@ -89,14 +99,12 @@ if (%tut_gui_allowtransmit = true) {
                 if_sethide(true, $component7);
             }
         }
-        if ($boolean4 = true) {
-            if_sethide(false, toplevel_v2_minimap:home_teleport);
-        } else {
-            if_sethide(true, toplevel_v2_minimap:home_teleport);
-        }
     }
-    if ($enum5 ! null & %tut_gui_ribbon ! $dbrow0) {
+    if (~script6431 = false & $enum5 ! null & %tut_gui_ribbon ! $dbrow0) {
         %tut_gui_ribbon = $dbrow0;
+        if (%toplevel_v2_legacy_interface = 1) {
+            ~script21746;
+        }
         ~script15373($enum5);
     }
 }

@@ -1,0 +1,19 @@
+// 21784
+[proc,script21784]()(boolean)
+if (if_find(mtxmgt_store:ragdolls_layer) = false | if_find(mtxmgt_store:preview_bg_layer) = false) {
+    return(false);
+}
+if (if_getwidth(mtxmgt_store:preview_bg_layer) <= calc(2 * 2) | if_getheight(mtxmgt_store:preview_bg_layer) <= calc(2 * 2)) {
+    return(false);
+}
+def_int $int0 = if_getwidth(mtxmgt_store:ragdolls_layer);
+def_int $int1 = calc((4 - $int0 % 4) % 4);
+if ($int1 < 3) {
+    $int1 = calc($int1 + 4);
+}
+$int0 = calc(($int0 + $int1) / 4 - $int1);
+def_int $int2 = calc((if_getheight(mtxmgt_store:ragdolls_layer) - $int1) / 2);
+if ($int0 > calc(2 * 2) & $int2 > calc(2 * 2)) {
+    return(true);
+}
+return(false);

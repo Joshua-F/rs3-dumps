@@ -1,5 +1,5 @@
 // 9535
-[proc,script9535](int $int0, int $int1, achievement $achievement2)(int)
+[proc,script9535](int $int0, int $int1, achievement $achievement2)(int, int, int)
 def_struct $struct3 = null;
 def_int $intbool4 = ^false;
 def_int $int5 = 0;
@@ -13,7 +13,7 @@ def_int $int11 = 0;
 def_int $int12 = 0;
 switch_int ($int0) {
     case default :
-        return(0);
+        return(0, 0, 0);
     case 5 :
         $intbool4, $int8, $int5 = ~script4037($int1);
         $stat6 = enum(int, stat, int_to_stat, $int1);
@@ -44,10 +44,10 @@ switch_int ($int0) {
             $int8 = 0;
         }
         if ($int8 <= 0 & achievement_reqstate($achievement2) > 0) {
-            return(calc(achievement_reqstate($achievement2) / 100));
+            return(0, 0, calc(achievement_reqstate($achievement2) / 100));
         }
     case 3 :
-        $struct3 = enum(int, struct, cheevo_id_to_struct, $int1);
+        $struct3 = enum(int, struct, cheevo_id_to_struct, ~script21285($int1));
         if ($struct3 ! null & struct_param($struct3, cheevo_counter) = true) {
             $int7 = ~cheevo_get_progress($struct3);
             $int8 = ~cheevo_get_check_var_total($struct3);
@@ -70,8 +70,14 @@ switch_int ($int0) {
     case 10 :
         $int7 = ~script17903($int1);
         $int8 = db_getfield(~script17905($int1), bp3_mission:col5, 0);
+    case 11 :
+        return(~script21681($int1));
+    case 12 :
+        return(~script21683($int1));
+    case 13 :
+        return(~script21686($int1));
 }
 if ($int8 = 0) {
-    return(-1);
+    return(-1, -1, -1);
 }
-return(scale($int7, $int8, 100));
+return($int7, $int8, scale($int7, $int8, 100));

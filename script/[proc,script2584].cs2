@@ -34,9 +34,7 @@ if ($int17 = 1) {
     if_setscrollpos(0, 0, if_getparentlayer($component1));
 }
 def_int $int24 = 0;
-def_int $int25 = 0;
-def_int $int26 = 1;
-def_int $int27 = 1;
+def_int $int25 = 1;
 while ($int19 < $int18) {
     $string0, $enum20 = db_getfield($dbrow0, accordian_builder:col0, $int19);
     switch_int ($int19) {
@@ -61,18 +59,20 @@ while ($int19 < $int18) {
             $component22 = $component14;
             $component23 = $component15;
     }
-    if (.cc_find($component23, 1) = true) {
-        $int27 = 0;
+    if (~script21799($component21) = true) {
+        $int25 = 0;
     } else {
-        $int27 = 1;
+        $int25 = 1;
     }
     cc_deleteall($component23);
-    if_sethide(false, $component21);
-    if_settext($string0, $component22);
     $int24 = ~smithing_interface_build_grid($enum20, if_getnextsubid($component23), $component23, $int16);
-    if_setparam_int(rs3tli_accordion_content_fix_height, $int24, $component21);
-    if ($int27 = 1) {
-        ~script9582($component21, 0, 0);
+    if ($int24 > 0) {
+        if_sethide(false, $component21);
+        if_settext($string0, $component22);
+        if_setparam_int(rs3tli_accordion_content_fix_height, $int24, $component21);
+        if ($int25 = 1) {
+            ~script9582($component21, 0, 0);
+        }
     }
     $int19 = calc($int19 + 1);
 }

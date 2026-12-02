@@ -1,0 +1,274 @@
+// 21578
+[proc,script21578](struct $struct0, dbrow $dbrow1)(int)
+cc_deleteall(skillguide:entry_list_tooltip_content_layer);
+def_string $string0 = "";
+def_int $int2 = 0;
+def_struct $struct3 = null;
+def_enum $enum4 = null;
+def_int $int5 = 0;
+def_obj $obj6 = null;
+def_npc $npc7 = null;
+def_string $string1 = "";
+if ($struct0 ! null) {
+    $dbrow1 = struct_param($struct0, skillguide_data_dbrow);
+    $struct3 = struct_param($struct0, skillguide_data_struct);
+    $enum4 = struct_param($struct0, skillguide_data_enum);
+    $int5 = struct_param($struct0, skillguide_data_int);
+    $obj6 = struct_param($struct0, skillguide_data_obj);
+    $npc7 = struct_param($struct0, skillguide_data_npc);
+    $string1 = struct_param($struct0, skillguide_data_string);
+    $string0 = struct_param($struct0, skillguide_info);
+    $int2 = struct_param($struct0, skillguide_info_recipe_derived);
+}
+def_obj $obj8 = struct_param($struct0, skillguide_item);
+def_string $string2 = struct_param($struct0, skillguide_info_location);
+def_enum $enum9 = struct_param($struct0, skillguide_info_location_enum);
+def_obj $obj10 = null;
+def_struct $struct11 = null;
+def_int $int12 = struct_param($struct0, skillguide_info_tools_multi_index);
+def_obj $obj13 = null;
+def_struct $struct14 = null;
+def_int $int15 = struct_param($struct0, skillguide_info_ingredients_multi_index);
+def_enum $enum16 = struct_param($struct0, skillguide_info_item_set);
+def_struct $struct17 = null;
+def_int $int18 = struct_param($struct0, skillguide_info_combat_item_set);
+def_string $string3 = "<br><sprite=21341> ";
+def_string $string4 = "<sprite=21341> ";
+def_int $int19 = 8;
+def_int $int20 = -1;
+def_int $int21 = 0;
+if ($dbrow1 ! null) {
+    switch_dbtable (db_getrowtable($dbrow1)) {
+        case invent_blueprint_table :
+            $string0 = ~script21582($dbrow1, $string0);
+        case arch_site :
+            $string0 = ~script21583($dbrow1, $string0);
+        case arch_excavation :
+            return(~script21789($dbrow1));
+        case arch_relic :
+            $string0 = ~script21584($dbrow1, $string0);
+        case necro_ritual_recipe :
+            return(~script21798($dbrow1));
+        case construction_house_furniture :
+            return(~script21797($dbrow1));
+    }
+}
+if ($obj8 ! null) {
+    $obj10 = oc_param($obj8, recipe_tool_type_1);
+    $struct11 = oc_param($obj8, recipe_tool_1_multiple);
+    $obj13 = oc_param($obj8, recipe_ingredient_type_1);
+    $struct14 = oc_param($obj8, recipe_ingredient_1_multiple);
+    if ($int18 = 1) {
+        $struct17 = oc_param($obj8, combatv2_item_set_struct);
+    }
+}
+if (string_length($string0) > 0) {
+    $int19 = ~script21580($string0, $int19);
+    if (string_length($string2) > 0 | $enum9 ! null | ($obj10 ! null | $struct11 ! null) & $int2 = 1 | ($obj13 ! null | $struct14 ! null) & $int2 = 1 | $enum16 ! null | $struct17 ! null) {
+        $int19 = ~script21581($int19);
+    }
+}
+def_int $int22 = 0;
+def_int $int23 = 0;
+def_int $int24 = struct_param($struct0, skillguide_skill);
+def_int $int25 = struct_param($struct0, skillguide_filter);
+switch_int ($int24) {
+    case 16 :
+        if ($int5 ! -1) {
+            $int19 = ~script21585($int5, $int19);
+        }
+        if ($obj6 ! null) {
+            if ($int2 = 1 & ($obj13 ! null | $struct14 ! null)) {
+                $int23 = 1;
+            }
+            $int19, $int22 = ~script21587($obj6, $int19, $int23);
+        }
+    case 11 :
+        if ($int5 ! -1) {
+            $int19 = ~script21588($int5, $int19);
+        }
+        if ($obj6 ! null) {
+            $int19 = ~script21589($obj6, $int19);
+        }
+    case 25 :
+        if ($int25 = 4) {
+            $int19 = ~script21590($struct0, $int19);
+        }
+        if ($int25 = 3) {
+            $int19 = ~script21591($struct0, $int19);
+        }
+    case 15 :
+        if ($int25 = 4 & $struct3 ! null) {
+            $int19 = ~script21594($struct3, $int19);
+        }
+    case 21 :
+        if ($obj6 ! null & $int5 > 0 & string_length($string1) > 0) {
+            $int19 = ~script21592($obj6, $int5, $string1, $enum4, $int19);
+        }
+        if ($dbrow1 ! null & db_getrowtable($dbrow1) = pof_animal_table) {
+            $int19 = ~script21593($dbrow1, $int19);
+        }
+    case 19 :
+        if ($int25 = 5 & $obj6 ! null) {
+            $int19 = ~script21595($obj6, $int19);
+        }
+    case 23 :
+        if ($int5 ! -1) {
+            $int19 = ~script21596($int5, $int19);
+        }
+        if (string_length($string1) > 0) {
+            $int19 = ~script21597($string1, $int19);
+        }
+    case 4 :
+        if ($struct3 ! null) {
+            $int19 = ~script21598($struct3, $int19);
+        }
+    case 3 :
+        if ($int25 = 5 & string_length($string1) > 0) {
+            $int19 = ~script21599($string1, $int19);
+        }
+    case 20 :
+        if ($int25 = 4 & $npc7 ! null) {
+            $int19 = ~script21600($npc7, $int19);
+        }
+        if ($int25 = 5 & $enum4 ! null) {
+            $int19 = ~script21601($enum4, $int19);
+        }
+}
+def_string $string5 = "Locations";
+def_int $int26 = 0;
+if (string_length($string2) > 0) {
+    $int19 = ~script21579("Location", $int19);
+    $int19 = ~script21580("<$string4><$string2>", $int19);
+} else if ($enum9 ! null) {
+    if ($int24 = 21 & $obj6 ! null & $int5 > 0 & string_length($string1) > 0) {
+        $int26 = calc(string_indexof_string($string1, " ", 0) + 1);
+        $string5 = "<~script1814(substring($string1, $int26, string_length($string1)))> locations";
+        $int19 = ~script21579($string5, $int19);
+    } else {
+        $int19 = ~script21579("Locations", $int19);
+    }
+    $int21 = enum_getoutputcount($enum9);
+    $string0 = "";
+    while (++$int20 < $int21) {
+        if ($int20 > 0) {
+            $string0 = append($string0, "<br>");
+        }
+        $string0 = append($string0, "<$string4><enum(int, string, $enum9, $int20)>");
+    }
+    $int19 = ~script21580($string0, $int19);
+}
+def_string $string6 = "";
+if ($int2 = 1 & ($obj10 ! null | $struct11 ! null)) {
+    $string6 = "Tools";
+    if ($int22 > 0) {
+        $string6 = "Step <tostring($int22)> tools";
+    }
+    $int19 = ~script21579($string6, $int19);
+    $string0 = "<$string4><~script21277($obj8, $int12, $string3)>";
+    $int19 = ~script21580($string0, $int19);
+}
+if ($int2 = 1 & ($obj13 ! null | $struct14 ! null) & ($enum16 = null & $struct17 = null | $int24 = 14)) {
+    $string6 = "Ingredients";
+    if ($int22 > 0) {
+        $string6 = "Step <tostring($int22)> ingredients (<oc_name($obj8)>)";
+    }
+    $int19 = ~script21579($string6, $int19);
+    $string0 = "<$string4><~script12104($obj8, $int15, $string3)>";
+    $int19 = ~script21580($string0, $int19);
+}
+def_obj $obj27 = null;
+def_obj $obj28 = null;
+def_obj $obj29 = null;
+def_obj $obj30 = null;
+def_obj $obj31 = null;
+def_obj $obj32 = null;
+def_obj $obj33 = null;
+def_obj $obj34 = null;
+def_string $string7 = $string4;
+if ($enum16 ! null) {
+    $int19 = ~script21579("Items", $int19);
+    $int21 = enum_getoutputcount($enum16);
+    $int20 = -1;
+    $string0 = "";
+    if ($int2 = 1) {
+        while (++$int20 < $int21) {
+            if ($int20 > 0) {
+                $string7 = $string3;
+            }
+            $string0 = ~script17670($string0, enum(int, obj, $enum16, $int20), $int15, $string7, ", ");
+        }
+    } else {
+        while (++$int20 < $int21) {
+            if ($int20 > 0) {
+                $string0 = append($string0, "<br>");
+            }
+            $string0 = append($string0, "<$string4><oc_name(enum(int, obj, $enum16, $int20))>");
+        }
+    }
+    $int19 = ~script21580($string0, $int19);
+} else if ($struct17 ! null) {
+    $int19 = ~script21579("Items", $int19);
+    $string0 = "";
+    $obj27 = struct_param($struct17, combatv2_set_item_1);
+    $obj28 = struct_param($struct17, combatv2_set_item_2);
+    $obj29 = struct_param($struct17, combatv2_set_item_3);
+    $obj30 = struct_param($struct17, combatv2_set_item_4);
+    $obj31 = struct_param($struct17, combatv2_set_item_5);
+    $obj32 = struct_param($struct17, combatv2_set_item_6);
+    $obj33 = struct_param($struct17, combatv2_set_item_7);
+    $obj34 = struct_param($struct17, combatv2_set_item_8);
+    if ($int2 = 1) {
+        if ($obj27 ! null) {
+            $string0 = ~script17670($string0, $obj27, $int15, $string4, ", ");
+        }
+        if ($obj28 ! null) {
+            $string0 = ~script17670($string0, $obj28, $int15, $string3, ", ");
+        }
+        if ($obj29 ! null) {
+            $string0 = ~script17670($string0, $obj29, $int15, $string3, ", ");
+        }
+        if ($obj30 ! null) {
+            $string0 = ~script17670($string0, $obj30, $int15, $string3, ", ");
+        }
+        if ($obj31 ! null) {
+            $string0 = ~script17670($string0, $obj31, $int15, $string3, ", ");
+        }
+        if ($obj32 ! null) {
+            $string0 = ~script17670($string0, $obj32, $int15, $string3, ", ");
+        }
+        if ($obj33 ! null) {
+            $string0 = ~script17670($string0, $obj33, $int15, $string3, ", ");
+        }
+        if ($obj34 ! null) {
+            $string0 = ~script17670($string0, $obj34, $int15, $string3, ", ");
+        }
+    } else {
+        if ($obj27 ! null) {
+            $string0 = append($string0, "<sprite=21341> <oc_name($obj27)>");
+        }
+        if ($obj28 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj28)>");
+        }
+        if ($obj29 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj29)>");
+        }
+        if ($obj30 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj30)>");
+        }
+        if ($obj31 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj31)>");
+        }
+        if ($obj32 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj32)>");
+        }
+        if ($obj33 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj33)>");
+        }
+        if ($obj34 ! null) {
+            $string0 = append($string0, "<$string3><oc_name($obj34)>");
+        }
+    }
+    $int19 = ~script21580($string0, $int19);
+}
+return($int19);

@@ -4,6 +4,8 @@ switch_struct ($struct0) {
     case null :
         ~error("Received a null struct");
         return(0);
+    case settings_actionbar_1 :
+        return(%combatv2_actionbar_current_bar);
     case settings_actionbar_2 :
         return(%combatv2_actionbar_current_bar2);
     case settings_actionbar_3 :
@@ -18,8 +20,6 @@ switch_struct ($struct0) {
         return(%combatv2_queuing_off);
     case settings_ability_manual_casting :
         return(%combatv2_manual_casting);
-    case settings_auto_regenerate :
-        return(%combatv2_auto_regenerate);
     case settings_actionbar_block_sharing :
         return(%share_actionbar_block_share);
     case settings_interface_block_sharing :
@@ -192,18 +192,20 @@ switch_struct ($struct0) {
         return(~script2590(19));
     case settings_alog_dung_found_journals :
         return(~script2590(20));
+    case settings_runemetrics_metrics_data_interval :
+        return(enum(telemetry_interval, int, telemetry_interval_type_to_int, %telemetry_interval_type));
+    case settings_runemetrics_metrics_maximum_skill_rows :
+        return(calc(%telemetry_max_rows - 1));
     case settings_prawn_balls :
         return(%poh_aqua_prawnballs_enabled);
     case settings_featherless_fishing :
         return(%poh_aqua_set_feather_type);
     case settings_white_sharks :
         return(%poh_aqua_prawnperk_gwshark_enabled);
-    case settings_aloot_use_loot_inventory :
-        return(%loot_use_inventory);
     case settings_aloot_use_area_loot :
         return(%loot_by_area);
-    case settings_aloot_force_single :
-        return(%loot_force_single);
+    case settings_aloot_show_alch_value :
+        return(%loot_show_alch_value);
     case settings_aloot_value :
         return(%loot_by_monetary);
     case settings_aloot_valuedropdown :
@@ -320,12 +322,17 @@ switch_struct ($struct0) {
         return(%toplevel_v2_toggle_target_hover);
     case settings_combat_targetreticule :
         return(%toplevel_v2_hide_target_reticules);
-    case settings_combat_mode_manual :
-        return(%combatv2_combat_mode);
-    case settings_combat_mode_revo :
-        return(%combatv2_combat_mode);
-    case settings_combat_mode_classic :
-        return(%toplevel_v2_legacy_combat);
+    case settings_combat_mode :
+        if (~script1931 = true) {
+            return(0);
+        }
+        if (%toplevel_v2_legacy_combat = 1) {
+            return(3);
+        }
+        if (%combatv2_combat_mode = 0) {
+            return(2);
+        }
+        return(1);
     case settings_combat_players, settings_combat_players_mobile :
         return(%combatv2_player_attack_priority);
     case settings_combat_npcs, settings_combat_npcs_mobile :
@@ -589,7 +596,7 @@ switch_struct ($struct0) {
         return(%option_hidetooltip_potion);
     case settings_interfaces_clock_dropdown :
         return(%toplevel_v2_clock_options);
-    case settings_interfaces_clock_dropdown_mobile :
+    case settings_interfaces_clock_dropdown_mobile, settings_interfaces_clock_classic :
         return(min(%toplevel_v2_clock_options, 1));
     case settings_interfaces_clock_server_or_local :
         return(%toplevel_v2_clock_server_local);
@@ -599,7 +606,7 @@ switch_struct ($struct0) {
         return(%toplevel_v2_splitpm);
     case settings_interfaces_slayercounter :
         return(%slayer_toggle_slayer_counter);
-    case settings_interfaces_slayercounter_mobile :
+    case settings_interfaces_slayercounter_mobile, settings_interfaces_slayercounter_classic :
         return(%slayer_toggle_slayer_counter);
     case settings_interfaces_mouseovertext :
         return(%option_hover_text);
@@ -637,8 +644,6 @@ switch_struct ($struct0) {
         return(%bslay_no_skilling_bosses);
     case settings_reaper_larger_tasks :
         return(%bslay_extra_kills_toggle);
-    case settings_skilling_urn :
-        return(%option_auto_teleport_urns);
     case settings_stores_buy_value :
         return(%shop_warning_limit_buy);
     case settings_stores_sell_value :
@@ -649,10 +654,6 @@ switch_struct ($struct0) {
         return(%option_virtuallvl);
     case settings_virtual_level_stat_trim :
         return(%option_stattrim);
-    case settings_virtual_level_cap_icon :
-        return(%option_vanityicon_maxlvl);
-    case settings_virtual_level_xp_cap_icon :
-        return(%option_vanityicon_maxxp);
     case settings_clue_get_easy :
         return(%trail_prevent_clue_easy);
     case settings_clue_get_med :

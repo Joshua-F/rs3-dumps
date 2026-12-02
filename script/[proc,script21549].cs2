@@ -1,0 +1,43 @@
+// 21549
+[proc,script21549](int $int0, int $int1, int $int2)(int)
+if ($int0 > 10 & (playermember = false | map_members = false)) {
+    return($int1);
+}
+def_int $int3 = 1;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = calc($int2 - 4 - 16);
+def_int $int7 = $int1;
+def_int $int8 = min(38, max(1, calc(($int2 - 2 * 4 - 24) / 14)));
+def_int $int9 = max(2, min(34, calc($int8 - 2)));
+if (calc($int9 % 2) = 1) {
+    $int9 = calc($int9 - 1);
+}
+def_int $int10 = max(1, calc($int9 - 4));
+def_int $int11 = calc($int1 + (34 - $int9) / 2);
+while ($int3 <= 14) {
+    $int4 = calc(3200 + ($int0 - 1) * 14 + $int3);
+    $int5 = calc(4 + ($int3 - 1) * $int8);
+    cc_create(settings:set_build, ^iftype_graphic, if_getnextsubid(settings:set_build));
+    cc_setposition($int5, $int11, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize($int9, $int9, ^setsize_abs, ^setsize_abs);
+    cc_setgraphic(rs3_inventory_slot);
+    cc_create(settings:set_value, ^iftype_graphic, $int4);
+    cc_setposition(calc($int5 + 2), calc($int11 + 2), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize($int10, $int10, ^setsize_abs, ^setsize_abs);
+    if (~script6431 = true) {
+        cc_setdragdeadzone(20);
+        cc_setdragdeadtime(5);
+    } else {
+        cc_setdragdeadzone(15);
+        cc_setdragdeadtime(15);
+    }
+    cc_setondragcomplete("script21794(event_com, event_comsubid, event_com2, event_comsubid2)");
+    ~script21552($int0, $int3);
+    cc_setop(10, "Clear slot");
+    $int3 = calc($int3 + 1);
+}
+~script21539(calc(3020 + $int0), 0, $int6, $int1, "Clear preset");
+$int7 = calc($int1 + 18);
+~script21539(calc(3040 + $int0), 1, $int6, $int7, "Share preset");
+return(calc($int1 + 38 + 10));

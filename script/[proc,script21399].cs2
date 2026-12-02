@@ -1,0 +1,18 @@
+// 21399
+[proc,script21399](dbrow $dbrow0, boolean $boolean1)
+if (if_getwidth(adventure_guide_path_embed:mainmodal_window) <= 0) {
+    if_setontimer("script21400($dbrow0, $boolean1)", adventure_guide_path_embed:resize_backup);
+    return;
+}
+if ($dbrow0 = null) {
+    if_setontimer(null, adventure_guide_path_embed:resize_backup);
+    ~script21395;
+    return;
+}
+def_component $component2 = adventure_guide_path_embed:path_scrolling;
+def_component $component3 = adventure_guide_path_embed:path_contents;
+if ($boolean1 = false) {
+    cc_deleteall($component3);
+}
+if_setontimer(null, adventure_guide_path_embed:resize_backup);
+~script21401($component2, $component3, $dbrow0, $boolean1);

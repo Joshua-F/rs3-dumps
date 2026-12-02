@@ -1,13 +1,27 @@
 // 9082
 [proc,script9082](int $int0, int $int1, achievement $achievement2, int $int3)
-def_graphic $graphic4 = ~activity_tracker_get_icon($int0, $int1, $achievement2);
 if ($int3 = 1) {
     if (%activity_tracker_in_bin_mode = 1) {
-        $graphic4 = hud_combat_btn_bin;
+        cc_setgraphic(hud_combat_btn_bin);
+        return;
     } else if (%activity_tracker_in_sort_mode_asc = 1) {
-        $graphic4 = "rs3_icon_sort,5";
+        cc_setgraphic("rs3_icon_sort,5");
+        return;
     } else if (%activity_tracker_in_sort_mode_desc = 1) {
-        $graphic4 = "rs3_icon_sort,0";
+        cc_setgraphic("rs3_icon_sort,0");
+        return;
     }
 }
+switch_int ($int0) {
+    case 11 :
+        ~script21328(~script3824($int1));
+        return;
+    case 12 :
+        ~script21327(~script3827($int1));
+        return;
+    case 13 :
+        ~script21323(~script21669($int1), 2, false, -1);
+        return;
+}
+def_graphic $graphic4 = ~activity_tracker_get_icon($int0, $int1, $achievement2);
 cc_setgraphic($graphic4);

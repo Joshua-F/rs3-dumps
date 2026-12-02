@@ -1,28 +1,79 @@
 // 1922
-[proc,script1922](component $component0, int $int1, int $int2, struct $struct3, int $int4, int $int5, int $int6, int $int7)
-def_int $int8 = if_getnextsubid($component0);
-def_int $int9 = calc($int1 + 1);
-def_graphic $graphic10 = decoration_progressbar_short_qps_inactive;
-switch_int ($int2) {
-    case 0 :
-        if (bitcount(%qps_unlocks_armour) >= $int9) {
-            $graphic10 = decoration_progressbar_short_qps_active;
+[proc,script1922](obj $obj0, int $int1)(int, int)
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = oc_param($obj0, combatv2_weapon_level_override);
+def_int $int7 = max(4, oc_param($obj0, attackrate));
+def_int $int8 = 0;
+if (oc_wearpos($obj0) > 0 & oc_wearpos2($obj0) > 0) {
+    $int8 = 1;
+}
+switch_int ($int1) {
+    case default :
+        return(0, 0);
+    case 3 :
+        $int2 = oc_param($obj0, magic_strength);
+        $int4 = oc_param($obj0, magicattack);
+    case 10 :
+        $int2 = oc_param($obj0, magic_strength);
+    case 2 :
+        $int2 = oc_param($obj0, ranged_strength);
+        $int4 = oc_param($obj0, rangeattack);
+        if (oc_param($obj0, combatv2_item_is_shield) = 1) {
+            $int8 = 0;
+        }
+    case 4 :
+        $int2 = oc_param($obj0, ranged_strength);
+        if ($int2 > 0 & enum_hasoutput(int, combatv2_1h_speed4_damagevalues, $int2) = true) {
+            $int5 = max(5, enum_getreverseindex(int, int, combatv2_1h_speed4_damagevalues, $int2, 0));
+        }
+        if (oc_category($obj0) = ammo_arrow | oc_category($obj0) = ammo_bolt) {
+            $int2 = scale($int2, 100, 150);
         }
     case 1 :
-        if (bitcount(%qps_unlocks_pet) >= $int9) {
-            $graphic10 = decoration_progressbar_short_qps_active;
-        }
-    case 2 :
-        if (bitcount(%qps_unlocks_hub) >= $int9) {
-            $graphic10 = decoration_progressbar_short_qps_active;
-        }
-    case 3 :
-        if (struct_param($struct3, qps_if_node_cost) < %qp) {
-            $graphic10 = decoration_progressbar_short_qps_active;
-        }
+        $int2 = oc_param($obj0, melee_strength);
+        $int4 = oc_param($obj0, meleeattack);
+    case 11 :
+        $int2 = oc_param($obj0, necromancy_strength);
+        $int4 = oc_param($obj0, necromancyattack);
 }
-cc_create($component0, ^iftype_graphic, $int8);
-cc_setonvartransmit("script1925($component0, $int8++, 1, $int2, $int1, $struct3){qps_unlocks_armour, qps_unlocks_pet, qps_unlocks_hub, qps_general_use_var}");
-cc_setsize($int6, $int7, ^setsize_abs, ^setsize_abs);
-cc_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top);
-cc_setgraphic($graphic10);
+if (~script7239($int1) = 1) {
+    if ($int4 > 0) {
+        $int5 = enum(int, int, combatv2_weapon_level, $int4);
+    }
+    if ($int6 > 0) {
+        $int5 = $int6;
+    }
+    if ($int1 = 3) {
+        if ($int5 <= 0) {
+            return(0, 0);
+        }
+        $int2 = calc($int2 + enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+        if ($int8 = 1) {
+            $int2 = scale($int2, 100, 150);
+        }
+    } else {
+        $int2, $int5 = ~script1924($obj0, $int1, $int2, $int5, $int7, $int8);
+    }
+    if ($int5 > 0) {
+        $int3 = ~script13378($obj0, $int5);
+        if (oc_wearpos($obj0) = 5 & oc_param($obj0, combatv2_item_is_defender) = 1 & ($int1 = 3 | $int1 = 2)) {
+            $int2 = calc($int2 - enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+            $int5 = calc($int5 / 2);
+            $int2 = calc($int2 + enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+        }
+        if ($int3 ! 0) {
+            $int5 = calc((enum(int, int, combatv2_1h_speed4_damagevalues, $int5) + $int3) / 96);
+            if ($int8 = 1) {
+                $int3 = scale($int3, 100, 150);
+            }
+            $int2 = calc($int2 + $int3);
+        }
+    }
+}
+if (oc_wearpos($obj0) = 5) {
+    $int2 = calc($int2 / 2);
+}
+return($int2, $int5);

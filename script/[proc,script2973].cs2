@@ -14,16 +14,8 @@ switch_struct ($struct0) {
         return(max(100000, $int1));
     case settings_stores_sell_value :
         return(max(30000, $int1));
-    case settings_combat_mode_manual :
-        if (%toplevel_v2_legacy_combat = 1) {
-            return(0);
-        }
-        return(~equal_int(%combatv2_combat_mode, 0));
-    case settings_combat_mode_revo :
-        if (%toplevel_v2_legacy_combat = 1) {
-            return(0);
-        }
-        return(~equal_int(%combatv2_combat_mode, 1));
+    case settings_combat_mode :
+        return($int1);
     case settings_interfaces_slayercounter :
         if (%slayer_toggle_slayer_counter = 0) {
             return(0);
@@ -43,6 +35,24 @@ switch_struct ($struct0) {
         return(%toplevel_v2_camera_swipe_response_vertical);
     case settings_camera_zoom_rate :
         return(%toplevel_v2_camera_zoom_rate);
+    case settings_runemetrics_metrics_show_xp_change :
+        return(%varclientbit_2053);
+    case settings_runemetrics_metrics_display_toolbar :
+        return(%varclientbit_32703);
+    case settings_runemetrics_metrics_lightweight_mode :
+        return(~script12608(28));
+    case settings_runemetrics_graphs_show_average_field :
+        return(%varclientbit_30624);
+    case settings_runemetrics_graphs_show_average_value_line :
+        return(%varclientbit_30628);
+    case settings_runemetrics_graphs_show_min_max_values :
+        return(%varclientbit_30626);
+    case settings_runemetrics_graphs_show_guide_lines :
+        return(%varclientbit_30627);
+    case settings_runemetrics_graphs_vary_graph_colour_by_skill :
+        return(%varclientbit_30630);
+    case settings_runemetrics_graphs_display_toolbar :
+        return(%varclientbit_30629);
     case graphics_options_game_brightness_mobile :
         return(clientoption_get(^clientoption_brightness));
     case graphics_options_removeroofs :
@@ -102,14 +112,11 @@ switch_struct ($struct0) {
         return(clientoption_get(^clientoption_particle_quality));
     case graphics_options_cursorscale :
         return(clientoption_get(42));
-    case settings_local_notification_ports_1 :
-        return(~script11748(local_notification_event_ports_1));
-    case settings_local_notification_ports_2 :
-        return(~script11748(local_notification_event_ports_2));
-    case settings_local_notification_ports_3 :
-        return(~script11748(local_notification_event_ports_3));
-    case settings_local_notification_ports_4 :
-        return(~script11748(local_notification_event_ports_4));
+    case settings_local_notification_ports_all :
+        if (~script11748(local_notification_event_ports_1) = 1 | ~script11748(local_notification_event_ports_2) = 1 | ~script11748(local_notification_event_ports_3) = 1 | ~script11748(local_notification_event_ports_4) = 1) {
+            return(1);
+        }
+        return(0);
     case settings_local_notification_pof_trapper :
         return(~script11748(local_notification_event_farm_collector));
     case settings_local_notification_arch_research :

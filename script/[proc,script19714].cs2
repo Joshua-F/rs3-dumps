@@ -1,24 +1,36 @@
 // 19714
-[proc,script19714](int $int0, struct $struct1, dbrow $dbrow2, enum $enum3)
-def_int $int4 = enum_getoutputcount($enum3);
-if ($int0 = 2) {
-    $int4 = ~script20666($struct1);
-    if ($int4 <= 0) {
+[proc,script19714](int $int0, int $int1, struct $struct2, dbrow $dbrow3, enum $enum4)
+def_int $int5 = enum_getoutputcount($enum4);
+if ($int0 = 5 & $int1 = 1) {
+    $int5 = 3;
+} else if ($int0 = 2) {
+    $int5 = ~script20666($struct2);
+    if ($int5 <= 0) {
         return;
     }
-} else if ($int4 <= 1) {
+} else if ($int5 <= 1) {
     return;
 }
-def_int $int5 = -1;
-def_string $string0 = tostring(calc($int5 + 1));
-while (++$int5 < $int4) {
-    $string0 = ~script20665($struct1, $int5);
-    ~cc_add_button(marketplace_preview:variant_buttons_layer, $int5, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 25, 25, ^setsize_abs, ^setsize_abs, button_default, $string0);
+def_int $int6 = -1;
+def_string $string0 = tostring(calc($int6 + 1));
+def_graphic $graphic7 = null;
+def_int $int8 = 0;
+while (++$int6 < $int5) {
+    ~if_add_child_layer(marketplace_preview:variant_buttons_layer, $int6, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 25, 25, ^setsize_abs, ^setsize_abs);
+    $string0 = ~script20665($struct2, $int0, $int1, $int6);
+    ~cc_add_child_button($int6, 1, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, button_default, $string0);
     cc_button_setcantoggle(true);
-    if ($int5 = 0) {
+    if ($int6 = 0) {
         cc_button_settoggled(true);
     }
     cc_setop(1, "Select");
-    cc_setonop("script19716($int0, $struct1, $dbrow2, $int5, $int4)");
+    cc_setonop("script19716($int0, $int1, $struct2, $dbrow3, $int6, $int5)");
+    $graphic7, $int8 = ~script5692($int0, $int1, $int6);
+    if ($graphic7 ! null) {
+        ~cc_add_child_graphic($int6, 2, $int8, 0, ^setpos_abs_centre, ^setpos_abs_centre, 2, 2, ^setsize_minus, ^setsize_minus, $graphic7);
+    }
+}
+if (struct_param($struct2, marketplace_preview_recolourable) = true) {
+    if_setposition(1, 35, ^setpos_abs_left, ^setpos_abs_top, marketplace_preview:variant_buttons_layer);
 }
 if_sethide(false, marketplace_preview:variant_buttons_layer);

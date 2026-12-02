@@ -320,9 +320,9 @@ switch_int ($int1) {
         $string2 = "You need to validate your email address to log in.";
     case 48 :
         if (~is_mobile_client = true) {
-            $string2 = "Your game session has now ended.<br><br>To play again, please close the app and wait 5 minutes before reloading it. ";
+            $string2 = "Your game session has now ended.<br><br>To play again, please close the app and reload the game.";
         } else {
-            $string2 = "Your game session has now ended.<br><br>To play again, please close your game client and wait 5 minutes before reloading the game. ";
+            $string2 = "Your game session has now ended.<br><br>To play again, please close your game client and reload the game.";
         }
     case 53 :
         %loginscreen_hopblocked_time = login_ban_duration;
@@ -347,7 +347,7 @@ switch_int ($int1) {
         $string2 = "You need to set your date of birth to continue. Please log into the website to do so.";
     case 64 :
         $string2 = "Single Sign on timed out. Please try again in a few moments.";
-    case 65 :
+    case 65, 1502 :
         $string2 = "Single Sign on failed. Please try again in a few moments.";
     case 1401 :
         $string2 = "Single Sign on failed because your token has expired. Please try re-entering your login details.";
@@ -371,6 +371,15 @@ switch_int ($int1) {
         $string2 = "Single Sign on failed as the browser was unable to open. Please check your internet connection or try again later.";
     case 1410 :
         $string2 = "Linking accounts failed as the browser was unable to open. Please check your internet connection or try again later.";
+    case 1500 :
+        ~script21469;
+        ~script15687(13);
+        ~script1594;
+        %login_reply_last = 1500;
+        login_resetreply;
+        return;
+    case 1501 :
+        $string2 = "We could not find the Runescape account associated with that Jagex Account. Please try again.";
     case default :
         $string2 = "Unexpected server response. Please try using a different world.";
 }

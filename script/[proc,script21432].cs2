@@ -1,0 +1,41 @@
+// 21432
+[proc,script21432](dbrow $dbrow0, int $int1, int $int2)(int, int)
+if (~script21331($dbrow0) = false) {
+    return($int1, 0);
+}
+if (playermember = true & %bank_player_is_member_now = true) {
+    return($int1, 0);
+}
+def_string $string0 = "Membership required";
+def_string $string1 = "This content is members only.";
+def_string $string2 = "Explore membership";
+def_int $int3 = max(0, calc(4 - 2));
+def_int $int4 = 6;
+def_int $int5 = 24;
+def_int $int6 = calc($int4 + $int5 + 4);
+def_int $int7 = max(1, calc($int2 - $int6 - $int4));
+def_int $int8 = max(~script20478($string0, $int7, text_body_emphasis, 0), ~script20478("Members content", $int7, text_body_emphasis, 0));
+def_int $int9 = max(~script20478($string1, $int7, text_body_default, 0), ~script20478("Free membership ends December 12th.", $int7, text_body_default, 0));
+def_int $int10 = max($int5, calc($int8 + $int9));
+def_int $int11 = 23;
+def_int $int12 = calc($int4 + $int10 + 4);
+def_int $int13 = calc($int12 + $int11 + $int4);
+if (playermember = true & %bank_player_is_member_now = false) {
+    $string0 = "Members content";
+    $string1 = "Free membership ends December 12th.";
+    $string2 = "Keep membership";
+}
+~cc_add_child_layer(0, $int1++, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, calc($int3 + $int13), ^setsize_minus, ^setsize_abs);
+~script17601(0, $int1++, 0, $int3, ^setpos_abs_left, ^setpos_abs_top, 0, $int13, ^setsize_minus, ^setsize_abs, groupbox_content_panel, "");
+cc_find_parent;
+~cc_add_child_graphic(0, $int1++, $int4, calc($int3 + $int4), ^setpos_abs_left, ^setpos_abs_top, $int5, $int5, ^setsize_abs, ^setsize_abs, rs3_icon_membership_upsell);
+cc_find_parent;
+~script20481(0, $int1++, $int6, calc($int3 + $int4), ^setpos_abs_left, ^setpos_abs_top, $int7, $int8, ^setsize_abs, ^setsize_abs, text_body_emphasis, $string0, 15777401, ^settextalign_left, ^settextalign_top);
+cc_find_parent;
+~script20481(0, $int1++, $int6, calc($int3 + $int4 + $int8), ^setpos_abs_left, ^setpos_abs_top, $int7, $int9, ^setsize_abs, ^setsize_abs, text_body_default, $string1, -1, ^settextalign_left, ^settextalign_top);
+cc_find_parent;
+~cc_add_child_button_full(1, 0, $int4, calc($int3 + $int12), ^setpos_abs_left, ^setpos_abs_top, calc($int4 * 2), $int11, ^setsize_minus, ^setsize_abs, button_cornered_neutral, $string2, ~negate_bool(~script21378), true, false, false);
+cc_setop(1, $string2);
+cc_find_parent;
+cc_find_parent;
+return($int1, calc($int3 + $int13));

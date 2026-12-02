@@ -1,0 +1,41 @@
+// 21402
+[proc,script21402](component $component0, dbrow $dbrow1, int $int2, boolean $boolean3)
+def_int $int4 = db_getfield($dbrow1, adventure_guide_path:col6, 0);
+def_int $int5 = 330;
+switch_int ($int2) {
+    case 0 :
+        $int5 = 330;
+    case 1 :
+        $int5 = 480;
+    case 2 :
+        $int5 = 630;
+}
+def_int $int6 = scale($int5, 3, 4);
+def_int $int7 = 0;
+if ($boolean3 = true & cc_find($component0, 0) = true) {
+    while ($int7 < $int4) {
+        if (cc_find($component0, $int7) = true) {
+            cc_setposition(calc($int7 * $int6), 0, ^setpos_abs_left, ^setpos_abs_top);
+            cc_setsize($int6, $int5, ^setsize_abs, ^setsize_abs);
+        }
+        $int7 = calc($int7 + 1);
+    }
+    return;
+}
+cc_deleteall($component0);
+def_int $int8 = db_getfieldcount($dbrow1, adventure_guide_path:col8);
+def_graphic $graphic9 = null;
+while ($int7 < $int4) {
+    if ($int8 <= 0) {
+        $graphic9 = adventure_guide_parchment_background;
+    } else if ($int8 >= $int7) {
+        $graphic9 = db_getfield($dbrow1, adventure_guide_path:col8, $int7);
+    } else if (calc($int7 + 1) = $int4) {
+        $graphic9 = db_getfield($dbrow1, adventure_guide_path:col8, max(0, calc($int8 - 1)));
+    } else {
+        $graphic9 = db_getfield($dbrow1, adventure_guide_path:col8, max(0, calc($int8 - 2)));
+    }
+    ~cc_add_graphic($component0, $int7, calc($int7 * $int6), 0, ^setpos_abs_left, ^setpos_abs_top, $int6, $int5, ^setsize_abs, ^setsize_abs, $graphic9);
+    cc_setcolour(0x777777);
+    $int7 = calc($int7 + 1);
+}

@@ -43,8 +43,10 @@ while (++$int0 < 19) {
     cc_create(mtxmgt_store:command_layer, ^iftype_graphic, $int0);
 }
 %mtxmgt_player_preview_chathead = 0;
-~script13163;
-~script13182;
+if (%varclientbit_35134 = 1 | ~script21784 = true) {
+    ~script13163;
+    ~script13182;
+}
 if (if_find(mtxmgt_store:ragdolls_layer) = true) {
     cc_setparam(rs3tli_component_last_update, -1);
     cc_setontimer("script13183");
@@ -67,4 +69,7 @@ def_int $int1 = ~script13165(~script13160);
 if (~script13169(null, $int1) = false & if_find(mtxmgt_store:main_layer) = true) {
     cc_setparam(rs3tli_component_last_update, clientclock);
     cc_setontimer("script13152($int1)");
+}
+if (%varclientbit_35134 = 0) {
+    if_setontimer("script21785", mtxmgt_store:preview_bg_layer);
 }

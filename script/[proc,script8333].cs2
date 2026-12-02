@@ -5,6 +5,10 @@ def_component $component2 = struct_param($struct1, toplevel_v2_window_content_la
 def_int $int3 = struct_param($struct1, toplevel_v2_window_min_width);
 def_int $int4 = struct_param($struct1, toplevel_v2_window_min_height);
 if ($int0 = 17) {
+    $component2 = ~script21735;
+    if (if_find($component2) = false | if_hassub($component2) = false) {
+        return(0, 0);
+    }
     if (if_hassuboverlay($component2, mm16_tracking) = true) {
         $int4 = 0;
     } else if (if_hassuboverlay($component2, clan_stronghold_skill_plot_overlay) = true) {
@@ -64,7 +68,11 @@ if ($int0 = 17) {
         $int4 = 261;
     } else if (if_hassuboverlay($component2, necro_ritual_information) = true) {
         $int3 = 190;
-        $int4 = 375;
+        if (if_find(necro_ritual_information:options_layer) = true) {
+            $int4 = calc(if_gety(necro_ritual_information:content_layer) + if_gety(necro_ritual_information:options_layer) + if_getheight(necro_ritual_information:options_layer) + 8);
+        } else {
+            $int4 = 375;
+        }
     } else if (if_hassuboverlay($component2, group_ironman_create) = true) {
         $int3 = 190;
         $int4 = 330;

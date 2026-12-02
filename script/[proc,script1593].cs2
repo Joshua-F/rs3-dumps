@@ -23,11 +23,8 @@ if (%toplevel_v2_mobile_interface = 1) {
     if (if_getwidth($component3) > 0) {
         %friendschannel_line_pos = $int0;
     }
-    if_setdraggable($component3, -1, $component2);
-    if_setondragcomplete("friends_chat_drag(event_mousex, $int1)", $component2);
 }
 if_setposition($int0, 0, ^setpos_abs_left, ^setpos_abs_top, $component2);
-if_setmouseovercursor(friends_arrow_cursor, $component2);
 def_int $int13 = 0;
 def_int $int14 = ~script3365($component3);
 def_int $int15 = calc($int0 + ($int14 - ~script3365($component4)));
@@ -35,7 +32,7 @@ def_int $int16 = calc(if_getwidth($component6) - ($int0 + ($int14 - ~script3365(
 def_string $string0 = "";
 def_string $string1 = "";
 def_string $string2 = "";
-def_int $int17 = 19;
+def_int $int17 = 18;
 def_fontmetrics $fontmetrics18 = museo_sans_11pt_regular;
 if (%toplevel_v2_mobile_interface = 1) {
     $int17 = 27;
@@ -53,7 +50,11 @@ def_int $int25 = 0;
 def_int $int26 = 0;
 def_int $int27 = calc(if_getheight($component9) / $int17);
 def_int $int28 = clan_getchatcount;
-if_settext("<tostring_localised($int28, true)> / <tostring_localised(500, true)>", ~friendschat_get_component($int1, friendschat:friendcount_text));
+if ($int28 > 0) {
+    if_settext("<tostring_localised($int28, true)>/<tostring_localised(500, true)>", ~friendschat_get_component($int1, friendschat:friendcount_text));
+} else {
+    if_settext("", ~friendschat_get_component($int1, friendschat:friendcount_text));
+}
 if ($int28 > 0) {
     if_sethide(true, ~friendschat_get_component($int1, friendschat:info_layer));
     while ($int13 < $int28) {
@@ -129,7 +130,7 @@ if ($int28 > 0) {
             }
         }
         if (cc_find($component7, $int13) = true) {
-            cc_setposition(calc($int19 + 2), cc_gety, ^setpos_abs_left, ^setpos_abs_top);
+            cc_setposition($int19, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
             cc_settext($string3);
             cc_setonmouserepeat("script3127($string4, event_com, event_comsubid, $int1, $component6)");
             if ($int20 = 0) {
@@ -173,25 +174,29 @@ if ($int28 > 0) {
     if_callonresize($component11);
     if_setop(1, "Leave chat", ~friendschat_get_component($int1, friendschat:joinleave_button_active_layer));
     if_setgraphic("aif_clanchat_icons,12", ~friendschat_get_component($int1, friendschat:joinleave_button_graphic));
-    $string4 = "Leave the Friends chat channel";
+    $string4 = "Leave Friends Chat channel";
     if_setonmouserepeat("script8799($string4, event_com, event_comsubid)", ~friendschat_get_component($int1, friendschat:joinleave_button_active_layer));
     if_sethide(false, $component2);
     if ($int25 > if_getheight($component9)) {
+        ~rs3_scrollbar_vertical($component10, $component9);
         if_sethide(false, ~friendschat_get_component($int1, friendschat:clanlistscrollbar));
+        if_setsize(16, 64, ^setsize_minus, ^setsize_minus, $component9);
         if_setscrollsize(if_getwidth($component9), $int25, $component9);
         if ($int24 > $int25) {
             $int24 = $int25;
         }
         if_setscrollpos(0, $int24, $component9);
-        ~rs3_scrollbar_vertical($component10, $component9);
+        ~scrollbar_resize($component10, $component9, $int24);
     } else {
         if_sethide(true, ~friendschat_get_component($int1, friendschat:clanlistscrollbar));
+        if_setsize(0, 64, ^setsize_minus, ^setsize_minus, $component9);
         if_setscrollsize(0, 0, $component9);
         if_setscrollpos(0, 0, $component9);
+        ~scrollbar_resize($component10, $component9, 0);
     }
 } else {
     $string0 = "Not in chat";
-    $string4 = "Join a Friends chat channel";
+    $string4 = "Join a Friends Chat channel";
     if_sethide(false, ~friendschat_get_component($int1, friendschat:info_layer));
     if_sethide(true, ~friendschat_get_component($int1, friendschat:clanlistscrollbar));
     while ($int13 < 500) {

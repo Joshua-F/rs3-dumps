@@ -9,12 +9,12 @@ if ($component2 = null) {
 }
 def_int $setposh3 = ^setpos_abs_left;
 def_int $int4 = 40;
-def_struct $struct5 = rs3_content_container_active;
+def_dbrow $dbrow5 = rect_light;
 if (calc($int1 % 2) = 0) {
     $setposh3 = ^setpos_abs_right;
 }
 if (calc($int1 % 4) = 0 | calc(($int1 - 1) % 4) = 0) {
-    $struct5 = rs3_content_container_inactive;
+    $dbrow5 = rect_dark;
 }
 $int4 = calc($int4 + ($int1 - 1) / 2 * 35);
 if_setposition(0, $int4, $setposh3, ^setpos_abs_top, $component2);
@@ -24,4 +24,5 @@ if ($component6 ! null & if_find($component6) = true & .if_find($component2) = t
     cc_setsize(0, calc(.cc_gety + .cc_getheight), ^setsize_minus, ^setsize_abs);
     ~script7987($component6);
 }
-~rs3_background_panel($component0, $struct5);
+cc_deleteall($component0);
+~cc_add_rect($component0, 0, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, $dbrow5);
