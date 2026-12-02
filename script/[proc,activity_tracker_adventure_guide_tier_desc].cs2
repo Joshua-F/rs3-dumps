@@ -1,0 +1,22 @@
+// 21673
+[proc,activity_tracker_adventure_guide_tier_desc](int $int0)(string)
+def_dbrow $dbrow1 = ~adventure_guide_get_tier($int0);
+if ($dbrow1 = null) {
+    return("");
+}
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+$int2, $int3, $int4, $int5 = ~adventure_guide_tier_tally($dbrow1);
+if (calc($int3 + $int5) <= 0) {
+    return("No steps available.");
+}
+def_string $string0 = "";
+if ($int5 > 0 & $int3 > 0) {
+    return("<tostring($int4)>/<tostring($int5)> required and <tostring($int2)>/<tostring($int3)> optional steps complete.");
+} else if ($int5 > 0) {
+    return(~activity_tracker_adventure_guide_nodes_complete_string($int4, $int5));
+} else {
+    return(~activity_tracker_adventure_guide_nodes_complete_string($int2, $int3));
+}

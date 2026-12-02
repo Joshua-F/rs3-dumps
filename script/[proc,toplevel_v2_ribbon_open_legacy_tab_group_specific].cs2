@@ -1,0 +1,50 @@
+// 21710
+[proc,toplevel_v2_ribbon_open_legacy_tab_group_specific](int $int0, int $int1, int $int2)
+def_int $int3 = ~toplevel_v2_ribbon_get_open_legacy_tab_group_child($int0);
+def_int $int4 = 1;
+def_int $int5 = 0;
+def_int $int6 = 1;
+def_int $int7 = -1;
+def_int $int8 = ~toplevel_v2_ribbon_get_legacy_tab_group_saved_tab($int0);
+def_int $int9 = -1;
+if (~toplevel_v2_ribbon_legacy_tab_group_child_is_valid($int0, $int1) = false) {
+    $int9 = ~toplevel_v2_ribbon_legacy_tab_group_default_child($int0);
+    $int1 = $int9;
+}
+if ($int3 ! -1) {
+    if ($int2 = 1 & $int3 = $int1) {
+        if (~toplevel_v2_ribbon_close_legacy_tab_group($int0) = true) {
+            return;
+        }
+        return;
+    }
+    ~toplevel_v2_ribbon_set_legacy_tab_group_saved_tab($int0, $int1);
+    if ($int3 ! $int1) {
+        ~toplevel_v2_switch_open_tab($int3, $int1);
+    }
+    ~toplevel_v2_ribbon_store_legacy_tab_group_child($int0, $int1);
+    ~ribbon_update_button($int0);
+    return;
+}
+~toplevel_v2_ribbon_set_legacy_tab_group_saved_tab($int0, $int1);
+~toplevel_v2_child_force_open_legacy($int0);
+~toplevel_v2_window_reset_tabs($int0);
+while ($int6 < 8) {
+    $int7 = ~toplevel_v2_ribbon_legacy_tab_group_child_at_index($int0, $int6);
+    if ($int7 ! -1 & ~toplevel_v2_ribbon_legacy_tab_group_child_is_valid($int0, $int7) = true) {
+        ~toplevel_v2_window_add_tab($int0, $int7, $int4);
+        $int4 = calc($int4 + 1);
+    }
+    $int6 = calc($int6 + 1);
+}
+$int5 = ~toplevel_v2_ribbon_legacy_tab_group_child_index($int0, $int1);
+~toplevel_v2_tabs_sethide(0, $int0);
+~toplevel_v2_window_tab_scroller_check($int0, $int4, $int5);
+~toplevel_v2_window_tab_set_active($int0, 0);
+~toplevel_v2_window_resize_content_layers($int0);
+if ($int1 ! $int0) {
+    ~toplevel_v2_switch_open_tab($int0, $int1);
+    ~toplevel_v2_child_force_open_legacy($int1);
+}
+~toplevel_v2_ribbon_store_legacy_tab_group_child($int0, $int1);
+~ribbon_update_button($int0);

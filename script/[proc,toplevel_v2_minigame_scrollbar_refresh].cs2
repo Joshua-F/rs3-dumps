@@ -1,0 +1,30 @@
+// 21737
+[proc,toplevel_v2_minigame_scrollbar_refresh]
+def_int $int0 = 0;
+if (if_find(minigames_default:scrollbar_layer) = false | if_find(minigames_default:build_layer) = false) {
+    return;
+}
+~toplevel_v2_minigame_build_layer_size_refresh;
+if (if_hassub(minigames_default:build_layer) = false) {
+    cc_deleteall(minigames_default:scrollbar_layer);
+    if_sethide(true, minigames_default:scrollbar_layer);
+    ~toplevel_v2_minigame_build_layer_size_refresh;
+    return;
+}
+if (cc_find(minigames_default:scrollbar_layer, 0) = false) {
+    ~toplevel_v2_automatic_scrollbar_build(17);
+} else {
+    ~toplevel_v2_automatic_scrollbar_redraw(17);
+}
+~toplevel_v2_minigame_build_layer_size_refresh;
+if (cc_find(minigames_default:scrollbar_layer, 0) = true & cc_gethide = false) {
+    $int0 = 1;
+}
+if (cc_find(minigames_default:scrollbar_layer, 8) = true & cc_gethide = false) {
+    $int0 = 1;
+}
+if ($int0 = 1) {
+    if_sethide(false, minigames_default:scrollbar_layer);
+} else {
+    if_sethide(true, minigames_default:scrollbar_layer);
+}

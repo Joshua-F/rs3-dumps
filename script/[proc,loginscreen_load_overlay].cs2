@@ -33,6 +33,13 @@ if (~loginscreen_32bit_warning_show = true) {
     %loginscreen_lastmenu_options = 17;
     ~loginscreen_setactivemenu_full(17, 1);
 } else if (~login_has_valid_jagex_sso = true) {
+    if (~is_mobile_client = true & login_characters_status < 2) {
+        if (login_characters_status = 0) {
+            login_characters_request;
+        }
+        if_setontimer("loginscreen_character_status_poll", loginscreen:base);
+        return;
+    }
     %loginscreen_lastmenu = 13;
     %loginscreen_lastmenu_options = 13;
     ~loginscreen_setactivemenu_full(13, 1);

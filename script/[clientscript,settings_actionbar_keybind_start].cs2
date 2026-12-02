@@ -1,0 +1,26 @@
+// 21546
+[clientscript,settings_actionbar_keybind_start](int $int0)
+def_int $int1 = %settings_actionbar_keybind_preset_active;
+if (~is_mobile_client_or_if = true) {
+    return;
+}
+if ($int0 < 1 | $int0 > 21) {
+    return;
+}
+if ($int1 = $int0) {
+    return;
+}
+if ($int1 > 0) {
+    ~keyboard_manager_keybind_customization_end(1);
+    ~settings_actionbar_keybind_box_update($int1, 6);
+}
+def_int $int2 = ~settings_embedded_keybind_action($int0);
+if ($int2 <= 0) {
+    return;
+}
+%settings_actionbar_keybind_preset_active = $int0;
+if (~keyboard_manager_start_keybind_customization(5, $int2) = true) {
+    ~settings_actionbar_keybind_box_update($int0, 1);
+} else {
+    %settings_actionbar_keybind_preset_active = 0;
+}

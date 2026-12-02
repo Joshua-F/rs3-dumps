@@ -13907,6 +13907,124 @@ readyanim=null,dragon_hatchling_standard_walk
 randomreadyanim=dragon_hatchling_standard_walk,90
 randomreadyanim=dragon_hatchling_standard_idle_extra,10
 
+// 2559
+[bat_standard_large]
+readyanim_l=bat_standard_walk_large
+readyanim_r=bat_standard_walk_large
+walkturn_l=bat_standard_walk_large
+walkturn_r=bat_standard_walk_large
+runanim=bat_standard_run_large
+runturn_l=bat_standard_run_large
+runturn_r=bat_standard_run_large
+readyanim=null,bat_standard_walk_large
+randomreadyanim=bat_standard_idle_large,90
+randomreadyanim=bat_standard_idle_extra_large,10
+
+// 2560
+[domestic_cat_scaled_down]
+readyanim_l=domestic_cat_walk_scaled_down
+readyanim_r=domestic_cat_walk_scaled_down
+walkanim_b=domestic_cat_walk_scaled_down
+walkanim_l=domestic_cat_walk_scaled_down
+walkanim_r=domestic_cat_walk_scaled_down
+walkturn_l=domestic_cat_walk_scaled_down
+walkturn_r=domestic_cat_walk_scaled_down
+runanim=domestic_cat_run_scaled_down
+hillrotate=32,32
+readyanim=null,domestic_cat_walk_scaled_down
+randomreadyanim=domestic_cat_idle,90
+randomreadyanim=domestic_cat_idle_extra,10
+
+// 2561
+[domestic_cat_titanic_front]
+readyanim=domestic_cat_titanic_front,null
+
+// 2562
+[domestic_cat_titanic_rear]
+readyanim=domestic_cat_titanic_rear,null
+
+// 2563
+[domestic_cat_sleeping]
+readyanim=null,null
+randomreadyanim=domestic_cat_sleeping_idle,90
+randomreadyanim=domestic_cat_sleeping_idle_extra,10
+
+// 2564
+[dragon_boss_vorkath_tut_island_custcene]
+readyanim_l=dragon_boss_vorkath_walk
+readyanim_r=dragon_boss_vorkath_walk
+walkanim_b=dragon_boss_vorkath_walk
+walkanim_l=dragon_boss_vorkath_walk
+walkanim_r=dragon_boss_vorkath_walk
+walkturn_l=dragon_boss_vorkath_walk
+walkturn_r=dragon_boss_vorkath_walk
+runanim=dragon_boss_vorkath_run
+crawlanim=dragon_boss_vorkath_crawl
+readyanim=dragon_boss_vorkath_idle_silent,dragon_boss_vorkath_walk
+
+// 2565
+[dragon_adult_elvarg_pet]
+readyanim_l=dragon_adult_elvarg_pet_walk
+readyanim_r=dragon_adult_elvarg_pet_walk
+walkanim_b=dragon_adult_elvarg_pet_walk
+walkanim_l=dragon_adult_elvarg_pet_walk
+walkanim_r=dragon_adult_elvarg_pet_walk
+walkturn_l=dragon_adult_elvarg_pet_walk
+walkturn_r=dragon_adult_elvarg_pet_walk
+runanim=dragon_adult_elvarg_pet_run
+readyanim=null,dragon_adult_elvarg_pet_walk
+randomreadyanim=dragon_adult_elvarg_pet_idle,90
+randomreadyanim=dragon_adult_elvarg_pet_idle_extra,10
+
+// 2566
+[human_skeleton_sitting]
+readyanim=human_skeleton_sitting_idle_a,null
+
+// 2567
+[human_skeleton_sitting_floor]
+readyanim=human_skeleton_slumped_on_floor_pose,null
+
+// 2568
+[human_zombie_combat_armed]
+readyanim_l=human_zombie_walk_armed
+readyanim_r=human_zombie_walk_armed
+walkanim_l=human_zombie_walk_armed
+walkanim_r=human_zombie_walk_armed
+walkturn_l=human_zombie_walk_armed
+walkturn_r=human_zombie_walk_armed
+runanim=human_zombie_run_armed
+readyanim=human_zombie_idle_armed,human_zombie_walk_armed
+
+// 2569
+[imp_2023_armed]
+readyanim_l=imp_2023_walk_armed
+readyanim_r=imp_2023_walk_armed
+walkanim_b=imp_2023_walk_armed
+walkanim_l=imp_2023_walk_armed
+walkanim_r=imp_2023_walk_armed
+walkturn_l=imp_2023_walk_armed
+walkturn_r=imp_2023_walk_armed
+runanim=imp_2023_run
+readyanim=null,imp_2023_walk_armed
+randomreadyanim=imp_2019_idle,90
+randomreadyanim=imp_2019_idle_extra_armed,10
+
+// 2570
+[lotg_high_priest_ready_26_update]
+readyanim=lotg_high_priest_ready_26_update,lotg_high_priest_ready_26_update
+
+// 2571
+[ra4_dwarf_mining_lfm_2]
+readyanim=ra4_dwarf_mining_crust_2,dwarf_walk
+
+// 2572
+[ra4_dwarf_mining_lfm_3]
+readyanim=ra4_dwarf_mining_crust_3,dwarf_walk
+
+// 2573
+[ra4_dwarf_mining_lfm_4]
+readyanim=ra4_dwarf_mining_crust_4,dwarf_walk
+
 // 2574
 [mtx_dh_sword_bas]
 readyanim_l=dh_sword_update_turnonspot
@@ -30864,4 +30982,43 @@ readyanim=fmc_emmett_ready,null
 // 4950
 [championships_detour_bowman]
 readyanim=championships_detour_bowman_idle,null
+
+// 4951
+[ra4_dwarf_mining_lfm_5]
+readyanim=ra4_dwarf_mining_crust_5,dwarf_walk
+
+// 4952
+[ra4_dwarf_mining_lfm_6]
+readyanim=ra4_dwarf_mining_crust_6,dwarf_walk
+
+// 4953
+[vampire_slayer_qip_count_draynor_remaster]
+runanim=mtx_ats_player_proud_run
+readyanim=human_actor_common_count_draynor_cloak_sweep_idle,mtx_ats_player_proud_walk
+
+// 4954
+[wolf_dire]
+readyanim_l=wolf_dire_walk
+readyanim_r=wolf_dire_walk
+walkturn_l=wolf_dire_walk
+walkturn_r=wolf_dire_walk
+walkanim_l=wolf_dire_walk
+walkanim_r=wolf_dire_walk
+runanim=wolf_dire_run
+readyanim=null,wolf_dire_walk
+randomreadyanim=wolf_idle,90
+randomreadyanim=wolf_idle_extra,10
+
+// 4955
+[wolf_juvenile_dire]
+readyanim_l=wolf_juvenile_dire_walk
+readyanim_r=wolf_juvenile_dire_walk
+walkturn_l=wolf_juvenile_dire_walk
+walkturn_r=wolf_juvenile_dire_walk
+walkanim_l=wolf_juvenile_dire_walk
+walkanim_r=wolf_juvenile_dire_walk
+runanim=wolf_juvenile_dire_run
+readyanim=null,wolf_juvenile_dire_walk
+randomreadyanim=wolf_idle,90
+randomreadyanim=wolf_idle_extra,10
 

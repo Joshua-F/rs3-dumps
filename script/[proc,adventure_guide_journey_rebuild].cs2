@@ -1,0 +1,28 @@
+// 21346
+[proc,adventure_guide_journey_rebuild](int $int0, int $int1)
+if (if_getwidth(adventure_guide_journey_main:main) <= 0) {
+    return;
+}
+if (%varclientbit_14896 = 1) {
+    if_sethflip(true, adventure_guide_journey_main:expand_graphic);
+} else {
+    if_sethflip(false, adventure_guide_journey_main:expand_graphic);
+}
+if ($int1 = 0 | $int1 = 1 | $int1 = 4 | $int1 = 10) {
+    %adventure_guide_cache_main_journey_tier_index = 0;
+}
+~adventure_guide_journey_update_layout;
+%adventure_guide_tier_in_focus = $int0;
+def_component $component2 = adventure_guide_journey_main:journey_contents;
+def_dbrow $dbrow3 = ~adventure_guide_journey_get_active;
+def_dbrow $dbrow4 = null;
+$dbrow4, $int0 = ~adventure_guide_journey_get_active_tier($dbrow3, $int0);
+if ($int0 ! %varclientbit_14888) {
+    %varclientbit_14888 = $int0;
+}
+~adventure_guide_journey_build_background($dbrow4);
+~adventure_guide_journey_populate_tier_list($dbrow3);
+if (~adventure_guide_source_full_rebuild($int1) = true) {
+    cc_deleteall($component2);
+}
+~adventure_guide_journey_populate($component2, $dbrow4, $int1);

@@ -1,0 +1,22 @@
+// 21322
+[proc,adventure_guide_tier_icon_data](dbrow $dbrow0)(graphic, obj)
+if ($dbrow0 = null) {
+    return(null, null);
+}
+def_dbrow $dbrow1 = null;
+def_dbrow $dbrow2 = null;
+def_int $int3 = 0;
+def_int $int4 = db_getfieldcount($dbrow0, adventure_guide_tier:col9);
+while ($int3 < $int4) {
+    $dbrow2 = db_getfield($dbrow0, adventure_guide_tier:col9:7, $int3);
+    if (~adventure_guide_node_visible($dbrow2) = true) {
+        if ($dbrow1 = null) {
+            $dbrow1 = $dbrow2;
+        }
+        if (~adventure_guide_journey_node_complete($dbrow2) = false) {
+            return(~adventure_guide_node_icon_data($dbrow2));
+        }
+    }
+    $int3 = calc($int3 + 1);
+}
+return(~adventure_guide_node_icon_data($dbrow1));

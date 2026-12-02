@@ -1,13 +1,27 @@
 // 9082
 [proc,activity_tracker_apply_icon_tracker](int $int0, int $int1, achievement $achievement2, int $int3)
-def_graphic $graphic4 = ~activity_tracker_get_icon($int0, $int1, $achievement2);
 if ($int3 = 1) {
     if (%activity_tracker_in_bin_mode = 1) {
-        $graphic4 = hud_combat_btn_bin;
+        cc_setgraphic(hud_combat_btn_bin);
+        return;
     } else if (%activity_tracker_in_sort_mode_asc = 1) {
-        $graphic4 = "rs3_icon_sort,5";
+        cc_setgraphic("rs3_icon_sort,5");
+        return;
     } else if (%activity_tracker_in_sort_mode_desc = 1) {
-        $graphic4 = "rs3_icon_sort,0";
+        cc_setgraphic("rs3_icon_sort,0");
+        return;
     }
 }
+switch_int ($int0) {
+    case 11 :
+        ~adventure_guide_apply_tier_icon(~adventure_guide_get_tier($int1));
+        return;
+    case 12 :
+        ~adventure_guide_apply_path_tracker_icon(~adventure_guide_get_path($int1));
+        return;
+    case 13 :
+        ~adventure_guide_apply_node_icon(~activity_tracker_adventure_guide_get_node_entry($int1), 2, false, -1);
+        return;
+}
+def_graphic $graphic4 = ~activity_tracker_get_icon($int0, $int1, $achievement2);
 cc_setgraphic($graphic4);

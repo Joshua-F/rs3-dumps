@@ -1,0 +1,23 @@
+// 21283
+[proc,activity_tracker_get_path_preview_node](int $int0)(dbrow)
+def_dbrow $dbrow1 = ~adventure_guide_get_path($int0);
+def_int $int2 = ~activity_tracker_get_path_preview_index($int0);
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_dbrow $dbrow6 = null;
+if ($dbrow1 = null) {
+    return(null);
+}
+$int5 = db_getfieldcount($dbrow1, adventure_guide_path:col9);
+while ($int3 < $int5) {
+    $dbrow6 = db_getfield($dbrow1, adventure_guide_path:col9:3, $int3);
+    if (~adventure_guide_node_visible($dbrow6) = true) {
+        if ($int4 = $int2) {
+            return($dbrow6);
+        }
+        $int4 = calc($int4 + 1);
+    }
+    $int3 = calc($int3 + 1);
+}
+return(null);

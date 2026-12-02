@@ -1,0 +1,17 @@
+// 21785
+[clientscript,mtxmgt_store_grid_layout_timer]
+if (%varclientbit_35134 ! 0) {
+    if_setontimer(null, mtxmgt_store:preview_bg_layer);
+    return;
+}
+if (~mtxmgt_store_grid_layout_ready = false) {
+    if_setontimer("mtxmgt_store_grid_layout_timer", mtxmgt_store:preview_bg_layer);
+    return;
+}
+if_setontimer(null, mtxmgt_store:preview_bg_layer);
+~mtxmgt_store_resize;
+~mtxmgt_store_ragdolls_init;
+if (if_find(mtxmgt_store:ragdolls_scrollsize_layer) = true) {
+    ~mtxmgt_store_grid_update_scrollbar(cc_getscrollwidth, 1);
+}
+~mtxmgt_store_grid_update_item_buttons;

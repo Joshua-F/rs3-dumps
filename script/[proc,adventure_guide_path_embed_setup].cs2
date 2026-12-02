@@ -1,0 +1,23 @@
+// 21392
+[proc,adventure_guide_path_embed_setup](dbrow $dbrow0, int $int1, component $component2, component $component3)
+if ($dbrow0 = null) {
+    ~adventure_guide_path_embed_close;
+    return;
+}
+def_int $int4 = db_getfieldcount($dbrow0, adventure_guide_path:col9);
+if ($int4 <= 0) {
+    ~adventure_guide_path_embed_close;
+    return;
+}
+$int1 = ~clamp($int1, 0, calc($int4 - 1));
+~toplevel_v2_window_skin_change_title(adventure_guide_path_embed:mainmodal_window_background, adventure_guide_path_embed:mainmodal_window_border, adventure_guide_path_embed:mainmodal_window_content, "Path: <db_getfield($dbrow0, adventure_guide_path:col1, 0)>", toplevel_v2_default_main_modal_skin_data);
+~adventure_guide_path_embed_update_layout($component2, $component3, $dbrow0);
+if ($dbrow0 ! %adventure_guide_client_path_dbrow) {
+    %adventure_guide_client_path_dbrow = $dbrow0;
+}
+if ($int1 ! %varclientbit_14894) {
+    %varclientbit_14894 = $int1;
+}
+if_sethide(false, adventure_guide_path_embed:mainmodal_window);
+~adventure_guide_path_rebuild(%adventure_guide_client_path_dbrow, false);
+~adventure_guide_path_rebuild_side_panel(db_getfield($dbrow0, adventure_guide_path:col9:3, $int1));

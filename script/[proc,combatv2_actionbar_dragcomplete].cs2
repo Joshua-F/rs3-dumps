@@ -1,23 +1,49 @@
 // 7002
-[proc,combatv2_actionbar_dragcomplete](component $component0, int $int1, component $component2)
+[proc,combatv2_actionbar_dragcomplete](component $component0, int $int1, component $component2, int $int3)
+if (~combatv2_auto_revolution_slot_locked(~toplevel_v2_actionbar_component_to_window($component0), ~toplevel_v2_actionbar_button_id($component0)) = true | ~combatv2_auto_revolution_slot_locked(~toplevel_v2_actionbar_component_to_window($component2), ~toplevel_v2_actionbar_button_id($component2)) = true) {
+    mes("You can't drag abilities or actions onto the first <tostring(12)> slots of your primary action bar whilst in Auto Revolution mode.");
+    mes("To start editing your Revolution bar and ability order, switch to Revolution mode in combat settings.");
+    ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+    ~combatv2_actionbar_slot_update_all(0, 0, 0, -1);
+    return;
+}
+def_struct $struct4 = null;
+if (%combatv2_actionbar_locked = 1 & $component2 ! settings:set_value & ~toplevel_v2_actionbar_component_is_parent($component2) = false) {
+    ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+    return;
+}
+if (~combatv2_actionbar_is_ability_book_source($component0) = true) {
+    if ($int1 ! -1 & cc_find($component0, $int1) = true) {
+        $struct4 = cc_param(toplevel_v2_tooltip_mobile_struct);
+    }
+    if (~combatv2_actionbar_ability_can_drag($struct4) = false) {
+        ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+        return;
+    }
+}
+~settings_actionbar_preset_drag_spoof($component0, $int1, $component2, $int3);
+if ($component0 = settings:set_value | $component2 = settings:set_value) {
+    ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
+    return;
+}
 if (cc_find($component0, $int1) = true) {
     cc_setondrag("toplevel_v2_actionbar_slot_pickup(event_com, event_comsubid)");
 }
 ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
-def_int $int3 = ~toplevel_v2_actionbar_button_id($component2);
-def_int $int4 = ~toplevel_v2_actionbar_button_id($component0);
-def_int $int5 = ~toplevel_v2_actionbar_component_to_window($component2);
-def_int $int6 = ~toplevel_v2_actionbar_component_to_window($component0);
-def_int $int7 = ~combatv2_actionbar_get_interface_for_window_id($int5);
-def_int $int8 = ~combatv2_actionbar_get_interface_for_window_id($int6);
-if ($component0 = $component2 & $int4 ! -1 | $component0 = null | $component2 = null) {
+def_int $int5 = ~toplevel_v2_actionbar_button_id($component2);
+def_int $int6 = ~toplevel_v2_actionbar_button_id($component0);
+def_int $int7 = ~toplevel_v2_actionbar_component_to_window($component2);
+def_int $int8 = ~toplevel_v2_actionbar_component_to_window($component0);
+def_int $int9 = ~combatv2_actionbar_get_interface_for_window_id($int7);
+def_int $int10 = ~combatv2_actionbar_get_interface_for_window_id($int8);
+if ($component0 = $component2 & $int6 ! -1 | $component0 = null | $component2 = null) {
     return;
 }
 switch_component ($component2) {
     case toplevel_v2:viewport, toplevel_v2:background_colour, toplevel_v2:gameview_window :
-        if ($int4 ! -1) {
+        if ($int6 ! -1) {
             ~toplevel_v2_sound_event(16);
-            ~script7970($int8, $int4);
+            ~script7970($int10, $int6);
             if (~if3_component_is_open(toplevel_v2_parent_suboverlay_action_bar:combat_bar_root) = true) {
                 ~script7970(1436, 0);
             }
@@ -28,32 +54,34 @@ switch_component ($component2) {
         ~toplevel_v2_ability_book_drag_complete($component0, $int1, $component2);
         return;
     case default :
-        if ($int3 = -1) {
+        if ($int5 = -1) {
             return;
         }
 }
-if ($int5 = -1 | $int6 = -1) {
+if ($int7 = -1) {
     return;
 }
 ~toplevel_v2_sound_event(17);
-~combatv2_ability_slot_var_swap($int8, $int7, $int6, $int4, $int5, $int3);
-$component2 = ~toplevel_v2_actionbar_button_graphic($int7, $int3);
-~combatv2_actionbar_slot_update($int7, $int3, 0, 0, 0, -1);
-if ($int4 ! -1) {
-    $component0 = ~toplevel_v2_actionbar_button_graphic($int8, $int4);
-    ~combatv2_actionbar_slot_update($int8, $int4, 0, 0, 0, -1);
-} else {
-    ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, $int7, $int3);
+if ($int8 ! -1) {
+    ~combatv2_ability_slot_var_swap($int10, $int9, $int8, $int6, $int7, $int5);
 }
-if (($int5 = 1003 | $int6 = 1003) & ~if3_component_is_open(toplevel_v2_parent_suboverlay_action_bar:combat_bar_root) = true) {
-    if ($int5 = 1003) {
-        $component2 = ~toplevel_v2_actionbar_button_graphic(1436, $int3);
-        ~combatv2_actionbar_slot_update(1436, $int3, 0, 0, 0, -1);
+$component2 = ~toplevel_v2_actionbar_button_graphic($int9, $int5);
+~combatv2_actionbar_slot_update($int9, $int5, 0, 0, 0, -1);
+if ($int6 ! -1) {
+    $component0 = ~toplevel_v2_actionbar_button_graphic($int10, $int6);
+    ~combatv2_actionbar_slot_update($int10, $int6, 0, 0, 0, -1);
+} else {
+    ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, $int9, $int5);
+}
+if (($int7 = 1003 | $int8 = 1003) & ~if3_component_is_open(toplevel_v2_parent_suboverlay_action_bar:combat_bar_root) = true) {
+    if ($int7 = 1003) {
+        $component2 = ~toplevel_v2_actionbar_button_graphic(1436, $int5);
+        ~combatv2_actionbar_slot_update(1436, $int5, 0, 0, 0, -1);
     }
-    if ($int4 ! -1 & $int6 = 1003) {
-        ~combatv2_actionbar_slot_update(1436, $int4, 0, 0, 0, -1);
+    if ($int6 ! -1 & $int8 = 1003) {
+        ~combatv2_actionbar_slot_update(1436, $int6, 0, 0, 0, -1);
     } else {
-        ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, 1436, $int3);
+        ~combatv2_actionbar_dragcomplete_to_button($component0, $int1, $component2, 1436, $int5);
     }
 }
 ~toplevel_v2_clear_tooltips;

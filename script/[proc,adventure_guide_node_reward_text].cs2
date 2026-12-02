@@ -1,0 +1,14 @@
+// 21330
+[proc,adventure_guide_node_reward_text](dbrow $dbrow0)(string)
+if (~adventure_guide_node_visible($dbrow0) = false) {
+    return(null);
+}
+def_achievement $achievement1 = db_getfield($dbrow0, adventure_guide_node:col9, 0);
+if ($achievement1 ! null) {
+    return(~achievement_reward($achievement1));
+}
+def_quest $quest2 = db_getfield($dbrow0, adventure_guide_node:col10, 0);
+if ($quest2 ! null) {
+    return(~qii_quest_rewards($quest2, "", ""));
+}
+return("");

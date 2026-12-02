@@ -1,0 +1,23 @@
+// 21320
+[clientscript,adventure_guide_all_paths_tile_op](component $component0, int $int1, int $int2, dbrow $dbrow3)
+if ($dbrow3 = null) {
+    return;
+}
+def_string $string0 = ~adventure_guide_path_lock_reason($dbrow3);
+if (string_length($string0) > 0) {
+    ~info_box_component_warning($string0, $component0);
+    return;
+}
+sound_vorbis_volume(tli_click_01, 1, 0, 200);
+def_int $int4 = %varclientbit_14894;
+if ($dbrow3 ! %adventure_guide_client_path_dbrow | $int4 >= db_getfieldcount($dbrow3, adventure_guide_path:col9)) {
+    $int4 = ~adventure_guide_path_default_index($dbrow3);
+}
+%varclientbit_14894 = $int4;
+if ($dbrow3 = null | if_find(adventure_guide_path_embed:mainmodal_window) = false) {
+    ~adventure_guide_path_embed_close;
+    return;
+}
+if_sethide(false, adventure_guide_paths:path_layer);
+~adventure_guide_path_embed_setup($dbrow3, $int4, adventure_guide_paths:path_layer, adventure_guide_paths:path_suboverlay);
+~adventure_guide_navigation_gle(11005, ~adventure_guide_get_path_subnode($dbrow3, $int4));

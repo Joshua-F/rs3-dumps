@@ -1,0 +1,19 @@
+// 21427
+[proc,adventure_guide_journey_rebuild_side_panel](int $int0, int $int1, int $int2, dbrow $dbrow3)
+def_int $int4 = 57016340;
+def_component $component5 = adventure_guide_journey_main:right_panel_offset;
+def_component $component6 = adventure_guide_journey_main:node_controls;
+def_component $component7 = adventure_guide_journey_main:info_fixed;
+def_component $component8 = adventure_guide_journey_main:info_scrolling;
+def_component $component9 = adventure_guide_journey_main:info_scrollbar;
+def_component $component10 = adventure_guide_journey_main:path_layer;
+if ($dbrow3 = null) {
+    $dbrow3 = ~adventure_guide_get_node_from_tier($int0, $int2);
+}
+def_dbrow $dbrow11 = ~adventure_guide_journey_get_active;
+def_dbrow $dbrow12 = db_getfield($dbrow11, adventure_guide_journey:col2, $int0);
+if (~adventure_guide_node_visible($dbrow3) = false | ~adventure_guide_journey_node_state_by_index($dbrow11, $dbrow12, $int0, $int1, $int2) ! 2) {
+    ~adventure_guide_shared_rebuild_side_panel_contents_empty($int4, $component5, $component6, $component7, $component8, $component9, $component10);
+    return;
+}
+~adventure_guide_shared_rebuild_side_panel_contents($int4, $component5, $component6, $component7, $component8, $component9, $component10, $dbrow3, $dbrow12);

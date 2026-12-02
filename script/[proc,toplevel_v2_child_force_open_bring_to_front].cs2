@@ -3,12 +3,15 @@
 if ($int2 = 1 & ~toplevel_v2_is_redraw_in_progress = true) {
     return;
 }
-if (%toplevel_v2_mobile_interface = 1 & enum_getreversecount(int, toplevel_v2_non_mobile_windows, $int0) > 0) {
+if (~is_mobile_client_or_if = true & enum_getreversecount(int, toplevel_v2_non_mobile_windows, $int0) > 0) {
     return;
-} else if (%toplevel_v2_legacy_interface = 1 & enum_getreversecount(int, toplevel_v2_non_legacy_windows, $int0) > 0) {
+} else if (~is_mobile_client_or_if = false & %toplevel_v2_legacy_interface = 1 & enum_getreversecount(int, toplevel_v2_non_legacy_windows, $int0) > 0) {
     return;
 }
-if (%toplevel_v2_mobile_interface = 1) {
+if ($int0 = 41) {
+    return;
+}
+if (~is_mobile_client_or_if = true) {
     switch_int ($int0) {
         case 32 :
             if (%varclientbit_41275 = 1) {
@@ -47,7 +50,7 @@ def_boolean $boolean19 = false;
 def_int $int20 = 0;
 def_int $int21 = 0;
 ~toplevel_v2_window_drag_abort;
-if (~toplevel_v2_child_is_open($int0) = -1 | %toplevel_v2_mobile_interface = 1 | %toplevel_v2_legacy_interface = 1) {
+if (~toplevel_v2_child_is_open($int0) = -1 | ~is_mobile_client_or_if = true | %toplevel_v2_legacy_interface = 1) {
     $struct3 = ~toplevel_v2_window_get_data($int0);
     if ($struct3 = null) {
         return;
@@ -58,7 +61,7 @@ if (~toplevel_v2_child_is_open($int0) = -1 | %toplevel_v2_mobile_interface = 1 |
         return;
     }
     if_sethide(false, $component4);
-    if (%toplevel_v2_mobile_interface = 1) {
+    if (~is_mobile_client_or_if = true) {
         ~mobile_child_window_opened($struct3, $int0);
         ~mobile_toggle_hide_combat_buttons;
         ~toplevel_v2_window_resize_content_layers($int0);

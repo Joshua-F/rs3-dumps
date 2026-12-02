@@ -1,0 +1,38 @@
+// 21665
+[clientscript,activity_tracker_update_desc_subnode](component $component0, int $int1, int $int2, int $int3, int $int4, int $int5)
+def_int $int6 = ui_getcategory($int1);
+def_int $int7 = -1;
+def_dbrow $dbrow8 = null;
+def_int $int9 = 0;
+switch_int ($int2) {
+    case 11 :
+        $dbrow8 = ~adventure_guide_get_tier($int3);
+        if ($dbrow8 = null) {
+            return;
+        }
+        $int9 = ~activity_tracker_get_tier_preview_id($dbrow8, $int3);
+        $int7 = 20;
+    case 12 :
+        $int9 = ~activity_tracker_get_path_preview_id($int3);
+        $int7 = 32;
+    case default :
+        return;
+}
+def_dbrow $dbrow10 = ~adventure_guide_get_node($int9);
+if ($dbrow10 = null) {
+    return;
+}
+def_string $string0 = "";
+def_string $string1 = "";
+$string0, $string1 = ~activity_tracker_adventure_guide_node_desc($int9);
+if (cc_findbycategory($component0, $int6, $int7) = 1) {
+    if (~font_predict_text_height($string0, cc_getwidth, cc_getfontmetrics, 0) ! cc_getheight) {
+        ~activity_tracker_update_everything($int5);
+    } else {
+        cc_settext($string0);
+        if (string_length($string1) > 0) {
+            $string1 = ~remove_leading_newlines(~remove_leading_spaces($string1));
+            cc_setonmouserepeat("toplevel_v2_text_tooltip_narrow_below($string1, event_com, event_comsubid)");
+        }
+    }
+}

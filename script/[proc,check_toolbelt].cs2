@@ -3,33 +3,17 @@
 switch_category (oc_category($obj0)) {
     case weapon_axe :
         if (oc_param($obj0, rand_item) = 0) {
-            if ($obj0 = bronze_axe) {
+            if (enum_hasoutput(obj, toolbelt_hatchets, $obj0) = true & %toolbelt_hatchet = 1 & %toolbelt_hatchet_level >= enum_getreverseindex(obj, int, toolbelt_hatchets, $obj0, 0)) {
                 return(true);
             }
-            if (enum_hasoutput(obj, toolbelt_hatchets, $obj0) = true) {
-                if (%toolbelt_hatchet_level = enum_getreverseindex(obj, int, toolbelt_hatchets, $obj0, 0)) {
-                    return(true);
-                } else {
-                    return(false);
-                }
-            } else {
-                return(false);
-            }
+            return(false);
         }
     case weapon_pick :
         if (oc_param($obj0, rand_item) = 0) {
-            if ($obj0 = bronze_pickaxe) {
+            if (enum_hasoutput(obj, toolbelt_pickaxes, $obj0) = true & %toolbelt_pickaxe = 1 & %toolbelt_pickaxe_level >= enum_getreverseindex(obj, int, toolbelt_pickaxes, $obj0, 0)) {
                 return(true);
             }
-            if (enum_hasoutput(obj, toolbelt_pickaxes, $obj0) = true) {
-                if (%toolbelt_pickaxe_level = enum_getreverseindex(obj, int, toolbelt_pickaxes, $obj0, 0)) {
-                    return(true);
-                } else {
-                    return(false);
-                }
-            } else {
-                return(false);
-            }
+            return(false);
         }
     case weapon_mattock :
         if (enum_hasoutput(obj, toolbelt_mattocks, $obj0) = true & %toolbelt_mattock > enum_getreverseindex(obj, int, toolbelt_mattocks, $obj0, 0)) {
@@ -246,7 +230,9 @@ switch_obj ($obj0) {
             return(true);
         }
     case incense_burner :
-        return(true);
+        if (%toolbelt_incense_burner = 1) {
+            return(true);
+        }
     case season2022_infernus_puzzle_box :
         if (%toolbelt_season2022_infernus_puzzle_box = 1) {
             return(true);
@@ -383,7 +369,7 @@ switch_obj ($obj0) {
         if (%toolbelt_slayer_bell = 1) {
             return(true);
         }
-    case elfcity_crystal_chime :
+    case elfcity_crystal_chime, pog_crystal_chime :
         if (%toolbelt_crystal_chimes = 1) {
             return(true);
         }
@@ -428,7 +414,7 @@ switch_obj ($obj0) {
             return(true);
         }
     case arch_tools_dummy :
-        if (%arch_tutorial > 0) {
+        if (%arch_tutorial > 1) {
             return(true);
         }
     case arch_legatus_pendant :

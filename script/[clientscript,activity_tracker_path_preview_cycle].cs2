@@ -1,0 +1,11 @@
+// 21662
+[clientscript,activity_tracker_path_preview_cycle](int $int0, int $int1, int $int2)
+def_int $int3 = ~activity_tracker_get_path_preview_count($int0);
+if ($int3 <= 1) {
+    return;
+}
+def_int $int4 = ~activity_tracker_find_my_slot(12, $int0);
+def_int $int5 = ~activity_tracker_get_path_preview_index($int0);
+$int5 = calc(($int5 + $int1 + $int3) % $int3);
+~activity_tracker_set_path_preview_index_by_slot($int4, $int5);
+~activity_tracker_update_everything($int2);

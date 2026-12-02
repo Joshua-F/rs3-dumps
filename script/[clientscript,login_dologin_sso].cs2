@@ -4,9 +4,13 @@ sound_vorbis_volume(tut7_login_play_now_button, 1, 0, 185);
 if (~login_has_java_ended = true) {
     return;
 }
-if (sso_available = true) {
+if (sso_available = true | login_characters_status = 2 & login_characters_count >= 1) {
     ~mobile_analytics_send(mobile_analytics_continue_with_existing_acc);
-    lobby_enterlobby_sso(%loginscreen_totp_auth, %loginscreen_remember_auth);
+    if (login_characters_status = 2 & login_characters_count >= 1) {
+        lobby_enterlobby_character(%loginscreen_totp_auth, %loginscreen_remember_auth);
+    } else {
+        lobby_enterlobby_sso(%loginscreen_totp_auth, %loginscreen_remember_auth);
+    }
     %login_via_social = 1;
     if_sethide(true, loginscreen:login);
     ~login_popup_inprogress("Signing in...", -1, 0);

@@ -1,5 +1,12 @@
 // 11313
 [proc,toplevel_v2_legacy_mode_change](int $int0, int $int1)
+def_int $int2 = ~combatv2_actionbar_is_minimised;
+def_int $int3 = 0;
+if (%toplevel_v2_legacy_interface_clientverify ! $int1) {
+    $int3 = 1;
+    %varclientbit_49985 = $int2;
+    %toplevel_v2_visible_combat_bar_1_mimimised = $int2;
+}
 %toplevel_v2_legacy_combat_clientverify = $int0;
 %toplevel_v2_legacy_interface_clientverify = $int1;
 if ($int1 = 1) {
@@ -24,4 +31,10 @@ if ($int1 = 1) {
         if_sethide(false, statusicons:xpx2smallbuttonlayer);
     }
     ~toplevel_v2_setup_redraw;
+}
+if ($int3 = 1) {
+    if (~combatv2_actionbar_is_minimised ! $int2) {
+        ~toplevel_v2_combat_bar_min_max_from_layout($int2);
+    }
+    ~toplevel_v2_combat_bar_redraw(1003);
 }

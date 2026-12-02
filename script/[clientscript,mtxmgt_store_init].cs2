@@ -43,8 +43,10 @@ while (++$int0 < 19) {
     cc_create(mtxmgt_store:command_layer, ^iftype_graphic, $int0);
 }
 %mtxmgt_player_preview_chathead = 0;
-~mtxmgt_store_resize;
-~mtxmgt_store_ragdolls_init;
+if (%varclientbit_35134 = 1 | ~mtxmgt_store_grid_layout_ready = true) {
+    ~mtxmgt_store_resize;
+    ~mtxmgt_store_ragdolls_init;
+}
 if (if_find(mtxmgt_store:ragdolls_layer) = true) {
     cc_setparam(rs3tli_component_last_update, -1);
     cc_setontimer("mtxmgt_store_ragdolls_timer");
@@ -67,4 +69,7 @@ def_int $int1 = ~mtxmgt_store_filter_button_idx_to_button_id(~mtxmgt_store_filte
 if (~mtxmgt_store_filter_button_op(null, $int1) = false & if_find(mtxmgt_store:main_layer) = true) {
     cc_setparam(rs3tli_component_last_update, clientclock);
     cc_setontimer("mtxmgt_store_filter_button_init($int1)");
+}
+if (%varclientbit_35134 = 0) {
+    if_setontimer("mtxmgt_store_grid_layout_timer", mtxmgt_store:preview_bg_layer);
 }

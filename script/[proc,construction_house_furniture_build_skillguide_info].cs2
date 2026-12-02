@@ -1,0 +1,18 @@
+// 21797
+[proc,construction_house_furniture_build_skillguide_info](dbrow $dbrow0)(int)
+def_obj $obj1 = db_getfield($dbrow0, construction_house_furniture:col4, 0);
+def_int $int2 = 8;
+def_string $string0 = "";
+def_string $string1 = "<br><sprite=rs3_contextual_input_bullet> ";
+def_string $string2 = "<sprite=rs3_contextual_input_bullet> ";
+if ($obj1 ! null & (oc_param($obj1, recipe_tool_type_1) ! null | oc_param($obj1, recipe_tool_1_multiple) ! null)) {
+    $int2 = ~skillguide_build_info_header("Tools", $int2);
+    $string0 = "<$string2><~makex2012_get_recipe_tools_string($obj1, 1, $string1)>";
+    $int2 = ~skillguide_build_info_content($string0, $int2);
+}
+if ($obj1 ! null & (oc_param($obj1, recipe_ingredient_type_1) ! null | oc_param($obj1, recipe_ingredient_1_multiple) ! null)) {
+    $int2 = ~skillguide_build_info_header("Ingredients", $int2);
+    $string0 = "<$string2><~makex2012_get_recipe_ingredients_string($obj1, 1, $string1)>";
+    $int2 = ~skillguide_build_info_content($string0, $int2);
+}
+return($int2);

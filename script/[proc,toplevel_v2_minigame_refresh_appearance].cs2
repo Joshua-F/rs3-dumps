@@ -2,11 +2,19 @@
 [proc,toplevel_v2_minigame_refresh_appearance]
 def_struct $struct0 = ~toplevel_v2_window_get_data(17);
 def_component $component1 = struct_param($struct0, toplevel_v2_window_border_layer);
+def_component $component2 = struct_param($struct0, toplevel_v2_window_tabs_layer);
+def_int $int3 = ~toplevel_v2_window_get_tab_id_for_window($component2, 17);
 if (cc_find($component1, 14) = true) {
     cc_settext(struct_param($struct0, toplevel_v2_window_name));
 }
 if (cc_find($component1, 15) = true) {
     cc_setgraphic(~toplevel_v2_window_icon_get($struct0));
 }
-~toplevel_v2_init_titled_panel(17, 0);
+if (%toplevel_v2_legacy_interface = 1 & $int3 ! -1 & ~toplevel_v2_get_tab_count($component2) > 1) {
+    if (cc_find($component2, calc(~toplevel_v2_get_tab_starting_ccid($int3) + 1)) = true) {
+        cc_setgraphic(~ribbon_button_icon($struct0, 1, 0, 4, 1));
+    }
+} else {
+    ~toplevel_v2_init_titled_panel(17, 0);
+}
 ~ribbon_update_button(17);

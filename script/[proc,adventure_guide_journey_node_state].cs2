@@ -1,0 +1,17 @@
+// 9296
+[proc,adventure_guide_journey_node_state](dbrow $dbrow0, dbrow $dbrow1, int $int2, int $int3, int $int4, int $int5, dbrow $dbrow6)(int)
+if (~adventure_guide_node_visible($dbrow6) = false) {
+    return(0);
+}
+if (~adventure_guide_journey_node_complete($dbrow6) = true) {
+    return(2);
+}
+def_int $int7 = ~adventure_guide_journey_node_state_override($dbrow0, $dbrow1, $int2, $int4, $int5, $dbrow6);
+if (~adventure_guide_journey_tier_revealed($dbrow0, $dbrow1, $int2, $int3) = true) {
+    return($int7);
+}
+def_int $int8 = ~adventure_guide_journey_current_tier_index($dbrow0);
+if ($int2 = calc($int8 + 1)) {
+    return(1);
+}
+return(3);

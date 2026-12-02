@@ -1,0 +1,29 @@
+// 9805
+[proc,adventure_guide_journey_node_state_override](dbrow $dbrow0, dbrow $dbrow1, int $int2, int $int3, int $int4, dbrow $dbrow5)(int)
+if ($int4 = 0) {
+    return(2);
+}
+if ($dbrow5 = adventure_guide_node_journey_end) {
+    return(2);
+}
+def_int $int6 = -1;
+if ($dbrow0 = adventure_guide_main_journey & $dbrow1 = adventure_guide_main_journey_tier_1) {
+    $int6 = ~adventure_guide_journey_node_display_index($dbrow1, $int3);
+    if ($int6 < 0) {
+        return(2);
+    }
+    if ($int6 < 4) {
+        return(2);
+    }
+    if ($int6 < 11) {
+        if (~adventure_guide_journey_node_complete(adventure_guide_node_complete_blood_pact) = true) {
+            return(2);
+        }
+        return(1);
+    }
+    if (~adventure_guide_journey_node_complete(adventure_guide_node_path_combat_1) = true) {
+        return(2);
+    }
+    return(1);
+}
+return(2);

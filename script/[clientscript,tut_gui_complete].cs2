@@ -19,7 +19,21 @@ if (~is_mobile_client_or_if = true) {
     if_sethide(false, mobile_settings_button:home_teleport);
     if_sethide(false, toplevel_v2_combat_bar_mobile:combat_toggle);
 } else {
-    if_sethide(false, toplevel_v2_minimap:world_map);
-    if_sethide(false, toplevel_v2_minimap:home_teleport);
+    if_sethide(false, toplevel_v2:chat_window);
+    if_sethide(false, toplevel_v2_minimap:home_teleport_layer);
+    if_sethide(false, toplevel_v2_minimap:world_map_layer);
+    if_sethide(false, toplevel_v2_minimap:run_layer);
+    ~toplevel_v2_minimap_adventure_guide_update(%settings_minimap_adventure_guide_hidden);
+    if (%toplevel_v2_legacy_interface = 1) {
+        if_sethide(false, toplevel_v2_minimap:clock_layer);
+        if_sethide(false, toplevel_v2_minimap:telemetry);
+        %tut_gui_ribbon = null;
+        ~ribbon_edit_set_list(ribbon_windows_set_new_player);
+        ~toplevel_v2_legacy_resize_ribbon_window;
+        ~toplevel_v2_ribbon_redraw;
+        ~toplevel_v2_window_set_hide(0, 1003);
+        ~combatv2_actionbar_maximise(1, 1);
+        ~toplevel_v2_legacy_mode_resize_chat_window;
+    }
     ~keyboard_manager_reload_default_primary_set;
 }
