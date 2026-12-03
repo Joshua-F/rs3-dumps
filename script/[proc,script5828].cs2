@@ -210,7 +210,7 @@ if (oc_wearpos($obj0) ! -1) {
             $string7 = $string4;
         }
         if (enum_hasoutput(int, combatv2_weapon_attack_value, $int13) = true) {
-            $int45 = ~script7235("Accuracy: <$string7><tostring_localised($int13, true)></col> ", $string3, $struct2, $component3, $component4, $int45);
+            $int45 = ~script7235("Accuracy: <$string7><tostring_localised($int13, true)> (Tier <tostring(enum(int, int, combatv2_weapon_level, $int13))>)</col> ", $string3, $struct2, $component3, $component4, $int45);
         } else {
             $int45 = ~script7236("Accuracy", $int13, $int7, $string7, $struct2, $component3, $component4, $int45);
         }
@@ -229,7 +229,7 @@ if (oc_wearpos($obj0) ! -1) {
         }
         $enum42 = enum(int, enum, combatv2_armour_slot_to_value, oc_wearpos($obj0));
         if ($enum42 ! null & enum_hasoutput(int, $enum42, $int15) = true) {
-            $int45 = ~script7235("Armour: <$string7><tostring_localised(max(1, calc($int15 / 10)), true)></col>", $string3, $struct2, $component3, $component4, $int45);
+            $int45 = ~script7235("Armour: <$string7><tostring_localised(max(1, calc($int15 / 10)), true)> (Tier <tostring(enum_getreverseindex(int, int, $enum42, $int15, 0))>)</col>", $string3, $struct2, $component3, $component4, $int45);
         } else {
             $int45 = ~script7236("Armour", max(1, calc($int15 / 10)), $int7, $string7, $struct2, $component3, $component4, $int45);
         }
@@ -681,6 +681,9 @@ if ($dbrow49 ! null) {
 }
 if (%option_hidetooltip_potion = 0) {
     $struct39 = oc_param($obj0, potion_struct);
+    if ($obj0 = invent_potion_reservoir & %invent_potion_reservoir_obj ! null) {
+        $struct39 = oc_param(%invent_potion_reservoir_obj, potion_struct);
+    }
     if ($struct39 ! null) {
         $struct39 = struct_param($struct39, potion_info);
         if ($struct39 ! null) {
@@ -689,6 +692,9 @@ if (%option_hidetooltip_potion = 0) {
         }
     } else {
         $struct39 = oc_param($obj0, potion_info);
+        if ($obj0 = invent_potion_reservoir & %invent_potion_reservoir_obj ! null) {
+            $struct39 = oc_param(%invent_potion_reservoir_obj, potion_info);
+        }
         if ($struct39 ! null) {
             $int45 = ~script7235(~script4744($struct39, 1), $string3, $struct2, $component3, $component4, $int45);
             $struct39 = null;
@@ -1686,6 +1692,7 @@ if (%tli_optext_inv ! null & %tli_optext_slot >= 0) {
                             if ((oc_param($obj0, woodcutting_axe) = 1265 | oc_param($obj0, woodcutting_axe) = 1300) & stat_base(woodcutting) >= struct_param(skillguide_woodcutting_hatchet_proficiency, skillguide_level)) {
                                 $string13 = tostring(calc(enum(obj, int, woodcutting_cutting_strengths, $obj0) + 2));
                             }
+                            $int45 = ~script7235("Cutting power: Tier <$string13>", $string3, $struct2, $component3, $component4, $int45);
                         }
                     case default :
                         if (oc_param($obj0, combatv2_item_set_struct) = combatv2_item_set_struct_trail17) {
