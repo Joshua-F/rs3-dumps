@@ -1,84 +1,27 @@
 // 21565
-[proc,script21565](int $int0)
-def_component $component1 = skillguide:overview_scroll_layer;
-cc_deleteall($component1);
-def_int $int2 = ~script21610($int0);
-if ($int2 = 0) {
-    error("[proc,skillguide_setup_overview] has no overview sections!");
-    return;
-}
-def_graphic $graphic3 = null;
-def_obj $obj4 = null;
-def_int $setposh5 = ^setpos_abs_left;
+[proc,script21565](quest $quest0)(string, string)
 def_string $string0 = "";
-def_string $string1 = "";
-def_int $int6 = -1;
-def_int $int7 = 8;
-def_int $int8 = 0;
-def_int $int9 = 0;
-def_int $int10 = 0;
-def_int $int11 = 0;
-def_int $int12 = if_getwidth($component1);
-def_int $int13 = if_getheight($component1);
-def_int $int14 = 0;
-def_int $int15 = 0;
-def_int $int16 = 0;
-def_int $int17 = 0;
-def_int $int18 = 0;
-def_int $int19 = 0;
-def_int $int20 = -1;
-def_int $int21 = 0;
-def_int $int22 = if_getscrolly($component1);
-if ($int12 <= 0) {
-    if_setontimer("script21564", $component1);
-} else {
-    if_setontimer(null, $component1);
-}
-while (++$int6 < $int2) {
-    $graphic3, $obj4, $setposh5, $string0, $string1 = ~script21611($int0, $int6);
-    if (string_length($string0) > 0) {
-        if ($int15 > 0) {
-            ~script21566($component1, $int17, 0, $int12, $int15, $int16);
-            $int15 = 0;
+if (quest_param($quest0, quest_series) ! 42) {
+    $string0 = enum(int, string, ql4_quest_categories_series, quest_param($quest0, quest_series));
+    if (quest_param($quest0, quest_series_number) > 0) {
+        switch_int (map_lang) {
+            case 0 :
+                $string0 = "<$string0> #<tostring(quest_param($quest0, quest_series_number))>.";
+            case 2 :
+                $string0 = "<$string0> n°<tostring(quest_param($quest0, quest_series_number))>.";
+            case default :
+                $string0 = "<$string0> <tostring(quest_param($quest0, quest_series_number))>.";
         }
-        $int8 = ~script20478($string0, $int12, text_title_window, 0);
-        ~cc_add_text($component1, if_getnextsubid($component1), 0, $int21, ^setpos_abs_left, ^setpos_abs_top, $int12, $int8, ^setsize_abs, ^setsize_abs, text_title_window, $string0);
-        $int21 = calc($int21 + $int8 + $int7);
-        $int16 = calc($int21 - $int7);
-        ~cc_add_rect($component1, if_getnextsubid($component1), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_abs, ^setsize_abs, rect_dark);
-        $int17 = cc_getid;
     }
-    if ($graphic3 = sprite_null & $obj4 = obj_null) {
-        $int18 = 0;
-        $int10 = calc($int12 - $int7 * 2);
-        $int11 = $int7;
-    } else {
-        $int18 = 36;
-        $int10 = calc($int12 - $int7 * 3 - $int18);
-        $int11 = calc($int7 * 2 + $int18);
+    $string0 = "<$string0> (<enum(int, string, ql4_quest_categories_age, quest_param($quest0, quest_age))>.)";
+    if (string_length(quest_param($quest0, quest_release_note)) > 0) {
+        $string0 = "<$string0><br><quest_param($quest0, quest_release_note)>";
     }
-    $int9 = ~script20478($string1, $int10, text_body_default, 0);
-    $int14 = max($int18, $int9);
-    if ($graphic3 ! sprite_null) {
-        ~cc_add_graphic($component1, if_getnextsubid($component1), $int7, calc($int21 + $int14 / 2 - $int18 / 2), $setposh5, ^setpos_abs_top, $int18, $int18, ^setsize_abs, ^setsize_abs, $graphic3);
-    } else if ($obj4 ! obj_null) {
-        ~cc_add_obj($component1, if_getnextsubid($component1), $int7, calc($int21 + $int14 / 2 - $int18 / 2), $setposh5, ^setpos_abs_top, 36, 32, ^setsize_abs, ^setsize_abs, $obj4, 0);
-    }
-    ~cc_add_text($component1, if_getnextsubid($component1), $int11, $int21, $setposh5, ^setpos_abs_top, $int10, $int14, ^setsize_abs, ^setsize_abs, text_body_default, $string1);
-    cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
-    $int21 = calc($int21 + $int14 + $int7 * 2);
-    $int15 = calc($int21 - $int16 - $int7);
-}
-~script21566($component1, $int17, 0, $int12, $int15, $int16);
-if ($int21 > $int13) {
-    if ($int22 > calc($int21 - $int13)) {
-        $int22 = max(0, calc($int21 - $int13));
-    }
-    if_setscrollsize(0, $int21, $component1);
-    if_setscrollpos(0, $int22, $component1);
-    ~rs3_scrollbar_vertical(skillguide:overview_scrollbar_layer, $component1);
+    return("Quest Series & Age:", $string0);
 } else {
-    if_setscrollsize(0, 0, $component1);
-    if_setscrollpos(0, 0, $component1);
-    ~rs3_scrollbar_vertical(skillguide:overview_scrollbar_layer, $component1);
+    $string0 = "<enum(int, string, ql4_quest_categories_age, quest_param($quest0, quest_age))>.";
+    if (string_length(quest_param($quest0, quest_release_note)) > 0) {
+        $string0 = "<$string0> (<quest_param($quest0, quest_release_note)>)";
+    }
+    return("Age:", $string0);
 }

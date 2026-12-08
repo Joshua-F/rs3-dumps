@@ -1,4 +1,97 @@
 // 21456
-[proc,script21456]
-if_settext("", group_ironman_overview:rules_reward_name);
-~script19444(group_ironman_overview:rules_model_1, group_ironman_overview:rules_model_2, group_ironman_overview:rules_model_3, group_ironman_overview:rules_graphic_1, group_ironman_overview:rules_graphic_2, group_ironman_overview:rules_graphic_3);
+[proc,script21456](int $int0, int $int1, dbrow $dbrow2, int $int3, int $int4)
+if ($dbrow2 = adventure_guide_node_journey_end) {
+    return;
+}
+def_boolean $boolean5 = ~script21313($dbrow2);
+def_graphic $graphic6 = null;
+def_graphic $graphic7 = null;
+def_boolean $boolean8 = ~equal_int_bool($int4, 2);
+if ($int4 = 2) {
+    if ($int0 = $int3) {
+        $int4 = 4;
+    }
+    if ($boolean5 = true) {
+        if ($int1 = 1) {
+            $graphic6 = node_diamond_fill_standard;
+            $graphic7 = node_circle_fill_standard;
+        } else {
+            $graphic6 = node_diamond_fill_golden;
+            $graphic7 = node_circle_fill_golden;
+        }
+    }
+}
+def_dbrow $dbrow9 = ~script21314($dbrow2);
+def_graphic $graphic10 = null;
+def_graphic $graphic11 = null;
+def_graphic $graphic12 = null;
+def_graphic $graphic13 = null;
+def_graphic $graphic14 = null;
+if ($dbrow9 ! null) {
+    switch_int ($int4) {
+        case 3 :
+            $graphic10 = node_diamond_locked;
+            $graphic11 = $graphic10;
+            $graphic12 = $graphic10;
+            if ($boolean5 = true) {
+                $graphic13 = node_circle_fill_locked;
+            }
+        case 1 :
+            $graphic10 = node_diamond_disabled;
+            $graphic11 = node_diamond_disabled_over;
+            $graphic12 = $graphic10;
+            if ($boolean5 = true) {
+                $graphic13 = node_circle_fill_locked;
+            }
+        case 2, 4 :
+            $graphic10 = node_diamond_normal;
+            $graphic11 = node_diamond_over;
+            $graphic12 = node_diamond_down;
+            if ($boolean5 = true) {
+                $graphic13 = $graphic6;
+                $graphic14 = node_circle_fill_locked;
+            }
+    }
+} else {
+    switch_int ($int4) {
+        case 3 :
+            $graphic10 = node_circle_locked;
+            $graphic11 = $graphic10;
+            $graphic12 = $graphic10;
+            if ($boolean5 = true) {
+                $graphic13 = node_circle_fill_locked;
+            }
+        case 1 :
+            $graphic10 = node_circle_disabled;
+            $graphic11 = node_circle_disabled_over;
+            $graphic12 = $graphic10;
+            if ($boolean5 = true) {
+                $graphic13 = node_circle_fill_locked;
+            }
+        case 2 :
+            $graphic10 = node_circle_normal;
+            $graphic11 = node_circle_over;
+            $graphic12 = node_circle_down;
+            if ($boolean5 = true) {
+                $graphic13 = $graphic7;
+            }
+        case 4 :
+            $graphic10 = node_circle_selected;
+            $graphic11 = node_circle_selected_down;
+            $graphic12 = node_circle_down;
+            if ($boolean5 = true) {
+                $graphic13 = $graphic7;
+            }
+    }
+}
+cc_setgraphic($graphic10);
+cc_setonmouseover("graphic_swapper_dynamic(event_com, event_comsubid, $graphic11)");
+cc_setonmouseleave("graphic_swapper_dynamic(event_com, event_comsubid, $graphic10)");
+cc_setonclick("graphic_swapper_dynamic(event_com, event_comsubid, $graphic12)");
+cc_setonrelease("graphic_swapper_dynamic(event_com, event_comsubid, $graphic10)");
+if (cc_findbycategory(cc_getparentlayer, $int0, 9) = 1) {
+    cc_setgraphic($graphic13);
+}
+if (cc_findbycategory(cc_getparentlayer, $int0, 10) = 1) {
+    cc_setgraphic($graphic14);
+}

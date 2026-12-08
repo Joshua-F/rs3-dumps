@@ -1,11 +1,7 @@
 // 21763
-[proc,script21763](component $component0, component $component1)
-if (~swipe_enabled_check($component1) = false) {
-    return;
+[proc,script21763](int $int0)(string)
+def_dbrow $dbrow1 = ~script20672($int0);
+if ($dbrow1 = null) {
+    return("Adventure Guide Path");
 }
-def_int $int2 = 10;
-if (if_getscrollheight($component1) > 3000) {
-    $int2 = 5;
-}
-~script14191($component1, 20, $int2, 8, 12);
-if_setonswipevertical("script21534($component0, $component1, event_mousey)", $component1);
+return(db_getfield($dbrow1, adventure_guide_path:col1, 0));

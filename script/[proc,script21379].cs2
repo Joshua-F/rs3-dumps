@@ -1,18 +1,59 @@
 // 21379
-[proc,script21379](dbrow $dbrow0)(boolean)
-if ($dbrow0 = null) {
-    return(false);
+[proc,script21379](enum $enum0, int $int1, obj $obj2)(int, string)
+if ($obj2 ! null) {
+    switch_obj ($obj2) {
+        case rand_potato_seed, rand_herb_a_seed, rand_herb_b_seed, rand_herb_c_seed, rand_mushroom_a_seed, rand_herb_d_seed, rand_herb_e_seed, rand_herb_f_seed, rand_mushroom_b_seed, rand_herb_g_seed, rand_herb_h_seed, rand_herb_i_seed :
+            return(1, "");
+        case money_tree_seed :
+            return(2880, "");
+        case elr1_berry1_seed :
+            return(2520, "");
+        case crystal_tree_seed :
+            return(0, "Instant");
+        case harmony_bole_seed :
+            return(0, "Grows by gaining experience in the skill attuned to the harmony pillar.");
+    }
+    if ($enum0 = null) {
+        $enum0 = ~script21382($obj2);
+    }
+    if ($int1 = -1) {
+        $int1 = oc_param($obj2, farming_on_plant_in_patch);
+        if ($int1 = 0) {
+            return(0, "");
+        }
+    }
 }
-if (~script21378 = false) {
-    return(true);
+if ($enum0 = null) {
+    return(0, "");
 }
-if (%varclientbit_14888 ! 0) {
-    return(false);
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 5;
+if (%league_active_player > 0) {
+    $int9 = 1;
 }
-if (%adventure_guide_post_tutorial_onboarding_state = 4 & %uitutorial_current_parent = uitutorial_adventure_guide_journey_blood_pact & db_getfield($dbrow0, adventure_guide_node:col0, 0) = 3) {
-    return(true);
+def_int $int10 = 0;
+while ($int10 < 256) {
+    $int4 = enum(int, int, $enum0, $int1);
+    if ($int4 = 0) {
+        return($int3, "");
+    }
+    $int5 = getbit_range($int4, 23, 28);
+    $int6 = getbit_range($int4, 7, 14);
+    $int7 = getbit_range($int4, 29, 31);
+    if ($int5 ! 3 & $int5 ! 7) {
+        return($int3, "");
+    }
+    $int8 = 1;
+    if ($int7 > 0) {
+        $int8 = enum(int, int, farming_multipliers_new, $int7);
+    }
+    $int3 = calc($int3 + $int8 * $int9);
+    $int1 = calc(($int1 + $int6) % 256);
+    $int10 = calc($int10 + 1);
 }
-if (%adventure_guide_post_tutorial_onboarding_state = 8 & %uitutorial_current_parent = uitutorial_adventure_guide_post_blood_pact_combat & db_getfield($dbrow0, adventure_guide_node:col0, 0) = 8) {
-    return(true);
-}
-return(false);
+return($int3, "");

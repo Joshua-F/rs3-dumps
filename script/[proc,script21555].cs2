@@ -1,16 +1,35 @@
 // 21555
 [proc,script21555]
-def_int $int0 = 1;
-def_int $int1 = 1;
+if (~is_mobile_client = false) {
+    if_sethide(true, loginscreen:sso_dropdown);
+    return;
+}
+if (unknown_command_143 ! 2) {
+    if_sethide(true, loginscreen:sso_dropdown);
+    return;
+}
+def_int $int0 = unknown_command_142;
+def_int $int1 = unknown_command_143;
 def_int $int2 = 0;
-while ($int0 <= 18) {
-    $int1 = 1;
-    while ($int1 <= 14) {
-        $int2 = calc(3200 + ($int0 - 1) * 14 + $int1);
-        if (cc_find(settings:set_value, $int2) = true) {
-            ~script21552($int0, $int1);
+def_string $string0 = sso_displayname;
+def_string $string1 = "";
+def_string $string2 = "";
+def_boolean $boolean3 = false;
+def_int $int4 = -1;
+%loginscreen_account_select_slot = min(max(%loginscreen_account_select_slot, 0), calc($int0 - 1));
+if (if_find(loginscreen:sso_dropdown) = true) {
+    if_sethide(false, loginscreen:sso_dropdown);
+    cc_list_clear;
+    while ($int2 < $int0) {
+        $string1, $string2, $boolean3 = login_characters_getdetails($int2);
+        $string1 = ~script21556($string1, $string2);
+        if ($boolean3 = true) {
+            cc_list_addentry($int2, $string1, "rs3_icon_members_32px,0");
+        } else {
+            cc_list_addentry($int2, $string1, "rs3_icon_non_members_32px,0");
         }
-        $int1 = calc($int1 + 1);
+        $int2 = calc($int2 + 1);
     }
-    $int0 = calc($int0 + 1);
+    ~script21552;
+    cc_list_setisselected(%loginscreen_account_select_slot, true, false);
 }

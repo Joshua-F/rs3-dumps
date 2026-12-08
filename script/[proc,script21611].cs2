@@ -1,63 +1,79 @@
 // 21611
-[proc,script21611](int $int0, int $int1)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 8 :
-        return(~script21612($int1));
-    case 28 :
-        return(~script21613($int1));
-    case 1 :
-        return(~script21614($int1));
-    case 6 :
-        return(~script21615($int1));
-    case 22 :
-        return(~script21616($int1));
-    case 16 :
-        return(~script21617($int1));
-    case 11 :
-        return(~script21618($int1));
-    case 5 :
-        return(~script21619($int1));
-    case 26 :
-        return(~script21620($int1));
-    case 25 :
-        return(~script21621($int1));
-    case 21 :
-        return(~script21622($int1));
-    case 17 :
-        return(~script21623($int1));
-    case 15 :
-        return(~script21624($int1));
-    case 19 :
-        return(~script21625($int1));
-    case 9 :
-        return(~script21626($int1));
-    case 23 :
-        return(~script21627($int1));
-    case 27 :
-        return(~script21628($int1));
-    case 4 :
-        return(~script21629($int1));
-    case 13 :
-        return(~script21630($int1));
-    case 29 :
-        return(~script21631($int1));
-    case 7 :
-        return(~script21632($int1));
-    case 3 :
-        return(~script21633($int1));
-    case 12 :
-        return(~script21634($int1));
-    case 20 :
-        return(~script21635($int1));
-    case 14 :
-        return(~script21636($int1));
-    case 2 :
-        return(~script21637($int1));
-    case 24 :
-        return(~script21638($int1));
-    case 10 :
-        return(~script21639($int1));
-    case 18 :
-        return(~script21640($int1));
+[proc,script21611](obj $obj0, int $int1)(int, int)
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = oc_param($obj0, combatv2_weapon_level_override);
+def_int $int7 = max(4, oc_param($obj0, attackrate));
+def_int $int8 = 0;
+if (oc_wearpos($obj0) > 0 & oc_wearpos2($obj0) > 0) {
+    $int8 = 1;
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+switch_int ($int1) {
+    case default :
+        return(0, 0);
+    case 3 :
+        $int2 = oc_param($obj0, magic_strength);
+        $int4 = oc_param($obj0, magicattack);
+    case 10 :
+        $int2 = oc_param($obj0, magic_strength);
+    case 2 :
+        $int2 = oc_param($obj0, ranged_strength);
+        $int4 = oc_param($obj0, rangeattack);
+        if (oc_param($obj0, combatv2_item_is_shield) = 1) {
+            $int8 = 0;
+        }
+    case 4 :
+        $int2 = oc_param($obj0, ranged_strength);
+        if ($int2 > 0 & enum_hasoutput(int, combatv2_1h_speed4_damagevalues, $int2) = true) {
+            $int5 = max(5, enum_getreverseindex(int, int, combatv2_1h_speed4_damagevalues, $int2, 0));
+        }
+        if (oc_category($obj0) = ammo_arrow | oc_category($obj0) = ammo_bolt) {
+            $int2 = scale($int2, 100, 150);
+        }
+    case 1 :
+        $int2 = oc_param($obj0, melee_strength);
+        $int4 = oc_param($obj0, meleeattack);
+    case 11 :
+        $int2 = oc_param($obj0, necromancy_strength);
+        $int4 = oc_param($obj0, necromancyattack);
+}
+if (~script7239($int1) = 1) {
+    if ($int4 > 0) {
+        $int5 = enum(int, int, combatv2_weapon_level, $int4);
+    }
+    if ($int6 > 0) {
+        $int5 = $int6;
+    }
+    if ($int1 = 3) {
+        if ($int5 <= 0) {
+            return(0, 0);
+        }
+        $int2 = calc($int2 + enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+        if ($int8 = 1) {
+            $int2 = scale($int2, 100, 150);
+        }
+    } else {
+        $int2, $int5 = ~script21612($obj0, $int1, $int2, $int5, $int7, $int8);
+    }
+    if ($int5 > 0) {
+        $int3 = ~script13378($obj0, $int5);
+        if (oc_wearpos($obj0) = 5 & oc_param($obj0, combatv2_item_is_defender) = 1 & ($int1 = 3 | $int1 = 2)) {
+            $int2 = calc($int2 - enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+            $int5 = calc($int5 / 2);
+            $int2 = calc($int2 + enum(int, int, combatv2_1h_speed4_damagevalues, $int5));
+        }
+        if ($int3 ! 0) {
+            $int5 = calc((enum(int, int, combatv2_1h_speed4_damagevalues, $int5) + $int3) / 96);
+            if ($int8 = 1) {
+                $int3 = scale($int3, 100, 150);
+            }
+            $int2 = calc($int2 + $int3);
+        }
+    }
+}
+if (oc_wearpos($obj0) = 5) {
+    $int2 = calc($int2 / 2);
+}
+return($int2, $int5);

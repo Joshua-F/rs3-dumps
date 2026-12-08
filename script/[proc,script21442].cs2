@@ -1,29 +1,16 @@
 // 21442
-[proc,script21442](component $component0, quest $quest1, int $int2, dbrow $dbrow3)(int)
-def_int $int4 = 2;
-def_int $int5 = 0;
-def_int $int6 = ~ql4_getprogress($quest1);
-def_string $string0 = "";
-def_int $int7 = 4;
-~if_add_child_panel($component0, 0, 1, 0, 4, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, true, 4);
-$int4, $int5 = ~script21432($dbrow3, $int4, $int2);
-if ($int5 > 0) {
-    cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+[proc,script21442]
+def_dbrow $dbrow0 = ~script20640;
+def_dbrow $dbrow1 = db_getfield($dbrow0, adventure_guide_journey:col2, %varclientbit_14805);
+def_int $int2 = db_getfieldcount($dbrow1, adventure_guide_tier:col9);
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+def_dbrow $dbrow5 = null;
+while ($int3 < $int2) {
+    $dbrow4 = db_getfield($dbrow1, adventure_guide_tier:col9:7, $int3);
+    $dbrow5 = ~script21314($dbrow4);
+    if ($dbrow5 ! null & cc_findbycategory(adventure_guide_journey_main:journey_contents, $int3, 11) = 1) {
+        ~script21441(adventure_guide_journey_main:journey_contents, $int3, $dbrow4, $dbrow5, %varclientbit_14825, 0);
+    }
+    $int3 = calc($int3 + 1);
 }
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Start Point:", quest_param($quest1, quest_start_point), "");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, ~script21477($quest1), "");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Requirements:", ~quest_requirements_string($quest1), "");
-$string0 = ~ql4_intro_suggested_quest_requirement($quest1);
-if (quest_param($quest1, quest_suggested_footer) = 1) {
-    $string0 = "<$string0><br>To fully appreciate the story and unlock all rewards, complete the suggested quests first.";
-}
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Follows events of:", $string0, "");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Required items:", ~script21272($quest1), "Show required items");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Combat:", ~script21271($quest1), "");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Length:", "<enum(int, string, ql4_quest_categories_length, quest_param($quest1, quest_length))>.", "");
-$int4, $int5 = ~script21475($int4, $int5, $int2, 0, $int6, "Rewards:", ~script2134($quest1, "", ""), "Show rewards");
-$int5 = calc($int5 + 4);
-if (.cc_find($component0, 0) = true) {
-    cc_setsize(0, $int5, ^setsize_minus, ^setsize_abs);
-}
-return($int5);

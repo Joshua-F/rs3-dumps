@@ -1,0 +1,15 @@
+// 21698
+[proc,script21698](struct $struct0)(boolean)
+if (struct_param($struct0, skillguide_extra_req_stat_1) ! null | struct_param($struct0, skillguide_extra_req_stat_2) ! null | struct_param($struct0, skillguide_extra_req_stat_3) ! null | struct_param($struct0, skillguide_extra_req_quest_1) ! null | struct_param($struct0, skillguide_extra_req_quest_2) ! null | struct_param($struct0, skillguide_extra_req_quest_3) ! null | string_length(struct_param($struct0, skillguide_extra_req_custom_1)) > 0 | string_length(struct_param($struct0, skillguide_extra_req_custom_2)) > 0 | string_length(struct_param($struct0, skillguide_extra_req_custom_3)) > 0 | string_length(struct_param($struct0, skillguide_extra_req)) > 0 | struct_param($struct0, skillguide_extra_req_combat) > 0) {
+    return(true);
+}
+def_dbrow $dbrow1 = struct_param($struct0, skillguide_data_dbrow);
+if ($dbrow1 ! null) {
+    switch_dbtable (db_getrowtable($dbrow1)) {
+        case invent_blueprint_table :
+            if (db_getfieldcount($dbrow1, invent_blueprint_table:col13) > 0) {
+                return(true);
+            }
+    }
+}
+return(false);

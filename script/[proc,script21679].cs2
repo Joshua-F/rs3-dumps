@@ -1,7 +1,11 @@
 // 21679
-[proc,script21679](int $int0)(graphic)
-def_dbrow $dbrow1 = ~script21669($int0);
-if (~script6769($dbrow1) = false) {
-    return(null);
+[proc,script21679](dbrow $dbrow0, string $string0)(string)
+if (string_length($string0) > 0) {
+    $string0 = append($string0, "<br><br>");
 }
-return(~script10675($dbrow1));
+if (~arch_relic_get_unlock_state($dbrow0) = ^false) {
+    $string0 = append($string0, "Offering this to the Monolith at the Archaeology campus will unlock the '<db_getfield($dbrow0, arch_relic:col1, 0)>' relic power.<br><br>Power: <~arch_relic_get_description($dbrow0)>");
+} else {
+    $string0 = append($string0, "<col=FFCB05>Relic power unlocked!</col><br><br>Power: <~arch_relic_get_description($dbrow0)>");
+}
+return($string0);

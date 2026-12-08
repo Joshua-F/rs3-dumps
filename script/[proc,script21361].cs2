@@ -1,16 +1,16 @@
 // 21361
-[proc,script21361]
-def_dbrow $dbrow0 = ~script3811;
-def_dbrow $dbrow1 = db_getfield($dbrow0, adventure_guide_journey:col2, %varclientbit_14888);
-def_int $int2 = db_getfieldcount($dbrow1, adventure_guide_tier:col9);
-def_int $int3 = 0;
-def_dbrow $dbrow4 = null;
-def_dbrow $dbrow5 = null;
-while ($int3 < $int2) {
-    $dbrow4 = db_getfield($dbrow1, adventure_guide_tier:col9:7, $int3);
-    $dbrow5 = ~script19645($dbrow4);
-    if ($dbrow5 ! null & cc_findbycategory(adventure_guide_journey_main:journey_contents, $int3, 11) = 1) {
-        ~script21360(adventure_guide_journey_main:journey_contents, $int3, $dbrow4, $dbrow5, %varclientbit_14908, 0);
-    }
-    $int3 = calc($int3 + 1);
+[proc,script21361]()(int)
+if (~script21360 = false) {
+    return(%combatv2_conservation_length);
 }
+if (%combatv2_auto_revolution_loadout = null) {
+    return(0);
+}
+def_int $int0 = min(12, 14);
+while ($int0 > 0) {
+    if (enum(int, struct, %combatv2_auto_revolution_loadout, calc($int0 - 1)) ! null) {
+        return($int0);
+    }
+    $int0 = calc($int0 - 1);
+}
+return(0);

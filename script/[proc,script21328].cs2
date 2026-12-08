@@ -1,10 +1,12 @@
 // 21328
-[proc,script21328](dbrow $dbrow0)
-def_graphic $graphic1 = null;
-def_obj $obj2 = null;
-$graphic1, $obj2 = ~script21322($dbrow0);
-if ($obj2 ! null) {
-    cc_setobject_highres($obj2);
-    return;
+[proc,script21328](quest $quest0)(string)
+def_string $string0 = quest_param($quest0, quest_combat);
+def_int $int1 = quest_param($quest0, quest_combat_difficulty);
+if (string_length($string0) = string_length("None.") & $int1 > 1) {
+    if ($int1 = 6) {
+        $string0 = "<$string0> Combat is scaled and you should bring appropriate equipment and food for your level.";
+    } else {
+        $string0 = "You must defeat an enemy of at least: <enum(int, string, ql4_quest_categories_combat_difficulty, $int1)>.";
+    }
 }
-cc_setgraphic($graphic1);
+return($string0);

@@ -1,26 +1,19 @@
 // 21266
-[proc,script21266](int $int0, int $int1)(string)
-def_string $string0 = tostring($int0);
-if ($int1 = 1) {
-    $string0 = tostring_localised($int0, true);
+[proc,script21266](int $int0)(int)
+def_dbrow $dbrow1 = ~script20977;
+if ($dbrow1 = null) {
+    return($int0);
 }
-if (map_lang = 3) {
-    if ($int0 = 1) {
-        return("<$string0>º");
-    } else {
-        return($string0);
-    }
-}
-if ($int0 >= 11 & $int0 <= 13) {
-    return("<$string0>th");
-}
-switch_int (calc($int0 % 10)) {
+def_graphic $graphic2 = null;
+switch_int (map_lang) {
     case 1 :
-        return("<$string0>st");
+        $graphic2 = db_getfield($dbrow1, marketplace_store_sale_data:col3, 0);
     case 2 :
-        return("<$string0>nd");
+        $graphic2 = db_getfield($dbrow1, marketplace_store_sale_data:col2, 0);
     case 3 :
-        return("<$string0>rd");
+        $graphic2 = db_getfield($dbrow1, marketplace_store_sale_data:col4, 0);
     case default :
-        return("<$string0>th");
+        $graphic2 = db_getfield($dbrow1, marketplace_store_sale_data:col1, 0);
 }
+def_int $int3 = db_getfield($dbrow1, marketplace_store_sale_data:col6, 0);
+return(~script20201($int0, $int3, $graphic2, "Ends In", "Sale Ended"));

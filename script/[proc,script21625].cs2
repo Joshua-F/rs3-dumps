@@ -1,21 +1,29 @@
 // 21625
-[proc,script21625](int $int0)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 0 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Introduction", "<col=FFCB05>Fletching</col> is an artisan skill used to make <sprite=1481> Ranged weapons and ammunition. You can learn more about it from <sprite=22492> <col=FFCB05>Lowe</col> in <col=FFCB05>Lowe's Archery Emporium</col> in <col=FFCB05>Varrock</col>.");
-    case 1 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Basics of the Skill", "Fletching products can be made directly from materials in your <sprite=20968> <col=FFCB05>Backpack</col>, however you can also create them from a <sprite=34630> <col=FFCB05>Fletching Workbench</col>.");
-    case 2 :
-        return(sprite_null, unstrung_longbow, ^setpos_abs_left, "", "<col=FFCB05>Bows</col> can be made by using a <col=FFCB05>knife</col> to whittle down <col=FFCB05>logs</col> chopped from trees, then stringing with a <col=FFCB05>bowstring</col>. Bowstrings can be made by spinning <col=FFCB05>flax</col> at a <sprite=22556> <col=FFCB05>Spinning Wheel</col>.");
-    case 3 :
-        return(sprite_null, xbows_crossbow_unstrung_iron, ^setpos_abs_left, "", "<col=FFCB05>Crossbows</col> can be made by combining a <col=FFCB05>stock</col> with <col=FFCB05>limbs</col>, before stringing with a <col=FFCB05>crossbow string</col>.<br><br>Stocks can be made by whittling down logs with a knife, while limbs can be made using <sprite=1491> <col=FFCB05>Smithing</col>. Crossbow strings can be made by spinning <col=FFCB05>sinew</col>, which is obtained from cooking meat, at a <col=FFCB05>Spinning Wheel</col>.");
-    case 4 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "<col=FFCB05>Ammunition</col> comes in a variety of forms, including <col=FFCB05>arrows</col>, <col=FFCB05>bolts</col>, <col=FFCB05>darts</col>, and <col=FFCB05>thrown weapons</col>. Arrows can be used with bows, while bolts can be used with crossbows.");
-    case 5 :
-        return(sprite_null, bronze_arrow_5, ^setpos_abs_left, "", "<col=FFCB05>Arrows</col> can be made by whittling down logs with a knife to make <col=FFCB05>arrow shafts</col>. Arrow shafts can then be combined with <col=FFCB05>arrowheads</col>, made from <sprite=1491> <col=FFCB05>Smithing</col>, and <col=FFCB05>feathers</col>.");
-    case 6 :
-        return(sprite_null, bolts, ^setpos_abs_left, "", "<col=FFCB05>Bolts</col> can be made by creating unfinished bolts using <sprite=1491> <col=FFCB05>Smithing</col>, then adding feathers to them. You can make bolts more powerful by tipping them with various <col=FFCB05>gemstones</col> and <sprite=6908> <col=FFCB05>Enchanting</col> them using <sprite=1483> <col=FFCB05>Magic</col>.");
-    case 7 :
-        return(sprite_null, trh85_fletching_head, ^setpos_abs_left, "Key Equipment", "The <col=FFCB05>fletcher's outfit</col> can be purchased from <sprite=22470> <col=FFCB05>Stealing Creation</col> in <col=FFCB05>Gamers' Grotto</col>, and offers an experience boost to Fletching when worn.");
+[proc,script21625](component $component0, component $component1, int $int2, component $component3, int $int4, int $int5)
+if ($int2 <= if_getheight($component1)) {
+    if_setscrollsize(0, 0, $component1);
+    if_setscrollpos(0, 0, $component1);
+    if_setonswipevertical(null, $component0);
+    if_setonscrollwheel(null, $component0);
+    cc_deleteall($component0);
+    return;
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+if_setscrollsize(0, $int2, $component1);
+if ($int5 = 1) {
+    if ($component3 = null) {
+        $component3 = $component1;
+    }
+    if ($int4 = -1 & if_find($component3) = true | cc_find($component3, $int4) = true) {
+        if_setscrollpos(0, calc(cc_gety + cc_getheight / 2 - if_getheight($component1) / 2), $component1);
+    }
+}
+~cc_add_graphic($component0, 100, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 64, ^setsize_minus, ^setsize_abs, marketplace_scroll_gradient);
+cc_settiling(true);
+cc_setvflip(true);
+cc_sethide(true);
+~cc_add_graphic($component0, 101, 0, 0, ^setpos_abs_left, ^setpos_abs_bottom, 0, 64, ^setsize_minus, ^setsize_abs, marketplace_scroll_gradient);
+cc_settiling(true);
+cc_sethide(true);
+if_setonscrollwheel("script21628($component0, $component1, event_mousey)", $component0);
+~script21865($component0, $component1);
+~script21626($component0, $component1);

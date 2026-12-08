@@ -1,15 +1,3 @@
 // 21327
-[proc,script21327](dbrow $dbrow0)
-if ($dbrow0 = null) {
-    return;
-}
-def_graphic $graphic1 = db_getfield($dbrow0, adventure_guide_path:col2, 0);
-if ($graphic1 ! null) {
-    cc_setgraphic($graphic1);
-    return;
-}
-def_int $int2 = db_getfield($dbrow0, adventure_guide_path:col5, 0);
-if ($int2 ! -1) {
-    $graphic1 = enum(int, graphic, stat2icon_medium, $int2);
-}
-cc_setgraphic($graphic1);
+[proc,script21327]()(int)
+return(calc(enum_getoutputcount(diango_items) + enum_getoutputcount(trh_diango_recoverable_items) + enum_getoutputcount(qps_storage_chest_items)));

@@ -1,0 +1,27 @@
+// 20681
+[proc,script20681](dbrow $dbrow0)(int)
+if ($dbrow0 = null) {
+    return(0);
+}
+def_int $int1 = db_getfieldcount($dbrow0, adventure_guide_journey:col2);
+def_int $int2 = ~script20682($dbrow0);
+if ($int2 >= 1 & $int2 <= $int1) {
+    return(calc($int2 - 1));
+}
+$int2 = max(0, calc($int1 - 1));
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+while ($int3 < $int1) {
+    $dbrow4 = db_getfield($dbrow0, adventure_guide_journey:col2, $int3);
+    if ($dbrow4 = null) {
+        $int2 = max(0, calc($int3 - 1));
+        $int3 = $int1;
+    } else if (var_reference_get(db_getfield($dbrow4, adventure_guide_tier:col2, 0)) = 1 | ~script21309($dbrow4, 0) >= 100) {
+        $int3 = calc($int3 + 1);
+    } else {
+        $int2 = $int3;
+        $int3 = $int1;
+    }
+}
+~script20683($dbrow0, calc($int2 + 1));
+return($int2);

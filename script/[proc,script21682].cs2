@@ -1,3 +1,74 @@
 // 21682
-[proc,script21682](int $int0)(int)
-return(~script16333(~script3827($int0)));
+[proc,script21682](obj $obj0, int $int1, int $int2)(int, int)
+if ($int2 = 1 & ~script21681($obj0) = true) {
+    return($int1, 0);
+}
+def_string $string0 = "<sprite=21341> ";
+def_string $string1 = "<br><sprite=21341> ";
+def_obj $obj3 = $obj0;
+def_obj $obj4 = null;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 1;
+def_int $int9 = $int2;
+def_int $int10 = 0;
+def_obj $obj11 = null;
+def_struct $struct12 = null;
+def_string $string2 = "";
+def_string $string3 = "";
+def_obj $obj13 = null;
+def_struct $struct14 = null;
+while ($obj0 ! null & $int5 < 10) {
+    $int5 = calc($int5 + 1);
+    $obj4 = oc_param($obj0, recipe_ingredient_type_1);
+    if ($obj4 ! null & $obj4 ! $obj0 & ~script21681($obj4) = false & oc_param($obj4, recipe_requirement_type_1) = 16 & (oc_param($obj4, recipe_ingredient_type_1) ! null | oc_param($obj4, recipe_ingredient_1_multiple) ! null)) {
+        $obj0 = $obj4;
+    } else {
+        $obj0 = null;
+    }
+}
+if ($int5 > 1) {
+    $int9 = 1;
+}
+$int6 = $int5;
+while (--$int6 >= 0) {
+    $obj0 = $obj3;
+    $int7 = 0;
+    while ($int7 < $int6) {
+        $obj0 = oc_param($obj0, recipe_ingredient_type_1);
+        $int7 = calc($int7 + 1);
+    }
+    $int10 = 0;
+    $obj13 = oc_param($obj0, recipe_tool_type_1);
+    $struct14 = oc_param($obj0, recipe_tool_1_multiple);
+    $obj11 = oc_param($obj0, recipe_ingredient_type_1);
+    $struct12 = oc_param($obj0, recipe_ingredient_1_multiple);
+    if ($obj13 ! null | $struct14 ! null) {
+        $string3 = "Base Tools";
+        if ($int9 = 1) {
+            $string3 = "Step <tostring($int8)> tools";
+        }
+        $string2 = "<$string0><~script21334($obj0, 1, $string1)>";
+        $int1 = ~script21674($string3, $int1);
+        $int1 = ~script21675($string2, $int1);
+        $int10 = 1;
+    }
+    if ($obj11 ! null | $struct12 ! null) {
+        $string3 = "Base Ingredients (<oc_name($obj0)>)";
+        if ($int9 = 1) {
+            $string3 = "Step <tostring($int8)> ingredients (<oc_name($obj0)>)";
+        }
+        $string2 = "<$string0><~script12104($obj0, 1, $string1)>";
+        $int1 = ~script21674($string3, $int1);
+        $int1 = ~script21675($string2, $int1);
+        $int10 = 1;
+    }
+    if ($int10 = 1) {
+        $int8 = calc($int8 + 1);
+    }
+}
+if ($int9 = 0 | $int8 = 1) {
+    return($int1, 0);
+}
+return($int1, $int8);

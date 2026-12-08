@@ -1,20 +1,16 @@
 // 21372
-[proc,script21372](int $int0, dbrow $dbrow1)
-if (~script21379($dbrow1) = false) {
-    return;
+[proc,script21372](int $int0, obj $obj1)(int)
+def_obj $obj2 = inv_getobj(worn, 3);
+def_obj $obj3 = inv_getobj(worn, 5);
+def_int $int4 = 0;
+switch_int ($int0) {
+    case 1 :
+        $int4 = calc(inv_totalparam(worn, meleeattack) - oc_param($obj2, meleeattack) - oc_param($obj3, meleeattack));
+    case 2 :
+        $int4 = calc(inv_totalparam(worn, rangeattack) - oc_param($obj2, rangeattack) - oc_param($obj3, rangeattack));
+    case 3 :
+        $int4 = calc(inv_totalparam(worn, magicattack) - oc_param($obj2, magicattack) - oc_param($obj3, magicattack));
+    case 17 :
+        $int4 = calc(inv_totalparam(worn, necromancyattack) - oc_param($obj2, necromancyattack) - oc_param($obj3, necromancyattack));
 }
-def_dbrow $dbrow2 = ~script3811;
-def_dbrow $dbrow3 = db_getfield($dbrow2, adventure_guide_journey:col2, %varclientbit_14888);
-def_int $int4 = ~script17431($dbrow3, 2);
-sound_vorbis_volume(bp3_ui_general_click_01, 1, 0, 120);
-if (~script10091($dbrow2, $dbrow3, %varclientbit_14888, $int4, $int0) ! 2) {
-    return;
-}
-def_int $int5 = %varclientbit_14890;
-%varclientbit_14890 = $int0;
-def_dbrow $dbrow6 = ~script19645($dbrow1);
-if ($dbrow6 ! null & ($dbrow6 ! %adventure_guide_client_path_dbrow | %varclientbit_14894 >= db_getfieldcount($dbrow6, adventure_guide_path:col9))) {
-    %varclientbit_14894 = ~script19840($dbrow6);
-}
-~script21427(%varclientbit_14888, $int4, $int0, $dbrow1);
-~script21373(%varclientbit_14888, $int4, %varclientbit_14890, $int5);
+return(calc($int4 + ~script21354($obj2, $int0) + ~script21354($obj3, $int0) - ~script21354($obj1, $int0)));

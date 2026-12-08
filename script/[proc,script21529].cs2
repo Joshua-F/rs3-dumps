@@ -1,0 +1,12 @@
+// 21529
+[proc,script21529](int $int0, dbrow $dbrow1, int $int2)
+%adventure_guide_gle_action_count = calc(%adventure_guide_gle_action_count + 1);
+def_int $int3 = -1;
+def_int $int4 = -1;
+if (%adventure_guide_client_path_dbrow ! null) {
+    $int4 = db_getfield(%adventure_guide_client_path_dbrow, adventure_guide_path:col0, 0);
+}
+if ($dbrow1 ! null & db_getrowtable($dbrow1) = adventure_guide_node) {
+    $int3 = db_getfield($dbrow1, adventure_guide_node:col0, 0);
+}
+gamelogevent(%adventure_guide_gle_action_count, $int0, %toplevel_v2_parent_last_parent_tab_id_adventures, calc($int2 + 1), $int4, $int3, ~script21530, ~script19651, playermember, clienttype, ~skilltotal, %qp, gamelogevent_581);

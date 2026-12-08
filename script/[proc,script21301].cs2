@@ -1,37 +1,68 @@
 // 21301
-[proc,script21301](obj $obj0)(enum)
-switch_obj ($obj0) {
-    case plantpot_calquat_sapling :
-        return(farming_keys_calquat);
-    case belladonna_seed, mourning_lily_seed :
-        return(farming_keys_belladonna);
-    case harmony_bole_seed :
-        return(farming_keys_bole);
-    case deal_blindweed_seed :
-        return(deal_blindweed);
+[proc,script21301](dbrow $dbrow0)(int, int)
+if (~script20678($dbrow0) = false) {
+    return(-1, 0);
 }
-switch_category (oc_category($obj0)) {
-    case farming_veg_seed :
-        return(farming_keys_veg);
-    case farming_flower_seed :
-        return(farming_keys_flowers);
-    case farming_herb_seed :
-        return(farming_keys_herbs);
-    case farming_hop_seed :
-        return(farming_keys_hops);
-    case farming_bush_seed :
-        return(farming_keys_bushes);
-    case farming_cactus_seed :
-        return(farming_keys_cactus);
-    case farming_mushroom_seed :
-        return(farming_keys_mushroom);
-    case farming_sapling :
-        return(farming_keys_trees);
-    case farming_fruit_sapling :
-        return(farming_keys_fruit_trees);
-    case farming_spirit_sapling :
-        return(farming_keys_spirit_tree);
-    case farming_elder_sapling :
-        return(farming_keys_elder_tree);
+def_dbrow $dbrow1 = db_getfield($dbrow0, adventure_guide_node:col8, 0);
+def_var_int $var_int2 = db_getfield($dbrow0, adventure_guide_node:col16, 0);
+def_stat $stat3 = db_getfield($dbrow0, adventure_guide_node:col20, 0);
+def_achievement $achievement4 = db_getfield($dbrow0, adventure_guide_node:col9, 0);
+def_int $int5 = db_getfield($dbrow0, adventure_guide_node:col25, 0);
+def_int $int6 = db_getfieldcount($dbrow0, adventure_guide_node:col19);
+def_int $int7 = 0;
+def_int $int8 = 0;
+$int7, $int8 = db_getfield($dbrow0, adventure_guide_node:col24, 0);
+def_int $int9 = 0;
+def_int $int10 = 0;
+if ($dbrow1 ! null) {
+    switch_dbtable (db_getrowtable($dbrow1)) {
+        case adventure_guide_path :
+            return(~script21302($dbrow1));
+        case default :
+            ~error("Missing node plug-in for node <tostring(db_getfield($dbrow0, adventure_guide_node:col0, 0))>");
+    }
 }
-return(null);
+if ($int5 >= 0) {
+    if (~script21268($int5) = true) {
+        return(1, 1);
+    }
+    return(0, 1);
+}
+if ($int6 > 0) {
+    if (~script21296($dbrow0) = true) {
+        return(1, 1);
+    }
+    return(0, 1);
+}
+if ($var_int2 ! null) {
+    $int10 = db_getfield($dbrow0, adventure_guide_node:col17, 0);
+    if ($int10 <= 0) {
+        return(-1, 0);
+    }
+    return(min(var_reference_get($var_int2), $int10), $int10);
+}
+if ($stat3 ! null) {
+    $int10 = db_getfield($dbrow0, adventure_guide_node:col21, 0);
+    if ($int10 <= 0) {
+        return(-1, 0);
+    }
+    return(min(stat_base_actual($stat3), $int10), $int10);
+}
+if ($int7 > 0 & $int8 > 0) {
+    return(min(~script21300($int8), $int7), $int7);
+}
+$int10 = db_getfield($dbrow0, adventure_guide_node:col22, 0);
+if ($int10 > 0) {
+    return(min(~script21298, $int10), $int10);
+}
+$int10 = db_getfield($dbrow0, adventure_guide_node:col23, 0);
+if ($int10 > 0) {
+    return(min(~script21299, $int10), $int10);
+}
+if ($achievement4 ! null) {
+    $int9, $int10 = ~achievement_tally($achievement4);
+    if ($int10 > 0) {
+        return(min($int9, $int10), $int10);
+    }
+}
+return(-1, 0);

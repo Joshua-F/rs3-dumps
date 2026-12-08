@@ -1,0 +1,43 @@
+// 21909
+[proc,script21909](component $component0, int $int1)(graphic)
+def_graphic $graphic2 = null;
+def_struct $struct3 = null;
+def_int $int4 = 0;
+switch_component ($component0) {
+    case toplevel_v2_combat_bar:prayer_icon, topstat_prayer:topstat_graphic_prayer, toplevel_v2_combat_bar_mobile:prayer_orb :
+        $struct3 = combatv2_prayer_quickprayers_dummy_struct;
+    case toplevel_v2_combat_bar:health_icon, topstat_hitpoints:icon, toplevel_v2_combat_bar_mobile:hitpoints_icon, toplevel_v2_combat_bar_mobile:health_bar_graphic :
+        $struct3 = combatv2_hp_button_dummy_struct;
+    case toplevel_v2_minimap:run_graphic :
+        if (%option_run = 0) {
+            $graphic2 = navigation_icon_energy_off;
+        } else {
+            $graphic2 = navigation_icon_energy_on;
+        }
+    case toplevel_v2_combat_bar:auto_retaliate_button, toplevel_v2_combat_bar_mobile:adrenaline_icon, toplevel_v2_combat_bar_mobile:combat_bar_graphic :
+        if (%option_nodef = 1) {
+            $graphic2 = rs3_hud_combat_bar_icon_adrenaline_over;
+        } else {
+            $graphic2 = rs3_hud_combat_bar_icon_autoattack_over;
+        }
+    case toplevel_v2_combat_bar:summoning_icon, toplevel_v2_combat_bar_mobile:summoning_orb, topstat_lore:topstat_graphic_lore, lore_stats_side:bobdump_graphic, lore_stats_side:bobdump_graphic_1, lore_stats_side:bobgive_graphic, lore_stats_side:bobgive_graphic_1, lore_stats_side:dismiss_button_graphic, lore_stats_side:dismiss_button_graphic_1, lore_stats_side:call_animal_button_graphic, lore_stats_side:call_animal_button_graphic_1, lore_stats_side:lore_spell_button_graphic, lore_stats_side:lore_spell_button_graphic_1, lore_stats_side:attack_button, lore_stats_side:attack_button_1, lore_stats_side:lore_renew_button_graphic, lore_stats_side:lore_renew_button_graphic_1 :
+        $int4 = enum(component, int, combatv2_summoning_button_component_to_id, $component0);
+        $struct3 = enum(int, struct, combatv2_summoning_button_id_to_struct, $int4);
+}
+if ($struct3 = null) {
+    $int4 = ~script21387($component0);
+    if ($int4 ! -1 & $int4 > 0) {
+        $struct3 = enum(int, struct, thas_index_to_struct, $int4);
+    }
+}
+if ($struct3 ! null) {
+    $graphic2 = struct_param($struct3, combatv2_ability_icon);
+}
+if ($graphic2 = null) {
+    if ($int1 ! -1 & cc_find($component0, $int1) = true) {
+        $graphic2 = cc_getgraphic;
+    } else {
+        $graphic2 = if_getgraphic($component0);
+    }
+}
+return($graphic2);

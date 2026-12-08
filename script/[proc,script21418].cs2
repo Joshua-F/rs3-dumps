@@ -1,36 +1,13 @@
 // 21418
-[proc,script21418](dbrow $dbrow0, int $int1, int $int2, int $int3)(int)
-def_struct $struct4 = db_getfield($dbrow0, adventure_guide_tier:col4, 0);
-def_int $int5 = max($int2, calc(($int3 * 16 + 8) / 9));
-def_int $int6 = calc($int5 * 9 / 16);
-def_int $int7 = calc(($int5 + 2) / 3);
-def_int $int8 = calc(($int6 + 2) / 3);
-def_int $int9 = 0;
-def_graphic $graphic10 = null;
-~cc_add_child_layer(0, $int1++, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, $int5, $int6, ^setsize_abs, ^setsize_abs);
-while ($int9 < 9) {
-    switch_int ($int9) {
-        case 0 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_0);
-        case 1 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_1);
-        case 2 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_2);
-        case 3 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_3);
-        case 4 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_4);
-        case 5 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_5);
-        case 6 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_6);
-        case 7 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_7);
-        case 8 :
-            $graphic10 = struct_param($struct4, loginscreen_background_nxt_8);
-    }
-    ~cc_add_child_graphic(0, $int1++, calc($int9 % 3 * $int7), calc($int9 / 3 * $int8), ^setpos_abs_left, ^setpos_abs_top, $int7, $int8, ^setsize_abs, ^setsize_abs, $graphic10);
-    cc_find_parent;
-    $int9 = calc($int9 + 1);
-}
-return($int1);
+[proc,script21418]
+def_component $component0 = adventure_guide_journey_main:journey_zoom_indicator;
+~cc_add_button($component0, 0, 10, 0, ^setpos_abs_left, ^setpos_abs_bottom, 40, 40, ^setsize_abs, ^setsize_abs, button_icon_neutral, "");
+cc_setonhold("script21424(-1)");
+cc_setonbuttonpressed("script21425(-4)");
+cc_setnoclickthrough(true);
+~cc_add_graphic($component0, 1, 18, 8, ^setpos_abs_left, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_zoom_in_24px,0");
+~cc_add_button($component0, 2, 60, 0, ^setpos_abs_left, ^setpos_abs_bottom, 40, 40, ^setsize_abs, ^setsize_abs, button_icon_neutral, "");
+cc_setonhold("script21424(1)");
+cc_setonbuttonpressed("script21425(4)");
+cc_setnoclickthrough(true);
+~cc_add_graphic($component0, 3, 68, 8, ^setpos_abs_left, ^setpos_abs_bottom, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_zoom_out_24px,0");

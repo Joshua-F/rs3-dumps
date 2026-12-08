@@ -1,8 +1,64 @@
 // 21596
-[proc,script21596](int $int0, int $int1)(int)
-def_string $string0 = "<sprite=21341> ";
+[proc,script21596](component $component0, int $int1, quest $quest2, int $int3, int $int4, int $int5, int $int6, int $int7)(int)
+def_int $int8 = $int3;
+if ($int8 > 18) {
+    $int8 = 18;
+}
+def_int $int9 = calc(10 + $int8 * 18);
+def_int $int10 = calc($int7 - ($int9 - 10));
+if ($int10 < 120) {
+    $int10 = 120;
+}
+def_int $int11 = 18;
+def_int $int12 = 0;
+def_int $int13 = 0;
+def_int $int14 = 0;
+def_boolean $boolean15 = false;
+if ($int3 = 0) {
+    $int11 = 22;
+    $int6 = calc($int6 + 5);
+}
+def_string $string0 = "";
 def_string $string1 = "";
-$string1 = "<$string0><enum(int, string, hunter_method_to_string, $int0)>";
-$int1 = ~script21579("Method", $int1);
-$int1 = ~script21580($string1, $int1);
-return($int1);
+def_string $string2 = "";
+def_string $string3 = ~script21602($int4);
+def_string $string4 = $string2;
+if ($quest2 = null) {
+    return($int6);
+}
+$int12 = quest_param($quest2, quest_id);
+if ($int3 = 0) {
+    ~script21585($int12, $int6);
+}
+$string0 = enum(int, string, ql4_timeline_graph_debugnames, $int12);
+if (compare($string0, "") = 0) {
+    $string0 = "quest_id_<tostring($int12)>";
+}
+$string1 = ~quest_name($quest2);
+$string2 = "<$string1> (<$string0>)";
+$string4 = $string2;
+if (compare($string3, "") ! 0) {
+    $string4 = "<$string3> <$string4>";
+}
+if ($int3 > 18) {
+    $string4 = append($string4, " | deep");
+}
+~script21583($component0, $int1, $int8, $int6, $int11);
+$int13, $int14, $boolean15 = ~script21582($int1, 0);
+if ($boolean15 = false) {
+    return(calc($int6 + $int11));
+}
+if_createchild(^iftype_text, $int13, $int14, $component0);
+cc_setposition($int9, $int6, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize($int10, $int11, ^setsize_abs, ^setsize_abs);
+cc_settextfont(museo_sans_11pt_regular);
+cc_setcolour(~script21603($int4, $int5));
+cc_settextshadow(true);
+cc_setmaxlines(1);
+cc_settext($string4);
+cc_setop(1, "Jump to quest");
+cc_setonclick("script21576($int12)");
+if (~script21587($string4, $int10) = true) {
+    cc_setonmouserepeat("script8799($string4, event_com, event_comsubid)");
+}
+return(calc($int6 + $int11));

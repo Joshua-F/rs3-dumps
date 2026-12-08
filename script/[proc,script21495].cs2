@@ -1,24 +1,24 @@
 // 21495
-[proc,script21495](component $component0, int $int1, int $int2, int $int3, int $int4)
-def_int $int5 = $int2;
-def_int $int6 = 1;
+[proc,script21495](int $int0, int $int1, int $int2, int $int3, int $int4)
+def_component $component5 = adventure_guide_journey_main:main;
+def_int $int6 = 0;
 def_int $int7 = 0;
 def_int $int8 = 0;
 def_int $int9 = 0;
-def_boolean $boolean10 = false;
-if ($int5 > 18) {
-    $int5 = 18;
+if (cc_findbycategory($component5, 0, $int1) = 1) {
+    $int6 = max(0, calc(cc_getscrollheight - cc_getheight));
 }
-while ($int6 <= $int5) {
-    $int8, $int9, $boolean10 = ~script21494($int1, $int6);
-    if ($boolean10 = true) {
-        $int7 = calc(10 + ($int6 - 1) * 18);
-        if_createchild(^iftype_rectangle, $int8, $int9, $component0);
-        cc_setposition($int7, $int3, ^setpos_abs_left, ^setpos_abs_top);
-        cc_setsize(1, $int4, ^setsize_abs, ^setsize_abs);
-        cc_setfill(true);
-        cc_setcolour(0x86a6bf);
-        cc_settrans(95);
-    }
-    $int6 = calc($int6 + 1);
+if (cc_findbycategory($component5, 0, $int2) = 1) {
+    $int7 = cc_getheight;
 }
+if (cc_findbycategory($component5, 0, $int3) = 1) {
+    $int8 = cc_getheight;
+}
+$int9 = calc($int7 - $int8);
+if ($int9 <= 0 | $int6 <= 0) {
+    return;
+}
+if ($int4 = 1) {
+    $int0 = calc($int0 - $int8 / 2);
+}
+~script21496($int1, $int2, $int3, calc(~clamp($int0, 0, $int9) * $int6 / $int9));

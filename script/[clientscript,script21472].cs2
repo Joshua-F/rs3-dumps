@@ -1,6 +1,20 @@
 // 21472
-[clientscript,script21472]
-if_sethide(true, toplevel_v2:loot_inventory_window);
-~script8843(70, 1);
-%loot_inventory_open = 0;
-%loot_previous_active_window = 29;
+[clientscript,script21472](int $int0, int $int1, int $int2)
+$int2 = calc($int2 + 1);
+def_int $int3 = %varclientbit_14825;
+if (%varclientbit_14825 > $int1) {
+    $int3 = max(calc(%varclientbit_14825 - 6), $int1);
+} else if (%varclientbit_14825 < $int1) {
+    $int3 = min(calc(%varclientbit_14825 + 6), $int1);
+}
+if ($int3 ! %varclientbit_14825) {
+    %varclientbit_14825 = $int3;
+    ~script21427(%varclientbit_14805, 6);
+}
+if (%varclientbit_14825 = $int1) {
+    %varclientbit_14825 = $int1;
+    ~script21427(%varclientbit_14805, 6);
+    if_setontimer(null, adventure_guide_journey_main:journey_scroll_events);
+    return;
+}
+if_setontimer("script21472($int0, $int1, $int2)", adventure_guide_journey_main:journey_scroll_events);

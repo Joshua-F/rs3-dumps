@@ -1,13 +1,18 @@
 // 21460
-[proc,script21460]
-def_string $string0 = "Open Grouping System.";
-def_graphic $graphic0 = "rs3_ribbon_icon_grouping_system_60_72,0";
-if_setonmouserepeat("script8799($string0, event_com, -1)", group_child:find_content_button_active);
-if_setonmouserepeat("script8799($string0, event_com, -1)", group_child_dropdown:find_content_button_active);
-if_setonmouserepeat("script8799($string0, event_com, -1)", toplevel_v2_parent_suboverlay_group:find_content_button_active);
-if_setgraphic($graphic0, group_child:find_content_button);
-if_setgraphic($graphic0, group_child_dropdown:find_content_button);
-if_setgraphic($graphic0, toplevel_v2_parent_suboverlay_group:find_content_button);
-if_setop(1, "Open Grouping System", group_child:find_content_button_active);
-if_setop(1, "Open Grouping System", group_child_dropdown:find_content_button_active);
-if_setop(1, "Open Grouping System", toplevel_v2_parent_suboverlay_group:find_content_button_active);
+[proc,script21460](dbrow $dbrow0)(boolean)
+if ($dbrow0 = null) {
+    return(false);
+}
+if (~script21459 = false) {
+    return(true);
+}
+if (%varclientbit_14805 ! 0) {
+    return(false);
+}
+if (%adventure_guide_post_tutorial_onboarding_state = 4 & %uitutorial_current_parent = uitutorial_adventure_guide_journey_blood_pact & db_getfield($dbrow0, adventure_guide_node:col0, 0) = 3) {
+    return(true);
+}
+if (%adventure_guide_post_tutorial_onboarding_state = 8 & %uitutorial_current_parent = uitutorial_adventure_guide_post_blood_pact_combat & db_getfield($dbrow0, adventure_guide_node:col0, 0) = 8) {
+    return(true);
+}
+return(false);

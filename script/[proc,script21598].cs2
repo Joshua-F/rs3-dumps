@@ -1,17 +1,25 @@
 // 21598
-[proc,script21598](struct $struct0, int $int1)(int)
-def_string $string0 = "<sprite=21341> ";
-def_string $string1 = "";
-switch_int (struct_param($struct0, combatv2_which_spellbook)) {
-    case 0 :
-        $string1 = "<$string0>Standard spellbook";
-    case 1 :
-        $string1 = "<$string0>Ancient Magicks";
-    case 2 :
-        $string1 = "<$string0>Lunar spellbook";
+[proc,script21598](component $component0, int $int1, quest $quest2, int $int3, int $int4, int $int5, int $int6)(int, int, int)
+def_enum $enum7 = null;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 0;
+def_string $string0 = "";
+if ($quest2 = null) {
+    return($int5, $int1, 0);
 }
-if (string_length($string1) > 0) {
-    $int1 = ~script21579("Spellbook", $int1);
-    $int1 = ~script21580($string1, $int1);
+$enum7 = enum(quest, enum, ql4_timeline_graph_old_req_notes, $quest2);
+if ($enum7 = null) {
+    return($int5, $int1, 0);
 }
-return($int1);
+$int9 = enum_getoutputcount($enum7);
+while ($int8 < $int9) {
+    $string0 = enum(int, string, $enum7, $int8);
+    if (compare($string0, "") ! 0) {
+        $int5 = ~script21597($component0, $int1, $string0, $int3, 5, $int4, $int5, $int6);
+        $int1 = calc($int1 + 1);
+        $int10 = calc($int10 + 1);
+    }
+    $int8 = calc($int8 + 1);
+}
+return($int5, $int1, $int10);

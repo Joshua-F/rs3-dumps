@@ -1,11 +1,37 @@
 // 21478
-[proc,script21478](quest $quest0)(string, string)
-if (quest_param($quest0, quest_voice_acted) = 2) {
-    return("Voice-Acted:", "This quest is fully voice-acted and features atmospheric music and effects. We suggest you keep your sound on to get the most out of it.");
-} else if (quest_param($quest0, quest_voice_acted) = 1) {
-    return("Voice-Acted:", "This quest is partially voice-acted. We suggest you keep your sound on to get the most out of it.");
-} else if (quest_param($quest0, quest_voice_acted) = 3) {
-    return("Music:", "This quest focuses on music. We suggest you keep your sound effects and music on to get the most out of it.");
-} else {
-    return("", "");
+[proc,script21478](component $component0, component $component1, dbrow $dbrow2)
+if (if_find($component0) = false | if_find($component1) = false) {
+    return;
 }
+def_int $int3 = if_getwidth($component0);
+def_int $int4 = if_getheight($component0);
+if ($int3 <= 0 | $int4 <= 0) {
+    return;
+}
+def_int $int5 = ~script21507;
+def_int $int6 = 330;
+def_int $int7 = 0;
+def_int $int8 = ~script21477;
+switch_int ($int8) {
+    case 0 :
+        $int6 = 330;
+    case 1 :
+        $int6 = 480;
+    case 2 :
+        $int6 = 630;
+}
+$int7 = scale($int6, 3, 4);
+if (db_getfield($dbrow2, adventure_guide_path:col6, 0) <= 1) {
+    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrolling);
+    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrollbar);
+} else {
+    if_setsize(0, 16, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrolling);
+    if_setsize(0, 16, ^setsize_minus, ^setsize_abs, adventure_guide_path_embed:path_scrollbar);
+    $int6 = calc($int6 + 16);
+}
+if_setsize($int7, $int6, ^setsize_abs, ^setsize_abs, adventure_guide_path_embed:left_panel);
+if_setsize($int5, calc(4 * 2), ^setsize_abs, ^setsize_minus, adventure_guide_path_embed:right_panel);
+def_int $int9 = calc($int7 + $int5 + 28);
+def_int $int10 = calc($int6 + 48);
+if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component1);
+if_setsize($int9, $int10, ^setsize_abs, ^setsize_abs, $component1);

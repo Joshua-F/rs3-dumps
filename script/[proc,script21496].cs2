@@ -1,14 +1,21 @@
 // 21496
-[proc,script21496](string $string0)(int)
-def_int $int0 = 0;
-def_int $int1 = 0;
-def_int $int2 = 0;
-while ($int0 < string_length($string0)) {
-    $int2 = string_indexof_string("0123456789", substring($string0, $int0, calc($int0 + 1)), 0);
-    if ($int2 < 0) {
-        return($int1);
-    }
-    $int1 = calc($int1 * 10 + $int2);
-    $int0 = calc($int0 + 1);
+[proc,script21496](int $int0, int $int1, int $int2, int $int3)
+def_component $component4 = adventure_guide_journey_main:main;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+if (cc_findbycategory($component4, 0, $int0) = 1) {
+    $int5 = max(0, calc(cc_getscrollheight - cc_getheight));
+    $int3 = ~clamp($int3, 0, $int5);
+    cc_setscrollpos(0, $int3);
 }
-return($int1);
+if ($int5 <= 0 | $int1 < 0 | $int2 < 0) {
+    return;
+}
+if (cc_findbycategory($component4, 0, $int1) = 1) {
+    $int6 = cc_getheight;
+}
+if (cc_findbycategory($component4, 0, $int2) = 1) {
+    $int7 = calc($int3 * max(0, calc($int6 - cc_getheight)) / $int5);
+    cc_setposition(0, $int7, ^setpos_abs_left, ^setpos_abs_top);
+}

@@ -1,8 +1,10 @@
 // 21284
-[proc,script21284](int $int0)(dbrow)
-def_quest $quest1 = enum(int, quest, ql4_quests, $int0);
-if ($quest1 = null) {
-    return(null);
+[proc,script21284]()(int)
+def_int $int0 = 1000;
+if (~script20935 = 1) {
+    $int0 = calc($int0 + 500);
 }
-db_find(adventure_guide_node:col10, $quest1);
-return(db_findnext);
+if (.%league_active_player = -1) {
+    $int0 = calc($int0 - .%league_relic_combat_havoc_born_hitpoints_debuff);
+}
+return($int0);

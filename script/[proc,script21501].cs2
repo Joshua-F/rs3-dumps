@@ -1,3 +1,68 @@
 // 21501
-[proc,script21501](int $int0)(string)
-return(substring("0123456789ABCDEFGHIJKLMNOPQRSTUVWX", $int0, calc($int0 + 1)));
+[proc,script21501](dbrow $dbrow0, int $int1, int $int2, int $int3, int $int4, int $int5, int $int6)(int)
+def_string $string0 = ~script20688($dbrow0);
+def_dbrow $dbrow7 = ~script21314($dbrow0);
+def_graphic $graphic8 = db_getfield($dbrow0, adventure_guide_node:col7, 0);
+def_graphic $graphic9 = null;
+def_obj $obj10 = null;
+def_int $int11 = 1;
+def_int $int12 = min(128, max(1, calc($int5 - 12)));
+def_int $int13 = 21;
+def_int $int14 = 0;
+def_int $int15 = 0;
+def_int $int16 = 0;
+if ($int5 < 150) {
+    $int13 = 28;
+}
+$int14 = max(16, min(22, calc($int6 - $int13 - 38)));
+$int15 = max(16, min(56, calc($int6 - $int13 - 36)));
+$int16 = calc($int13 + 2 + ($int6 - $int13 - 32 - $int15) / 2);
+if ($graphic8 = null & $dbrow7 ! null) {
+    $graphic8 = db_getfield($dbrow7, adventure_guide_path:col8, 0);
+}
+$graphic9, $obj10 = ~script21200($dbrow0);
+if ($graphic8 = null) {
+    $graphic8 = adventure_guide_parchment_background;
+    $int11 = 0;
+}
+~cc_add_child_layer(0, $int2++, $int3, $int4, ^setpos_abs_left, ^setpos_abs_top, $int5, $int6, ^setsize_abs, ^setsize_abs);
+~cc_add_child_graphic(0, $int2++, 1, calc($int13 + 1), ^setpos_abs_left, ^setpos_abs_top, calc($int5 - 2), calc($int6 - $int13 - 2), ^setsize_abs, ^setsize_abs, $graphic8);
+cc_find_parent;
+~cc_add_child_rect(0, $int2++, 1, 1, ^setpos_abs_left, ^setpos_abs_top, calc($int5 - 2), $int13, ^setsize_abs, ^setsize_abs, null);
+cc_setcolour(0x302c27);
+cc_setfill(true);
+cc_find_parent;
+~cc_add_child_rect(0, $int2++, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, null);
+cc_setcolour(0x8b713b);
+cc_setfill(false);
+cc_find_parent;
+~script20481(0, $int2++, 0, 1, ^setpos_abs_centre, ^setpos_abs_top, 12, $int13, ^setsize_minus, ^setsize_abs, text_body_default, $string0, 15777401, ^settextalign_centre, ^settextalign_centre);
+~script16926(fonts_notosans_regular, 1, 12, 12);
+cc_setmaxlines(1);
+cc_setonmouserepeat("script8799($string0, event_com, event_comsubid)");
+cc_find_parent;
+if ($int11 = 0) {
+    ~cc_add_child_graphic(0, $int2++, 0, $int16, ^setpos_abs_centre, ^setpos_abs_top, $int15, $int15, ^setsize_abs, ^setsize_abs, $graphic9);
+    if ($obj10 ! null) {
+        cc_setobject_highres($obj10);
+    }
+    cc_find_parent;
+} else {
+    ~cc_add_child_graphic(0, $int2++, 5, calc($int13 + 5), ^setpos_abs_left, ^setpos_abs_top, $int14, $int14, ^setsize_abs, ^setsize_abs, node_circle_normal);
+    cc_find_parent;
+    ~cc_add_child_graphic(0, $int2++, 9, calc($int13 + 9), ^setpos_abs_left, ^setpos_abs_top, calc($int14 - 8), calc($int14 - 8), ^setsize_abs, ^setsize_abs, $graphic9);
+    if ($obj10 ! null) {
+        cc_setobject_highres($obj10);
+    }
+    cc_find_parent;
+}
+~cc_add_child_button(0, $int2++, 0, 6, ^setpos_abs_centre, ^setpos_abs_bottom, $int12, 24, ^setsize_abs, ^setsize_abs, button_default, "Show in Journey");
+cc_setop(1, "Select");
+if (~script21412($dbrow0) = true) {
+    cc_setopbase("<col=F8D56B><$string0>");
+} else {
+    cc_setopbase("<col=B8D1D1><$string0>");
+}
+cc_settextfont(notosans_12);
+cc_setonop("script21502($int1)");
+return($int2);

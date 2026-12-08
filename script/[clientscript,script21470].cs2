@@ -1,0 +1,19 @@
+// 21470
+[clientscript,script21470](int $int0)
+def_int $int1 = ~script21463;
+%varclientbit_14825 = min(calc(%varclientbit_14825 + 6), $int1);
+~script21427(%varclientbit_14805, 11);
+def_int $int2 = if_getscrollx(adventure_guide_journey_main:journey_scroll_layer);
+def_int $int3 = if_getscrolly(adventure_guide_journey_main:journey_scroll_layer);
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int0, 0) = 1) {
+    $int2 = calc(cc_getx + cc_getwidth / 2 - if_getwidth(adventure_guide_journey_main:journey_scroll_layer) / 2);
+    $int3 = calc(cc_gety + cc_getheight / 2 - if_getheight(adventure_guide_journey_main:journey_scroll_layer) / 2);
+}
+if_setscrollpos($int2, $int3, adventure_guide_journey_main:journey_scroll_layer);
+~script21621(adventure_guide_journey_main:journey_scroll_events, adventure_guide_journey_main:journey_scroll_layer);
+if (%varclientbit_14825 >= $int1) {
+    %varclientbit_14828 = 1;
+    if_setontimer(null, adventure_guide_journey_main:journey_scroll_events);
+    return;
+}
+if_setontimer("script21470($int0)", adventure_guide_journey_main:journey_scroll_events);

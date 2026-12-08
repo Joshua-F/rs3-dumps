@@ -1,37 +1,12 @@
 // 21397
-[proc,script21397](component $component0, component $component1, dbrow $dbrow2)
-if (if_find($component0) = false | if_find($component1) = false) {
-    return;
+[proc,script21397](component $component0, component $component1, boolean $boolean2)(int)
+def_int $int3 = ~script21398($component0, $component1, $boolean2);
+if ($int3 <= 0) {
+    ~script20480($component0, 131, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 240, 18, ^setsize_abs, ^setsize_abs, text_body_default, "No paths available.<br><br>Update any search terms or update your filter selection.", 16777215, ^settextalign_centre, ^settextalign_centre);
+    cc_settextalign(^settextalign_centre, ^settextalign_centre, 16);
+    return(0);
 }
-def_int $int3 = if_getwidth($component0);
-def_int $int4 = if_getheight($component0);
-if ($int3 <= 0 | $int4 <= 0) {
-    return;
+if ($int3 < if_getheight(if_getparentlayer($component0))) {
+    return(0);
 }
-def_int $int5 = ~script21426;
-def_int $int6 = 330;
-def_int $int7 = 0;
-def_int $int8 = ~script21396;
-switch_int ($int8) {
-    case 0 :
-        $int6 = 330;
-    case 1 :
-        $int6 = 480;
-    case 2 :
-        $int6 = 630;
-}
-$int7 = scale($int6, 3, 4);
-if (db_getfield($dbrow2, adventure_guide_path:col6, 0) <= 1) {
-    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrolling);
-    if_setsize(0, 0, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrollbar);
-} else {
-    if_setsize(0, 16, ^setsize_minus, ^setsize_minus, adventure_guide_path_embed:path_scrolling);
-    if_setsize(0, 16, ^setsize_minus, ^setsize_abs, adventure_guide_path_embed:path_scrollbar);
-    $int6 = calc($int6 + 16);
-}
-if_setsize($int7, $int6, ^setsize_abs, ^setsize_abs, adventure_guide_path_embed:left_panel);
-if_setsize($int5, calc(4 * 2), ^setsize_abs, ^setsize_minus, adventure_guide_path_embed:right_panel);
-def_int $int9 = calc($int7 + $int5 + 28);
-def_int $int10 = calc($int6 + 48);
-if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre, $component1);
-if_setsize($int9, $int10, ^setsize_abs, ^setsize_abs, $component1);
+return($int3);

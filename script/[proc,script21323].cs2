@@ -1,32 +1,26 @@
 // 21323
-[proc,script21323](dbrow $dbrow0, int $int1, boolean $boolean2, int $int3)
-switch_int ($int1) {
-    case 0 :
-        cc_setgraphic(null);
-        return;
-    case 3 :
-        cc_setgraphic(rs_mobile_icon_lock_128px);
-        cc_settrans(0);
-        return;
-    case 1 :
-        cc_settrans(191);
-    case 2 :
-        if ($boolean2 = true) {
-            cc_settrans(128);
-        } else {
-            cc_settrans(0);
-        }
+[proc,script21323](int $int0, int $int1)(string)
+def_string $string0 = tostring($int0);
+if ($int1 = 1) {
+    $string0 = tostring_localised($int0, true);
 }
-def_graphic $graphic4 = null;
-def_obj $obj5 = null;
-$graphic4, $obj5 = ~script10676($dbrow0);
-if ($obj5 ! null) {
-    if ($int3 ! -1) {
-        $int3 = scale($int3, 16384, 6554);
-        cc_setsize($int3, scale($int3, 36, 32), ^setsize_abs, ^setsize_abs);
-        cc_setposition(2, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+if (map_lang = 3) {
+    if ($int0 = 1) {
+        return("<$string0>º");
+    } else {
+        return($string0);
     }
-    cc_setobject_highres($obj5);
-    return;
 }
-cc_setgraphic($graphic4);
+if ($int0 >= 11 & $int0 <= 13) {
+    return("<$string0>th");
+}
+switch_int (calc($int0 % 10)) {
+    case 1 :
+        return("<$string0>st");
+    case 2 :
+        return("<$string0>nd");
+    case 3 :
+        return("<$string0>rd");
+    case default :
+        return("<$string0>th");
+}

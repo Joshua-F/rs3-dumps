@@ -1,0 +1,59 @@
+// 21881
+[proc,script21881]
+def_component $component0 = text_tooltip:tooltip_dynamic_text;
+def_int $int1 = cc_param(toplevel_v2_tooltip_param_int0);
+db_find(agility_site:col0, $int1);
+def_dbrow $dbrow2 = db_findnext;
+if ($dbrow2 = null) {
+    return;
+}
+def_int $int3 = calc(200 + 50);
+if (~script6431 = true) {
+    $int3 = 300;
+}
+def_int $int4 = db_getfieldcount($dbrow2, agility_site:col2);
+if ($int4 <= 0) {
+    return;
+}
+def_string $string0 = db_getfield($dbrow2, agility_site:col1, 0);
+def_struct $struct5 = db_getfield($dbrow2, agility_site:col2, 0);
+if ($struct5 = null) {
+    return;
+}
+if (string_length($string0) = 0) {
+    $string0 = struct_param($struct5, skillguide_name);
+}
+def_int $int6 = ~script14747($component0, 0, 0, $int3, $string0, -1, 0);
+$int6 = ~script14748($component0, 0, $int6);
+def_int $int7 = 0;
+def_struct $struct8 = null;
+def_int $int9 = -1;
+def_int $int10 = 0;
+def_int $int11 = 0;
+def_int $int12 = 0;
+def_int $int13 = 0;
+def_int $int14 = 0;
+def_int $int15 = 0;
+def_string $string1 = "";
+def_int $int16 = 0;
+while ($int7 < $int4) {
+    $struct8 = db_getfield($dbrow2, agility_site:col2, $int7);
+    if ($struct8 ! null) {
+        $int9, $int6 = ~script14749($component0, 0, $int6, calc($int7 + 1), 0);
+        $int10 = $int6;
+        $int11 = struct_param($struct8, skillguide_level);
+        $int12 = calc(4 + 4);
+        $int14 = calc($int12 + 35 + 3 * 4);
+        $int15 = calc($int3 - $int14 - 4);
+        $int6 = ~script14757($component0, $int14, $int6, $int15, struct_param($struct8, skillguide_name), 16777215);
+        $string1 = struct_param($struct8, skillguide_info);
+        if (string_length($string1) > 0) {
+            $int6 = ~script14758($component0, $int14, $int6, $int15, $string1, 16777215);
+        }
+        $int13 = ~script14761($component0, $int12, calc($int10 + 2), 35, 8, $int11, 16777215);
+        $int16 = max(calc($int6 - $int10), calc($int13 - $int10 + 2));
+        $int6 = ~script14750($component0, $int9, calc($int10 + $int16), 0);
+    }
+    $int7 = calc($int7 + 1);
+}
+if_setsize($int3, calc($int6 - 2), ^setsize_abs, ^setsize_abs, $component0);

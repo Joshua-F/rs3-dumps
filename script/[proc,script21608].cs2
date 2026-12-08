@@ -1,9 +1,20 @@
 // 21608
-[proc,script21608](stat $stat0, int $int1, quest $quest2)(string)
-def_string $string0 = null;
-if (~ql4_skill_requirements($quest2) = false) {
-    $string0 = "Level <tostring($int1)> <enum_string(stat_to_string, $stat0)> is one of the requirements for <col=FFCB05><~quest_name($quest2)></col>.";
-} else {
-    $string0 = "You now have all the levels you need for <col=FFCB05><~quest_name($quest2)></col>.";
+[proc,script21608](struct $struct0, enum $enum1, int $int2, boolean $boolean3, int $int4)
+if ($int2 = -1) {
+    $int2 = calc(enum_getoutputcount($enum1) - 1);
 }
-return($string0);
+def_int $int5 = struct_param($struct0, settings_actionbar_preset_id);
+def_int $int6 = 0;
+def_string $string0 = "";
+while ($int6 <= $int2) {
+    $string0 = enum(int, string, $enum1, $int6);
+    if ($int6 = 0 & $int5 > 0) {
+        $string0 = "Action Bar Preset <tostring($int5)>";
+    }
+    cc_list_addentry($int6, $string0, null);
+    if ($int6 = $int4) {
+        cc_list_setisselected($int6, true, false);
+    }
+    $int6 = calc($int6 + 1);
+}
+cc_setenabled(~negate_bool($boolean3));

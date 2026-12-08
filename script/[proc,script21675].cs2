@@ -1,11 +1,9 @@
 // 21675
-[proc,script21675](int $int0)(string, string)
-def_dbrow $dbrow1 = ~script21669($int0);
-if (~script6769($dbrow1) = false) {
-    return("", "");
-}
-def_string $string0 = ~script10267($dbrow1, 0);
-def_string $string1 = ~script10267($dbrow1, 2);
-def_dbrow $dbrow2 = ~script19645($dbrow1);
-def_coord $coord3 = db_getfield($dbrow1, adventure_guide_node:col28, 0);
-return($string0, $string1);
+[proc,script21675](string $string0, int $int0)(int)
+def_component $component1 = skillguide:entry_list_tooltip_content_layer;
+def_int $int2 = if_getwidth($component1);
+def_int $int3 = 8;
+def_int $int4 = ~script20478($string0, calc($int2 - $int3 * 4), text_body_default, 0);
+~cc_add_rect($component1, if_getnextsubid($component1), $int3, $int0, ^setpos_abs_left, ^setpos_abs_top, calc($int2 - $int3 * 2), calc($int4 + $int3 * 2), ^setsize_abs, ^setsize_abs, rect_dark);
+~cc_add_text($component1, if_getnextsubid($component1), calc($int3 * 2), calc($int0 + $int3), ^setpos_abs_left, ^setpos_abs_top, calc($int2 - $int3 * 4), $int4, ^setsize_abs, ^setsize_abs, text_body_default, $string0);
+return(calc($int0 + $int4 + $int3 * 3));

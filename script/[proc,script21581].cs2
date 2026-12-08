@@ -1,7 +1,12 @@
 // 21581
-[proc,script21581](int $int0)(int)
-def_component $component1 = skillguide:entry_list_tooltip_content_layer;
-def_int $int2 = if_getwidth($component1);
-def_int $int3 = 8;
-~script76(skillguide:entry_list_tooltip_content_layer, $int3, $int0, calc($int2 - $int3 * 2));
-return(calc($int0 + ($int3 - 2)));
+[proc,script21581](int $int0)(int, int, boolean)
+def_int $int1 = 0;
+if ($int0 <= 4095) {
+    return(0, $int0, true);
+}
+$int0 = calc($int0 - 4096);
+$int1 = calc(1 + $int0 / 256);
+if ($int1 > 234) {
+    return(0, 0, false);
+}
+return($int1, calc($int0 % 256), true);

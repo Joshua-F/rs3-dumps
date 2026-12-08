@@ -1,18 +1,84 @@
 // 21399
-[proc,script21399](dbrow $dbrow0, boolean $boolean1)
-if (if_getwidth(adventure_guide_path_embed:mainmodal_window) <= 0) {
-    if_setontimer("script21400($dbrow0, $boolean1)", adventure_guide_path_embed:resize_backup);
-    return;
+[proc,script21399](component $component0, component $component1, dbrow $dbrow2, int $int3, int $int4, int $int5, int $int6, boolean $boolean7, int $int8, boolean $boolean9, int $int10)(boolean)
+def_int $int11 = db_getfield($dbrow2, adventure_guide_path:col0, 0);
+def_int $int12 = calc($int11 * 6);
+def_int $int13 = 0;
+def_int $int14 = 0;
+switch_int (%varclientbit_14821) {
+    case 1 :
+        if ($boolean9 = false) {
+            return(false);
+        }
+    case 3 :
+        if ($int10 > 0) {
+            return(false);
+        }
+    case 2 :
+        if ($int10 <= 0 | $boolean9 = true) {
+            return(false);
+        }
 }
-if ($dbrow0 = null) {
-    if_setontimer(null, adventure_guide_path_embed:resize_backup);
-    ~script21395;
-    return;
+if ($boolean7 = true & cc_find($component0, calc($int11 * 6)) = true & .cc_find($component1, $int11) = true) {
+    cc_setposition($int3, $int4, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize($int5, $int6, ^setsize_abs, ^setsize_abs);
+    .cc_setposition($int3, $int4, ^setpos_abs_left, ^setpos_abs_top);
+    .cc_setsize($int5, $int6, ^setsize_abs, ^setsize_abs);
+    return(true);
 }
-def_component $component2 = adventure_guide_path_embed:path_scrolling;
-def_component $component3 = adventure_guide_path_embed:path_contents;
-if ($boolean1 = false) {
-    cc_deleteall($component3);
+def_string $string0 = db_getfield($dbrow2, adventure_guide_path:col1, 0);
+def_string $string1 = "--";
+def_int $int15 = 15777401;
+def_int $int16 = 15777401;
+if ($int10 >= 0) {
+    $string1 = "<tostring($int10)>%";
+    if ($int10 ! 0) {
+        $int16 = 16448000;
+    }
 }
-if_setontimer(null, adventure_guide_path_embed:resize_backup);
-~script21401($component2, $component3, $dbrow0, $boolean1);
+if ($boolean9 = true) {
+    $int15 = 3340850;
+    $int16 = 3340850;
+    $string1 = "Complete";
+}
+if ($int8 = 0) {
+    $int15 = 7829367;
+    $int16 = 7829367;
+    $string1 = "Locked";
+}
+~if_add_child_layer($component1, 0, $int11, $int3, $int4, ^setpos_abs_left, ^setpos_abs_top, $int5, $int6, ^setsize_abs, ^setsize_abs);
+cc_setopbase($string0);
+if ($int8 = 1) {
+    cc_setop(1, "Open path");
+} else {
+    cc_setop(1, "View lock reason");
+}
+cc_setonop("script21401(event_com, event_comsubid, $int11, $dbrow2)");
+~if_add_child_layer($component0, 0, $int12, $int3, $int4, ^setpos_abs_left, ^setpos_abs_top, $int5, $int6, ^setsize_abs, ^setsize_abs);
+~script17601(0, calc($int12 + 1), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, groupbox_headerless_modal_frame, "");
+cc_setmargins(4, 32, 4, 4);
+cc_setnoclickthrough(false);
+~cc_add_child_graphic(0, calc($int12 + 3), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, null);
+~script21407($dbrow2);
+if ($int8 = 0) {
+    cc_setcolour(0x777777);
+    cc_settrans(128);
+} else if ($boolean9 = true) {
+    cc_settrans(64);
+}
+cc_setnoclickthrough(false);
+cc_find_parent;
+cc_find_parent;
+~script20481(0, calc($int12 + 2), 6, 3, ^setpos_abs_left, ^setpos_abs_top, 12, 24, ^setsize_minus, ^setsize_abs, text_title_window, $string0, $int15, ^settextalign_centre, ^settextalign_centre);
+cc_setmaxlines(2);
+cc_setnoclickthrough(false);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
+~script20481(0, calc($int12 + 4), 0, 10, ^setpos_abs_centre, ^setpos_abs_bottom, 80, 14, ^setsize_abs, ^setsize_abs, text_title_window, $string1, $int16, ^settextalign_centre, ^settextalign_centre);
+cc_setnoclickthrough(false);
+if ($int8 = 0) {
+    ~cc_add_child_graphic(0, calc($int12 + 5), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 48, 48, ^setsize_abs, ^setsize_abs, rs_mobile_icon_lock_128px);
+    cc_setnoclickthrough(false);
+} else if ($boolean9 = true) {
+    ~cc_add_child_graphic(0, calc($int12 + 5), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 96, 96, ^setsize_abs, ^setsize_abs, rs3_icon_tick);
+    cc_setnoclickthrough(false);
+}
+return(true);

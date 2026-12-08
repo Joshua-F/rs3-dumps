@@ -1,39 +1,17 @@
 // 21302
-[proc,script21302](obj $obj0, int $int1)(int)
-if ($int1 = -1) {
-    $int1 = ~script21296($obj0);
+[proc,script21302](dbrow $dbrow0)(int, int)
+if ($dbrow0 = null) {
+    return(0, 0);
 }
-if ($int1 = 0) {
-    return(0);
+def_int $int1 = db_getfieldcount($dbrow0, adventure_guide_path:col9);
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+while ($int2 < $int1) {
+    $dbrow4 = db_getfield($dbrow0, adventure_guide_path:col9:3, $int2);
+    if (~script20678($dbrow4) = true & ~script21313($dbrow4) = true) {
+        $int3 = calc($int3 + 1);
+    }
+    $int2 = calc($int2 + 1);
 }
-if (enum_hasoutput(int, farming_keys_trees_claimxp, $int1) = true) {
-    return(enum(int, int, farming_keys_trees_claimxp, $int1));
-}
-if (enum_hasoutput(int, farming_keys_fruit_trees_claimxp, $int1) = true) {
-    return(enum(int, int, farming_keys_fruit_trees_claimxp, $int1));
-}
-if (enum_hasoutput(int, farming_keys_bushes_claimxp, $int1) = true) {
-    return(enum(int, int, farming_keys_bushes_claimxp, $int1));
-}
-switch_int ($int1) {
-    case 31 :
-        return(3740);
-    case 53 :
-        return(22500);
-    case 77 :
-        return(27000);
-    case 101 :
-        return(58887);
-    case 125 :
-        return(194011);
-    case 34 :
-        return(120960);
-    case 44 :
-        switch_obj ($obj0) {
-            case spirit_tree_seed, plantpot_spirit_tree_sapling :
-                return(193018);
-            case elder_tree_seed, plantpot_elder_tree_sapling :
-                return(231621);
-        }
-}
-return(0);
+return($int3, $int1);
