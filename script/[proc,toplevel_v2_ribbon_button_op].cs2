@@ -33,7 +33,14 @@ if ($int2 ! -1) {
                     if (~toplevel_v2_events_available = false) {
                         return;
                     }
-                    ~toplevel_v2_ribbon_button_op_parent($int2, 6);
+                    $int1 = ~toplevel_v2_parent_get_last_open_tab($int2);
+                    if (~toplevel_v2_parent_tab_unlocked($int2, $int1) = 0) {
+                        $int1 = ~toplevel_v2_parent_tab_unlocked($int2, -1);
+                    }
+                    if ($int1 = -1) {
+                        return;
+                    }
+                    ~toplevel_v2_ribbon_button_op_parent($int2, $int1);
                 }
             } else {
                 ~toplevel_v2_ribbon_click_quickchild(18, 0);
