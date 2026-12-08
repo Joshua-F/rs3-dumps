@@ -19,24 +19,25 @@ def_component $component8 = rewardshop:item_preview_layer;
 def_component $component9 = rewardshop:item_preview_outfit_layer;
 def_component $component10 = rewardshop:item_preview_pet_layer;
 def_component $component11 = rewardshop:item_preview_anim_layer;
-def_component $component12 = rewardshop:item_preview_title_layer;
-def_component $component13 = rewardshop:item_graphic;
-def_component $component14 = rewardshop:item_model;
-def_component $component15 = rewardshop:item_background;
-def_component $component16 = rewardshop:info_panel_scrolling_layer;
-def_component $component17 = rewardshop:info_panel_scrollbar_layer;
-def_struct $struct18 = null;
+def_component $component12 = rewardshop:item_preview_construction_layer;
+def_component $component13 = rewardshop:item_preview_title_layer;
+def_component $component14 = rewardshop:item_graphic;
+def_component $component15 = rewardshop:item_model;
+def_component $component16 = rewardshop:item_background;
+def_component $component17 = rewardshop:info_panel_scrolling_layer;
+def_component $component18 = rewardshop:info_panel_scrollbar_layer;
 def_struct $struct19 = null;
-def_npc $npc20 = null;
-def_obj $obj21 = struct_param($struct0, rewardshop_obj);
-def_int $int22 = 0;
-$struct18, $struct19, $int22 = ~script326($struct0);
-def_dbrow $dbrow23 = null;
-if ($obj21 ! null) {
-    $dbrow23 = oc_param($obj21, mtxmgt_interface_positioning);
+def_struct $struct20 = null;
+def_npc $npc21 = null;
+def_obj $obj22 = struct_param($struct0, rewardshop_obj);
+def_int $int23 = 0;
+$struct19, $struct20, $int23 = ~script326($struct0);
+def_dbrow $dbrow24 = null;
+if ($obj22 ! null) {
+    $dbrow24 = oc_param($obj22, mtxmgt_interface_positioning);
 }
-if ($struct18 ! null) {
-    $dbrow23 = struct_param($struct18, mtxmgt_interface_positioning);
+if ($struct19 ! null) {
+    $dbrow24 = struct_param($struct19, mtxmgt_interface_positioning);
 }
 if (~script6431 = true) {
     if_setsize(300, 208, ^setsize_abs, ^setsize_abs, $component5);
@@ -52,61 +53,64 @@ if_sethide(true, $component12);
 if_sethide(true, $component13);
 if_sethide(true, $component14);
 if_sethide(true, $component15);
+if_sethide(true, $component16);
 if_setmodel(null, $component9);
 if_setmodel(null, $component10);
 cc_deleteall($component11);
-def_int $int24 = if_getheight($component8);
-def_enum $enum25 = struct_param($struct0, mtxmgt_object_outfit_enum);
+def_int $int25 = if_getheight($component8);
+def_enum $enum26 = struct_param($struct0, mtxmgt_object_outfit_enum);
 if (struct_param($struct0, mtxmgt_object_outfit_gender_variants) = true) {
-    $enum25 = enum(int, enum, $enum25, gender);
+    $enum26 = enum(int, enum, $enum26, gender);
 }
 ~spinner_create($component6, 3, -1);
-switch_int ($int22) {
+switch_int ($int23) {
     case 2 :
-        ~script17960($struct18, $obj21, $enum25, $component6, $component7, $component9, $component8, $component6, $dbrow23);
+        ~script17960($struct19, $obj22, $enum26, $component6, $component7, $component9, $component8, $component6, $dbrow24);
     case 5 :
-        $npc20 = ~script17962($struct19);
-        ~script17958($struct18, $npc20, ~script17961($npc20, $struct18), $component6, $component7, $component10, $component8, $component6, 50, $dbrow23);
+        $npc21 = ~script17962($struct20);
+        ~script17958($struct19, $npc21, ~script17961($npc21, $struct19), $component6, $component7, $component10, $component8, $component6, 50, $dbrow24);
     case 4 :
-        ~script17956($struct18, $component6, $component7, $component11, $component8, $component6, 50, $dbrow23);
+        ~script17956($struct19, $component6, $component7, $component11, $component8, $component6, 50, $dbrow24);
+    case 7 :
+        ~script616($component6, $component7, $component12, $component8, struct_param($struct0, mtxmgt_furniture_dbrow), $dbrow24, struct_param($struct0, mtxmgt_preview_prevent_rotation), struct_param($struct0, marketplace_preview_furniture_obj_override), struct_param($struct0, marketplace_preview_furniture_anim));
     case default :
         if_sethide(true, $component8);
         if_setsize(0, 0, ^setsize_abs, ^setsize_abs, $component8);
         if_setsize(300, 208, ^setsize_abs, ^setsize_abs, $component5);
-        if_sethide(false, $component15);
-        if ($int22 = 3) {
-            if_sethide(false, $component12);
-            if_setsize(32, 40, ^setsize_minus, ^setsize_abs, $component15);
-            if_settext(~player_title_get(struct_param($struct18, mtxmgt_title_id), gender), $component12);
-        } else if (struct_param($struct0, rewardshop_icon) ! null) {
+        if_sethide(false, $component16);
+        if ($int23 = 3) {
             if_sethide(false, $component13);
-            if_setsize(40, 40, ^setsize_abs, ^setsize_abs, $component15);
-            if_setgraphic(struct_param($struct0, rewardshop_icon), $component13);
-        } else {
+            if_setsize(32, 40, ^setsize_minus, ^setsize_abs, $component16);
+            if_settext(~player_title_get(struct_param($struct19, mtxmgt_title_id), gender), $component13);
+        } else if (struct_param($struct0, rewardshop_icon) ! null) {
             if_sethide(false, $component14);
-            if_setsize(40, 40, ^setsize_abs, ^setsize_abs, $component15);
-            if_setobject(~script14453($struct0, $obj21), struct_param($struct0, rewardshop_obj_count), $component14);
+            if_setsize(40, 40, ^setsize_abs, ^setsize_abs, $component16);
+            if_setgraphic(struct_param($struct0, rewardshop_icon), $component14);
+        } else {
+            if_sethide(false, $component15);
+            if_setsize(40, 40, ^setsize_abs, ^setsize_abs, $component16);
+            if_setobject(~script14453($struct0, $obj22), struct_param($struct0, rewardshop_obj_count), $component15);
         }
-        $int24 = if_getheight($component15);
+        $int25 = if_getheight($component16);
 }
-def_int $int26 = ~script7593(if_gettext($component1), if_getwidth($component1), if_getfontmetrics($component1), 0);
-def_int $int27 = 28;
-if ($int26 > $int27) {
-    $int27 = $int26;
+def_int $int27 = ~script7593(if_gettext($component1), if_getwidth($component1), if_getfontmetrics($component1), 0);
+def_int $int28 = 28;
+if ($int27 > $int28) {
+    $int28 = $int27;
 }
-if_setsize(0, $int27, ^setsize_minus, ^setsize_abs, $component1);
-def_int $int28 = ~script7593(if_gettext($component2), if_getwidth($component2), if_getfontmetrics($component2), 0);
-def_int $int29 = 16;
-if ($int28 > $int29) {
-    $int29 = $int28;
+if_setsize(0, $int28, ^setsize_minus, ^setsize_abs, $component1);
+def_int $int29 = ~script7593(if_gettext($component2), if_getwidth($component2), if_getfontmetrics($component2), 0);
+def_int $int30 = 16;
+if ($int29 > $int30) {
+    $int30 = $int29;
 }
-if_setsize(0, $int29, ^setsize_minus, ^setsize_abs, $component2);
+if_setsize(0, $int30, ^setsize_minus, ^setsize_abs, $component2);
 if_setposition(0, calc(if_getheight($component2) + 2), ^setpos_abs_right, ^setpos_abs_bottom, $component1);
-def_int $int30 = calc($int24 + $int26 + $int28 + 8 * 2);
-cc_deleteall($component17);
-if_setscrollsize(0, 0, $component16);
-if_setscrollpos(0, 0, $component16);
-if ($int30 > if_getheight($component16)) {
-    if_setscrollsize(0, $int30, $component16);
-    ~rs3_scrollbar_vertical($component17, $component16);
+def_int $int31 = calc($int25 + $int27 + $int29 + 8 * 2);
+cc_deleteall($component18);
+if_setscrollsize(0, 0, $component17);
+if_setscrollpos(0, 0, $component17);
+if ($int31 > if_getheight($component17)) {
+    if_setscrollsize(0, $int31, $component17);
+    ~rs3_scrollbar_vertical($component18, $component17);
 }

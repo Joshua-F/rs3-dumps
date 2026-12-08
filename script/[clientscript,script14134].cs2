@@ -28,11 +28,13 @@ if ($boolean7 = true) {
     $string0 = "<$string0> - Not stored";
 }
 if (cc_find(toolbelt_v2:toolbelt_click_layer, calc($int3 - 1)) = true) {
+    cc_clearops;
     cc_setop(1, "View <$string1><oc_name($obj6)></col>");
     if (struct_param($struct5, toolbelt_allow_remove) = 1 & $boolean7 = true) {
         cc_setop(2, "Remove <$string1><oc_name($obj6)></col>");
-    } else if ($obj6 = trail_sextant & $boolean7 = true) {
-        cc_setop(2, "Look through <$string1><oc_name($obj6)></col>");
+    }
+    if ($boolean7 = true & compare(struct_param($struct5, toolbelt_special_op), "") ! 0 & (map_members = true | oc_members($obj6) = 0)) {
+        cc_setop(3, "<struct_param($struct5, toolbelt_special_op)> <$string1><oc_name($obj6)></col>");
     }
     cc_setonop("toolbelt_info_panel($struct5, $obj6, $boolean7, $int2, calc($int2 - (14 + 20)), event_op)");
 }
