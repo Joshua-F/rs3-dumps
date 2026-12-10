@@ -1,3 +1,27 @@
 // 21451
-[clientscript,script21451]
-~script19426(0);
+[clientscript,script21451](int $int0, int $int1, int $int2, int $int3, int $int4, int $int5, int $int6, int $int7, int $int8)
+def_component $component9 = adventure_guide_journey_main:journey_scroll_layer;
+def_component $component10 = adventure_guide_journey_main:left_panel;
+$int4 = calc($int4 + 1);
+if_setposition(calc($int0 + ($int2 - $int0) / $int5 * $int4), calc($int1 + ($int3 - $int1) / $int5 * $int4), ^setpos_abs_left, ^setpos_abs_top, $component9);
+if ($int4 = $int5) {
+    if ($int7 = 1) {
+        ~script21427($int6, 4);
+        $int4 = 0;
+        if ($int8 = 1) {
+            $int3 = 0;
+            $int1 = calc(0 - if_getheight($component9));
+        } else {
+            $int3 = 0;
+            $int1 = if_getheight($component9);
+        }
+        if_setontimer("script21451($int0, $int1, $int2, $int3, $int4, $int5, $int6, 0, $int8)", $component10);
+    } else {
+        if_setposition($int2, $int3, ^setpos_abs_left, ^setpos_abs_top, $component9);
+        if_setontimer(null, $component10);
+        %adventure_guide_tier_tranisition_in_progress = false;
+        ~script21432(~script20640, 0);
+    }
+} else {
+    if_setontimer("script21451($int0, $int1, $int2, $int3, $int4, $int5, $int6, $int7, $int8)", $component10);
+}

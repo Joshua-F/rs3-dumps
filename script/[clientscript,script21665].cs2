@@ -1,38 +1,111 @@
 // 21665
-[clientscript,script21665](component $component0, int $int1, int $int2, int $int3, int $int4, int $int5)
-def_int $int6 = ui_getcategory($int1);
-def_int $int7 = -1;
-def_dbrow $dbrow8 = null;
-def_int $int9 = 0;
-switch_int ($int2) {
-    case 11 :
-        $dbrow8 = ~script3824($int3);
-        if ($dbrow8 = null) {
-            return;
+[clientscript,script21665](int $int0, int $int1, struct $struct2, dbrow $dbrow3)
+.cc_create(skillguide:entry_list_image_layer, ^iftype_graphic, if_getnextsubid(skillguide:entry_list_image_layer));
+.cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
+.cc_setposition(6, calc($int1 + 6), ^setpos_abs_left, ^setpos_abs_top);
+def_int $int4 = 0;
+if ($struct2 ! null) {
+    $dbrow3 = struct_param($struct2, skillguide_data_dbrow);
+    if (struct_param($struct2, skillguide_info_recipe_derived) = 1) {
+        $int4 = 1;
+    }
+}
+def_obj $obj5 = ~skillguide_item($struct2, $dbrow3);
+def_stat $stat6 = enum(int, stat, int_to_stat, ~skillguide_skill($struct2, $dbrow3));
+def_int $int7 = ~skillguide_level($struct2, $dbrow3);
+def_boolean $boolean8 = ~skillguide_members($struct2, $dbrow3);
+def_string $string0 = ~skillguide_name($struct2, $dbrow3);
+def_struct $struct9 = struct_param($struct2, skillguide_data_struct);
+if (struct_param($struct2, skillguide_info_recipe_derived) = 1) {
+    $int4 = 1;
+}
+if ($obj5 ! null) {
+    if (string_length($string0) < 1) {
+        $string0 = oc_name($obj5);
+    }
+    if (oc_param($obj5, recipe_requirement_type_1) > 0 & oc_param($obj5, recipe_requirement_type_1) ! 62 & oc_param($obj5, recipe_requirement_type_2) = 0 & oc_param($obj5, recipe_requirement_type_1) = %skillguide_skill_clicked) {
+        $stat6 = enum(int, stat, int_to_stat, oc_param($obj5, recipe_requirement_type_1));
+        if (struct_param($struct2, skillguide_level) <= 0) {
+            $int7 = oc_param($obj5, recipe_requirement_value_1);
         }
-        $int9 = ~script21289($dbrow8, $int3);
-        $int7 = 20;
-    case 12 :
-        $int9 = ~script21285($int3);
-        $int7 = 32;
-    case default :
-        return;
-}
-def_dbrow $dbrow10 = ~script3829($int9);
-if ($dbrow10 = null) {
-    return;
-}
-def_string $string0 = "";
-def_string $string1 = "";
-$string0, $string1 = ~script21676($int9);
-if (cc_findbycategory($component0, $int6, $int7) = 1) {
-    if (~script15891($string0, cc_getwidth, cc_getfontmetrics, 0) ! cc_getheight) {
-        ~activity_tracker_update_everything($int5);
-    } else {
-        cc_settext($string0);
-        if (string_length($string1) > 0) {
-            $string1 = ~script21457(~script12292($string1));
-            cc_setonmouserepeat("script21764($string1, event_com, event_comsubid)");
+        if (oc_members($obj5) = 1 | oc_param($obj5, recipe_is_members_only) = true | oc_members(oc_param($obj5, recipe_ingredient_type_1)) = 1 | oc_members(oc_param($obj5, recipe_ingredient_type_2)) = 1 | oc_members(oc_param($obj5, recipe_tool_type_1)) = 1) {
+            $boolean8 = true;
         }
     }
+}
+if ($obj5 = null) {
+    .cc_setgraphic(~skillguide_item_graphic($struct2, $dbrow3));
+    .cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
+    if (struct_param($struct9, combatv2_ability_id) > 0 | struct_param($struct9, combatv2_ability_adrenaline_type) = 6) {
+        ~script21870($struct9);
+    }
+} else {
+    .cc_setobject($obj5, -1);
+    ~script14739($obj5);
+}
+def_int $int10 = 0;
+if ($stat6 ! null & ~script11863($stat6) < $int7) {
+    $int10 = 1;
+}
+.cc_create(skillguide:entry_list_image_layer, ^iftype_text, if_getnextsubid(skillguide:entry_list_image_layer));
+.cc_setposition(42, $int1, ^setpos_abs_left, ^setpos_abs_top);
+.cc_settextfont(museo_sans_13pt_regular);
+.cc_settextshadow(true);
+if ($int7 = 0) {
+    .cc_settext("");
+} else {
+    .cc_settext(tostring($int7));
+}
+.cc_setcolour(~script10495(0));
+.cc_settextalign(^settextalign_centre, ^settextalign_centre, 13);
+.cc_setsize(26, 44, ^setsize_abs, ^setsize_abs);
+if ($boolean8 = true) {
+    .cc_create(skillguide:entry_list_image_layer, ^iftype_text, if_getnextsubid(skillguide:entry_list_image_layer));
+    .cc_setposition(75, calc($int1 + 6), ^setpos_abs_left, ^setpos_abs_top);
+    .cc_setsize(30, 30, ^setsize_abs, ^setsize_abs);
+    ~script14928("Members' only");
+}
+.cc_create(skillguide:entry_list_image_layer, ^iftype_text, if_getnextsubid(skillguide:entry_list_image_layer));
+.cc_setposition(109, $int1, ^setpos_abs_left, ^setpos_abs_top);
+.cc_settext($string0);
+if ($struct2 ! null & ~script21698($struct2) = true) {
+    .cc_setsize(455, 22, ^setsize_abs, ^setsize_abs);
+    if (stringwidth($string0, museo_sans_13pt_regular) <= 455) {
+        .cc_settextfont(museo_sans_13pt_regular);
+    } else {
+        .cc_settextfont(museo_sans_11pt_regular);
+    }
+    .cc_setmaxlines(1);
+} else {
+    .cc_setsize(455, 44, ^setsize_abs, ^setsize_abs);
+    if (paraheight($string0, 455, museo_sans_13pt_regular) <= 2) {
+        .cc_settextfont(museo_sans_13pt_regular);
+    } else {
+        .cc_settextfont(museo_sans_11pt_regular);
+    }
+    .cc_setmaxlines(2);
+}
+.cc_settextshadow(true);
+if ($int10 = 1) {
+    .cc_setcolour(~script10495(5));
+} else {
+    .cc_setcolour(~script10495(0));
+}
+.cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
+if (~script21698($struct2) = true | $dbrow3 ! null) {
+    ~script14716($int1, $struct2, $dbrow3, $int10);
+}
+def_graphic $graphic11 = "sept16_icon_info_tab,1";
+def_graphic $graphic12 = "sept16_icon_info_tab,0";
+if (~script21697($struct2) = true | $dbrow3 ! null) {
+    .cc_create(skillguide:entry_list_image_layer, ^iftype_graphic, if_getnextsubid(skillguide:entry_list_image_layer));
+    .cc_setposition(3, calc($int1 + 10), ^setpos_abs_right, ^setpos_abs_top);
+    .cc_setgraphic("sept16_icon_info_tab,0");
+    .cc_setsize(24, 24, ^setsize_abs, ^setsize_abs);
+    .cc_setonmouseover("graphic_swapper_dynamic(event_com, event_comsubid, $graphic11)");
+    .cc_setonmouseleave("graphic_swapper_dynamic(event_com, event_comsubid, $graphic12)");
+}
+if (cc_find(skillguide:entry_list_content_layer, $int0) = true) {
+    cc_setposition(5, $int1, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setontimer(null);
 }

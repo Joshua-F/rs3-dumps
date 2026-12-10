@@ -1,34 +1,25 @@
 // 21374
-[proc,script21374](dbrow $dbrow0, int $int1, int $int2)
-def_dbrow $dbrow3 = ~script3811;
-def_int $int4 = ~script7231(db_getfield($dbrow0, adventure_guide_tier:col0, 0), $dbrow0);
-def_int $int5 = ~script10091($dbrow3, $dbrow0, $int4, -1, $int1);
-def_boolean $boolean6 = ~equal_int_bool($int5, 2);
-def_graphic $graphic7 = milestone_graphic_background_wings_active_over;
-def_graphic $graphic8 = milestone_graphic_background_wings_active;
-def_graphic $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:0, 0);
-def_graphic $graphic10 = db_getfield($dbrow0, adventure_guide_tier:col6:1, 0);
-if ($boolean6 = false) {
-    $graphic8 = milestone_graphic_background_wings_disabled;
-    $graphic7 = milestone_graphic_background_wings_disabled_over;
-    $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:3, 0);
-    $graphic10 = db_getfield($dbrow0, adventure_guide_tier:col6:4, 0);
+[proc,script21374](obj $obj0, int $int1)(int)
+switch_int ($int1) {
+    case 1 :
+        if (oc_param($obj0, combatv2_melee_weapon) = 1) {
+            return(~script21369($obj0, $int1));
+        }
+        return(oc_param($obj0, melee_strength));
+    case 2 :
+        if (oc_param($obj0, combatv2_ranged_weapon) = 1) {
+            return(~script21370($obj0, $int1));
+        }
+        return(oc_param($obj0, ranged_strength));
+    case 3 :
+        if (oc_param($obj0, combatv2_magic_weapon) = 1) {
+            return(~script21370($obj0, $int1));
+        }
+        return(oc_param($obj0, magic_strength));
+    case 17 :
+        if (oc_param($obj0, combatv2_necromancy_weapon) = 1) {
+            return(~script21370($obj0, $int1));
+        }
+        return(oc_param($obj0, necromancy_strength));
 }
-if ($int2 = 1 & $boolean6 = true) {
-    $graphic8 = milestone_graphic_background_wings_active_selected;
-    $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:2, 0);
-}
-if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 8) = 1) {
-    cc_setgraphic($graphic8);
-    ~script21366($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
-}
-if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 18) = 1) {
-    cc_setgraphic($graphic9);
-    ~script21366($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
-}
-if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 14) = 1) {
-    ~script21366($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
-}
-if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 19) = 1) {
-    ~script21366($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
-}
+return(0);

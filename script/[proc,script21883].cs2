@@ -1,0 +1,313 @@
+// 21883
+[proc,script21883](dbrow $dbrow0, boolean $boolean1, int $int2, int $int3, int $int4, int $int5, int $int6)(int, int)
+def_component $component7 = text_tooltip:tooltip_dynamic_text;
+def_string $string0 = db_getfield($dbrow0, dino_game_setup_info:col2, 0);
+def_obj $obj8 = db_getfield($dbrow0, dino_game_setup_info:col9, 0);
+def_int $int9 = 0;
+def_int $int10 = 0;
+$int9, $int10 = db_getfield($dbrow0, dino_game_setup_info:col10, 0);
+def_int $int11 = 1;
+def_string $string1 = "";
+if ($int6 = 1 & $boolean1 = true) {
+    if (playermember = false) {
+        $string1 = "Membership<br>";
+    } else if (map_members = false) {
+        $string1 = "Log in to a Members' World<br>";
+    }
+}
+if (stat_base(hunter) < $int9 | stat_base(slayer) < $int10 | $boolean1 = true & (playermember = false | map_members = false)) {
+    $int11 = 0;
+}
+def_int $int12 = 50;
+def_int $int13 = 50;
+def_int $int14 = 145;
+def_int $int15 = 0;
+def_int $int16 = 0;
+def_int $int17 = 0;
+def_fontmetrics $fontmetrics18 = museo_sans_11pt_regular;
+def_fontmetrics $fontmetrics19 = museo_sans_11pt_regular;
+if (~script6431 = true) {
+    $fontmetrics18 = museo_sans_13pt_regular;
+    $fontmetrics19 = museo_sans_13pt_regular;
+}
+if (compare($string0, null) ! 0 & compare($string0, "") ! 0) {
+    cc_create($component7, ^iftype_text, $int4);
+    cc_setposition(4, $int3, ^setpos_abs_left, ^setpos_abs_top);
+    cc_settext($string0);
+    cc_setsize(calc(2 * 4), ~script7593(cc_gettext, calc($int2 - 2 * 4), cinzel_18pt_bold, enum(fontmetrics, int, toplevel_v2_font_heights, cinzel_18pt_bold)), ^setsize_minus, ^setsize_abs);
+    cc_settextfont(cinzel_18pt_bold);
+    if (map_members = false & $boolean1 = true) {
+        cc_setcolour(0xeb2f2f);
+    } else {
+        cc_setcolour(~script10495(0));
+    }
+    cc_settextalign(^settextalign_left, ^settextalign_centre, enum(fontmetrics, int, toplevel_v2_font_heights, cinzel_18pt_bold));
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + cc_getheight + 2 * 2);
+    cc_create($component7, ^iftype_line, $int4);
+    cc_setposition(0, $int3, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(0, 0, ^setsize_minus, ^setsize_abs);
+    cc_setcolour(~script10495(8));
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + 1);
+    cc_create($component7, ^iftype_line, $int4);
+    cc_setposition(0, $int3, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(0, 0, ^setsize_minus, ^setsize_abs);
+    cc_setcolour(~script10495(7));
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + 1 + 2 * 2);
+}
+def_int $int20 = 0;
+def_int $int21 = 10;
+def_int $intarray0($int21);
+def_int $intarray1($int21);
+def_int $int22 = 0;
+while ($int20 < $int21 & $int22 = 0) {
+    if ($int20 = 0) {
+        $intarray0($int20) = 0;
+    } else {
+        $intarray0($int20) = calc($intarray1(calc($int20 - 1)) + 4);
+    }
+    $intarray1($int20) = string_indexof_string($string1, "<br>", $intarray0($int20));
+    if ($intarray1($int20) = -1) {
+        $int22 = 1;
+        $intarray1($int20) = string_length($string1);
+    } else {
+        $int20 = calc($int20 + 1);
+    }
+}
+$int21 = $int20;
+if (string_length($string1) > 0) {
+    $int20 = 0;
+    .cc_create($component7, ^iftype_rectangle, $int4);
+    .cc_setposition(0, $int3, ^setpos_abs_left, ^setpos_abs_top);
+    .cc_setfill(true);
+    if ($int5 = 1) {
+        .cc_setcolour(0x2e2825);
+    } else {
+        .cc_setcolour(0x24211e);
+    }
+    $int5 = calc(($int5 + 1) % 2);
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + 8);
+    cc_create($component7, ^iftype_text, $int4);
+    cc_setposition(4, $int3, ^setpos_abs_left, ^setpos_abs_top);
+    cc_settext("Requirements:");
+    cc_setsize(calc(2 * 4), ~script7593(cc_gettext, calc($int2 - 2 * 4), $fontmetrics18, 0), ^setsize_minus, ^setsize_abs);
+    cc_settextfont($fontmetrics18);
+    if (map_members = false & $boolean1 = true) {
+        cc_setcolour(0xeb2f2f);
+    } else {
+        cc_setcolour(~script10495(3));
+    }
+    cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + cc_getheight + 8);
+    $int12 = 16;
+    $int13 = 16;
+    $int15 = calc(4 + $int12 + 4);
+    while ($int20 < $int21 & $int20 < 4) {
+        cc_create($component7, ^iftype_graphic, $int4);
+        cc_setposition(4, $int3, ^setpos_abs_left, ^setpos_abs_top);
+        cc_setsize($int12, $int13, ^setsize_abs, ^setsize_abs);
+        if ($int20 = 3 & $int21 > 4) {
+            cc_setgraphic(rs3_contextual_input_plus);
+        } else {
+            cc_setgraphic(rs3_contextual_input_hollow);
+        }
+        $int4 = calc($int4 + 1);
+        cc_create($component7, ^iftype_text, $int4);
+        cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+        cc_settext(substring($string1, $intarray0($int20), $intarray1($int20)));
+        $int16 = ~script7593(cc_gettext, calc($int2 - $int15 - 4), $fontmetrics19, 0);
+        if ($int16 < $int13) {
+            $int16 = $int13;
+            cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+        } else {
+            cc_settextalign(^settextalign_left, ^settextalign_top, 0);
+        }
+        cc_setsize(calc($int15 + 4), $int16, ^setsize_minus, ^setsize_abs);
+        cc_settextfont($fontmetrics19);
+        if (map_members = false & $boolean1 = true) {
+            cc_setcolour(0xeb2f2f);
+        } else {
+            cc_setcolour(^white);
+        }
+        $int4 = calc($int4 + 1);
+        $int3 = calc($int3 + cc_getheight + 2);
+        $int20 = calc($int20 + 1);
+    }
+    $int3 = calc($int3 + 8);
+    .cc_setsize(0, calc($int3 - 2 - .cc_gety), ^setsize_minus, ^setsize_abs);
+}
+$int12 = 50;
+$int13 = 50;
+def_int $int23 = -1;
+def_int $int24 = 0;
+def_int $int25 = 0;
+def_int $int26 = 0;
+.cc_create($component7, ^iftype_rectangle, $int4);
+.cc_setposition(0, $int3, ^setpos_abs_left, ^setpos_abs_top);
+.cc_setfill(true);
+if ($int5 = 1) {
+    .cc_setcolour(0x2e2825);
+} else {
+    .cc_setcolour(0x24211e);
+}
+$int5 = calc(($int5 + 1) % 2);
+$int4 = calc($int4 + 1);
+$int12 = 35;
+$int13 = 35;
+$int17 = calc(($int2 - 2 * 4 - 4 * ($int12 + 1)) / 3);
+cc_create($component7, ^iftype_text, $int4);
+cc_settextfont(museo_sans_13pt_bold);
+cc_settext("Bait");
+cc_setsize($int14, ~script7593(cc_gettext, $int14, museo_sans_13pt_bold, enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold)), ^setsize_abs, ^setsize_abs);
+cc_settextalign(^settextalign_left, ^settextalign_top, enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold));
+$int15 = calc($int12 + 1 + $int17);
+$int24 = calc($int3 + 2);
+if (cc_getheight <= 15) {
+    $int3 = $int24;
+}
+cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+if ($int11 = 0) {
+    cc_setcolour(0xeb2f2f);
+} else {
+    cc_setcolour(^white);
+}
+$int4 = calc($int4 + 1);
+$int3 = calc($int24 + enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold) + 5);
+$int12 = 30;
+$int13 = 30;
+$int17 = 5;
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setposition($int15, calc($int3 - 1), ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(calc($int12 + 1), calc($int13 + 1), ^setsize_abs, ^setsize_abs);
+cc_setgraphic(rs3_icon_slot_standard);
+$int4 = calc($int4 + 1);
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setsize($int12, $int13, ^setsize_abs, ^setsize_abs);
+cc_setposition(calc($int15 + 2), calc($int3 + 1), ^setpos_abs_left, ^setpos_abs_top);
+cc_setobject($obj8, -1);
+$int4 = calc($int4 + 1);
+$int15 = calc($int15 + ($int12 + 1 + $int17));
+cc_create($component7, ^iftype_text, $int4);
+cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+cc_settext(oc_name($obj8));
+cc_settextalign(^settextalign_left, ^settextalign_centre, enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19));
+$int16 = max($int13, ~script7593(cc_gettext, calc($int2 - $int15 - 4), $fontmetrics19, enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19)));
+cc_setsize(calc($int15 + 4), $int16, ^setsize_minus, ^setsize_abs);
+cc_settextfont($fontmetrics19);
+if ($int11 = 0) {
+    cc_setcolour(0xeb2f2f);
+} else {
+    cc_setcolour(^white);
+}
+$int4 = calc($int4 + 1);
+$int3 = calc($int3 + ($int16 + 8));
+$int12 = 35;
+$int13 = 35;
+$int17 = calc(($int2 - 2 * 4 - 4 * ($int12 + 1)) / 3);
+cc_create($component7, ^iftype_text, $int4);
+cc_settextfont(museo_sans_13pt_bold);
+cc_settext("Rewards");
+cc_setsize($int14, ~script7593(cc_gettext, $int14, museo_sans_13pt_bold, enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold)), ^setsize_abs, ^setsize_abs);
+cc_settextalign(^settextalign_left, ^settextalign_top, enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold));
+$int15 = calc($int12 + 1 + $int17);
+cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+if ($int11 = 0) {
+    cc_setcolour(0xeb2f2f);
+} else {
+    cc_setcolour(^white);
+}
+$int4 = calc($int4 + 1);
+$int3 = calc($int3 + (enum(fontmetrics, int, toplevel_v2_font_heights, museo_sans_13pt_bold) + 5));
+$int12 = 30;
+$int13 = 30;
+$int17 = 5;
+def_int $int27 = db_getfieldcount($dbrow0, dino_game_setup_info:col13);
+def_int $int28 = 0;
+def_obj $obj29 = null;
+while ($int28 < $int27) {
+    $obj29 = db_getfield($dbrow0, dino_game_setup_info:col13, $int28);
+    cc_create($component7, ^iftype_graphic, $int4);
+    cc_setposition($int15, calc($int3 - 1), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(calc($int12 + 1), calc($int13 + 1), ^setsize_abs, ^setsize_abs);
+    cc_setgraphic(rs3_icon_slot_standard);
+    $int4 = calc($int4 + 1);
+    cc_create($component7, ^iftype_graphic, $int4);
+    cc_setsize($int12, $int13, ^setsize_abs, ^setsize_abs);
+    cc_setposition(calc($int15 + 2), calc($int3 + 1), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setobject($obj29, -1);
+    $int4 = calc($int4 + 1);
+    cc_create($component7, ^iftype_text, $int4);
+    cc_setposition(calc($int15 + $int12 + 1 + $int17), $int3, ^setpos_abs_left, ^setpos_abs_top);
+    cc_settext(oc_name($obj29));
+    cc_settextalign(^settextalign_left, ^settextalign_centre, enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19));
+    $int16 = max($int13, ~script7593(cc_gettext, calc($int2 - $int15 - $int12 - 1 - $int17 - 4), $fontmetrics19, enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19)));
+    cc_setsize(calc($int15 + $int12 + 1 + $int17 + 4), $int16, ^setsize_minus, ^setsize_abs);
+    cc_settextfont($fontmetrics19);
+    if ($int11 = 0) {
+        cc_setcolour(0xeb2f2f);
+    } else {
+        cc_setcolour(^white);
+    }
+    $int4 = calc($int4 + 1);
+    $int3 = calc($int3 + ($int16 + 8));
+    $int25 = $int3;
+    $int28 = calc($int28 + 1);
+}
+$int12 = 35;
+$int13 = 35;
+$int17 = calc(($int2 - 2 * 4 - 4 * ($int12 + 1)) / 3);
+$int15 = 4;
+$int3 = $int24;
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setposition($int15, calc($int3 - 1), ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(calc($int12 + 1), calc($int13 + 1), ^setsize_abs, ^setsize_abs);
+cc_setgraphic(rs3_icon_slot_standard);
+$int4 = calc($int4 + 1);
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize($int12, $int13, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(enum(int, graphic, stat2icon_medium, 23));
+$int4 = calc($int4 + 1);
+cc_create($component7, ^iftype_text, $int4);
+cc_setposition($int15, calc($int3 + $int13 + 2), ^setpos_abs_left, ^setpos_abs_top);
+cc_settext("Lvl <tostring($int9)>");
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+cc_setsize(calc($int12 + 1), enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19), ^setsize_abs, ^setsize_abs);
+cc_settextfont($fontmetrics19);
+if ($int11 = 0) {
+    cc_setcolour(0xeb2f2f);
+} else {
+    cc_setcolour(^white);
+}
+$int4 = calc($int4 + 1);
+$int3 = calc($int24 + $int13 + enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19) + 8 + 2);
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setposition($int15, calc($int3 - 1), ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(calc($int12 + 1), calc($int13 + 1), ^setsize_abs, ^setsize_abs);
+cc_setgraphic(rs3_icon_slot_standard);
+$int4 = calc($int4 + 1);
+cc_create($component7, ^iftype_graphic, $int4);
+cc_setposition($int15, $int3, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize($int12, $int13, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(enum(int, graphic, stat2icon_medium, 20));
+$int4 = calc($int4 + 1);
+cc_create($component7, ^iftype_text, $int4);
+cc_setposition($int15, calc($int3 + $int13 + 2), ^setpos_abs_left, ^setpos_abs_top);
+cc_settext("Lvl <tostring($int10)>");
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+cc_setsize(calc($int12 + 1), enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19), ^setsize_abs, ^setsize_abs);
+cc_settextfont($fontmetrics19);
+if ($int11 = 0) {
+    cc_setcolour(0xeb2f2f);
+} else {
+    cc_setcolour(^white);
+}
+$int4 = calc($int4 + 1);
+$int3 = calc($int3 + ($int13 + enum(fontmetrics, int, toplevel_v2_font_heights, $fontmetrics19) + 8 + 2));
+$int3 = max($int3, $int25);
+.cc_setsize(0, calc($int3 - 2 - .cc_gety), ^setsize_minus, ^setsize_abs);
+return($int3, $int4);

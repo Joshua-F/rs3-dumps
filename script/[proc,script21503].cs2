@@ -1,28 +1,85 @@
 // 21503
-[proc,script21503](quest $quest0, int $int1)(quest, int)
+[proc,script21503](dbrow $dbrow0, int $int1)(obj)
 def_int $int2 = 0;
 def_int $int3 = 0;
-def_int $int4 = -1;
-def_quest $quest5 = null;
-if ($quest0 = null) {
-    return(null, 0);
-}
-$int2 = quest_questreq_count($quest0);
-if ($int1 < $int2) {
-    $quest5 = quest_questreq($quest0, $int1);
-    if ($quest5 ! null & quest_param($quest5, quest_disabled) = false) {
-        return($quest5, 1);
+def_dbrow $dbrow4 = null;
+def_dbrow $dbrow5 = null;
+def_dbrow $dbrow6 = null;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 0;
+def_int $int11 = 0;
+def_int $int12 = 0;
+def_int $int13 = 0;
+def_obj $obj14 = null;
+def_obj $obj15 = null;
+def_int $int16 = db_getfieldcount($dbrow0, adventure_guide_tier:col10);
+while ($int9 < $int16) {
+    $obj14 = db_getfield($dbrow0, adventure_guide_tier:col10, $int9);
+    if ($obj14 ! null) {
+        if ($int12 = $int1) {
+            return($obj14);
+        }
+        $int12 = calc($int12 + 1);
     }
-    return(null, 0);
+    $int9 = calc($int9 + 1);
 }
-$int3 = calc($int1 - $int2 + 1);
-if ($int3 >= 1 & $int3 <= 12) {
-    $int4 = ~script21512($quest0, $int3);
-    if ($int4 > 0) {
-        $quest5 = enum(int, quest, ql4_quests, $int4);
-        if ($quest5 ! null & quest_param($quest5, quest_disabled) = false) {
-            return($quest5, 2);
+while ($int2 < db_getfieldcount($dbrow0, adventure_guide_tier:col9)) {
+    $int3 = db_getfield($dbrow0, adventure_guide_tier:col9:0, $int2);
+    $dbrow4 = db_getfield($dbrow0, adventure_guide_tier:col9:7, $int2);
+    if ($int3 ! 0 & ~script20678($dbrow4) = true) {
+        $dbrow5 = ~script21314($dbrow4);
+        $int13 = 0;
+        switch_dbrow ($dbrow5) {
+            case adventure_guide_path_tier_3_drops, adventure_guide_path_tier_4_drops, adventure_guide_path_tier_5_drops, adventure_guide_path_tier_6_drops, adventure_guide_path_tier_7_drops, adventure_guide_path_tier_8_drops, adventure_guide_path_tier_9_drops, adventure_guide_path_tier_10_drops :
+                $int13 = 1;
+        }
+        $int7 = 0;
+        $int8 = 1;
+        if ($dbrow5 ! null) {
+            $int8 = calc($int8 + db_getfieldcount($dbrow5, adventure_guide_path:col9));
+        }
+        while ($int7 < $int8) {
+            $dbrow6 = $dbrow4;
+            if ($int7 > 0) {
+                $dbrow6 = db_getfield($dbrow5, adventure_guide_path:col9:3, calc($int7 - 1));
+            }
+            if (~script20678($dbrow6) = true) {
+                $int10 = db_getfieldcount($dbrow6, adventure_guide_node:col30);
+                $int11 = 0;
+                $obj15 = null;
+                if ($int13 = 1 & $int7 > 0) {
+                    $int11 = db_getfieldcount($dbrow6, adventure_guide_node:col19);
+                    if ($int11 = 0) {
+                        $obj15 = db_getfield($dbrow6, adventure_guide_node:col6, 0);
+                        if ($obj15 ! null) {
+                            $int11 = 1;
+                        }
+                    }
+                }
+                $int9 = 0;
+                while ($int9 < calc($int10 + $int11)) {
+                    $obj14 = null;
+                    if ($int9 < $int10) {
+                        $obj14 = db_getfield($dbrow6, adventure_guide_node:col30:0, $int9);
+                    } else if ($obj15 ! null) {
+                        $obj14 = $obj15;
+                    } else {
+                        $obj14 = db_getfield($dbrow6, adventure_guide_node:col19, calc($int9 - $int10));
+                    }
+                    if ($obj14 ! null) {
+                        if ($int12 = $int1) {
+                            return($obj14);
+                        }
+                        $int12 = calc($int12 + 1);
+                    }
+                    $int9 = calc($int9 + 1);
+                }
+            }
+            $int7 = calc($int7 + 1);
         }
     }
+    $int2 = calc($int2 + 1);
 }
-return(null, 0);
+return(null);

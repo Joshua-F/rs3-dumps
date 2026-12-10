@@ -1,0 +1,18 @@
+// 21443
+[clientscript,script21443]
+def_component $component0 = adventure_guide_journey_main:journey_contents;
+def_dbrow $dbrow1 = ~script20640;
+def_dbrow $dbrow2 = db_getfield($dbrow1, adventure_guide_journey:col2, 0);
+def_int $int3 = 0;
+def_int $int4 = db_getfieldcount($dbrow2, adventure_guide_tier:col9);
+while ($int3 < $int4) {
+    if (cc_findbycategory($component0, $int3, 0) = 1) {
+        if (cc_findbycategory($component0, $int3, 17) = 0) {
+            ~cc_add_child_graphic($int3, 17, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 13108, 13108, ^setsize_rel, ^setsize_rel, null);
+        }
+        ~script21415(0);
+        cc_sethide(false);
+    }
+    $int3 = calc($int3 + 1);
+}
+if_setontimer("script21444(calc(clientclock + 2), 1)", adventure_guide_journey_main:journey_scroll_layer);

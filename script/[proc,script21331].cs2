@@ -1,52 +1,11 @@
 // 21331
-[proc,script21331](dbrow $dbrow0)(boolean)
-if ($dbrow0 = null) {
-    return(false);
+[proc,script21331](int $int0, int $int1)(int)
+def_int $int2 = ~script21330($int0);
+if ($int2 < 0 | $int1 < 0 | $int1 > 4) {
+    return(0);
 }
-def_int $int1 = db_getfield($dbrow0, adventure_guide_node:col27, 0);
-if ($int1 > 0) {
-    return(true);
+def_var_int $var_int3 = enum(int, var_int, combatv2_actionbar_binding_slot_vars, calc($int2 * 5 + $int1));
+if ($var_int3 = null) {
+    return(0);
 }
-if ($int1 = 0) {
-    return(false);
-}
-def_stat $stat2 = db_getfield($dbrow0, adventure_guide_node:col20, 0);
-def_int $int3 = db_getfield($dbrow0, adventure_guide_node:col21, 0);
-def_int $int4 = 5;
-if ($stat2 ! null & enum_hasoutput(stat, stat_p2p_list, $stat2) = true) {
-    if (enum_hasoutput(stat, stat_elite_list, $stat2) = true) {
-        $int4 = 1;
-    } else if ($stat2 = archaeology | $stat2 = necromancy | $stat2 = construction) {
-        $int4 = 20;
-    }
-    if ($int3 > $int4) {
-        return(true);
-    }
-}
-def_quest $quest5 = db_getfield($dbrow0, adventure_guide_node:col10, 0);
-if ($quest5 ! null & quest_getmembers($quest5) = true) {
-    return(true);
-}
-def_achievement $achievement6 = db_getfield($dbrow0, adventure_guide_node:col9, 0);
-if ($achievement6 ! null & achievement_getmembers($achievement6) = true) {
-    return(true);
-}
-def_struct $struct7 = db_getfield($dbrow0, adventure_guide_node:col11, 0);
-if ($struct7 ! null & struct_param($struct7, cheevo_game) = 2) {
-    return(true);
-}
-def_dbrow $dbrow8 = ~script19645($dbrow0);
-def_dbrow $dbrow9 = null;
-def_int $int10 = 0;
-def_int $int11 = 0;
-if ($dbrow8 ! null) {
-    $int10 = db_getfieldcount($dbrow8, adventure_guide_path:col9);
-    while ($int11 < $int10) {
-        $dbrow9 = db_getfield($dbrow8, adventure_guide_path:col9:3, $int11);
-        if (~script6769($dbrow9) = true & ~script21331($dbrow9) = true) {
-            return(true);
-        }
-        $int11 = calc($int11 + 1);
-    }
-}
-return(false);
+return(var_reference_get($var_int3));

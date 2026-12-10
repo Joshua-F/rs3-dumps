@@ -1,15 +1,47 @@
 // 21612
-[proc,script21612](int $int0)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 0 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Introduction", "<col=FFCB05>Agility</col> is a support skill which helps you navigate the world of Gielinor. You can learn more about it from <sprite=22495> <col=FFCB05>Drill Sergeant Hartman</col> in <col=FFCB05>Burthorpe</col>.");
-    case 1 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Basics of the Skill", "Your Agility level determines how fast your <sprite=18818> <col=FFCB05>Run Energy</col> drains while running, and how fast it's restored while walking. This is also affected by the <sprite=18691> <col=FFCB05>weight</col> of items you're wearing. Run Energy can be replenished by <sprite=18820> <col=FFCB05>resting</col> and listening to <sprite=22547> <col=FFCB05>bards</col>.");
-    case 2 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "Agility is also used to access <sprite=22462> <col=FFCB05>Shortcuts</col> across the world, as well as Abilities like <sprite=14233> <col=FFCB05>Surge</col> and <sprite=23714> <col=FFCB05>Dive</col>, which help you travel from one place to another more efficiently.");
-    case 3 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "You can train Agility by using <sprite=22495> <col=FFCB05>Agility Courses</col>, which are routes made up of a series of obstacles.");
-    case 4 :
-        return(sprite_null, trh85_agility_head, ^setpos_abs_left, "Key Equipment", "The <col=FFCB05>nimble outfit</col> can be obtained from <sprite=22468> <col=FFCB05>The Pit</col>, and offers an experience boost to Agility when worn.");
+[proc,script21612](obj $obj0, int $int1, int $int2, int $int3, int $int4, int $int5)(int, int)
+if ($int2 <= 0 & $int1 ! 2) {
+    return(0, 0);
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+def_int $int6 = 2650;
+def_int $int7 = calc(96 * 100);
+def_int $int8 = calc($int4 - 4);
+def_int $int9 = $int3;
+def_int $int10 = 0;
+def_int $int11 = 0;
+def_int $int12 = oc_param($obj0, combatv2_weapon_level_override);
+def_int $int13 = 0;
+def_int $int14 = 0;
+if ($int5 = 1) {
+    $int6 = 3975;
+    $int7 = calc(144 * 100);
+    if ($int1 = 2 & oc_param($obj0, combatv2_charged_thrown) ! 1 & oc_param($obj0, weapon_category) ! combatv2_weapon_chargebow) {
+        $int7 = calc(48 * 100);
+    }
+}
+$int7 = calc($int7 + $int8 * $int6);
+$int10 = calc(($int2 * 100 + $int7 / 2) / $int7);
+$int11 = scale($int7, 100, $int10);
+if ($int12 > 0) {
+    $int9 = $int12;
+} else if ($int10 > 0 & $int2 >= $int11 & $int2 <= calc($int11 + 1)) {
+    $int9 = $int10;
+}
+if ($int1 = 2) {
+    if ($int9 <= 0) {
+        return(0, 0);
+    }
+    $int14 = enum(int, int, combatv2_1h_speed4_damagevalues, $int9);
+    if ($int5 = 1) {
+        $int14 = scale($int14, 100, 150);
+    }
+    return($int14, $int9);
+}
+$int13 = scale(calc($int8 * ($int6 * $int9)), 100, 1);
+$int14 = max(0, calc($int2 - $int13));
+if ($int5 = 1) {
+    $int14 = scale($int14, 15, 10);
+    $int14 = calc($int14 / 10);
+    $int14 = calc(scale($int14, 100, 150) * 10);
+}
+return($int14, $int9);

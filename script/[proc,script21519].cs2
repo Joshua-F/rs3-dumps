@@ -1,12 +1,184 @@
 // 21519
-[proc,script21519](boolean $boolean0, int $int1)
-def_int $int2 = 0;
-def_int $int3 = enum_getoutputcount(loot_monetary_int);
-while ($int2 < $int3) {
-    cc_list_addentry($int2, tostring_localised(enum(int, int, loot_monetary_int, $int2), true), null);
-    if ($int2 = $int1) {
-        cc_list_setisselected($int2, true, false);
-    }
-    $int2 = calc($int2 + 1);
+[proc,script21519](component $component0, component $component1, component $component2, component $component3, dbrow $dbrow4, int $int5, int $int6, int $int7, boolean $boolean8)(int)
+def_int $int9 = 11;
+def_string $string0 = ~script20688($dbrow4);
+def_quest $quest10 = db_getfield($dbrow4, adventure_guide_node:col10, 0);
+def_struct $struct11 = db_getfield($dbrow4, adventure_guide_node:col11, 0);
+def_dbrow $dbrow12 = db_getfield($dbrow4, adventure_guide_node:col12, 0);
+def_dbrow $dbrow13 = db_getfield($dbrow4, adventure_guide_node:col13, 0);
+def_dbrow $dbrow14 = db_getfield($dbrow4, adventure_guide_node:col14, 0);
+def_boolean $boolean15 = db_getfield($dbrow4, adventure_guide_node:col15, 0);
+def_int $int16 = db_getfield($dbrow4, adventure_guide_node:col25, 0);
+def_stat $stat17 = db_getfield($dbrow4, adventure_guide_node:col20, 0);
+def_achievement $achievement18 = db_getfield($dbrow4, adventure_guide_node:col9, 0);
+def_npc $npc19 = null;
+def_graphic $graphic20 = null;
+def_obj $obj21 = null;
+$graphic20, $obj21 = ~script21200($dbrow4);
+if ($graphic20 = null & $obj21 = null) {
+    $graphic20 = achievement_icon_default;
 }
-cc_setenabled(~negate_bool($boolean0));
+def_graphic $graphic22 = db_getfield($dbrow4, adventure_guide_node:col7, 0);
+def_boolean $boolean23 = ~script21506($component0);
+def_int $int24 = 132;
+def_int $int25 = 100;
+def_int $int26 = 0;
+def_int $int27 = 0;
+def_int $int28 = 0;
+def_int $int29 = 4;
+def_int $int30 = 0;
+def_int $int31 = 0;
+def_int $int32 = 0;
+def_int $int33 = 40;
+def_int $int34 = 2;
+def_int $int35 = 42;
+def_int $int36 = calc($int35 + $int25 + 12 + 4);
+def_boolean $boolean37 = false;
+$int5 = if_getwidth($component0);
+if ($struct11 ! null) {
+    $int24 = scale($int25, 235, 250);
+    $graphic22 = struct_param($struct11, bslay_back_drop);
+}
+if ($graphic22 = null) {
+    if ($graphic20 = null & $obj21 ! null) {
+        $int24 = scale($int25, 32, 36);
+    } else {
+        $int24 = $int25;
+        $graphic22 = $graphic20;
+        $graphic20 = null;
+    }
+}
+$int24 = $int25;
+def_int $int38 = min(calc($int5 - 40), calc($int5 / 2 + ($int24 + 12) / 2 + 4));
+def_int $int39 = calc($int35 + $int25 + 12);
+def_int $int40 = -1;
+def_graphic $graphic41 = null;
+def_string $string1 = "";
+def_string $string2 = "";
+def_int $int42 = $int9;
+def_int $int43 = -1;
+~if_add_child_layer($component0, 0, $int9++, 0, $int35, ^setpos_abs_centre, ^setpos_abs_top, calc($int24 + 12), calc($int25 + 12), ^setsize_abs, ^setsize_abs);
+~script17601(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, calc($int24 + 12), calc($int25 + 12), ^setsize_abs, ^setsize_abs, groupbox_inv_icon_slot, "");
+~cc_add_child_graphic(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, $graphic22);
+if ($graphic22 = null & $obj21 ! null) {
+    cc_setobject_highres($obj21);
+}
+cc_find_parent;
+cc_find_parent;
+def_seq $seq44 = null;
+def_string $string3 = "";
+if ($struct11 ! null) {
+    $npc19 = struct_param($struct11, bslay_npc);
+    ~cc_add_child_layer(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, calc($int24 + 4), calc($int25 + 4), ^setsize_abs, ^setsize_abs);
+    ~cc_add_child_model(0, $int9++, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus);
+    cc_setnpcmodel($npc19);
+    $seq44 = enum(npc, seq, adventure_guide_boss_idle_seq, $npc19);
+    if ($seq44 ! null) {
+        cc_setmodelanim($seq44);
+    }
+    cc_setmodelangle(0, struct_param($struct11, bslay_yoffset), 0, 0, 0, calc(struct_param($struct11, bslay_zoom) * 2));
+    $int40 = 2;
+    $string1 = "Open Bestiary";
+    $graphic41 = struct_param(toplevel_v2_parent_my_bestiary, toplevel_v2_window_tab_icon);
+    $string2 = struct_param($struct11, bslay_name);
+} else if ($quest10 ! null) {
+    $int40 = 0;
+    $string1 = "Open Quest Overview";
+    $graphic41 = struct_param(toplevel_v2_parent_my_quests, toplevel_v2_window_tab_icon);
+    $string2 = "<$string0>/Quick guide";
+    $boolean37 = true;
+} else if ($stat17 ! null) {
+    $int40 = 1;
+    $string1 = "Open Skill Guide";
+    $graphic41 = rs3_icon_tab_skills;
+    $string2 = enum(stat, string, stat_to_string, $stat17);
+    $int43 = 70;
+} else if ($boolean15 = true) {
+    $int40 = 7;
+    $string1 = "Open Combat Mastery";
+    $graphic41 = achievement_icon_combat_score;
+    if ($achievement18 ! null) {
+        $string2 = achievement_getname($achievement18);
+    }
+    $int43 = 64;
+} else if ($achievement18 ! null) {
+    $int40 = 4;
+    $string1 = "View Achievement";
+    $graphic41 = struct_param(toplevel_v2_parent_my_achievements, toplevel_v2_window_tab_icon);
+    $string2 = achievement_getname($achievement18);
+    $int43 = 64;
+} else if ($dbrow12 ! null) {
+    $int40 = 5;
+    $string1 = "Open Boss Collection Log";
+    $graphic41 = "rs3_icon_menu_runemetrics_drops,0";
+} else if ($dbrow13 ! null & $dbrow14 ! null) {
+    $int40 = 8;
+    $string1 = "Open Collection Log";
+    $graphic41 = "rs3_icon_menu_runemetrics_drops,0";
+} else if ($int16 >= 0) {
+    $int40 = 6;
+    $string1 = "Open Area Task Sets";
+    $graphic41 = achievement_icon_rose_area_task;
+} else if ($dbrow4 = adventure_guide_node_journey_end) {
+    $int40 = 10;
+    $string1 = "Open Customisations";
+    $graphic41 = struct_param(toplevel_v2_parent_my_customisations, toplevel_v2_window_tab_icon);
+}
+if ($int43 ! -1 & $graphic20 = null & $obj21 = null & cc_findbycategory($component0, 0, calc($int42 + 2)) = 1) {
+    cc_setsize($int43, $int43, ^setsize_abs, ^setsize_abs);
+}
+if ($int40 ! -1 | $boolean37 = true | string_length($string2) > 0) {
+    if (cc_findbycategory($component0, 0, $int42) = 1) {
+        cc_setsize(calc($int24 + 12 + 72), calc($int25 + 12), ^setsize_abs, ^setsize_abs);
+        ~cc_add_child_panel(0, $int9++, 0, 0, ^setpos_abs_right, ^setpos_abs_centre, 32, 104, ^setsize_abs, ^setsize_abs, true, 4);
+        ~cc_add_child_layer(0, $int9++, 0, 0, ^setpos_abs_right, ^setpos_abs_top, 32, 32, ^setsize_abs, ^setsize_abs);
+        ~cc_add_child_button_full(0, 9, 0, 0, ^setpos_abs_right, ^setpos_abs_top, 32, 32, ^setsize_abs, ^setsize_abs, button_icon_neutral, "", ~int_to_bool(string_length($string2)), true, false, false);
+        cc_setop(1, "Search Wiki");
+        cc_setonop("script21520($string2, $dbrow4)");
+        $string3 = "Search the RuneScape Wiki for further information and guides.";
+        cc_setonmouserepeat("script3876($string3, event_com, event_comsubid)");
+        cc_sendtofront;
+        ~cc_add_child_graphic(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_rs_wiki_desktop_icon,0");
+        cc_find_parent;
+        cc_find_parent;
+        ~cc_add_child_layer(0, $int9++, 0, 0, ^setpos_abs_right, ^setpos_abs_top, 32, 32, ^setsize_abs, ^setsize_abs);
+        ~cc_add_child_button_full(0, 3, 0, 0, ^setpos_abs_right, ^setpos_abs_centre, 32, 32, ^setsize_abs, ^setsize_abs, button_icon_neutral, "", $boolean37, true, false, false);
+        cc_setop(1, "Show on Map");
+        $string3 = "Show on Map";
+        cc_setonmouserepeat("script3876($string3, event_com, event_comsubid)");
+        cc_sendtofront;
+        ~cc_add_child_graphic(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, navigation_icon_worldmap_on);
+        if ($boolean37 = false) {
+            cc_setcolour(0x525252);
+        }
+        cc_find_parent;
+        cc_find_parent;
+        ~cc_add_child_layer(0, $int9++, 0, 0, ^setpos_abs_right, ^setpos_abs_top, 32, 32, ^setsize_abs, ^setsize_abs);
+        ~cc_add_child_button_full(0, $int40, 0, 0, ^setpos_abs_right, ^setpos_abs_bottom, 32, 32, ^setsize_abs, ^setsize_abs, button_icon_neutral, "", ~script4228($int40, 0, 1), true, false, false);
+        cc_setop(1, $string1);
+        cc_sendtofront;
+        $string3 = $string1;
+        cc_setonmouserepeat("script3876($string3, event_com, event_comsubid)");
+        ~cc_add_child_graphic(0, $int9++, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, $graphic41);
+    }
+    if ($boolean23 = true) {
+        $graphic20 = null;
+    }
+}
+def_int $int45 = calc(4 * 2);
+def_int $int46 = calc(4 * 4);
+if ($graphic20 ! null) {
+    $int45 = calc(40 + 4 * 2);
+    $int46 = calc(40 + 4 * 4);
+    ~cc_add_graphic($component0, $int9++, 8, 4, ^setpos_abs_left, ^setpos_abs_top, 32, 32, ^setsize_abs, ^setsize_abs, $graphic20);
+}
+def_int $int47 = calc($int36 + if_gety($component0));
+~script20480($component0, $int9++, $int45, $int32, ^setpos_abs_left, ^setpos_abs_top, $int46, $int33, ^setsize_minus, ^setsize_abs, text_title_window, $string0, -1, ^settextalign_centre, ^settextalign_centre);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
+cc_setmaxlines($int34);
+if_setposition(0, calc($int47 + 4), ^setpos_abs_centre, ^setpos_abs_top, $component1);
+if_setsize(16, calc($int47 + $int7 + 4 * 2), ^setsize_minus, ^setsize_minus, $component1);
+if_setsize(0, $int36, ^setsize_minus, ^setsize_abs, $component0);
+if_setsize($int6, 0, ^setsize_minus, ^setsize_minus, $component2);
+if_setsize(16, 0, ^setsize_abs, ^setsize_minus, $component3);
+return($int36);

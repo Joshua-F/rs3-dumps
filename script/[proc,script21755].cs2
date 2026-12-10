@@ -1,31 +1,72 @@
 // 21755
-[proc,script21755](boolean $boolean0)
-def_struct $struct1 = ~script13415(%toplevel_v2_parent_last_parent_index);
-if ($struct1 = null) {
-    return;
+[proc,script21755](int $int0, int $int1, int $int2)(int)
+def_dbrow $dbrow3 = ~script20671($int0);
+if ($dbrow3 = null) {
+    return(0);
 }
-if (struct_param($struct1, toplevel_v2_parent_resizeable) = false) {
-    return;
+def_int $int4 = ~script21345($dbrow3);
+def_int $int5 = ~script21346($dbrow3, $int0);
+def_dbrow $dbrow6 = ~script20674($int5);
+if ($dbrow6 = null) {
+    return(0);
 }
-def_component $component2 = struct_param(toplevel_v2_window_data_parent_resizeable, toplevel_v2_window_layer);
-if ($component2 = null | if_gethide($component2) = true) {
-    return;
+def_string $string0 = "<tostring(calc(~script21347($int0) + 1))>/<tostring($int4)>";
+def_int $int7 = parawidth($string0, 1000, db_getfield(text_body_emphasis, interface_skin_text:col0:0, 0));
+def_int $int8 = max(0, calc($int2 / 2 - $int7 / 2 - 28));
+def_string $string1 = "";
+def_string $string2 = "";
+~cc_add_child_button($int1, 14, $int8, 0, ^setpos_abs_left, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, button_icon_neutral, "");
+~script12591(4, toplevel_v2_window_data_cheevo_tracker);
+cc_setop(1, "Previous");
+cc_setonop("script21758($dbrow3, $int0, -1, 0)");
+~cc_add_child_button($int1, 16, $int8, 0, ^setpos_abs_right, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, button_icon_neutral, "");
+~script12591(4, toplevel_v2_window_data_cheevo_tracker);
+cc_setop(1, "Next");
+cc_setonop("script21758($dbrow3, $int0, 1, 0)");
+~cc_add_child_graphic($int1, 15, $int8, 0, ^setpos_abs_left, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_calendar_navigation_flipped_24px,0");
+~cc_add_child_graphic($int1, 17, $int8, 0, ^setpos_abs_right, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, "rs3_icon_calendar_navigation_24px,0");
+if ($int7 <= calc($int2 - 56)) {
+    ~cc_add_child_text($int1, 18, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, $int7, 24, ^setsize_abs, ^setsize_abs, text_body_emphasis, $string0);
+    cc_setmaxlines(1);
+    cc_settextalign(^settextalign_centre, ^settextalign_centre, 13);
 }
-def_int $int3 = ~script441(%toplevel_v2_parent_last_parent_index);
-def_struct $struct4 = ~script13416($struct1, $int3);
-if ($struct4 = null) {
-    return;
+def_string $string3 = ~script21766($int5);
+def_int $int9 = min(26, ~script20478($string3, $int2, text_title_window, 13));
+~cc_add_child_text($int1, 19, 0, 28, ^setpos_abs_centre, ^setpos_abs_top, 0, $int9, ^setsize_minus, ^setsize_abs, text_title_window, $string3);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 13);
+cc_setmaxlines(2);
+def_int $int10 = calc($int9 + 28 + 4);
+$string1, $string2 = ~script21771($int5);
+$int9 = ~script5348($int2, $int1, 20, 0, $int10, ^setpos_abs_left, ^setpos_abs_top, 0, ^setsize_minus, text_body_default, $string1);
+if (string_length($string2) > 0) {
+    cc_setonmouserepeat("script21866($string2, event_com, event_comsubid)");
 }
-def_int $int5 = if_getwidth($component2);
-def_int $int6 = if_getheight($component2);
-if ($boolean0 = false & %toplevel_v2_last_parent_refresh_w = $int5 & %toplevel_v2_last_parent_refresh_h = $int6) {
-    return;
+$int10 = calc($int10 + $int9 + 4);
+$int8 = 0;
+def_dbrow $dbrow11 = db_getfield($dbrow6, adventure_guide_node:col8, 0);
+def_int $int12 = 13;
+def_int $int13 = $int5;
+if ($dbrow11 ! null & db_getrowtable($dbrow11) = adventure_guide_path) {
+    $int12 = 12;
+    $int13 = db_getfield($dbrow11, adventure_guide_path:col0, 0);
 }
-%toplevel_v2_last_parent_refresh_w = $int5;
-%toplevel_v2_last_parent_refresh_h = $int6;
-~script8282($struct4);
-~script21756(struct_param($struct4, toplevel_v2_parent_tab_suboverlay_1), $boolean0);
-~script21756(struct_param($struct4, toplevel_v2_parent_tab_suboverlay_2), $boolean0);
-~script21756(struct_param($struct4, toplevel_v2_parent_tab_suboverlay_3), $boolean0);
-~script21756(struct_param($struct4, toplevel_v2_parent_tab_suboverlay_4), $boolean0);
-~script21756(struct_param($struct4, toplevel_v2_parent_tab_suboverlay_5), $boolean0);
+if (~script21765($dbrow6) = false) {
+    if (~script21267($dbrow6) = true) {
+        ~cc_add_child_button($int1, 21, $int8, $int10, ^setpos_abs_right, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, button_cornered_neutral, "");
+        ~script12591(4, toplevel_v2_window_data_cheevo_tracker);
+        cc_setop(1, "Track");
+        ~cc_add_child_graphic($int1, 22, calc($int8 + 2), calc($int10 + 2), ^setpos_abs_right, ^setpos_abs_top, 20, 20, ^setsize_abs, ^setsize_abs, activity_tracker_track);
+        $int8 = calc($int8 + 28);
+    }
+    if (~script8229($int12, $int13) = -1 & ~script8230 = true) {
+        ~cc_add_child_button($int1, 23, $int8, $int10, ^setpos_abs_right, ^setpos_abs_top, 24, 24, ^setsize_abs, ^setsize_abs, button_cornered_neutral, "");
+        ~script12591(4, toplevel_v2_window_data_cheevo_tracker);
+        cc_setop(1, "Pin Step");
+        ~cc_add_child_graphic($int1, 24, calc($int8 + 5), calc($int10 + 5), ^setpos_abs_right, ^setpos_abs_top, 14, 14, ^setsize_abs, ^setsize_abs, "achievement_icon_pinned_14px,0");
+        $int8 = calc($int8 + 28);
+    }
+}
+if ($int8 > 0) {
+    $int10 = calc($int10 + 28);
+}
+return(calc($int10 + 4));

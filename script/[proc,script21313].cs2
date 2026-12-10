@@ -1,15 +1,55 @@
 // 21313
-[proc,script21313](int $int0, boolean $boolean1)
-def_int $int2 = if_getwidth(adventure_guide_paths:main);
-def_int $int3 = if_getheight(adventure_guide_paths:main);
-if ($int2 <= 0 | $int3 <= 0) {
-    return;
+[proc,script21313](dbrow $dbrow0)(boolean)
+def_achievement $achievement1 = db_getfield($dbrow0, adventure_guide_node:col9, 0);
+def_int $int2 = db_getfield($dbrow0, adventure_guide_node:col25, 0);
+def_int $int3 = 0;
+def_int $int4 = 0;
+$int3, $int4 = db_getfield($dbrow0, adventure_guide_node:col24, 0);
+if ($achievement1 ! null) {
+    if (achievement_reqstate($achievement1) = -2) {
+        return(true);
+    }
+    return(false);
 }
-if ($boolean1 = false) {
-    %adventure_guide_cache_main_journey_tier_index = 0;
-    cc_deleteall(adventure_guide_paths:build);
-    cc_deleteall(adventure_guide_paths:click);
+def_quest $quest5 = db_getfield($dbrow0, adventure_guide_node:col10, 0);
+if ($quest5 ! null) {
+    if (~ql4_getprogress($quest5) = 2) {
+        return(true);
+    }
+    return(false);
 }
-~script21314(adventure_guide_paths:subfilters);
-def_int $int4 = ~script21316(adventure_guide_paths:build, adventure_guide_paths:click, $boolean1);
-~script19620(adventure_guide_paths:scrollbar, adventure_guide_paths:scrolling, $int4, null, -1, 0, 0, 0);
+def_dbrow $dbrow6 = db_getfield($dbrow0, adventure_guide_node:col8, 0);
+if ($dbrow6 ! null) {
+    switch_dbtable (db_getrowtable($dbrow6)) {
+        case adventure_guide_path :
+            return(~script21303($dbrow6));
+        case default :
+            ~error("Content system defined on node <tostring(db_getfield($dbrow0, adventure_guide_node:col0, 0))> is not handled.");
+    }
+}
+if ($int2 >= 0) {
+    return(~script21268($int2));
+}
+if (~script21296($dbrow0) = true) {
+    return(true);
+}
+def_var_int $var_int7 = db_getfield($dbrow0, adventure_guide_node:col16, 0);
+if ($var_int7 ! null & var_reference_get($var_int7) >= db_getfield($dbrow0, adventure_guide_node:col17, 0)) {
+    return(true);
+}
+def_stat $stat8 = db_getfield($dbrow0, adventure_guide_node:col20, 0);
+if ($stat8 ! null & stat_base_actual($stat8) >= db_getfield($dbrow0, adventure_guide_node:col21, 0)) {
+    return(true);
+}
+def_int $int9 = db_getfield($dbrow0, adventure_guide_node:col22, 0);
+if ($int9 > 0 & ~script21298 >= $int9) {
+    return(true);
+}
+def_int $int10 = db_getfield($dbrow0, adventure_guide_node:col23, 0);
+if ($int10 > 0 & ~script21299 >= $int10) {
+    return(true);
+}
+if ($int3 > 0 & $int4 > 0 & ~script21300($int4) >= $int3) {
+    return(true);
+}
+return(false);

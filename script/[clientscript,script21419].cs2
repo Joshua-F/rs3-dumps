@@ -1,0 +1,22 @@
+// 21419
+[clientscript,script21419]
+if (%adventure_guide_client_1 = %adventure_guide_server_1) {
+    return;
+}
+if (%varclientbit_14805 ! %adventure_guide_selected_tier | %varclientbit_14809 ! %adventure_guide_selected_journey) {
+    if (%adventure_guide_tier_tranisition_in_progress = true) {
+        if (%adventure_guide_selected_tier ! %adventure_guide_tier_in_focus) {
+            %adventure_guide_tier_in_focus = %adventure_guide_selected_tier;
+        }
+    } else {
+        %varclientbit_14809 = %adventure_guide_selected_journey;
+        %varclientbit_14805 = %adventure_guide_selected_tier;
+        %adventure_guide_tier_in_focus = %adventure_guide_selected_tier;
+        ~script21427(%varclientbit_14805, 1);
+    }
+}
+if (%varclientbit_14807 ! %adventure_guide_selected_node_index) {
+    ~script21454(%varclientbit_14805, -1, %adventure_guide_selected_node_index, %varclientbit_14807);
+    %varclientbit_14807 = %adventure_guide_selected_node_index;
+    ~script21508(%varclientbit_14805, -1, %varclientbit_14807, null);
+}

@@ -1,6 +1,16 @@
 // 21321
-[proc,script21321](dbrow $dbrow0)(graphic)
-def_obj $obj1 = null;
-def_graphic $graphic2 = null;
-$graphic2, $obj1 = ~script21322($dbrow0);
-return($graphic2);
+[proc,script21321](dbrow $dbrow0, dbrow $dbrow1)(int)
+if ($dbrow0 = null | $dbrow1 = null) {
+    return(0);
+}
+def_int $int2 = db_getfieldcount($dbrow0, adventure_guide_path:col9);
+def_int $int3 = 0;
+def_dbrow $dbrow4 = null;
+while ($int3 < $int2) {
+    $dbrow4 = db_getfield($dbrow0, adventure_guide_path:col9:3, $int3);
+    if (~script20678($dbrow4) = true & $dbrow4 = $dbrow1) {
+        return($int3);
+    }
+    $int3 = calc($int3 + 1);
+}
+return(0);

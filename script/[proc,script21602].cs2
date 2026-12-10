@@ -1,34 +1,17 @@
 // 21602
-[proc,script21602](struct $struct0)(boolean)
-if (string_length(struct_param($struct0, skillguide_info)) > 0 | string_length(struct_param($struct0, skillguide_info_location)) > 0 | struct_param($struct0, skillguide_info_location_enum) ! null | struct_param($struct0, skillguide_info_data_derived) = 1 | struct_param($struct0, skillguide_info_item_set) ! null | struct_param($struct0, skillguide_info_combat_item_set) ! 0 | struct_param($struct0, skillguide_data_dbrow) ! null | struct_param($struct0, skillguide_data_enum) ! null | struct_param($struct0, skillguide_data_int) ! -1 | struct_param($struct0, skillguide_data_obj) ! null | struct_param($struct0, skillguide_data_npc) ! null | string_length(struct_param($struct0, skillguide_data_string)) > 0) {
-    return(true);
+[proc,script21602](int $int0)(string)
+switch_int ($int0) {
+    case 0 :
+        return("");
+    case 1 :
+        return("REQ");
+    case 2 :
+        return("SUG");
+    case 3 :
+        return("SEEN");
+    case 4 :
+        return("CYCL");
+    case 5 :
+        return("OLD");
 }
-def_struct $struct1 = struct_param($struct0, skillguide_data_struct);
-if ($struct1 ! null) {
-    if ((struct_param($struct1, combatv2_ability_id) > 0 | struct_param($struct1, combatv2_ability_adrenaline_type) = 6) & (struct_param($struct1, combatv2_which_spellbook) <= 0 | struct_param($struct1, combatv2_which_spellbook) = 3)) {
-        return(false);
-    }
-    return(true);
-}
-def_obj $obj2 = struct_param($struct0, skillguide_item);
-if ($obj2 ! null & struct_param($struct0, skillguide_info_recipe_derived) = 1 & (oc_param($obj2, recipe_ingredient_type_1) ! null | oc_param($obj2, recipe_ingredient_1_multiple) ! null)) {
-    return(true);
-}
-def_dbrow $dbrow3 = struct_param($struct0, skillguide_data_dbrow);
-if ($dbrow3 ! null) {
-    switch_dbtable (db_getrowtable($dbrow3)) {
-        case invent_blueprint_table :
-            return(true);
-        case arch_site :
-            return(true);
-        case arch_excavation :
-            return(true);
-        case arch_relic :
-            return(true);
-        case necro_ritual_recipe :
-            return(true);
-        case construction_house_furniture :
-            return(true);
-    }
-}
-return(false);
+return("REQ");

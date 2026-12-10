@@ -1,0 +1,34 @@
+// 21455
+[proc,script21455](dbrow $dbrow0, int $int1, int $int2)
+def_dbrow $dbrow3 = ~script20640;
+def_int $int4 = ~script20680(db_getfield($dbrow0, adventure_guide_tier:col0, 0), $dbrow0);
+def_int $int5 = ~script20687($dbrow3, $dbrow0, $int4, -1, $int1);
+def_boolean $boolean6 = ~equal_int_bool($int5, 2);
+def_graphic $graphic7 = milestone_graphic_background_wings_active_over;
+def_graphic $graphic8 = milestone_graphic_background_wings_active;
+def_graphic $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:0, 0);
+def_graphic $graphic10 = db_getfield($dbrow0, adventure_guide_tier:col6:1, 0);
+if ($boolean6 = false) {
+    $graphic8 = milestone_graphic_background_wings_disabled;
+    $graphic7 = milestone_graphic_background_wings_disabled_over;
+    $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:3, 0);
+    $graphic10 = db_getfield($dbrow0, adventure_guide_tier:col6:4, 0);
+}
+if ($int2 = 1 & $boolean6 = true) {
+    $graphic8 = milestone_graphic_background_wings_active_selected;
+    $graphic9 = db_getfield($dbrow0, adventure_guide_tier:col6:2, 0);
+}
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 8) = 1) {
+    cc_setgraphic($graphic8);
+    ~script21447($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
+}
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 18) = 1) {
+    cc_setgraphic($graphic9);
+    ~script21447($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
+}
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 14) = 1) {
+    ~script21447($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
+}
+if (cc_findbycategory(adventure_guide_journey_main:journey_contents, $int1, 19) = 1) {
+    ~script21447($int1, adventure_guide_node_journey_end, $boolean6, $graphic8, $graphic7, $graphic9, $graphic10);
+}

@@ -1,12 +1,20 @@
 // 21316
-[proc,script21316](component $component0, component $component1, boolean $boolean2)(int)
-def_int $int3 = ~script21317($component0, $component1, $boolean2);
-if ($int3 <= 0) {
-    ~script20480($component0, 131, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 240, 18, ^setsize_abs, ^setsize_abs, text_body_default, "No paths available.<br><br>Update any search terms or update your filter selection.", 16777215, ^settextalign_centre, ^settextalign_centre);
-    cc_settextalign(^settextalign_centre, ^settextalign_centre, 16);
-    return(0);
+[proc,script21316](achievement $achievement0)(dbrow)
+if ($achievement0 = null) {
+    return(null);
 }
-if ($int3 < if_getheight(if_getparentlayer($component0))) {
-    return(0);
+if (achievement_subcat($achievement0) ! quests & achievement_subcat($achievement0) ! miniquests) {
+    return(null);
 }
-return($int3);
+def_dbfilter $dbfilter1 = db_filter_unknown(db_filter_value(adventure_guide_node:col10, null, ^filterop_eq, 0));
+unknown_command_77($dbfilter1, adventure_guide_node:col0, true);
+def_dbrow $dbrow2 = db_findnext;
+def_quest $quest3 = null;
+while ($dbrow2 ! null) {
+    $quest3 = db_getfield($dbrow2, adventure_guide_node:col10, 0);
+    if ($quest3 ! null & quest_param($quest3, quest_achievement) = $achievement0 & ~script20678($dbrow2) = true) {
+        return($dbrow2);
+    }
+    $dbrow2 = db_findnext;
+}
+return(null);

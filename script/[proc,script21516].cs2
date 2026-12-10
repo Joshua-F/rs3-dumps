@@ -1,13 +1,61 @@
 // 21516
-[proc,script21516](int $int0)(int)
-switch_int ($int0) {
-    case 1 :
-        return(7315143);
-    case 2 :
-        return(10132122);
-    case 3 :
-        return(11635680);
-    case 4 :
-        return(12161371);
+[proc,script21516](component $component0, int $int1, int $int2, int $int3, int $int4, enum $enum5, dbrow $dbrow6)(int, int)
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 2;
+def_int $int11 = max(1, calc(($int2 + $int10) / (36 + $int10)));
+def_int $int12 = 0;
+def_int $int13 = 0;
+def_int $int14 = 0;
+def_int $int15 = 0;
+def_int $int16 = 0;
+def_int $int17 = 0;
+def_int $int18 = 0;
+def_obj $obj19 = null;
+if ($enum5 ! null) {
+    $int7 = enum_getoutputcount($enum5);
+} else if ($dbrow6 ! null) {
+    $int7 = db_getfieldcount($dbrow6, adventure_guide_node:col19);
 }
-return(7829367);
+while ($int9 < $int7) {
+    if ($enum5 ! null) {
+        $obj19 = enum(int, obj, $enum5, $int9);
+    } else {
+        $obj19 = db_getfield($dbrow6, adventure_guide_node:col19, $int9);
+    }
+    if ($obj19 ! null) {
+        $int8 = calc($int8 + 1);
+    }
+    $int9 = calc($int9 + 1);
+}
+if ($int8 = 0) {
+    return($int1, 0);
+}
+$int15 = calc(($int8 + $int11 - 1) / $int11);
+$int18 = calc($int4 + ($int15 - 1) * (36 + 4) + 36 + 2);
+~cc_add_child_layer(0, $int1++, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, $int18, ^setsize_minus, ^setsize_abs);
+$int9 = 0;
+while ($int9 < $int7) {
+    if ($enum5 ! null) {
+        $obj19 = enum(int, obj, $enum5, $int9);
+    } else {
+        $obj19 = db_getfield($dbrow6, adventure_guide_node:col19, $int9);
+    }
+    if ($obj19 ! null) {
+        $int13 = calc($int12 % $int11);
+        $int14 = calc($int12 / $int11);
+        $int16 = calc($int13 * (36 + $int10));
+        $int17 = calc($int3 + $int4 + $int14 * (36 + 4));
+        ~rs3_background_panel_dynamic($component0, rs3_icon_holder, $int16, $int17, 36, calc(36 + 2), null);
+        cc_create($component0, ^iftype_graphic, if_getnextsubid($component0));
+        cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
+        cc_setposition(calc($int16 + (36 - 36) / 2 + 1), calc($int17 + (36 - 32) / 2), ^setpos_abs_left, ^setpos_abs_top);
+        cc_setobject_nonum($obj19, 1);
+        cc_setonmouserepeat("script9564($obj19, event_com, cc_getid)");
+        $int12 = calc($int12 + 1);
+    }
+    $int9 = calc($int9 + 1);
+}
+$int1 = max($int1, if_getnextsubid($component0));
+return($int1, $int18);

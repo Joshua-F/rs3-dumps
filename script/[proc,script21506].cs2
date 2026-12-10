@@ -1,35 +1,13 @@
 // 21506
-[proc,script21506](quest $quest0, string $string0, boolean $boolean1)(string, boolean)
-def_quest $quest2 = null;
-def_quest $quest3 = null;
-def_int $int4 = 0;
-def_int $int5 = 0;
-def_int $int6 = 0;
-def_int $int7 = 0;
-def_int $int8 = 0;
-def_boolean $boolean9 = false;
-def_string $string1 = $string0;
-def_string $string2 = "";
-if ($boolean1 = false) {
-    $quest2, $int4, $int5, $boolean9 = ~script21505($quest0, $string0);
-    if ($quest2 ! null & $int5 < 3) {
-        $int7 = ~script21504($quest2, 0);
-        if ($int7 ! -1) {
-            return(append($string0, ~script21501($int7)), false);
-        }
-    }
+[proc,script21506](component $component0)(boolean)
+def_int $int1 = if_getheight(struct_param(toplevel_v2_window_data_parent_resizeable, toplevel_v2_window_layer));
+if ($int1 <= 0) {
+    return(false);
 }
-while (string_length($string1) > 0) {
-    $int8 = string_length($string1);
-    $string2 = substring($string1, 0, calc($int8 - 1));
-    $int6 = ~script21502($string1, calc($int8 - 1));
-    $quest3, $int4, $int5, $boolean9 = ~script21505($quest0, $string2);
-    if ($quest3 ! null) {
-        $int7 = ~script21504($quest3, calc($int6 + 1));
-        if ($int7 ! -1) {
-            return(append($string2, ~script21501($int7)), false);
-        }
+if ($int1 <= 600) {
+    if ($component0 = adventure_guide_journey_main:info_fixed) {
+        return(false);
     }
-    $string1 = $string2;
+    return(true);
 }
-return("", true);
+return(false);

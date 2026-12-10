@@ -1,17 +1,80 @@
 // 21617
-[proc,script21617](int $int0)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 0 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Introduction", "<col=FFCB05>Cooking</col> is an artisan skill where you can create all sorts of foods. You can learn more about it from <sprite=22480> <col=FFCB05>Cook Ramsey</col> at the <col=FFCB05>Blue Moon Inn</col> in <col=FFCB05>Varrock</col>.");
-    case 1 :
-        return(sprite_null, raw_chicken, ^setpos_abs_left, "Basics of the Skill", "You can cook <col=FFCB05>meat</col> dropped from animals, and <col=FFCB05>fish</col> obtained by <sprite=1492> <col=FFCB05>Fishing</col>. You can also cook more complex foods that take multiple steps to prepare, such as <col=FFCB05>bread</col>, <col=FFCB05>cake</col>, <col=FFCB05>pie</col>, and more.<br><br>The food you cook can be eaten to heal your <sprite=18851> <col=FFCB05>Life Points</col>.");
-    case 2 :
-        return(sprite_null, cooked_meat, ^setpos_abs_left, "", "Food can be cooked on a <sprite=22551> <col=FFCB05>Range</col>, or a <col=FFCB05>fire</col>. Your Cooking level determines how likely you are to <col=FFCB05>burn</col> food while cooking it, though Ranges also provide a lower chance at burning food than fires.");
-    case 3 :
-        return(sprite_null, cheese, ^setpos_abs_left, "", "<col=FFCB05>Dairy products</col> can be created using a <sprite=22549> <col=FFCB05>Dairy Churn</col>, and <col=FFCB05>alcoholic beverages</col> can be created with <sprite=22536> <col=FFCB05>Brewing</col> in a <col=FFCB05>Fermenting Vat</col>.");
-    case 4 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Key Equipment", "Preparing more complex foods usually requires a variety of different items, such as:<br><br><sprite=21341><br=1931,1><col=FFCB05>Pot</col>, to hold <br=1946,1><col=FFCB05>flour</col> made at a <sprite=22558> <col=FFCB05>Windmill</col><br><sprite=21341><br=1925,1><col=FFCB05>Bucket</col>, to fill with water from a <sprite=22567> <col=FFCB05>Water Source</col>, or milk from a <col=FFCB05>Dairy Cow</col><br><sprite=21341><br=1923,1><col=FFCB05>Bowl</col><br><sprite=21341><br=1887,1><col=FFCB05>Cake tin</col><br><sprite=21341><br=2313,1><col=FFCB05>Pie dish</col><br><sprite=21341><br=946,1><col=FFCB05>Knife</col><br><br>Many of these items can be purchased from <sprite=22500> <col=FFCB05>General Stores</col> around Gielinor.");
-    case 5 :
-        return(sprite_null, wof19_skill_cooking_head, ^setpos_abs_left, "", "The <col=FFCB05>sous chef's outfit</col> can be obtained from <sprite=22470> <col=FFCB05>Gnome Restaurant</col> in the <col=FFCB05>Tree Gnome Stronghold</col>, and offers an experience boost to Cooking when worn.");
+[proc,script21617](component $component0, component $component1, int $int2, int $int3, component $component4, int $int5, int $int6)
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+def_int $int10 = 0;
+def_int $int11 = if_getwidth($component1);
+def_int $int12 = if_getheight($component1);
+if ($int2 <= $int12 & $int3 <= $int11) {
+    if_setscrollsize(0, 0, $component1);
+    if_setscrollpos(0, 0, $component1);
+    if_setonclick(null, $component1);
+    if_setonswipevertical(null, $component1);
+    if_setonswipehorizontal(null, $component1);
+    cc_deleteall($component0);
+    return;
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+if ($int2 > $int12) {
+    $int8 = $int2;
+}
+if ($int3 > $int11) {
+    $int7 = $int3;
+}
+def_int $int13 = if_getscrollwidth($component1);
+def_int $int14 = if_getscrollheight($component1);
+def_int $int15 = if_getscrollx($component1);
+def_int $int16 = if_getscrolly($component1);
+if_setscrollsize($int7, $int8, $component1);
+switch_int ($int6) {
+    case 1 :
+        if ($component4 = null) {
+            $component4 = $component1;
+        }
+        if ($int5 = -1 & if_find($component4) = true | cc_find($component4, $int5) = true) {
+            if ($int7 > 0) {
+                $int9 = calc(cc_getx + cc_getwidth / 2 - $int11 / 2);
+            }
+            if ($int8 > 0) {
+                $int10 = calc(cc_gety + cc_getheight / 2 - $int12 / 2);
+            }
+            if_setscrollpos($int9, $int10, $component1);
+        }
+    case 2 :
+        if ($int13 > $int7) {
+            $int9 = max(0, calc($int15 - ($int13 - $int7) / 2));
+        } else if ($int13 < $int7) {
+            $int9 = min($int7, calc($int15 + ($int7 - $int13) / 2));
+        } else {
+            $int9 = $int15;
+        }
+        if ($int14 > $int8) {
+            $int10 = max(0, calc($int16 - ($int14 - $int8) / 2));
+        } else if ($int14 < $int8) {
+            $int10 = min($int8, calc($int16 + ($int7 - $int13) / 2));
+        } else {
+            $int10 = $int16;
+        }
+        if_setscrollpos($int9, $int10, $component1);
+}
+if (cc_find($component0, 100) = false) {
+    ~cc_add_graphic($component0, 100, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 64, ^setsize_minus, ^setsize_abs, marketplace_scroll_gradient);
+    cc_settiling(true);
+    cc_setvflip(true);
+    cc_sethide(true);
+    ~cc_add_graphic($component0, 101, 0, 0, ^setpos_abs_left, ^setpos_abs_bottom, 0, 64, ^setsize_minus, ^setsize_abs, marketplace_scroll_gradient);
+    cc_settiling(true);
+    cc_sethide(true);
+    ~cc_add_graphic($component0, 102, 0, 0, ^setpos_abs_left, ^setpos_abs_top, 64, 0, ^setsize_abs, ^setsize_minus, marketplace_scroll_gradient_left);
+    cc_settiling(true);
+    cc_sethide(true);
+    ~cc_add_graphic($component0, 103, 0, 0, ^setpos_abs_right, ^setpos_abs_top, 64, 0, ^setsize_abs, ^setsize_minus, marketplace_scroll_gradient_right);
+    cc_settiling(true);
+    cc_sethide(true);
+}
+if (~is_mobile_client = false) {
+    if_setonclick("script21618($component0, $component1)", $component1);
+} else {
+    ~script21622($component0, $component1);
+}
+~script21621($component0, $component1);

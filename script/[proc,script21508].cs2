@@ -1,64 +1,19 @@
 // 21508
-[proc,script21508](component $component0, int $int1, quest $quest2, int $int3, int $int4, int $int5, int $int6, int $int7)(int)
-def_int $int8 = $int3;
-if ($int8 > 18) {
-    $int8 = 18;
+[proc,script21508](int $int0, int $int1, int $int2, dbrow $dbrow3)
+def_int $int4 = 106692628;
+def_component $component5 = adventure_guide_journey_main:right_panel_offset;
+def_component $component6 = adventure_guide_journey_main:node_controls;
+def_component $component7 = adventure_guide_journey_main:info_fixed;
+def_component $component8 = adventure_guide_journey_main:info_scrolling;
+def_component $component9 = adventure_guide_journey_main:info_scrollbar;
+def_component $component10 = adventure_guide_journey_main:path_layer;
+if ($dbrow3 = null) {
+    $dbrow3 = ~script20676($int0, $int2);
 }
-def_int $int9 = calc(10 + $int8 * 18);
-def_int $int10 = calc($int7 - ($int9 - 10));
-if ($int10 < 120) {
-    $int10 = 120;
+def_dbrow $dbrow11 = ~script20640;
+def_dbrow $dbrow12 = db_getfield($dbrow11, adventure_guide_journey:col2, $int0);
+if (~script20678($dbrow3) = false | ~script20687($dbrow11, $dbrow12, $int0, $int1, $int2) ! 2) {
+    ~script21510($int4, $component5, $component6, $component7, $component8, $component9, $component10);
+    return;
 }
-def_int $int11 = 18;
-def_int $int12 = 0;
-def_int $int13 = 0;
-def_int $int14 = 0;
-def_boolean $boolean15 = false;
-if ($int3 = 0) {
-    $int11 = 22;
-    $int6 = calc($int6 + 5);
-}
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = ~script21514($int4);
-def_string $string4 = $string2;
-if ($quest2 = null) {
-    return($int6);
-}
-$int12 = quest_param($quest2, quest_id);
-if ($int3 = 0) {
-    ~script21497($int12, $int6);
-}
-$string0 = enum(int, string, ql4_timeline_graph_debugnames, $int12);
-if (compare($string0, "") = 0) {
-    $string0 = "quest_id_<tostring($int12)>";
-}
-$string1 = ~quest_name($quest2);
-$string2 = "<$string1> (<$string0>)";
-$string4 = $string2;
-if (compare($string3, "") ! 0) {
-    $string4 = "<$string3> <$string4>";
-}
-if ($int3 > 18) {
-    $string4 = append($string4, " | deep");
-}
-~script21495($component0, $int1, $int8, $int6, $int11);
-$int13, $int14, $boolean15 = ~script21494($int1, 0);
-if ($boolean15 = false) {
-    return(calc($int6 + $int11));
-}
-if_createchild(^iftype_text, $int13, $int14, $component0);
-cc_setposition($int9, $int6, ^setpos_abs_left, ^setpos_abs_top);
-cc_setsize($int10, $int11, ^setsize_abs, ^setsize_abs);
-cc_settextfont(museo_sans_11pt_regular);
-cc_setcolour(~script21515($int4, $int5));
-cc_settextshadow(true);
-cc_setmaxlines(1);
-cc_settext($string4);
-cc_setop(1, "Jump to quest");
-cc_setonclick("script21488($int12)");
-if (~script21499($string4, $int10) = true) {
-    cc_setonmouserepeat("script8799($string4, event_com, event_comsubid)");
-}
-return(calc($int6 + $int11));
+~script21511($int4, $component5, $component6, $component7, $component8, $component9, $component10, $dbrow3, $dbrow12);

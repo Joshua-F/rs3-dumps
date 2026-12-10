@@ -1,8 +1,21 @@
 // 21588
-[proc,script21588](int $int0, int $int1)(int)
-def_string $string0 = "<sprite=21341> ";
+[proc,script21588](quest $quest0, string $string0)(boolean)
+def_int $int1 = 0;
 def_string $string1 = "";
-$string1 = "<$string0><enum(int, string, crafting_method_to_string, $int0)>";
-$int1 = ~script21579("Method", $int1);
-$int1 = ~script21580($string1, $int1);
-return($int1);
+def_string $string2 = "";
+if ($quest0 = null) {
+    return(false);
+}
+if (string_length($string0) = 0) {
+    return(false);
+}
+$int1 = quest_param($quest0, quest_id);
+$string1 = lowercase(enum(int, string, ql4_timeline_graph_debugnames, $int1));
+$string2 = lowercase(~quest_name($quest0));
+if (string_indexof_string($string1, $string0, 0) ! -1) {
+    return(true);
+}
+if (string_indexof_string($string2, $string0, 0) ! -1) {
+    return(true);
+}
+return(false);

@@ -1,0 +1,23 @@
+// 21401
+[clientscript,script21401](component $component0, int $int1, int $int2, dbrow $dbrow3)
+if ($dbrow3 = null) {
+    return;
+}
+def_string $string0 = ~script20673($dbrow3);
+if (string_length($string0) > 0) {
+    ~script10943($string0, $component0);
+    return;
+}
+sound_vorbis_volume(tli_click_01, 1, 0, 200);
+def_int $int4 = %varclientbit_14811;
+if ($dbrow3 ! %adventure_guide_client_path_dbrow | $int4 >= db_getfieldcount($dbrow3, adventure_guide_path:col9)) {
+    $int4 = ~script21320($dbrow3);
+}
+%varclientbit_14811 = $int4;
+if ($dbrow3 = null | if_find(adventure_guide_path_embed:mainmodal_window) = false) {
+    ~script21476;
+    return;
+}
+if_sethide(false, adventure_guide_paths:path_layer);
+~script21473($dbrow3, $int4, adventure_guide_paths:path_layer, adventure_guide_paths:path_suboverlay);
+~script21528(11005, ~script20675($dbrow3, $int4));

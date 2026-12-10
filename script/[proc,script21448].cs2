@@ -1,7 +1,10 @@
 // 21448
-[proc,script21448]()(int)
-def_int $int0 = 0;
-if (%adventure_guide_gle_open_clientclock ! -1) {
-    $int0 = calc((clientclock - %adventure_guide_gle_open_clientclock) / 50);
-}
-return($int0);
+[proc,script21448](dbrow $dbrow0, int $int1, int $int2)
+def_string $string0 = db_getfield($dbrow0, adventure_guide_tier:col1, 0);
+~cc_add_child_graphic($int1, 8, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 16384, 16384, ^setsize_rel, ^setsize_rel, null);
+~script21456($int1, 2, $dbrow0, $int2, 2);
+cc_setopbase($string0);
+cc_setop(1, "Select");
+cc_setonop("script21452(event_com, $int1, $dbrow0)");
+cc_setnoclickthrough(true);
+~script20481($int1, 14, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 6554, 6554, ^setsize_rel, ^setsize_rel, text_title_section, tostring(calc($int1 + 1)), 16776960, ^settextalign_centre, ^settextalign_centre);

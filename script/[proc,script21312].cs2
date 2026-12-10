@@ -1,6 +1,14 @@
 // 21312
-[proc,script21312](boolean $boolean0)
-~script21313(0, $boolean0);
-if (if_gethide(adventure_guide_paths:path_layer) = false) {
-    ~script21398($boolean0, adventure_guide_paths:path_layer, adventure_guide_paths:path_suboverlay);
+[proc,script21312](int $int0)(boolean)
+if ($int0 <= 0) {
+    return(false);
 }
+def_dbrow $dbrow1 = ~script20640;
+def_dbrow $dbrow2 = db_getfield($dbrow1, adventure_guide_journey:col2, calc($int0 - 1));
+if ($dbrow2 = null) {
+    return(false);
+}
+if (var_reference_get(db_getfield($dbrow2, adventure_guide_tier:col2, 0)) = 1) {
+    return(true);
+}
+return(false);

@@ -1,10 +1,85 @@
 // 21645
-[proc,script21645](component $component0, component $component1, component $component2, int $int3)
-def_int $int4 = if_getwidth($component1);
-if ($int3 = -1) {
-    $int3 = 4;
+[proc,script21645](component $component0, int $int1, component $component2, int $int3)
+def_graphic $graphic4 = null;
+def_obj $obj5 = null;
+def_graphic $graphic6 = null;
+def_obj $obj7 = null;
+def_component $component8 = null;
+def_component $component9 = null;
+def_int $int10 = -1;
+def_int $int11 = -1;
+def_int $int12 = -1;
+def_int $int13 = -1;
+def_int $int14 = -1;
+if ($component0 = null | $component2 = null) {
+    return;
 }
-def_int $int5 = stringwidth(if_gettext($component2), if_getfontmetrics($component2));
-if_setsize($int5, if_getheight($component2), ^setsize_abs, ^setsize_abs, $component2);
-if_setposition(calc($int4 + $int3), if_gety($component2), ^setpos_abs_left, ^setpos_abs_top, $component2);
-if_setsize(calc($int4 + $int3 + $int5), if_getheight($component0), ^setsize_abs, ^setsize_abs, $component0);
+if ($component0 = settings:set_value & $int1 > 3200 & $int1 <= calc(3200 + 18 * 14)) {
+    $int10 = calc(($int1 - 3200 - 1) / 14 + 1);
+    $int11 = calc(($int1 - 3200 - 1) % 14 + 1);
+    if (cc_find($component0, $int1) = true) {
+        $graphic4 = cc_getgraphic;
+        $obj5 = cc_getinvobject;
+    } else {
+        return;
+    }
+} else {
+    $int14 = ~script11786($component0);
+    $int11 = ~script7980($component0);
+    if ($int14 ! -1 & $int11 > 0 & $int11 <= 14) {
+        $int10 = ~script11800($int14);
+        $component8 = ~script7974(~script11799($int14), $int11);
+        if (if_find($component8) = true) {
+            $graphic4 = cc_getgraphic;
+            $obj5 = cc_getinvobject;
+        } else {
+            return;
+        }
+    } else {
+        $graphic4 = ~script21909($component0, $int1);
+        if ($int1 ! -1) {
+            if (cc_find($component0, $int1) = true) {
+                $obj5 = cc_getinvobject;
+            } else if (if_find($component0) = true) {
+                $obj5 = cc_getinvobject;
+            }
+        } else if (if_find($component0) = true) {
+            $obj5 = cc_getinvobject;
+        }
+    }
+}
+if ($component2 = settings:set_value & $int3 > 3200 & $int3 <= calc(3200 + 18 * 14)) {
+    $int12 = calc(($int3 - 3200 - 1) / 14 + 1);
+    $int13 = calc(($int3 - 3200 - 1) % 14 + 1);
+    if (cc_find($component2, $int3) = true) {
+        $graphic6 = cc_getgraphic;
+        $obj7 = cc_getinvobject;
+    } else {
+        return;
+    }
+} else {
+    $int14 = ~script11786($component2);
+    $int13 = ~script7980($component2);
+    if ($int14 ! -1 & $int13 > 0 & $int13 <= 14) {
+        $int12 = ~script11800($int14);
+        $component9 = ~script7974(~script11799($int14), $int13);
+        if (if_find($component9) = true) {
+            $graphic6 = cc_getgraphic;
+            $obj7 = cc_getinvobject;
+        } else {
+            return;
+        }
+    }
+}
+if ($int12 < 1 & $component2 ! toplevel_v2:viewport & $component2 ! toplevel_v2:background_colour & $component2 ! toplevel_v2:gameview_window) {
+    return;
+}
+if ($int10 = $int12 & $int11 = $int13) {
+    return;
+}
+if ($int12 > 0) {
+    ~script21646($int12, $int13, $graphic4, $obj5);
+}
+if ($int10 > 0) {
+    ~script21646($int10, $int11, $graphic6, $obj7);
+}

@@ -1,22 +1,99 @@
 // 21525
-[proc,script21525](component $component0, component $component1, int $int2, int $int3, int $int4, int $int5)
-def_int $int6 = ~script8403($component1);
-def_int $int7 = ~script8404($component1);
-def_int $int8 = $int2;
-def_int $int9 = $int3;
-if (if_getscrollwidth($component1) > 0) {
-    if ($int6 < $int4) {
-        $int8 = min(if_getscrollwidth($component1), calc($int2 + ($int4 - $int6)));
-    } else if ($int6 > $int4) {
-        $int8 = max(0, calc($int2 - ($int6 - $int4)));
-    }
+[proc,script21525](achievement $achievement0, int $int1, int $int2, int $int3)(int, int)
+def_int $int4 = achievement_req_count($achievement0);
+if ($int4 <= 0) {
+    return($int2, $int3);
 }
-if (if_getscrollheight($component1) > 0) {
-    if ($int7 < $int5) {
-        $int9 = min(if_getscrollheight($component1), calc($int3 + ($int5 - $int7)));
-    } else if ($int7 > $int5) {
-        $int9 = max(0, calc($int3 - ($int7 - $int5)));
+def_int $int5 = $int2;
+def_int $int6 = $int3;
+~cc_add_child_layer(0, $int2++, 0, $int3, ^setpos_abs_left, ^setpos_abs_top, 0, 10, ^setsize_minus, ^setsize_abs);
+cc_find_parent;
+$int3 = calc($int3 + 10);
+def_string $string0 = "";
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = achievement_stat_req_count($achievement0);
+while ($int8 < $int9) {
+    $string0 = achievement_stat_req_name($achievement0, $int8);
+    if (compare($string0, "") ! 0) {
+        $int7 = calc(~bool_to_int(achievement_stat_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, $string0, "", $int7, 0, $int1, $int3);
     }
+    $int8 = calc($int8 + 1);
 }
-if_setscrollpos($int8, $int9, $component1);
-~script21526($component0, $component1);
+$int8 = 0;
+$int9 = achievement_varp_req_count($achievement0);
+while ($int8 < $int9) {
+    $string0 = achievement_varp_req_name($achievement0, $int8);
+    if (compare($string0, "") ! 0) {
+        $int7 = calc(~bool_to_int(achievement_varp_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, $string0, "", $int7, 0, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+$int8 = 0;
+$int9 = achievement_varbit_req_count($achievement0);
+while ($int8 < $int9) {
+    $string0 = achievement_varbit_req_name($achievement0, $int8);
+    $string0 = ~script19624($achievement0, $int8, $string0);
+    if (compare($string0, "") ! 0) {
+        if (achievement_category($achievement0) = group_ironman) {
+            $string0 = ~script19394($string0);
+        }
+        $int7 = calc(~bool_to_int(achievement_varbit_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, $string0, "", $int7, 0, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+$int8 = 0;
+$int9 = achievement_varp_testbit_req_count($achievement0);
+while ($int8 < $int9) {
+    $string0 = achievement_varp_testbit_req_name($achievement0, $int8);
+    if (compare($string0, "") ! 0) {
+        $int7 = calc(~bool_to_int(achievement_varp_testbit_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, $string0, "", $int7, 0, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+$int8 = 0;
+$int9 = achievement_varbit_testbit_req_count($achievement0);
+while ($int8 < $int9) {
+    $string0 = achievement_varbit_testbit_req_name($achievement0, $int8);
+    if (compare($string0, "") ! 0) {
+        $int7 = calc(~bool_to_int(achievement_varbit_testbit_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, $string0, "", $int7, 0, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+$int8 = 0;
+$int9 = achievement_quest_req_count($achievement0);
+def_quest $quest10 = null;
+while ($int8 < $int9) {
+    $quest10 = achievement_quest_req($achievement0, $int8);
+    if ($quest10 ! null) {
+        $int7 = calc(~bool_to_int(achievement_quest_req_met($achievement0, $int8)) * -2);
+        $int2, $int3 = ~script21524($int2, quest_getname($quest10), quest_param($quest10, quest_description), $int7, 0, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+$int8 = 0;
+$int9 = achievement_achievement_req_count($achievement0);
+def_achievement $achievement11 = null;
+def_int $int12 = 0;
+while ($int8 < $int9) {
+    $achievement11 = achievement_achievement_req($achievement0, $int8);
+    if ($achievement11 ! null) {
+        $int7 = achievement_reqstate($achievement11);
+        if (achievement_getgraceday($achievement11) > date_runeday) {
+            $int12 = 1;
+        } else {
+            $int12 = 0;
+        }
+        $int2, $int3 = ~script21524($int2, achievement_getname($achievement11), ~achievement_description($achievement11), $int7, $int12, $int1, $int3);
+    }
+    $int8 = calc($int8 + 1);
+}
+if (calc($int5 + 1) = $int2 & calc($int6 + 10) = $int3) {
+    return($int5, $int6);
+}
+return($int2, $int3);

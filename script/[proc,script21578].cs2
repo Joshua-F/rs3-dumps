@@ -1,274 +1,307 @@
 // 21578
-[proc,script21578](struct $struct0, dbrow $dbrow1)(int)
-cc_deleteall(skillguide:entry_list_tooltip_content_layer);
-def_string $string0 = "";
-def_int $int2 = 0;
-def_struct $struct3 = null;
-def_enum $enum4 = null;
-def_int $int5 = 0;
-def_obj $obj6 = null;
-def_npc $npc7 = null;
-def_string $string1 = "";
-if ($struct0 ! null) {
-    $dbrow1 = struct_param($struct0, skillguide_data_dbrow);
-    $struct3 = struct_param($struct0, skillguide_data_struct);
-    $enum4 = struct_param($struct0, skillguide_data_enum);
-    $int5 = struct_param($struct0, skillguide_data_int);
-    $obj6 = struct_param($struct0, skillguide_data_obj);
-    $npc7 = struct_param($struct0, skillguide_data_npc);
-    $string1 = struct_param($struct0, skillguide_data_string);
-    $string0 = struct_param($struct0, skillguide_info);
-    $int2 = struct_param($struct0, skillguide_info_recipe_derived);
-}
-def_obj $obj8 = struct_param($struct0, skillguide_item);
-def_string $string2 = struct_param($struct0, skillguide_info_location);
-def_enum $enum9 = struct_param($struct0, skillguide_info_location_enum);
-def_obj $obj10 = null;
-def_struct $struct11 = null;
-def_int $int12 = struct_param($struct0, skillguide_info_tools_multi_index);
-def_obj $obj13 = null;
-def_struct $struct14 = null;
-def_int $int15 = struct_param($struct0, skillguide_info_ingredients_multi_index);
-def_enum $enum16 = struct_param($struct0, skillguide_info_item_set);
-def_struct $struct17 = null;
-def_int $int18 = struct_param($struct0, skillguide_info_combat_item_set);
-def_string $string3 = "<br><sprite=21341> ";
-def_string $string4 = "<sprite=21341> ";
-def_int $int19 = 8;
-def_int $int20 = -1;
-def_int $int21 = 0;
-if ($dbrow1 ! null) {
-    switch_dbtable (db_getrowtable($dbrow1)) {
-        case invent_blueprint_table :
-            $string0 = ~script21582($dbrow1, $string0);
-        case arch_site :
-            $string0 = ~script21583($dbrow1, $string0);
-        case arch_excavation :
-            return(~script21789($dbrow1));
-        case arch_relic :
-            $string0 = ~script21584($dbrow1, $string0);
-        case necro_ritual_recipe :
-            return(~script21798($dbrow1));
-        case construction_house_furniture :
-            return(~script21797($dbrow1));
-    }
-}
-if ($obj8 ! null) {
-    $obj10 = oc_param($obj8, recipe_tool_type_1);
-    $struct11 = oc_param($obj8, recipe_tool_1_multiple);
-    $obj13 = oc_param($obj8, recipe_ingredient_type_1);
-    $struct14 = oc_param($obj8, recipe_ingredient_1_multiple);
-    if ($int18 = 1) {
-        $struct17 = oc_param($obj8, combatv2_item_set_struct);
-    }
-}
-if (string_length($string0) > 0) {
-    $int19 = ~script21580($string0, $int19);
-    if (string_length($string2) > 0 | $enum9 ! null | ($obj10 ! null | $struct11 ! null) & $int2 = 1 | ($obj13 ! null | $struct14 ! null) & $int2 = 1 | $enum16 ! null | $struct17 ! null) {
-        $int19 = ~script21581($int19);
-    }
-}
-def_int $int22 = 0;
-def_int $int23 = 0;
-def_int $int24 = struct_param($struct0, skillguide_skill);
-def_int $int25 = struct_param($struct0, skillguide_filter);
-switch_int ($int24) {
-    case 16 :
-        if ($int5 ! -1) {
-            $int19 = ~script21585($int5, $int19);
-        }
-        if ($obj6 ! null) {
-            if ($int2 = 1 & ($obj13 ! null | $struct14 ! null)) {
-                $int23 = 1;
-            }
-            $int19, $int22 = ~script21587($obj6, $int19, $int23);
-        }
-    case 11 :
-        if ($int5 ! -1) {
-            $int19 = ~script21588($int5, $int19);
-        }
-        if ($obj6 ! null) {
-            $int19 = ~script21589($obj6, $int19);
-        }
-    case 25 :
-        if ($int25 = 4) {
-            $int19 = ~script21590($struct0, $int19);
-        }
-        if ($int25 = 3) {
-            $int19 = ~script21591($struct0, $int19);
-        }
-    case 15 :
-        if ($int25 = 4 & $struct3 ! null) {
-            $int19 = ~script21594($struct3, $int19);
-        }
-    case 21 :
-        if ($obj6 ! null & $int5 > 0 & string_length($string1) > 0) {
-            $int19 = ~script21592($obj6, $int5, $string1, $enum4, $int19);
-        }
-        if ($dbrow1 ! null & db_getrowtable($dbrow1) = pof_animal_table) {
-            $int19 = ~script21593($dbrow1, $int19);
-        }
-    case 19 :
-        if ($int25 = 5 & $obj6 ! null) {
-            $int19 = ~script21595($obj6, $int19);
-        }
-    case 23 :
-        if ($int5 ! -1) {
-            $int19 = ~script21596($int5, $int19);
-        }
-        if (string_length($string1) > 0) {
-            $int19 = ~script21597($string1, $int19);
-        }
-    case 4 :
-        if ($struct3 ! null) {
-            $int19 = ~script21598($struct3, $int19);
-        }
-    case 3 :
-        if ($int25 = 5 & string_length($string1) > 0) {
-            $int19 = ~script21599($string1, $int19);
-        }
-    case 20 :
-        if ($int25 = 4 & $npc7 ! null) {
-            $int19 = ~script21600($npc7, $int19);
-        }
-        if ($int25 = 5 & $enum4 ! null) {
-            $int19 = ~script21601($enum4, $int19);
-        }
-}
-def_string $string5 = "Locations";
-def_int $int26 = 0;
-if (string_length($string2) > 0) {
-    $int19 = ~script21579("Location", $int19);
-    $int19 = ~script21580("<$string4><$string2>", $int19);
-} else if ($enum9 ! null) {
-    if ($int24 = 21 & $obj6 ! null & $int5 > 0 & string_length($string1) > 0) {
-        $int26 = calc(string_indexof_string($string1, " ", 0) + 1);
-        $string5 = "<~script1814(substring($string1, $int26, string_length($string1)))> locations";
-        $int19 = ~script21579($string5, $int19);
-    } else {
-        $int19 = ~script21579("Locations", $int19);
-    }
-    $int21 = enum_getoutputcount($enum9);
-    $string0 = "";
-    while (++$int20 < $int21) {
-        if ($int20 > 0) {
-            $string0 = append($string0, "<br>");
-        }
-        $string0 = append($string0, "<$string4><enum(int, string, $enum9, $int20)>");
-    }
-    $int19 = ~script21580($string0, $int19);
-}
-def_string $string6 = "";
-if ($int2 = 1 & ($obj10 ! null | $struct11 ! null)) {
-    $string6 = "Tools";
-    if ($int22 > 0) {
-        $string6 = "Step <tostring($int22)> tools";
-    }
-    $int19 = ~script21579($string6, $int19);
-    $string0 = "<$string4><~script21277($obj8, $int12, $string3)>";
-    $int19 = ~script21580($string0, $int19);
-}
-if ($int2 = 1 & ($obj13 ! null | $struct14 ! null) & ($enum16 = null & $struct17 = null | $int24 = 14)) {
-    $string6 = "Ingredients";
-    if ($int22 > 0) {
-        $string6 = "Step <tostring($int22)> ingredients (<oc_name($obj8)>)";
-    }
-    $int19 = ~script21579($string6, $int19);
-    $string0 = "<$string4><~script12104($obj8, $int15, $string3)>";
-    $int19 = ~script21580($string0, $int19);
-}
-def_obj $obj27 = null;
-def_obj $obj28 = null;
-def_obj $obj29 = null;
-def_obj $obj30 = null;
-def_obj $obj31 = null;
-def_obj $obj32 = null;
-def_obj $obj33 = null;
-def_obj $obj34 = null;
-def_string $string7 = $string4;
-if ($enum16 ! null) {
-    $int19 = ~script21579("Items", $int19);
-    $int21 = enum_getoutputcount($enum16);
-    $int20 = -1;
-    $string0 = "";
-    if ($int2 = 1) {
-        while (++$int20 < $int21) {
-            if ($int20 > 0) {
-                $string7 = $string3;
-            }
-            $string0 = ~script17670($string0, enum(int, obj, $enum16, $int20), $int15, $string7, ", ");
-        }
-    } else {
-        while (++$int20 < $int21) {
-            if ($int20 > 0) {
-                $string0 = append($string0, "<br>");
-            }
-            $string0 = append($string0, "<$string4><oc_name(enum(int, obj, $enum16, $int20))>");
-        }
-    }
-    $int19 = ~script21580($string0, $int19);
-} else if ($struct17 ! null) {
-    $int19 = ~script21579("Items", $int19);
-    $string0 = "";
-    $obj27 = struct_param($struct17, combatv2_set_item_1);
-    $obj28 = struct_param($struct17, combatv2_set_item_2);
-    $obj29 = struct_param($struct17, combatv2_set_item_3);
-    $obj30 = struct_param($struct17, combatv2_set_item_4);
-    $obj31 = struct_param($struct17, combatv2_set_item_5);
-    $obj32 = struct_param($struct17, combatv2_set_item_6);
-    $obj33 = struct_param($struct17, combatv2_set_item_7);
-    $obj34 = struct_param($struct17, combatv2_set_item_8);
-    if ($int2 = 1) {
-        if ($obj27 ! null) {
-            $string0 = ~script17670($string0, $obj27, $int15, $string4, ", ");
-        }
-        if ($obj28 ! null) {
-            $string0 = ~script17670($string0, $obj28, $int15, $string3, ", ");
-        }
-        if ($obj29 ! null) {
-            $string0 = ~script17670($string0, $obj29, $int15, $string3, ", ");
-        }
-        if ($obj30 ! null) {
-            $string0 = ~script17670($string0, $obj30, $int15, $string3, ", ");
-        }
-        if ($obj31 ! null) {
-            $string0 = ~script17670($string0, $obj31, $int15, $string3, ", ");
-        }
-        if ($obj32 ! null) {
-            $string0 = ~script17670($string0, $obj32, $int15, $string3, ", ");
-        }
-        if ($obj33 ! null) {
-            $string0 = ~script17670($string0, $obj33, $int15, $string3, ", ");
-        }
-        if ($obj34 ! null) {
-            $string0 = ~script17670($string0, $obj34, $int15, $string3, ", ");
-        }
-    } else {
-        if ($obj27 ! null) {
-            $string0 = append($string0, "<sprite=21341> <oc_name($obj27)>");
-        }
-        if ($obj28 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj28)>");
-        }
-        if ($obj29 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj29)>");
-        }
-        if ($obj30 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj30)>");
-        }
-        if ($obj31 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj31)>");
-        }
-        if ($obj32 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj32)>");
-        }
-        if ($obj33 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj33)>");
-        }
-        if ($obj34 ! null) {
-            $string0 = append($string0, "<$string3><oc_name($obj34)>");
-        }
-    }
-    $int19 = ~script21580($string0, $int19);
-}
-return($int19);
+[proc,script21578]
+if_settext("", quest_journal:title);
+if_sethide(true, quest_journal:default_text);
+if_sethide(true, quest_journal:journal_wiki_layer);
+if_sethide(true, quest_journal:quest_overview);
+if_sethide(true, quest_journal:history_1);
+if_settext("", quest_journal:qj1);
+if_settext("", quest_journal:qj2);
+if_settext("", quest_journal:qj3);
+if_settext("", quest_journal:qj4);
+if_settext("", quest_journal:qj5);
+if_settext("", quest_journal:qj6);
+if_settext("", quest_journal:qj7);
+if_settext("", quest_journal:qj8);
+if_settext("", quest_journal:qj9);
+if_settext("", quest_journal:qj10);
+if_settext("", quest_journal:qj11);
+if_settext("", quest_journal:qj12);
+if_settext("", quest_journal:qj13);
+if_settext("", quest_journal:qj14);
+if_settext("", quest_journal:qj15);
+if_settext("", quest_journal:qj16);
+if_settext("", quest_journal:qj17);
+if_settext("", quest_journal:qj18);
+if_settext("", quest_journal:qj19);
+if_settext("", quest_journal:qj20);
+if_settext("", quest_journal:qj21);
+if_settext("", quest_journal:qj22);
+if_settext("", quest_journal:qj23);
+if_settext("", quest_journal:qj24);
+if_settext("", quest_journal:qj25);
+if_settext("", quest_journal:qj26);
+if_settext("", quest_journal:qj27);
+if_settext("", quest_journal:qj28);
+if_settext("", quest_journal:qj29);
+if_settext("", quest_journal:qj30);
+if_settext("", quest_journal:qj31);
+if_settext("", quest_journal:qj32);
+if_settext("", quest_journal:qj33);
+if_settext("", quest_journal:qj34);
+if_settext("", quest_journal:qj35);
+if_settext("", quest_journal:qj36);
+if_settext("", quest_journal:qj37);
+if_settext("", quest_journal:qj38);
+if_settext("", quest_journal:qj39);
+if_settext("", quest_journal:qj40);
+if_settext("", quest_journal:qj41);
+if_settext("", quest_journal:qj42);
+if_settext("", quest_journal:qj43);
+if_settext("", quest_journal:qj44);
+if_settext("", quest_journal:qj45);
+if_settext("", quest_journal:qj46);
+if_settext("", quest_journal:qj47);
+if_settext("", quest_journal:qj48);
+if_settext("", quest_journal:qj49);
+if_settext("", quest_journal:qj50);
+if_settext("", quest_journal:qj51);
+if_settext("", quest_journal:qj52);
+if_settext("", quest_journal:qj53);
+if_settext("", quest_journal:qj54);
+if_settext("", quest_journal:qj55);
+if_settext("", quest_journal:qj56);
+if_settext("", quest_journal:qj57);
+if_settext("", quest_journal:qj58);
+if_settext("", quest_journal:qj59);
+if_settext("", quest_journal:qj60);
+if_settext("", quest_journal:qj61);
+if_settext("", quest_journal:qj62);
+if_settext("", quest_journal:qj63);
+if_settext("", quest_journal:qj64);
+if_settext("", quest_journal:qj65);
+if_settext("", quest_journal:qj66);
+if_settext("", quest_journal:qj67);
+if_settext("", quest_journal:qj68);
+if_settext("", quest_journal:qj69);
+if_settext("", quest_journal:qj70);
+if_settext("", quest_journal:qj71);
+if_settext("", quest_journal:qj72);
+if_settext("", quest_journal:qj73);
+if_settext("", quest_journal:qj74);
+if_settext("", quest_journal:qj75);
+if_settext("", quest_journal:qj76);
+if_settext("", quest_journal:qj77);
+if_settext("", quest_journal:qj78);
+if_settext("", quest_journal:qj79);
+if_settext("", quest_journal:qj80);
+if_settext("", quest_journal:qj81);
+if_settext("", quest_journal:qj82);
+if_settext("", quest_journal:qj83);
+if_settext("", quest_journal:qj84);
+if_settext("", quest_journal:qj85);
+if_settext("", quest_journal:qj86);
+if_settext("", quest_journal:qj87);
+if_settext("", quest_journal:qj88);
+if_settext("", quest_journal:qj89);
+if_settext("", quest_journal:qj90);
+if_settext("", quest_journal:qj91);
+if_settext("", quest_journal:qj92);
+if_settext("", quest_journal:qj93);
+if_settext("", quest_journal:qj94);
+if_settext("", quest_journal:qj95);
+if_settext("", quest_journal:qj96);
+if_settext("", quest_journal:qj97);
+if_settext("", quest_journal:qj98);
+if_settext("", quest_journal:qj99);
+if_settext("", quest_journal:qj100);
+if_settext("", quest_journal:qj101);
+if_settext("", quest_journal:qj102);
+if_settext("", quest_journal:qj103);
+if_settext("", quest_journal:qj104);
+if_settext("", quest_journal:qj105);
+if_settext("", quest_journal:qj106);
+if_settext("", quest_journal:qj107);
+if_settext("", quest_journal:qj108);
+if_settext("", quest_journal:qj109);
+if_settext("", quest_journal:qj110);
+if_settext("", quest_journal:qj111);
+if_settext("", quest_journal:qj112);
+if_settext("", quest_journal:qj113);
+if_settext("", quest_journal:qj114);
+if_settext("", quest_journal:qj115);
+if_settext("", quest_journal:qj116);
+if_settext("", quest_journal:qj117);
+if_settext("", quest_journal:qj118);
+if_settext("", quest_journal:qj119);
+if_settext("", quest_journal:qj120);
+if_settext("", quest_journal:qj121);
+if_settext("", quest_journal:qj122);
+if_settext("", quest_journal:qj123);
+if_settext("", quest_journal:qj124);
+if_settext("", quest_journal:qj125);
+if_settext("", quest_journal:qj126);
+if_settext("", quest_journal:qj127);
+if_settext("", quest_journal:qj128);
+if_settext("", quest_journal:qj129);
+if_settext("", quest_journal:qj130);
+if_settext("", quest_journal:qj131);
+if_settext("", quest_journal:qj132);
+if_settext("", quest_journal:qj133);
+if_settext("", quest_journal:qj134);
+if_settext("", quest_journal:qj135);
+if_settext("", quest_journal:qj136);
+if_settext("", quest_journal:qj137);
+if_settext("", quest_journal:qj138);
+if_settext("", quest_journal:qj139);
+if_settext("", quest_journal:qj140);
+if_settext("", quest_journal:qj141);
+if_settext("", quest_journal:qj142);
+if_settext("", quest_journal:qj143);
+if_settext("", quest_journal:qj144);
+if_settext("", quest_journal:qj145);
+if_settext("", quest_journal:qj146);
+if_settext("", quest_journal:qj147);
+if_settext("", quest_journal:qj148);
+if_settext("", quest_journal:qj149);
+if_settext("", quest_journal:qj150);
+if_settext("", quest_journal:qj151);
+if_settext("", quest_journal:qj152);
+if_settext("", quest_journal:qj153);
+if_settext("", quest_journal:qj154);
+if_settext("", quest_journal:qj155);
+if_settext("", quest_journal:qj156);
+if_settext("", quest_journal:qj157);
+if_settext("", quest_journal:qj158);
+if_settext("", quest_journal:qj159);
+if_settext("", quest_journal:qj160);
+if_settext("", quest_journal:qj161);
+if_settext("", quest_journal:qj162);
+if_settext("", quest_journal:qj163);
+if_settext("", quest_journal:qj164);
+if_settext("", quest_journal:qj165);
+if_settext("", quest_journal:qj166);
+if_settext("", quest_journal:qj167);
+if_settext("", quest_journal:qj168);
+if_settext("", quest_journal:qj169);
+if_settext("", quest_journal:qj170);
+if_settext("", quest_journal:qj171);
+if_settext("", quest_journal:qj172);
+if_settext("", quest_journal:qj173);
+if_settext("", quest_journal:qj174);
+if_settext("", quest_journal:qj175);
+if_settext("", quest_journal:qj176);
+if_settext("", quest_journal:qj177);
+if_settext("", quest_journal:qj178);
+if_settext("", quest_journal:qj179);
+if_settext("", quest_journal:qj180);
+if_settext("", quest_journal:qj181);
+if_settext("", quest_journal:qj182);
+if_settext("", quest_journal:qj183);
+if_settext("", quest_journal:qj184);
+if_settext("", quest_journal:qj185);
+if_settext("", quest_journal:qj186);
+if_settext("", quest_journal:qj187);
+if_settext("", quest_journal:qj188);
+if_settext("", quest_journal:qj189);
+if_settext("", quest_journal:qj190);
+if_settext("", quest_journal:qj191);
+if_settext("", quest_journal:qj192);
+if_settext("", quest_journal:qj193);
+if_settext("", quest_journal:qj194);
+if_settext("", quest_journal:qj195);
+if_settext("", quest_journal:qj196);
+if_settext("", quest_journal:qj197);
+if_settext("", quest_journal:qj198);
+if_settext("", quest_journal:qj199);
+if_settext("", quest_journal:qj200);
+if_settext("", quest_journal:qj201);
+if_settext("", quest_journal:qj202);
+if_settext("", quest_journal:qj203);
+if_settext("", quest_journal:qj204);
+if_settext("", quest_journal:qj205);
+if_settext("", quest_journal:qj206);
+if_settext("", quest_journal:qj207);
+if_settext("", quest_journal:qj208);
+if_settext("", quest_journal:qj209);
+if_settext("", quest_journal:qj210);
+if_settext("", quest_journal:qj211);
+if_settext("", quest_journal:qj212);
+if_settext("", quest_journal:qj213);
+if_settext("", quest_journal:qj214);
+if_settext("", quest_journal:qj215);
+if_settext("", quest_journal:qj216);
+if_settext("", quest_journal:qj217);
+if_settext("", quest_journal:qj218);
+if_settext("", quest_journal:qj219);
+if_settext("", quest_journal:qj220);
+if_settext("", quest_journal:qj221);
+if_settext("", quest_journal:qj222);
+if_settext("", quest_journal:qj223);
+if_settext("", quest_journal:qj224);
+if_settext("", quest_journal:qj225);
+if_settext("", quest_journal:qj226);
+if_settext("", quest_journal:qj227);
+if_settext("", quest_journal:qj228);
+if_settext("", quest_journal:qj229);
+if_settext("", quest_journal:qj230);
+if_settext("", quest_journal:qj231);
+if_settext("", quest_journal:qj232);
+if_settext("", quest_journal:qj233);
+if_settext("", quest_journal:qj234);
+if_settext("", quest_journal:qj235);
+if_settext("", quest_journal:qj236);
+if_settext("", quest_journal:qj237);
+if_settext("", quest_journal:qj238);
+if_settext("", quest_journal:qj239);
+if_settext("", quest_journal:qj240);
+if_settext("", quest_journal:qj241);
+if_settext("", quest_journal:qj242);
+if_settext("", quest_journal:qj243);
+if_settext("", quest_journal:qj244);
+if_settext("", quest_journal:qj245);
+if_settext("", quest_journal:qj246);
+if_settext("", quest_journal:qj247);
+if_settext("", quest_journal:qj248);
+if_settext("", quest_journal:qj249);
+if_settext("", quest_journal:qj250);
+if_settext("", quest_journal:qj251);
+if_settext("", quest_journal:qj252);
+if_settext("", quest_journal:qj253);
+if_settext("", quest_journal:qj254);
+if_settext("", quest_journal:qj255);
+if_settext("", quest_journal:qj256);
+if_settext("", quest_journal:qj257);
+if_settext("", quest_journal:qj258);
+if_settext("", quest_journal:qj259);
+if_settext("", quest_journal:qj260);
+if_settext("", quest_journal:qj261);
+if_settext("", quest_journal:qj262);
+if_settext("", quest_journal:qj263);
+if_settext("", quest_journal:qj264);
+if_settext("", quest_journal:qj265);
+if_settext("", quest_journal:qj266);
+if_settext("", quest_journal:qj267);
+if_settext("", quest_journal:qj268);
+if_settext("", quest_journal:qj269);
+if_settext("", quest_journal:qj270);
+if_settext("", quest_journal:qj271);
+if_settext("", quest_journal:qj272);
+if_settext("", quest_journal:qj273);
+if_settext("", quest_journal:qj274);
+if_settext("", quest_journal:qj275);
+if_settext("", quest_journal:qj276);
+if_settext("", quest_journal:qj277);
+if_settext("", quest_journal:qj278);
+if_settext("", quest_journal:qj279);
+if_settext("", quest_journal:qj280);
+if_settext("", quest_journal:qj281);
+if_settext("", quest_journal:qj282);
+if_settext("", quest_journal:qj283);
+if_settext("", quest_journal:qj284);
+if_settext("", quest_journal:qj285);
+if_settext("", quest_journal:qj286);
+if_settext("", quest_journal:qj287);
+if_settext("", quest_journal:qj288);
+if_settext("", quest_journal:qj289);
+if_settext("", quest_journal:qj290);
+if_settext("", quest_journal:qj291);
+if_settext("", quest_journal:qj292);
+if_settext("", quest_journal:qj293);
+if_settext("", quest_journal:qj294);
+if_settext("", quest_journal:qj295);
+if_settext("", quest_journal:qj296);
+if_settext("", quest_journal:qj297);
+if_settext("", quest_journal:qj298);
+if_settext("", quest_journal:qj299);
+if_settext("", quest_journal:qj300);

@@ -1,19 +1,17 @@
 // 21626
-[proc,script21626](int $int0)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 0 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Introduction", "<col=FFCB05>Herblore</col> is an artisan skill where you create potions from herbs and other ingredients. You can learn more about it from <sprite=22483> <col=FFCB05>Jatix</col> in <col=FFCB05>Taverley</col>.");
-    case 1 :
-        return(sprite_null, unidentified_guam, ^setpos_abs_left, "Basics of the Skill", "<col=FFCB05>Potions</col> can be made by adding a <col=FFCB05>clean herb</col> to a <col=FFCB05>vial of water</col>, then adding a secondary ingredient. Finished potions offer various beneficial effects, such as boosting Skill Levels, for a limited amount of time.<br><br><col=FFCB05>Grimy herbs</col> can be grown with <sprite=1498> <col=FFCB05>Farming</col>, and need to be cleaned before they can be used. Secondary ingredients can be a wide variety of items, such as crops or items dropped from monsters.");
-    case 2 :
-        return(sprite_null, bigpot_empty, ^setpos_abs_left, "", "As well as vials, potions can also be stored in <col=FFCB05>flasks</col>. Vials offer 4 doses of the potion, while flasks offer 6 doses.<br><br>Potions can be <col=FFCB05>decanted</col> from vials into flasks by yourself, or by someone who offers the service, such as <col=FFCB05>Bob Barter</col> in the <sprite=22459> <col=FFCB05>Grand Exchange</col>. Flasks can be made with <sprite=1488> <col=FFCB05>Crafting</col>, after completing <sprite=22471> <col=FFCB05>As A First Resort</col>.");
-    case 3 :
-        return(sprite_null, 3doseguthix_potion, ^setpos_abs_left, "", "<col=FFCB05>Juju potions</col> are unique skilling potions that can be made with herbs, secondary ingredients, and juju vials, from <sprite=22470> <col=FFCB05>Herblore Habitat</col> on <col=FFCB05>Karamja</col>. They can also be upgraded with <col=FFCB05>harmony moss</col> to make <col=FFCB05>perfect juju potions</col>, after completing <sprite=22471> <col=FFCB05>Plague's End</col>.");
-    case 4 :
-        return(sprite_null, 6dosecombosupremeoverload, ^setpos_abs_left, "", "<col=FFCB05>Combination potions</col> are more powerful potions that combine the effects of multiple basic potions. They can be made from basic potions and <col=FFCB05>crystal flasks</col>, after completing <sprite=22471> <col=FFCB05>Plague's End</col>. Each potion also required its <sprite=22522> <col=FFCB05>Recipe</col> to be purchased from the <col=FFCB05>Meilyr Clan</col> in <col=FFCB05>Prifddinas</col>.");
-    case 5 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Key Equipment", "Making potions only requires a few pieces of equipment:<br><br><sprite=21341><br=229,1><col=FFCB05>Empty vial</col>, to fill with water from a <sprite=22567> <col=FFCB05>Water Source</col><br><sprite=21341><br=233,1><col=FFCB05>Pestle and mortar</col>, for grinding secondary ingredients<br><br>These items can be purchased from <sprite=22522> <col=FFCB05>Herblore Shops</col> around Gielinor.");
-    case 6 :
-        return(sprite_null, wof19_skill_herblore_head, ^setpos_abs_left, "", "The <col=FFCB05>botanist's outfit</col> can be purchased from <sprite=22470> <col=FFCB05>Flash Powder Factory</col> in <col=FFCB05>Rogues' Den</col>, and offers an experience boost to Herblore when worn.");
+[proc,script21626](component $component0, component $component1)
+if (cc_find($component0, 100) = true) {
+    if (if_getscrolly($component1) > 0) {
+        cc_sethide(false);
+    } else {
+        cc_sethide(true);
+    }
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+def_int $int2 = calc(if_getscrollheight($component1) - if_getheight($component1));
+if (cc_find($component0, 101) = true) {
+    if (if_getscrolly($component1) < $int2) {
+        cc_sethide(false);
+    } else {
+        cc_sethide(true);
+    }
+}

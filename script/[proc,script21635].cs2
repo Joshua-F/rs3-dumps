@@ -1,25 +1,46 @@
 // 21635
-[proc,script21635](int $int0)(graphic, obj, int, string, string)
-switch_int ($int0) {
-    case 0 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Introduction", "<col=FFCB05>Slayer</col> is a support skill where you fight various monsters. You can learn more about it from <sprite=22497> <col=FFCB05>Jacquelyn Manslaughter</col> in <col=FFCB05>Lumbridge</col>.");
-    case 1 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "Basics of the Skill", "You can train Slayer by killing specific monsters that are assigned to you as a <col=FFCB05>Slayer Task</col>. Slayer Tasks are given out from <sprite=22497> <col=FFCB05>Slayer Masters</col> across Gielinor, with higher-tiered masters assigning harder and longer tasks.");
-    case 2 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "Some monsters can only be damaged or killed with specific <col=FFCB05>Slayer equipment</col>, and require certain Slayer levels to damage. Slayer equipment can be purchased from Slayer Masters.");
-    case 3 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "Upon completion of a Slayer Task, after completing at least 5, you will earn <sprite=13214> <col=FFCB05>Slayer Points</col>. Slayer Points can be spent at Slayer Masters on rewards such as unlocking new Slayer creatures, or adjustments to Slayer Tasks.");
-    case 4 :
-        return(sprite_null, obj_null, ^setpos_abs_left, "", "After completion of <sprite=22471> <col=FFCB05>Smoking Kills</col>, you will gain double the Slayer Points from completing tasks.");
-    case 5 :
-        return(sprite_null, hydrix, ^setpos_abs_left, "Additional Methods", "<col=FFCB05>Soul Reaper</col> is an activity where you are assigned boss monsters as harder versions of Slayer Tasks, called <col=FFCB05>Reaper Tasks</col>. It can be accessed from <col=FFCB05>Death</col> in <col=FFCB05>Death's Office</col>.<br><br>Completing a Reaper Task awards <sprite=23991> <col=FFCB05>Reaper Points</col>, which can be spent at Death for a variety of lucrative rewards.");
-    case 6 :
-        return(sprite_null, slayer_pod_soul_catcher, ^setpos_abs_left, "", "The <col=FFCB05>Sunken Pyramid</col> is an area off the coast of <col=FFCB05>Menaphos</col> that can be accessed after partially completing <sprite=22471> <col=FFCB05>The Jack of Spades</col>. It allows you to create your own personal Slayer dungeon by capturing the souls of Slayer monsters, which can be stored in the pyramid to spawn the monster.");
-    case 7 :
-        return(sprite_null, itemlog_slayer, ^setpos_abs_left, "Key Equipment", "The <col=FFCB05>slayer collection log</col> is a book that tracks the unique drops you obtain from Slayer monsters. It can be claimed for free from any <col=FFCB05>Slayer Master</col>.");
-    case 8 :
-        return(sprite_null, slayer_gem, ^setpos_abs_left, "", "The <col=FFCB05>enchanted gem</col> is an item that allows you to contact your Slayer Master from anywhere, and see how many kills you have left on your current task. It can be purchased from any <col=FFCB05>Slayer Master</col>.");
-    case 9 :
-        return(sprite_null, slayer_helmet_allcombats, ^setpos_abs_left, "", "The <col=FFCB05>slayer helm</col> is a powerful helmet that can be upgraded to provide various benefits, such as the effects of certain Slayer equipment, and damage increases against monsters assigned as your Slayer task. It can be purchased with <col=FFCB05>Slayer Points</col> from any <col=FFCB05>Slayer Master</col>.");
+[proc,script21635](int $int0, int $int1, int $int2)
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = calc(2900 + ($int0 - 1) * 3);
+def_int $int7 = calc(3000 + $int0);
+def_int $int8 = calc(3560 + $int0);
+def_string $string0 = "Clear Keybind";
+if ($int0 > 18) {
+    $int6 = calc(3600 + ($int0 - 19) * 3);
+    $int7 = calc(3650 + ($int0 - 18));
+    $int8 = calc(3660 + ($int0 - 18));
 }
-return(sprite_null, obj_null, ^setpos_abs_left, "", "");
+while ($int3 < 3) {
+    $int4 = $int1;
+    $int5 = 8;
+    if ($int3 = 1) {
+        $int4 = calc($int1 + 8);
+        $int5 = 139;
+    } else if ($int3 = 2) {
+        $int4 = calc($int1 + 147);
+    }
+    cc_create(settings:set_value, ^iftype_graphic, calc($int6 + $int3));
+    cc_setposition($int4, $int2, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize($int5, 24, ^setsize_abs, ^setsize_abs);
+    cc_settiling(true);
+    $int3 = calc($int3 + 1);
+}
+~cc_add_text(settings:set_value, $int7, $int1, $int2, ^setpos_abs_left, ^setpos_abs_top, 155, 24, ^setsize_abs, ^setsize_abs, text_body_default, "");
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+cc_setop(1, "Change keybind");
+cc_setonop("script21641($int0)");
+cc_setonmouseover("script21637($int0, 0)");
+cc_setonmouseleave("script21637($int0, 6)");
+cc_setonvartransmit("script21636($int0){toplevel_v2_skins_varp}");
+cc_create(settings:set_value, ^iftype_graphic, $int8);
+cc_setposition(calc($int1 + 137), calc($int2 + 4), ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(16, 16, ^setsize_abs, ^setsize_abs);
+cc_setgraphic(rs3_contextual_input_error);
+cc_setop(1, "Clear Keybind");
+cc_setonop("script21640($int0)");
+cc_setonmouseover("script21637($int0, 0)");
+cc_setonmouserepeat("script8799($string0, event_com, event_comsubid)");
+cc_setonmouseleave("script8805");
+~script21639($int0, 6);

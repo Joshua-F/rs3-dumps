@@ -1,12 +1,22 @@
 // 21403
-[proc,script21403](int $int0, dbrow $dbrow1)
-if (~script21378 = true) {
-    return;
+[proc,script21403](dbrow $dbrow0)(graphic, obj)
+if ($dbrow0 = null) {
+    return(null, null);
 }
-sound_vorbis_volume(tli_select_tab_parent_01, 1, 0, 180);
-def_int $int2 = %varclientbit_14894;
-def_dbrow $dbrow3 = ~script3830(%adventure_guide_client_path_dbrow, $int2);
-def_dbrow $dbrow4 = ~script3830(%adventure_guide_client_path_dbrow, $int0);
-%varclientbit_14894 = $int0;
-~script21404($dbrow1);
-~script21405($int0, $dbrow4, $int2, $dbrow3);
+def_dbrow $dbrow1 = null;
+def_dbrow $dbrow2 = null;
+def_int $int3 = 0;
+def_int $int4 = db_getfieldcount($dbrow0, adventure_guide_tier:col9);
+while ($int3 < $int4) {
+    $dbrow2 = db_getfield($dbrow0, adventure_guide_tier:col9:7, $int3);
+    if (~script20678($dbrow2) = true) {
+        if ($dbrow1 = null) {
+            $dbrow1 = $dbrow2;
+        }
+        if (~script21313($dbrow2) = false) {
+            return(~script21200($dbrow2));
+        }
+    }
+    $int3 = calc($int3 + 1);
+}
+return(~script21200($dbrow1));

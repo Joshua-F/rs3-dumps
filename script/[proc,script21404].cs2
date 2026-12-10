@@ -1,10 +1,32 @@
 // 21404
-[proc,script21404](dbrow $dbrow0)
-def_int $int1 = 81592331;
-def_component $component2 = adventure_guide_path_embed:right_panel_offset;
-def_component $component3 = adventure_guide_path_embed:node_controls;
-def_component $component4 = adventure_guide_path_embed:info_fixed;
-def_component $component5 = adventure_guide_path_embed:info_scrolling;
-def_component $component6 = adventure_guide_path_embed:info_scrollbar;
-def_component $component7 = null;
-~script21430($int1, $component2, $component3, $component4, $component5, $component6, $component7, $dbrow0, null);
+[proc,script21404](dbrow $dbrow0, int $int1, boolean $boolean2, int $int3)
+switch_int ($int1) {
+    case 0 :
+        cc_setgraphic(null);
+        return;
+    case 3 :
+        cc_setgraphic(rs_mobile_icon_lock_128px);
+        cc_settrans(0);
+        return;
+    case 1 :
+        cc_settrans(191);
+    case 2 :
+        if ($boolean2 = true) {
+            cc_settrans(128);
+        } else {
+            cc_settrans(0);
+        }
+}
+def_graphic $graphic4 = null;
+def_obj $obj5 = null;
+$graphic4, $obj5 = ~script21200($dbrow0);
+if ($obj5 ! null) {
+    if ($int3 ! -1) {
+        $int3 = scale($int3, 16384, 6554);
+        cc_setsize($int3, scale($int3, 36, 32), ^setsize_abs, ^setsize_abs);
+        cc_setposition(2, 0, ^setpos_abs_centre, ^setpos_abs_centre);
+    }
+    cc_setobject_highres($obj5);
+    return;
+}
+cc_setgraphic($graphic4);

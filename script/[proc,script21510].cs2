@@ -1,25 +1,20 @@
 // 21510
-[proc,script21510](component $component0, int $int1, quest $quest2, int $int3, int $int4, int $int5, int $int6)(int, int, int)
-def_enum $enum7 = null;
-def_int $int8 = 0;
-def_int $int9 = 0;
-def_int $int10 = 0;
-def_string $string0 = "";
-if ($quest2 = null) {
-    return($int5, $int1, 0);
-}
-$enum7 = enum(quest, enum, ql4_timeline_graph_old_req_notes, $quest2);
-if ($enum7 = null) {
-    return($int5, $int1, 0);
-}
-$int9 = enum_getoutputcount($enum7);
-while ($int8 < $int9) {
-    $string0 = enum(int, string, $enum7, $int8);
-    if (compare($string0, "") ! 0) {
-        $int5 = ~script21509($component0, $int1, $string0, $int3, 5, $int4, $int5, $int6);
-        $int1 = calc($int1 + 1);
-        $int10 = calc($int10 + 1);
-    }
-    $int8 = calc($int8 + 1);
-}
-return($int5, $int1, $int10);
+[proc,script21510](int $int0, component $component1, component $component2, component $component3, component $component4, component $component5, component $component6)
+~script21509($int0, $component1, $component4);
+if_setonvarctransmit(null, $component4);
+cc_deleteall($component2);
+cc_deleteall($component3);
+cc_deleteall($component4);
+cc_deleteall($component5);
+def_string $string0 = "Details";
+~script20480($component3, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_top, 0, 40, ^setsize_minus, ^setsize_abs, text_title_window, $string0, -1, ^settextalign_centre, ^settextalign_centre);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
+cc_setmaxlines(2);
+if_setsize(0, 30, ^setsize_minus, ^setsize_abs, $component3);
+def_int $int7 = ~script5347($component4, 0, 0, 4, ^setpos_abs_left, ^setpos_abs_top, calc(if_getwidth($component1) - 24), ^setsize_abs, text_body_default, "Select a step or path to see more details.");
+if_setposition(0, 42, ^setpos_abs_centre, ^setpos_abs_top, $component1);
+if_setsize(16, max(50, calc($int7 + 4)), ^setsize_minus, ^setsize_abs, $component1);
+if_setsize(0, 0, ^setsize_minus, ^setsize_minus, $component4);
+if_setsize(16, 0, ^setsize_abs, ^setsize_minus, $component5);
+if_setscrollsize(0, 0, $component4);
+if_setscrollpos(0, 0, $component4);
