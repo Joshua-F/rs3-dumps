@@ -1,20 +1,20 @@
-// 21372
+// 21453
 [proc,adventure_guide_journey_button_op](int $int0, dbrow $dbrow1)
 if (~adventure_guide_journey_onboarding_node_allowed($dbrow1) = false) {
     return;
 }
 def_dbrow $dbrow2 = ~adventure_guide_journey_get_active;
-def_dbrow $dbrow3 = db_getfield($dbrow2, adventure_guide_journey:col2, %varclientbit_14888);
+def_dbrow $dbrow3 = db_getfield($dbrow2, adventure_guide_journey:col2, %varclientbit_14805);
 def_int $int4 = ~adventure_guide_journey_tier_progress_percent($dbrow3, 2);
 sound_vorbis_volume(bp3_ui_general_click_01, 1, 0, 120);
-if (~adventure_guide_journey_node_state_by_index($dbrow2, $dbrow3, %varclientbit_14888, $int4, $int0) ! 2) {
+if (~adventure_guide_journey_node_state_by_index($dbrow2, $dbrow3, %varclientbit_14805, $int4, $int0) ! 2) {
     return;
 }
-def_int $int5 = %varclientbit_14890;
-%varclientbit_14890 = $int0;
+def_int $int5 = %varclientbit_14807;
+%varclientbit_14807 = $int0;
 def_dbrow $dbrow6 = ~adventure_guide_node_get_path($dbrow1);
-if ($dbrow6 ! null & ($dbrow6 ! %adventure_guide_client_path_dbrow | %varclientbit_14894 >= db_getfieldcount($dbrow6, adventure_guide_path:col9))) {
-    %varclientbit_14894 = ~adventure_guide_path_default_index($dbrow6);
+if ($dbrow6 ! null & ($dbrow6 ! %adventure_guide_client_path_dbrow | %varclientbit_14811 >= db_getfieldcount($dbrow6, adventure_guide_path:col9))) {
+    %varclientbit_14811 = ~adventure_guide_path_default_index($dbrow6);
 }
-~adventure_guide_journey_rebuild_side_panel(%varclientbit_14888, $int4, $int0, $dbrow1);
-~adventure_guide_journey_rebuild_button_states(%varclientbit_14888, $int4, %varclientbit_14890, $int5);
+~adventure_guide_journey_rebuild_side_panel(%varclientbit_14805, $int4, $int0, $dbrow1);
+~adventure_guide_journey_rebuild_button_states(%varclientbit_14805, $int4, %varclientbit_14807, $int5);
