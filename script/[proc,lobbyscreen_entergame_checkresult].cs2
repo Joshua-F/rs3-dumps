@@ -108,6 +108,8 @@ def_string $string5 = "";
 def_string $string6 = "Back";
 def_int $int15 = login_disallowresult;
 def_int $int16 = login_disallowtrigger;
+def_dbrow $dbrow17 = lobby_popup_default;
+def_string $string7 = "Login Failed";
 switch_int ($int7) {
     case -2 :
         ~lobby_popup_close;
@@ -284,30 +286,40 @@ switch_int ($int7) {
         $string0 = "You must change your account's display name before you can log in.";
         $string5 = "Change Display Name";
     case 30 :
-        $string0 = "This is not a member's account. Please choose a 'free' world from the website to play on this account.";
+        $string0 = "This world requires a RuneScape membership. Subscribe now to access members' worlds or go back and select a free to play world.";
         if (~is_mobile_client = false) {
             $string5 = "Subscribe";
         }
+        $string7 = "Membership Required";
+        $dbrow17 = lobby_popup_subscribe;
     case 19 :
         $string0 = "Fullscreen is currently a members-only feature. To log in, either exit fullscreen via the options menu or use a member's account.";
         if (~is_mobile_client = false) {
             $string5 = "Subscribe";
         }
+        $string7 = "Membership Required";
+        $dbrow17 = lobby_popup_subscribe;
     case 12 :
-        $string0 = "You need a member's account to log in to this world. Please use a free to play world.";
-        $graphic14 = "loadingwheel,15";
-    case 40 :
-        $string0 = "You need a member's account to log in to this instance. Please subscribe or use a different world.";
+        $string0 = "This world requires a RuneScape membership. Subscribe now to access members' worlds or go back and select a free to play world.";
         $graphic14 = "loadingwheel,15";
         if (~is_mobile_client = false) {
             $string5 = "Subscribe";
         }
+        $string7 = "Membership Required";
+        $dbrow17 = lobby_popup_subscribe;
+    case 40 :
+        $string0 = "This instance world requires a RuneScape membership. Subscribe now to access members' worlds or go back and select a free to play world.";
+        $graphic14 = "loadingwheel,15";
+        if (~is_mobile_client = false) {
+            $string5 = "Subscribe";
+        }
+        $string7 = "Membership Required";
+        $dbrow17 = lobby_popup_subscribe;
     case 32 :
         $string0 = "The unpaid balance on your account needs to be settled before you can log into game.";
-        if (~is_mobile_client = false) {
-            $string5 = "Unpaid Balance";
-        }
+        $string5 = "Unpaid Balance";
         $string6 = "";
+        $dbrow17 = lobby_popup_subscribe;
     case 47, 51 :
         $string0 = "You need to validate your email address to log in.";
         if_sethide(false, lobbyscreen:email_validation);
@@ -350,4 +362,4 @@ switch_int ($int7) {
         $string0 = "Unexpected server response. Please try using a different world.";
 }
 if_triggerop(lobbyscreen:clear_autoworld_triggerop, -1, 1);
-~lobby_popup($int7, lobby_popup_default, "Login Failed", $string0, $graphic14, $string5, $string6);
+~lobby_popup($int7, $dbrow17, $string7, $string0, $graphic14, $string5, $string6);

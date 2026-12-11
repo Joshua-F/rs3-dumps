@@ -39,8 +39,13 @@ if ($int14 > 0 & $int15 > 0) {
     } else {
         $int18 = max($int18, calc($int14 + $int15 + $int8 + $int9));
     }
-    if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, lobbyscreen_popup:left_button);
-    if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_bottom, lobbyscreen_popup:right_button);
+    if ($dbrow1 = lobby_popup_subscribe) {
+        if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_bottom, lobbyscreen_popup:left_button);
+        if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, lobbyscreen_popup:right_button);
+    } else {
+        if_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_bottom, lobbyscreen_popup:left_button);
+        if_setposition(0, 0, ^setpos_abs_right, ^setpos_abs_bottom, lobbyscreen_popup:right_button);
+    }
     if_sethide(false, lobbyscreen_popup:left_button);
     if_sethide(false, lobbyscreen_popup:right_button);
 } else if ($int14 > 0) {
