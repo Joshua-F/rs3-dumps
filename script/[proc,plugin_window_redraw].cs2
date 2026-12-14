@@ -1,8 +1,11 @@
 // 21136
-[proc,plugin_window_redraw](int $int0)
+[proc,plugin_window_redraw](int $int0, int $int1)
 %plugin_api_child_redraw = clientclock;
-~plugin_ribbon_build($int0);
-if ($int0 = 1) {
+if ($int0 = -1) {
+    $int0 = %plugin_ribbon_position;
+}
+~plugin_ribbon_build($int0, $int1);
+if ($int1 = 1) {
     ~plugin_toggle_child;
 }
 ~child_buttons_resize(toplevel_v2_plugin_content:button_layer, 47);

@@ -1,0 +1,23 @@
+// 9078
+[proc,mobile_drops_update_button]
+if (~is_mobile_client_or_if = false) {
+    return;
+}
+def_int $int0 = 0;
+if (if_find(mobile_ribbon_left:drops_wrapper) = true) {
+    if (~toplevel_v2_child_is_open(29) ! -1 | %mobile_chat_restore_drops = true) {
+        $int0 = 1;
+    }
+    if (cc_find(mobile_ribbon_left:drops_wrapper, 0) = false) {
+        cc_create(mobile_ribbon_left:drops_wrapper, ^iftype_graphic, 0);
+    }
+    cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
+    if ($int0 = 1) {
+        cc_setgraphic(btn_mobile_drop_active);
+        if_setop(1, "Close", mobile_ribbon_left:drops_wrapper);
+    } else {
+        cc_setgraphic(btn_mobile_drop);
+        if_setop(1, "Open", mobile_ribbon_left:drops_wrapper);
+    }
+}

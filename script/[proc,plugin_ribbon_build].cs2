@@ -1,10 +1,9 @@
 // 21244
-[proc,plugin_ribbon_build](int $int0)
-def_int $int1 = 0;
+[proc,plugin_ribbon_build](int $int0, int $int1)
 def_int $int2 = 0;
+def_int $int3 = 0;
 def_string $string0 = "";
 def_string $string1 = "";
-def_int $int3 = 0;
 def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 0;
@@ -32,7 +31,7 @@ def_boolean $boolean27 = false;
 def_int $int28 = calc((24 - 18) / 2);
 cc_deleteall(toplevel_v2_plugin_content:plugin_buttons_layer);
 cc_deleteall(toplevel_v2_plugin_content:info_layer);
-if ($int0 = 1) {
+if ($int1 = 1) {
     cc_deleteall(toplevel_v2_plugin_content:plugin_content);
 }
 $int11, $int12, $int13 = ~script21252;
@@ -56,26 +55,29 @@ if ($int13 <= 0) {
     ~cc_add_text_full(toplevel_v2_plugin_content:info_layer, 0, 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, text_body_dynamic, "None of your enabled plugins populate this window.<br><br>Visit the Plugin Hub using the button below to install or enable other plugins.", -1, ^settextalign_centre, ^settextalign_centre);
     return;
 }
-$int5, $int3, $int4, $int6, $int7, $int8 = ~plugin_ribbon_get_layout_data;
-~plugin_ribbon_apply_layout($int5, $int3, $int4);
+if ($int0 = -1) {
+    $int0 = %plugin_ribbon_position;
+}
+$int4, $int5, $int6, $int7, $int8 = ~plugin_ribbon_get_layout_data($int0);
+~plugin_ribbon_apply_layout($int0, $int4, $int5);
 $int16, $int14, $int15, $int17, $int18, $boolean26, $boolean27 = ~plugin_ribbon_get_paging_data($int13, $int8, %plugin_ribbon_scroll_pos);
 %plugin_ribbon_scroll_pos = $int16;
 $int9 = 0;
 $int10 = 0;
 if ($boolean26 = true) {
-    $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int5);
-    ~plugin_ribbon_build_nav_button(toplevel_v2_plugin_content:plugin_buttons_layer, $int22, $int23, $int5, -1, $int17, "Previous");
+    $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int0);
+    ~plugin_ribbon_build_nav_button(toplevel_v2_plugin_content:plugin_buttons_layer, $int22, $int23, $int0, -1, $int17, "Previous");
     $int19 = calc($int19 + 1);
 }
-while ($int1 < $int11) {
-    $int2 = plugin_installed_get($int1);
-    if (~plugin_ribbon_get_enabled($int2) = true) {
+while ($int2 < $int11) {
+    $int3 = plugin_installed_get($int2);
+    if (~plugin_ribbon_get_enabled($int3) = true) {
         if ($int21 >= $int16 & $int20 < $int14) {
-            $string0 = plugin_info_string($int2, 6, -1);
-            $string1 = ~plugin_ribbon_get_icon_path($int2);
-            $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int5);
+            $string0 = plugin_info_string($int3, 6, -1);
+            $string1 = ~plugin_ribbon_get_icon_path($int3);
+            $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int0);
             $int24 = if_getnextsubid(toplevel_v2_plugin_content:plugin_buttons_layer);
-            if ($int2 = %plugin_ribbon_plugin_open_id) {
+            if ($int3 = %plugin_ribbon_plugin_open_id) {
                 $boolean25 = true;
             } else {
                 $boolean25 = false;
@@ -85,14 +87,14 @@ while ($int1 < $int11) {
                 cc_setopbase($string0);
                 cc_setonmouserepeat("toplevel_v2_text_tooltip_default($string0, event_com, event_comsubid)");
                 cc_setop(1, "Open");
-                cc_setonop("plugin_hub_ribbon_toggle_plugin($int2, event_com, event_comsubid)");
+                cc_setonop("plugin_hub_ribbon_toggle_plugin($int3, event_com, event_comsubid)");
                 cc_setnoclickthrough(true);
-                cc_setparam(plugin_api_plugin_id, $int2);
+                cc_setparam(plugin_api_plugin_id, $int3);
                 if (string_length($string1) = 0) {
                     cc_settext(~plugin_ribbon_get_shorthand_name($string0));
                 } else {
                     ~cc_add_graphic(toplevel_v2_plugin_content:plugin_buttons_layer, if_getnextsubid(toplevel_v2_plugin_content:plugin_buttons_layer), calc($int22 + $int28), calc($int23 + $int28), ^setpos_abs_left, ^setpos_abs_top, 18, 18, ^setsize_abs, ^setsize_abs, null);
-                    cc_graphic_setplugingraphic($int2, $string1, 0);
+                    cc_graphic_setplugingraphic($int3, $string1, 0);
                 }
             }
             $int20 = calc($int20 + 1);
@@ -100,9 +102,9 @@ while ($int1 < $int11) {
         }
         $int21 = calc($int21 + 1);
     }
-    $int1 = calc($int1 + 1);
+    $int2 = calc($int2 + 1);
 }
 if ($boolean27 = true) {
-    $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int5);
-    ~plugin_ribbon_build_nav_button(toplevel_v2_plugin_content:plugin_buttons_layer, $int22, $int23, $int5, 1, $int18, "Next");
+    $int22, $int23 = ~plugin_ribbon_get_slot_position($int19, $int6, $int9, $int10, $int0);
+    ~plugin_ribbon_build_nav_button(toplevel_v2_plugin_content:plugin_buttons_layer, $int22, $int23, $int0, 1, $int18, "Next");
 }

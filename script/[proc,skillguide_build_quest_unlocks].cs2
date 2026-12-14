@@ -1,0 +1,26 @@
+// 21823
+[proc,skillguide_build_quest_unlocks](int $int0, int $int1)(int)
+def_int $int2 = 0;
+def_int $int3 = ~quest_max;
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_string $string0 = "";
+def_stat $stat6 = enum(int, stat, int_to_stat, $int0);
+def_quest $quest7 = null;
+def_graphic $graphic8 = null;
+while ($int2 <= $int3) {
+    $quest7 = enum(int, quest, ql4_quests, $int2);
+    if ($quest7 ! null) {
+        $string0, $int5 = ~skillguide_level_requirement_entry_check($stat6, $int1, $quest7);
+        if ($int5 = 1) {
+            if (quest_param($quest7, quest_icon_big) = null) {
+                $graphic8 = "quest_rating_icon,5";
+            } else {
+                $graphic8 = ~quest_icon($quest7);
+            }
+            $int4 = ~skillguide_build_extra_entry($int4, $string0, $graphic8);
+        }
+    }
+    $int2 = calc($int2 + 1);
+}
+return($int4);

@@ -1,0 +1,37 @@
+// 19420
+[clientscript,marketplace_preview_gift_popup_text_setup]
+cc_deleteall(marketplace_preview:gift_popup_scrollbar_layer);
+cc_deleteall(marketplace_preview:gift_popup_text_layer);
+if_setscrollsize(0, 0, marketplace_preview:gift_popup_text_layer);
+def_int $int0 = 0;
+def_boolean $boolean1 = false;
+def_string $string0 = "";
+if (%marketplace_preview_item_dbrow ! null) {
+    $int0 = db_getfield(%marketplace_preview_item_dbrow, marketplace_store_item:col1, 0);
+    $boolean1 = db_getfield(%marketplace_preview_item_dbrow, marketplace_store_item:col20, 0);
+    if ($boolean1 = true & db_getfieldcount(%marketplace_preview_item_dbrow, marketplace_store_item:col26) > 0) {
+        $string0 = db_getfield(%marketplace_preview_item_dbrow, marketplace_store_item:col26, 0);
+        $string0 = append("Additional Requirement<br>", $string0);
+    }
+}
+def_string $string1 = "You are purchasing this item as a gift.<br>This purchase cannot be refunded or claimed for yourself.<br><br>You will receive a gift box that can be traded with another player to gift them the contents.";
+if ($int0 ! 8) {
+    $string1 = append($string1, "<br><br>The receiving player must not already own any of the contents.");
+}
+def_fontmetrics $fontmetrics2 = ~stylesheet_text_get_font(text_body_default);
+def_int $int3 = ~font_predict_text_height($string1, if_getwidth(marketplace_preview:gift_popup_text_layer), $fontmetrics2, 0);
+~cc_add_text(marketplace_preview:gift_popup_text_layer, if_getnextsubid(marketplace_preview:gift_popup_text_layer), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, $int3, ^setsize_minus, ^setsize_abs, text_body_default, $string1);
+if ($boolean1 = true & string_length($string0) > 0) {
+    $int3 = ~marketplace_preview_draw_description_graphic_section($int3, $fontmetrics2, marketplace_icon_earned, $string0, marketplace_preview:gift_popup_text_layer);
+}
+def_string $string2 = "As you're a member, this item is 10% cheaper for you! We've already added that discount to the price.";
+def_graphic $graphic4 = rs3_icon_members_102px;
+if (playermember = false) {
+    $string2 = "If you were a member, this item would be 10% cheaper for you!";
+    $graphic4 = rs3_icon_non_members_102px;
+}
+$int3 = ~marketplace_preview_draw_description_graphic_section($int3, $fontmetrics2, $graphic4, $string2, marketplace_preview:gift_popup_text_layer);
+if ($int3 > if_getheight(marketplace_preview:gift_popup_text_layer)) {
+    if_setscrollsize(0, $int3, marketplace_preview:gift_popup_text_layer);
+    ~rs3_scrollbar_vertical(marketplace_preview:gift_popup_scrollbar_layer, marketplace_preview:gift_popup_text_layer);
+}

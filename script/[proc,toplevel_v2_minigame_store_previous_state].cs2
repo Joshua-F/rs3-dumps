@@ -1,0 +1,35 @@
+// 19421
+[proc,toplevel_v2_minigame_store_previous_state]
+if (%toplevel_v2_minigame_restore_state = 1 | %toplevel_v2_minigame_restore_state = 2) {
+    return;
+}
+if (~toplevel_v2_minigame_window_has_content = false) {
+    return;
+}
+def_int $int0 = ~toplevel_v2_child_is_open(17);
+def_struct $struct1 = ~toplevel_v2_window_get_data(17);
+%toplevel_v2_minigame_restore_window = calc($int0 + 1);
+%toplevel_v2_minigame_restore_was_open = 0;
+if ($int0 ! -1) {
+    %toplevel_v2_minigame_restore_was_open = 1;
+}
+%toplevel_v2_minigame_restore_legacy_slot = 0;
+%toplevel_v2_minigame_restore_group_tab = 0;
+if (~is_mobile_client_or_if = true) {
+    %toplevel_v2_minigame_restore_legacy_slot = 3;
+    %toplevel_v2_minigame_restore_window = %varclientbit_38843;
+    %toplevel_v2_minigame_restore_group_tab = calc(49 + 1);
+    if (%varclientbit_62744 = 49 | %varclientbit_62744 = 31 | %varclientbit_62744 = 17) {
+        %toplevel_v2_minigame_restore_group_tab = calc(%varclientbit_62744 + 1);
+    }
+} else if (%toplevel_v2_legacy_interface = 1) {
+    %toplevel_v2_minigame_restore_group_tab = calc(~toplevel_v2_ribbon_get_legacy_tab_group_saved_tab(~toplevel_v2_ribbon_legacy_tab_group_anchor(17)) + 1);
+    if (%varclientbit_60445 = 1 & (struct_param($struct1, toplevel_v2_window_legacy_allow_in_tab2) = true | %varclientbit_60444 = calc(17 + 1))) {
+        %toplevel_v2_minigame_restore_legacy_slot = 2;
+        %toplevel_v2_minigame_restore_window = %varclientbit_60444;
+    } else {
+        %toplevel_v2_minigame_restore_legacy_slot = 1;
+        %toplevel_v2_minigame_restore_window = %varclientbit_22877;
+    }
+}
+%toplevel_v2_minigame_restore_state = 1;

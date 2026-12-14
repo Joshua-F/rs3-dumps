@@ -1,6 +1,6 @@
 // 20469
 [proc,marketplace_item_available_with_reason](struct $struct0, dbrow $dbrow1, int $int2, int $int3)(boolean, int)
-if ($int2 = 0 & ~marketplace_get_runecoin_item_availability($struct0) = false) {
+if ($int2 = 0 & ~marketplace_get_runecoin_item_availability($struct0, 0) = false) {
     if ($int3 = 1) {
         ~info_box_active_player_warning("This item is not available to purchase.");
     }
@@ -55,7 +55,7 @@ if ($dbrow1 ! null & db_getrowtable($dbrow1) = marketplace_store_item) {
         return(false, 3);
     }
 }
-if (~marketplace_item_available_custom_checks($dbrow1) = false) {
+if (~marketplace_item_available_custom_checks_misc($dbrow1) = false | ~marketplace_item_available_custom_checks_unlocked($dbrow1) = false) {
     return(false, 0);
 }
 return(true, -1);

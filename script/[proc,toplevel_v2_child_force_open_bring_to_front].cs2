@@ -49,6 +49,18 @@ def_int $int18 = 0;
 def_boolean $boolean19 = false;
 def_int $int20 = 0;
 def_int $int21 = 0;
+def_int $int22 = -1;
+if ($int0 = 17) {
+    ~toplevel_v2_minigame_store_previous_state;
+}
+if ($int0 = 17 & %toplevel_v2_legacy_interface = 1 & ~is_mobile_client_or_if = false & $int2 = 1 & %toplevel_v2_minigame_restore_state = 1) {
+    $int22 = ~toplevel_v2_ribbon_legacy_tab_group_anchor($int0);
+    ~toplevel_v2_ribbon_close_other_legacy_tab_groups($int22);
+    ~toplevel_v2_ribbon_close_legacy_tab_group($int22);
+    ~toplevel_v2_ribbon_open_legacy_tab_group_specific($int22, $int0, 0);
+    %toplevel_v2_minigame_restore_state = 2;
+    return;
+}
 ~toplevel_v2_window_drag_abort;
 if (~toplevel_v2_child_is_open($int0) = -1 | ~is_mobile_client_or_if = true | %toplevel_v2_legacy_interface = 1) {
     $struct3 = ~toplevel_v2_window_get_data($int0);
@@ -170,3 +182,7 @@ if (~toplevel_v2_child_is_open($int0) = -1 | ~is_mobile_client_or_if = true | %t
 } else if ($int1 = 1) {
     ~toplevel_v2_child_bring_to_front($int0);
 }
+if ($int0 = 17 & %toplevel_v2_minigame_restore_state = 1) {
+    %toplevel_v2_minigame_restore_state = 2;
+}
+~toplevel_v2_minigame_remember_selection($int0);

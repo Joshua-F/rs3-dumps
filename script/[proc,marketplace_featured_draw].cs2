@@ -40,7 +40,7 @@ def_dbrow $dbrow25 = null;
 def_boolean $boolean26 = true;
 def_int $int27 = 0;
 def_boolean $boolean28 = false;
-def_int $int29 = 0;
+def_boolean $boolean29 = false;
 def_int $int30 = 0;
 def_int $int31 = 0;
 def_string $string3 = "";
@@ -48,6 +48,7 @@ def_string $string4 = "";
 def_boolean $boolean32 = false;
 def_boolean $boolean33 = false;
 def_int $int34 = 1;
+def_int $int35 = 0;
 %marketplace_store_last_search = "";
 cc_deleteall(marketplace_featured:fixed_slot_1);
 cc_deleteall(marketplace_featured:fixed_slot_2);
@@ -61,9 +62,9 @@ while (enum(int, dbrow, marketplace_featured_items_fixed_slot, ++$int0) ! null) 
     if ($dbrow2 ! null) {
         $int12 = db_getfield($dbrow2, marketplace_store_item:col7, 0);
         $struct11 = db_getfield($dbrow2, marketplace_store_item:col6, 0);
-        $int13 = ~marketplace_get_price($struct11, $int12);
+        $int13 = ~marketplace_get_price($struct11, $int12, 0);
     }
-    if ($int17 < 4 & ($boolean26 = true | $int27 = 3 | $int27 = 1 & $boolean28 = false) & ~marketplace_featured_display_check($dbrow1) = true) {
+    if (($boolean28 = false | $boolean28 = true & $int13 = 0) & $int17 < 4 & ($boolean26 = true | $int27 = 3 | $int27 = 1 & $boolean28 = false) & ~marketplace_featured_display_check($dbrow1) = true) {
         if ($int4 = 0) {
             $int4 = 1;
             $component8 = marketplace_featured:fixed_slot_1;
@@ -93,12 +94,8 @@ while (enum(int, dbrow, marketplace_featured_items_fixed_slot, ++$int0) ! null) 
             $int9 = db_getfield($dbrow2, marketplace_store_item:col0, 0);
             $string0 = db_getfield($dbrow2, marketplace_store_item:col3, 0);
             $graphic10 = ~marketplace_store_get_icon($dbrow2);
-            $int13, $boolean14, $int15, $int16 = ~marketplace_get_price_full($struct11, $int12);
-            if ($struct11 ! null & struct_param($struct11, mtxmgt_pack_structs) ! null) {
-                $int29 = 1;
-            } else {
-                $int29 = 0;
-            }
+            $int13, $boolean14, $int15, $int16 = ~marketplace_get_price_full($struct11, $int12, 0);
+            $boolean29 = ~marketplace_item_is_bundle($struct11);
             if ($int13 = 0 & $int12 ! 1) {
                 $boolean28 = true;
             } else {
@@ -110,7 +107,7 @@ while (enum(int, dbrow, marketplace_featured_items_fixed_slot, ++$int0) ! null) 
             $string2 = ~marketplace_get_price_string($int13, $dbrow3, $int12);
             ~cc_add_child_rect(ui_getcategory(if_getnextsubid($component8)), ui_getdynid(if_getnextsubid($component8)), 0, 0, ^setpos_abs_centre, ^setpos_abs_centre, 0, 0, ^setsize_minus, ^setsize_minus, rect_light);
             $boolean33 = db_getfield($dbrow2, marketplace_store_item:col20, 0);
-            $boolean32 = ~marketplace_item_is_on_sale($struct11, $int12);
+            $boolean32 = ~marketplace_item_is_on_sale($struct11, $int12, 0);
             if ($boolean28 = false & $boolean32 = true) {
                 $string3 = "-<tostring_localised($int16, true)>%";
                 $string4 = ~marketplace_get_original_price_string($int13, $int15, $int12);
@@ -122,22 +119,19 @@ while (enum(int, dbrow, marketplace_featured_items_fixed_slot, ++$int0) ! null) 
                 }
                 $string4 = "";
             }
-            if ($int27 = 1) {
-                cc_setop(1, "");
-                $int34 = 0;
-            } else {
+            if ($boolean26 = true | $int27 = 3 | $int27 = 1) {
                 cc_setop(1, "Preview");
                 $int34 = 1;
+            } else {
+                cc_setop(1, "");
+                $int34 = 0;
             }
-            ~.marketplace_draw_item_card_distraction_layers($component8, $string0, $graphic10, $string2, $int12, $string3, $boolean32, 6, 6, ^setsize_minus, ^setsize_minus, $int34, $boolean28, ~marketplace_item_recolourable($struct11), $int29, $string4, $boolean33);
-            if ($int27 = 1) {
-                ~cc_add_child_rect(ui_getcategory(if_getnextsubid($component8)), ui_getdynid(if_getnextsubid($component8)), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, rect_dark);
-                cc_setcolour(0x0f0d0d);
-                cc_settrans(75);
-                ~cc_add_child_text(ui_getcategory(if_getnextsubid($component8)), ui_getdynid(if_getnextsubid($component8)), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, 0, ^setsize_minus, ^setsize_minus, text_title_section, "Owned");
-                cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
-                cc_setcolour(^white);
+            if ($boolean26 = false & $int27 = 1) {
+                $int35 = 1;
+            } else {
+                $int35 = 0;
             }
+            ~.marketplace_draw_item_card_distraction_layers($component8, $string0, $graphic10, $string2, $int12, $string3, $boolean32, 6, 6, ^setsize_minus, ^setsize_minus, $int34, $boolean28, ~marketplace_item_recolourable($struct11), $boolean29, $string4, $boolean33, $int35);
         } else {
             if ($graphic21 = null) {
                 ~error("Featured item in position <tostring($int0)> has no store item or graphic provided. Defaulting.");

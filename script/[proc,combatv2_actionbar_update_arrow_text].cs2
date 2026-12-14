@@ -1,5 +1,16 @@
 // 2118
 [proc,combatv2_actionbar_update_arrow_text](component $component0)
+if ($component0 = toplevel_v2_combat_bar_mobile_revo:revo_bar_text) {
+    if_setonvartransmit("combatv2_mobile_auto_revolution_refresh{combatv2_actionbar_current_bar_base_var_2, combatv2_auto_revolution_enabled, combatv2_auto_revolution_profile, combatv2_auto_revolution_loadout, combatv2_auto_revolution_revision, combatv2_generic_base_var_2, com_mode, toplevel_v2_general_varp, toplevel_v2_general_varp}", $component0);
+    if (~combatv2_auto_revolution_active = true) {
+        if (%combatv2_auto_revolution_profile = 1) {
+            if_settext("M", $component0);
+        } else {
+            if_settext("S", $component0);
+        }
+        return;
+    }
+}
 if ($component0 = toplevel_v2_combat_bar:fullscreen_arrow_text | $component0 = toplevel_v2_parent_suboverlay_action_bar:fullscreen_arrow_text | $component0 = combatv2_actionbar:fullscreen_arrow_text) {
     if_setonvartransmit("combatv2_auto_revolution_state_refresh(event_com){combatv2_actionbar_current_bar_base_var_1, combatv2_auto_revolution_enabled, combatv2_auto_revolution_profile, combatv2_auto_revolution_loadout, combatv2_auto_revolution_revision, combatv2_generic_base_var_2, com_mode, toplevel_v2_general_varp, toplevel_v2_general_varp}", $component0);
     switch_component ($component0) {

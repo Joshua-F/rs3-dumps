@@ -1,0 +1,71 @@
+// 19662
+[proc,toplevel_v2_minigame_restore_previous_state](int $int0)
+def_int $int1 = calc(%toplevel_v2_minigame_restore_window - 1);
+def_int $int2 = %toplevel_v2_minigame_restore_legacy_slot;
+def_int $int3 = %toplevel_v2_minigame_restore_was_open;
+def_int $int4 = calc(%toplevel_v2_minigame_restore_group_tab - 1);
+def_int $int5 = ~toplevel_v2_child_is_open(17);
+def_int $int6 = 0;
+def_int $int7 = -1;
+%toplevel_v2_minigame_restore_state = 0;
+if (~toplevel_v2_minigame_window_has_content = true) {
+    %toplevel_v2_minigame_restore_state = 3;
+}
+%toplevel_v2_minigame_restore_window = 0;
+%toplevel_v2_minigame_restore_was_open = 0;
+%toplevel_v2_minigame_restore_legacy_slot = 0;
+%toplevel_v2_minigame_restore_group_tab = 0;
+if (~is_mobile_client_or_if = true) {
+    if ($int2 ! 3) {
+        return;
+    }
+    if (%varclientbit_38843 = calc(17 + 1) & ($int1 ! 17 | $int0 = 1)) {
+        ~toplevel_v2_close_window(17, 0);
+        if ($int1 ! -1 & $int1 ! 17) {
+            ~toplevel_v2_child_force_open($int1);
+        }
+    }
+    if ($int4 ! -1) {
+        %varclientbit_62744 = $int4;
+    }
+    ~ribbon_update_button(49);
+    return;
+}
+if (%toplevel_v2_legacy_interface = 1) {
+    if ($int2 ! 1 & $int2 ! 2) {
+        return;
+    }
+    if ($int4 ! -1) {
+        ~toplevel_v2_ribbon_set_legacy_tab_group_saved_tab(~toplevel_v2_ribbon_legacy_tab_group_anchor(17), $int4);
+    }
+    if ($int2 = 2) {
+        $int6 = %varclientbit_60444;
+    } else {
+        $int6 = %varclientbit_22877;
+    }
+    if ($int6 ! calc(17 + 1)) {
+        return;
+    }
+    if ($int1 = 17 & $int0 = 0) {
+        return;
+    }
+    ~toplevel_v2_close_window(17, 1);
+    if ($int1 ! -1 & $int1 ! 17) {
+        $int7 = ~toplevel_v2_ribbon_legacy_tab_group_anchor($int1);
+        if ($int7 ! -1) {
+            ~toplevel_v2_ribbon_open_legacy_tab_group_specific($int7, $int1, 0);
+        } else {
+            ~toplevel_v2_child_force_open_legacy($int1);
+        }
+    }
+} else {
+    if ($int2 ! 0) {
+        return;
+    }
+    if ($int5 = 17 & $int1 ! -1 & $int1 ! 17 & ~toplevel_v2_child_is_open($int1) = $int5) {
+        ~toplevel_v2_child_bring_to_front($int1);
+    }
+    if ($int3 = 0 | $int0 = 1 & $int1 = 17) {
+        ~toplevel_v2_close_window(17, 0);
+    }
+}

@@ -1,0 +1,42 @@
+// 21824
+[clientscript,skillguide_resize_extra_entry_list](int $int0, int $int1, int $int2)
+def_int $int3 = 0;
+def_int $int4 = if_getwidth(skillguide:entry_list_image_layer);
+if ($int0 ! %skillguide_skill_clicked | if_gethide(skillguide:entry_list_scroll_layer) = true) {
+    if_setontimer(null, skillguide:entry_list_image_layer);
+    return;
+}
+if ($int4 <= 0 | $int4 = $int2) {
+    return;
+}
+if (if_gethide(skillguide:new_unlocks_layer) = true) {
+    $int3 = if_getscrolly(skillguide:entry_list_scroll_layer);
+    ~skillguide_skill_refresh($int0);
+    if_setscrollpos(0, $int3, skillguide:entry_list_scroll_layer);
+    return;
+}
+if_setontimer("skillguide_resize_extra_entry_list($int0, $int1, $int4)", skillguide:entry_list_image_layer);
+cc_deleteall(skillguide:entry_list_image_layer);
+def_int $int5 = ~skillguide_build_quest_unlocks($int0, $int1);
+def_int $int6 = -1;
+def_int $int7 = if_getnextsubid(skillguide:entry_list_content_layer);
+def_int $int8 = 0;
+while (++$int6 < $int7) {
+    if (cc_find(skillguide:entry_list_content_layer, $int6) = true) {
+        cc_setposition(5, $int5, ^setpos_abs_left, ^setpos_abs_top);
+        cc_setontimer("skillguide_build_entry($int6, $int5, cc_param(skillguide_data_struct), cc_param(skillguide_data_dbrow))");
+        if (cc_find(skillguide:entry_list_background_layer, $int8) = true) {
+            cc_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_top);
+        }
+        $int8 = calc($int8 + 1);
+        $int5 = calc($int5 + 48);
+    }
+}
+if ($int5 < if_getheight(skillguide:entry_list_scrollbar_layer)) {
+    if_setscrollsize(0, 0, skillguide:entry_list_scroll_layer);
+} else {
+    if_setscrollsize(0, $int5, skillguide:entry_list_scroll_layer);
+}
+if_setsize(0, $int5, ^setsize_minus, ^setsize_abs, skillguide:entry_list_content_layer);
+if_setsize(0, $int5, ^setsize_minus, ^setsize_abs, skillguide:entry_list_image_layer);
+~rs3_scrollbar_vertical(skillguide:entry_list_scrollbar_layer, skillguide:entry_list_scroll_layer);

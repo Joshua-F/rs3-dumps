@@ -1,6 +1,7 @@
 // 6489
 [proc,mtxmgt_check_active](struct $struct0)(int)
 def_int $int1 = 0;
+def_var_int $var_int2 = null;
 switch_struct ($struct0) {
     case default :
         if ($struct0 ! null) {
@@ -28,6 +29,10 @@ switch_struct ($struct0) {
             }
         } else if (struct_param($struct0, mtxmgt_conjure_override_id) ! -1) {
             return(~mtxmgt_check_conjure_override_enabled($struct0));
+        }
+        $var_int2 = struct_param($struct0, mtxmgt_item_active_var);
+        if ($var_int2 ! null) {
+            return(var_reference_get($var_int2));
         }
         return(0);
     case mtx_batch1_anim_demon_tele :

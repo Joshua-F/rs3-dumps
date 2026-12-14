@@ -1,6 +1,7 @@
 // 5690
 [proc,skillguide_initialise]
-if_setonresize("skillguide_setup_overview", skillguide:overview_scroll_layer);
+if_setonresize("skillguide_setup_overview(0)", skillguide:overview_scroll_layer);
+if_setontimer(null, skillguide:entry_list_image_layer);
 if (%skillguide_skill_clicked <= 0) {
     if (%lvl_setting > 0) {
         %skillguide_skill_clicked = %lvl_setting;
@@ -13,134 +14,113 @@ if_sethide(false, skillguide:filter_button);
 cc_deleteall(skillguide:entry_list_content_layer);
 cc_deleteall(skillguide:entry_list_image_layer);
 cc_deleteall(skillguide:entry_list_background_layer);
-def_int $int0 = 0;
+def_int $int0 = -1;
 def_int $int1 = 0;
-def_string $string0 = "";
-def_int $int2 = -1;
-def_int $int3 = 0;
-def_int $int4 = 0;
-def_enum $enum5 = enum(int, enum, skillguide_skills, %skillguide_skill_clicked);
-def_int $int6 = enum_getoutputcount($enum5);
-def_dbfilter $dbfilter7 = null;
-def_int $int8 = 0;
-def_dbrow $dbrow9 = null;
+def_int $int2 = 0;
+def_enum $enum3 = enum(int, enum, skillguide_skills, %skillguide_skill_clicked);
+def_int $int4 = enum_getoutputcount($enum3);
+def_dbfilter $dbfilter5 = null;
+def_int $int6 = 0;
+def_dbrow $dbrow7 = null;
 switch_int (%skillguide_skill_clicked) {
     case 22 :
-        $dbfilter7 = ~construction_house_furniture_get_skillguide_dbfilter;
-        $int8 = ~construction_house_furniture_get_skillguide_count($dbfilter7);
+        $dbfilter5 = ~construction_house_furniture_get_skillguide_dbfilter;
+        $int6 = ~construction_house_furniture_get_skillguide_count($dbfilter5);
 }
-def_int $int10 = calc($int6 + $int8);
-def_int $intarray0(calc($int10 + 1));
-def_int $int11 = 0;
-def_int $int12 = 1;
+def_int $int8 = calc($int4 + $int6);
+def_int $intarray0(calc($int8 + 1));
+def_int $int9 = 0;
+def_int $int10 = 1;
 switch_int (%skillguide_skill_clicked) {
     case 1 :
-        $int12 = %lvl_attack_before_levelup_varc;
+        $int10 = %lvl_attack_before_levelup_varc;
     case 2 :
-        $int12 = %lvl_strength_before_levelup_varc;
+        $int10 = %lvl_strength_before_levelup_varc;
     case 5 :
-        $int12 = %lvl_defence_before_levelup_varc;
+        $int10 = %lvl_defence_before_levelup_varc;
     case 3 :
-        $int12 = %lvl_ranged_before_levelup_varc;
+        $int10 = %lvl_ranged_before_levelup_varc;
     case 7 :
-        $int12 = %lvl_prayer_before_levelup_varc;
+        $int10 = %lvl_prayer_before_levelup_varc;
     case 4 :
-        $int12 = %lvl_magic_before_levelup_varc;
+        $int10 = %lvl_magic_before_levelup_varc;
     case 6 :
-        $int12 = %lvl_hitpoints_before_levelup_varc;
+        $int10 = %lvl_hitpoints_before_levelup_varc;
     case 8 :
-        $int12 = %lvl_agility_before_levelup_varc;
+        $int10 = %lvl_agility_before_levelup_varc;
     case 9 :
-        $int12 = %lvl_herblore_before_levelup_varc;
+        $int10 = %lvl_herblore_before_levelup_varc;
     case 10 :
-        $int12 = %lvl_thieving_before_levelup_varc;
+        $int10 = %lvl_thieving_before_levelup_varc;
     case 11 :
-        $int12 = %lvl_crafting_before_levelup_varc;
+        $int10 = %lvl_crafting_before_levelup_varc;
     case 19 :
-        $int12 = %lvl_fletching_before_levelup_varc;
+        $int10 = %lvl_fletching_before_levelup_varc;
     case 13 :
-        $int12 = %lvl_mining_before_levelup_varc;
+        $int10 = %lvl_mining_before_levelup_varc;
     case 14 :
-        $int12 = %lvl_smithing_before_levelup_varc;
+        $int10 = %lvl_smithing_before_levelup_varc;
     case 15 :
-        $int12 = %lvl_fishing_before_levelup_varc;
+        $int10 = %lvl_fishing_before_levelup_varc;
     case 16 :
-        $int12 = %lvl_cooking_before_levelup_varc;
+        $int10 = %lvl_cooking_before_levelup_varc;
     case 17 :
-        $int12 = %lvl_firemaking_before_levelup_varc;
+        $int10 = %lvl_firemaking_before_levelup_varc;
     case 18 :
-        $int12 = %lvl_woodcutting_before_levelup_varc;
+        $int10 = %lvl_woodcutting_before_levelup_varc;
     case 12 :
-        $int12 = %lvl_runecraft_before_levelup_varc;
+        $int10 = %lvl_runecraft_before_levelup_varc;
     case 20 :
-        $int12 = %lvl_slayer_before_levelup_varc;
+        $int10 = %lvl_slayer_before_levelup_varc;
     case 21 :
-        $int12 = %lvl_farming_before_levelup_varc;
+        $int10 = %lvl_farming_before_levelup_varc;
     case 22 :
-        $int12 = %lvl_construction_before_levelup_varc;
+        $int10 = %lvl_construction_before_levelup_varc;
     case 23 :
-        $int12 = %lvl_hunter_before_levelup_varc;
+        $int10 = %lvl_hunter_before_levelup_varc;
     case 24 :
-        $int12 = %lvl_summoning_before_levelup_varc;
+        $int10 = %lvl_summoning_before_levelup_varc;
     case 25 :
-        $int12 = %lvl_dungeoneering_before_levelup_varc;
+        $int10 = %lvl_dungeoneering_before_levelup_varc;
     case 26 :
-        $int12 = %lvl_divination_before_levelup_varc;
+        $int10 = %lvl_divination_before_levelup_varc;
     case 27 :
-        $int12 = %lvl_invention_before_levelup_varc;
+        $int10 = %lvl_invention_before_levelup_varc;
     case 28 :
-        $int12 = %lvl_archaeology_before_levelup_varc;
+        $int10 = %lvl_archaeology_before_levelup_varc;
     case 29 :
-        $int12 = %lvl_necromancy_before_levelup_varc;
+        $int10 = %lvl_necromancy_before_levelup_varc;
 }
 ~script5712(%skillguide_skill_clicked);
-def_int $int13 = stat_base(enum(int, stat, int_to_stat, %skillguide_skill_clicked));
+def_int $int11 = stat_base(enum(int, stat, int_to_stat, %skillguide_skill_clicked));
+def_int $int12 = -1;
+def_int $int13 = 0;
 def_int $int14 = -1;
 def_int $int15 = 0;
-def_int $int16 = -1;
-def_int $int17 = 0;
-def_int $int18 = 0;
-def_stat $stat19 = enum(int, stat, int_to_stat, %skillguide_skill_clicked);
-def_quest $quest20 = null;
-def_boolean $boolean21 = false;
-def_int $int22 = 44;
-def_graphic $graphic23 = null;
-def_int $int24 = ~quest_max;
-if ($int13 > $int12) {
-    while ($int1 <= $int24) {
-        $quest20 = enum(int, quest, ql4_quests, $int1);
-        if ($quest20 ! null) {
-            $int18 = calc($int18 + 1);
-            $string0, $int0 = ~skillguide_level_requirement_entry_check($stat19, $int12, $quest20);
-            if ($int0 = 1) {
-                if (quest_param($quest20, quest_icon_big) = null) {
-                    $graphic23 = "quest_rating_icon,5";
-                } else {
-                    $graphic23 = ~quest_icon($quest20);
-                }
-                $int3 = ~skillguide_build_extra_entry($int3, $string0, $graphic23);
-            }
-        }
-        $int1 = calc($int1 + 1);
+def_boolean $boolean16 = false;
+def_int $int17 = 44;
+if ($int11 > $int10) {
+    $int1 = ~skillguide_build_quest_unlocks(%skillguide_skill_clicked, $int10);
+    if ($int1 > 0) {
+        if_setontimer("skillguide_resize_extra_entry_list(%skillguide_skill_clicked, $int10, if_getwidth(skillguide:entry_list_image_layer))", skillguide:entry_list_image_layer);
     }
-    $int1 = 0;
-    while ($int11 < $int6) {
-        $int3, $boolean21 = ~skillguide_initialise_entry(calc($int11 + 1), $int10, $int3, $boolean21, enum(int, struct, $enum5, $int11), null, $int12, $int13, 0);
-        $int11 = calc($int11 + 1);
+    while ($int9 < $int4) {
+        $int1, $boolean16 = ~skillguide_initialise_entry(calc($int9 + 1), $int8, $int1, $boolean16, enum(int, struct, $enum3, $int9), null, $int10, $int11, 0);
+        $int9 = calc($int9 + 1);
     }
-    if ($dbfilter7 ! null & $int8 > 0) {
+    if ($dbfilter5 ! null & $int6 > 0) {
         switch_int (%skillguide_skill_clicked) {
             case 22 :
-                unknown_command_77($dbfilter7, construction_house_furniture:col0, true);
-                $dbrow9 = db_findnext;
-                while ($dbrow9 ! null) {
-                    $int3, $boolean21 = ~skillguide_initialise_entry(calc($int11 + 1), $int10, $int3, $boolean21, null, $dbrow9, $int12, $int13, 0);
-                    $int11 = calc($int11 + 1);
-                    $dbrow9 = db_findnext;
+                unknown_command_77($dbfilter5, construction_house_furniture:col0, true);
+                $dbrow7 = db_findnext;
+                while ($dbrow7 ! null) {
+                    $int1, $boolean16 = ~skillguide_initialise_entry(calc($int9 + 1), $int8, $int1, $boolean16, null, $dbrow7, $int10, $int11, 0);
+                    $int9 = calc($int9 + 1);
+                    $dbrow7 = db_findnext;
                 }
         }
     }
-    if ($int3 > 0) {
+    if ($int1 > 0) {
         ~skillguide_display_entry_list;
         ~skillguide_filter_close;
         if_sethide(true, skillguide:filter_button);
@@ -149,14 +129,14 @@ if ($int13 > $int12) {
         if_sethide(true, skillguide:search);
         if_sethide(false, skillguide:new_unlocks_layer);
         if_sethide(true, skillguide:loading_text);
-        if ($int3 < if_getheight(skillguide:entry_list_scrollbar_layer)) {
+        if ($int1 < if_getheight(skillguide:entry_list_scrollbar_layer)) {
             if_setscrollsize(0, 0, skillguide:entry_list_scroll_layer);
         } else {
-            if_setscrollsize(0, $int3, skillguide:entry_list_scroll_layer);
+            if_setscrollsize(0, $int1, skillguide:entry_list_scroll_layer);
         }
         if_setscrollpos(0, 0, skillguide:entry_list_scroll_layer);
-        if_setsize(0, $int3, ^setsize_minus, ^setsize_abs, skillguide:entry_list_content_layer);
-        if_setsize(0, $int3, ^setsize_minus, ^setsize_abs, skillguide:entry_list_image_layer);
+        if_setsize(0, $int1, ^setsize_minus, ^setsize_abs, skillguide:entry_list_content_layer);
+        if_setsize(0, $int1, ^setsize_minus, ^setsize_abs, skillguide:entry_list_image_layer);
         ~rs3_scrollbar_vertical(skillguide:entry_list_scrollbar_layer, skillguide:entry_list_scroll_layer);
         return;
     }
@@ -166,11 +146,11 @@ if ($int13 > $int12) {
     }
 }
 if_sethide(false, skillguide:entry_list_scrollbar_layer);
-$int3 = ~skillguide_build_intro_box(%skillguide_skill_clicked, %skillguide_filter_clicked, $int3);
+$int1 = ~skillguide_build_intro_box(%skillguide_skill_clicked, %skillguide_filter_clicked, $int1);
 if_setonbuttonpressed("wiki(enum(int, string, statstring, %skillguide_skill_clicked))", skillguide:wiki_button_button);
 ~skillguide_setup_overview(%skillguide_skill_clicked);
 ~skillguide_setup_entry_list(%skillguide_skill_clicked);
-if (%skillguide_filter_clicked = 0 & $int13 <= $int12 & ~skillguide_search_active = false) {
+if (%skillguide_filter_clicked = 0 & $int11 <= $int10 & ~skillguide_search_active = false) {
     ~skillguide_display_overview;
 } else {
     ~skillguide_display_entry_list;

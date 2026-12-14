@@ -1,0 +1,68 @@
+// 18751
+[proc,marketplace_preview_button_setup_custom](int $int0, int $int1, dbrow $dbrow2, int $int3, string $string0, string $string1, string $string2, int $int4, int $int5, int $int6, int $int7, component $component8, component $component9, component $component10, component $component11, component $component12)
+if_sethide(false, marketplace_preview:purchase_panel);
+if_sethide(false, marketplace_preview:background);
+if_sethide(true, marketplace_preview:gifting_panel);
+cc_deleteall($component8);
+def_int $int13 = 0;
+def_int $int14 = 0;
+def_graphic $graphic15 = null;
+if ($int0 = 0 & $int1 ! 1) {
+    ~marketplace_preview_button_single_string_setup($component8, "Claim");
+} else {
+    $int13 = parawidth("Buy", if_getwidth($component8), cinzel_13pt_bold);
+    ~cc_add_text($component8, if_getnextsubid($component8), 0, -1, ^setpos_abs_left, ^setpos_abs_centre, $int13, 0, ^setsize_abs, ^setsize_minus, null, "Buy");
+    cc_settextfont(cinzel_13pt_bold);
+    cc_setcolour(0x372d1e);
+    cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+    $int14 = calc($int14 + $int13);
+    $graphic15 = ~marketplace_get_currency_icon($int1);
+    if ($graphic15 ! null) {
+        ~cc_add_graphic($component8, if_getnextsubid($component8), calc($int14 + 2), 0, ^setpos_abs_left, ^setpos_abs_centre, 24, 24, ^setsize_abs, ^setsize_abs, $graphic15);
+        $int14 = calc($int14 + (24 + 2));
+    }
+    if (string_length($string1) > 0) {
+        $string1 = "<str=372D1E><$string1></str>";
+        $int13 = parawidth($string1, if_getwidth($component8), cinzel_13pt_bold);
+        ~cc_add_text($component8, if_getnextsubid($component8), calc($int14 + 2), -1, ^setpos_abs_left, ^setpos_abs_centre, $int13, 0, ^setsize_abs, ^setsize_minus, null, $string1);
+        cc_settextfont(cinzel_13pt_bold);
+        if ($int3 = 0 | $int4 = 0) {
+            cc_setcolour(0x46371f);
+        } else {
+            cc_setcolour(0x725521);
+        }
+        cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+        $int14 = calc($int14 + ($int13 + 2));
+    }
+    if (string_length($string0) = 0) {
+        $string0 = ~marketplace_get_price_string($int0, $dbrow2, $int1);
+    }
+    if (string_length($string0) > 0) {
+        $int13 = parawidth($string0, if_getwidth($component8), cinzel_13pt_bold);
+        ~cc_add_text($component8, if_getnextsubid($component8), calc($int14 + 2), -1, ^setpos_abs_left, ^setpos_abs_centre, $int13, 0, ^setsize_abs, ^setsize_minus, null, $string0);
+        cc_settextfont(cinzel_13pt_bold);
+        cc_setcolour(0x372d1e);
+        cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+        $int14 = calc($int14 + ($int13 + 2));
+    }
+    if_setsize($int14, 0, ^setsize_abs, ^setsize_minus, $component8);
+    if_settext(~marketplace_get_price_conversion_string($int0, $int1), $component9);
+    if (string_length($string2) > 0) {
+        if_settext($string2, $component11);
+        if_sethide(false, $component10);
+    }
+}
+if ($int6 = 1) {
+    if_sethide(false, marketplace_preview:gift_button_layer);
+    if ($int7 = 0) {
+        if_setenabled(false, marketplace_preview:gift_button);
+    }
+}
+if ($int3 = 0 | $int4 = 0) {
+    if_setenabled(false, $component12);
+    if ($int5 = 1) {
+        if_settext("<sprite=rs3_icon_tick><col=60B33F>Owned</col>", marketplace_preview:owned_text);
+        if_sethide(false, marketplace_preview:owned_text);
+        if_setposition(0, 20, ^setpos_abs_centre, ^setpos_abs_top, marketplace_preview:purchase_container);
+    }
+}

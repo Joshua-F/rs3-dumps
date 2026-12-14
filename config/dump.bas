@@ -31022,3 +31022,21 @@ readyanim=null,wolf_juvenile_dire_walk
 randomreadyanim=wolf_idle,90
 randomreadyanim=wolf_idle_extra,10
 
+// 4956
+[human_actor_rest_santa_throne_loop]
+readyanim=human_actor_rest_santa_throne_loop,null
+
+// 4957
+[pet_gingerbread]
+readyanim_l=pet_gingerbread_walk
+readyanim_r=pet_gingerbread_walk
+walkanim_l=pet_gingerbread_walk
+walkanim_r=pet_gingerbread_walk
+walkturn_l=pet_gingerbread_walk
+walkturn_r=pet_gingerbread_walk
+runanim=pet_gingerbread_run
+hillrotate=32,32
+readyanim=null,pet_gingerbread_walk
+randomreadyanim=pet_gingerbread_idle,90
+randomreadyanim=pet_gingerbread_idle_extra,10
+

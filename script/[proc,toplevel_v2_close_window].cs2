@@ -4,6 +4,13 @@ def_struct $struct2 = ~toplevel_v2_window_get_data($int0);
 if ($struct2 = null) {
     return;
 }
+if (~is_mobile_client_or_if = true & $int0 = 17 & $int1 = 0 & (%toplevel_v2_minigame_restore_state = 1 | %toplevel_v2_minigame_restore_state = 2)) {
+    ~toplevel_v2_minigame_restore_previous_state(1);
+    return;
+}
+if ($int1 = 0 & $int0 ! 17 & %toplevel_v2_minigame_restore_state = 2 & %toplevel_v2_minigame_restore_window = calc($int0 + 1) & (~is_mobile_client_or_if = true & %toplevel_v2_minigame_restore_legacy_slot = 3 & %varclientbit_38843 = calc($int0 + 1) | %toplevel_v2_legacy_interface = 1 & ~is_mobile_client_or_if = false & (%toplevel_v2_minigame_restore_legacy_slot = 1 & %varclientbit_22877 = calc($int0 + 1) | %toplevel_v2_minigame_restore_legacy_slot = 2 & %varclientbit_60444 = calc($int0 + 1)))) {
+    %toplevel_v2_minigame_restore_window = 0;
+}
 switch_struct ($struct2) {
     case default :
         if (%toplevel_v2_mobile_interface = 1) {
@@ -13,6 +20,10 @@ switch_struct ($struct2) {
             if_sethide(true, struct_param(~toplevel_v2_window_get_data($int0), toplevel_v2_window_layer));
             if ($int0 = 2 & if_gethide(toplevel_v2_mobile:inv_drag_options_window) = false) {
                 if_sethide(true, toplevel_v2_mobile:inv_drag_options_window);
+            }
+            if ($int0 = 29) {
+                %mobile_chat_restore_drops = false;
+                ~mobile_drops_update;
             }
             ~mobile_toggle_hide_combat_buttons;
             ~mobile_toggle_hud_overlay;

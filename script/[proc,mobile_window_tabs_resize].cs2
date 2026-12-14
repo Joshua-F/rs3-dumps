@@ -1,0 +1,25 @@
+// 21825
+[proc,mobile_window_tabs_resize](component $component0, int $int1, int $int2, int $int3)
+def_int $int4 = 0;
+def_int $int5 = 0;
+def_int $int6 = 0;
+def_int $int7 = 0;
+while ($int4 < $int1) {
+    $int5 = ~toplevel_v2_get_tab_starting_ccid($int4);
+    if (cc_find($component0, $int5) = true) {
+        cc_setposition(calc($int4 * $int2), 0, ^setpos_abs_left, ^setpos_abs_top);
+        cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
+    }
+    if (cc_find($component0, calc($int5 + 1)) = true) {
+        cc_setposition(calc($int4 * $int2 + ($int2 - cc_getwidth) / 2), 0, ^setpos_abs_left, ^setpos_abs_centre);
+        $int6 = calc(cc_getx + min(cc_getwidth, cc_getheight) / 2);
+        $int7 = calc(cc_gety + cc_getheight / 2);
+    }
+    if (cc_find($component0, calc($int5 + 2)) = true) {
+        cc_setposition($int6, $int7, ^setpos_abs_left, ^setpos_abs_top);
+    }
+    if (cc_find($component0, calc($int5 + 3)) = true) {
+        cc_setposition($int6, $int7, ^setpos_abs_left, ^setpos_abs_top);
+    }
+    $int4 = calc($int4 + 1);
+}

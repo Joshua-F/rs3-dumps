@@ -1,87 +1,100 @@
 // 20607
-[proc,marketplace_preview_description_setup](struct $struct0, dbrow $dbrow1, int $int2, int $int3, string $string0, int $int4, int $int5, int $int6, int $int7, int $int8)
+[proc,marketplace_preview_description_setup](struct $struct0, dbrow $dbrow1, int $int2, string $string0, int $int3, string $string1, int $int4, int $int5, int $int6, int $int7, int $int8, int $int9, string $string2)
 cc_deleteall(marketplace_preview:scrollbar_layer);
 if_setscrollsize(0, 0, marketplace_preview:description_layer);
 cc_deleteall(marketplace_preview:description_layer);
-def_fontmetrics $fontmetrics9 = ~stylesheet_text_get_font(text_body_default);
-def_string $string1 = ~marketplace_preview_core_category_description($struct0, $int2);
-def_string $string2 = ~marketplace_preview_description_override($struct0);
-if (string_length($string2) > 0) {
-    $string1 = $string2;
+def_fontmetrics $fontmetrics10 = ~stylesheet_text_get_font(text_body_default);
+def_string $string3 = ~marketplace_preview_core_category_description($struct0, $int2);
+def_string $string4 = ~marketplace_preview_description_override($struct0);
+if (string_length($string4) > 0) {
+    $string3 = $string4;
 }
-if (string_length($string1) > 0) {
-    if (string_length($string0) > 0) {
-        $string0 = append($string0, "<br><br>");
+def_string $string5 = "";
+if ($int9 ! 0 & string_length($string2) > 0 & string_length($string0) > 0) {
+    if ($int9 = 1) {
+        $string5 = "<col=FFFF00>You are giving this gift to <$string2>.</col>";
+    } else if ($int9 = 2) {
+        $string5 = "<col=FFFF00><$string2> wishes to give you: <$string0></col>";
     }
-    $string0 = append($string0, $string1);
+    if (string_length($string1) > 0) {
+        $string1 = "<$string5><br><br><$string1>";
+    } else {
+        $string1 = $string5;
+    }
+}
+if (string_length($string3) > 0) {
+    if (string_length($string1) > 0) {
+        $string1 = append($string1, "<br><br>");
+    }
+    $string1 = append($string1, $string3);
 }
 if ($int5 = 1) {
-    if (string_length($string0) > 0) {
-        $string0 = append($string0, "<br><br>");
+    if (string_length($string1) > 0) {
+        $string1 = append($string1, "<br><br>");
     }
-    $string0 = append($string0, "This purchase includes an offhand variant.");
+    $string1 = append($string1, "This item includes an offhand variant.");
 }
-def_int $int10 = ~font_predict_text_height($string0, if_getwidth(marketplace_preview:description_layer), $fontmetrics9, 0);
-~cc_add_text(marketplace_preview:description_layer, if_getnextsubid(marketplace_preview:description_layer), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, $int10, ^setsize_minus, ^setsize_abs, text_body_default, $string0);
-def_int $int11 = $int10;
-$string0 = "";
-def_string $string3 = "";
-def_string $string4 = "";
-if ($dbrow1 ! null & db_getrowtable($dbrow1) = marketplace_store_item & db_getfield($dbrow1, marketplace_store_item:col20, 0) = true) {
+def_int $int11 = ~font_predict_text_height($string1, if_getwidth(marketplace_preview:description_layer), $fontmetrics10, 0);
+~cc_add_text(marketplace_preview:description_layer, if_getnextsubid(marketplace_preview:description_layer), 0, 0, ^setpos_abs_left, ^setpos_abs_top, 0, $int11, ^setsize_minus, ^setsize_abs, text_body_default, $string1);
+def_int $int12 = $int11;
+$string1 = "";
+def_string $string6 = "";
+def_string $string7 = "";
+if ($dbrow1 ! null & db_getrowtable($dbrow1) = marketplace_store_item & $int9 = 0 & db_getfield($dbrow1, marketplace_store_item:col20, 0) = true) {
     if (db_getfieldcount($dbrow1, marketplace_store_item:col21) > 0) {
         if ($int7 = 1) {
-            $string3 = "<col=32FA32><db_getfield($dbrow1, marketplace_store_item:col22, 0)></col>";
+            $string6 = "<col=32FA32><db_getfield($dbrow1, marketplace_store_item:col22, 0)></col>";
         } else {
-            $string3 = "<col=FA3232><db_getfield($dbrow1, marketplace_store_item:col21, 0)></col>";
+            $string6 = "<col=FA3232><db_getfield($dbrow1, marketplace_store_item:col21, 0)></col>";
         }
-        $string3 = append("Purchase Requirements<br>", $string3);
-        $int11 = ~marketplace_preview_draw_description_graphic_section($int11, $fontmetrics9, marketplace_icon_earned, $string3);
+        $string6 = append("Purchase Requirements<br>", $string6);
+        $int12 = ~marketplace_preview_draw_description_graphic_section($int12, $fontmetrics10, marketplace_icon_earned, $string6, marketplace_preview:description_layer);
     } else {
         error("Earned item has been created but does not have the appropriate requirement strings added.");
     }
     if (db_getfieldcount($dbrow1, marketplace_store_item:col23) > 0) {
-        $string4 = db_getfield($dbrow1, marketplace_store_item:col23, 0);
-        $string4 = append("Equip Restrictions<br>", $string4);
-        $int11 = ~marketplace_preview_draw_description_graphic_section($int11, $fontmetrics9, rs3_menu_icon_worn_equipment_normal, $string4);
+        $string7 = db_getfield($dbrow1, marketplace_store_item:col23, 0);
+        $string7 = append("Equip Restrictions<br>", $string7);
+        $int12 = ~marketplace_preview_draw_description_graphic_section($int12, $fontmetrics10, rs3_menu_icon_worn_equipment_normal, $string7, marketplace_preview:description_layer);
     }
 }
 if ($int4 = 1) {
-    $int10 = ~font_predict_text_height("Discounts for partially owned packages are not supported at this time.", if_getwidth(marketplace_preview:description_layer), $fontmetrics9, 0);
-    ~cc_add_text(marketplace_preview:description_layer, if_getnextsubid(marketplace_preview:description_layer), 0, calc($int11 + 15), ^setpos_abs_left, ^setpos_abs_top, 0, $int10, ^setsize_minus, ^setsize_abs, text_body_default, "Discounts for partially owned packages are not supported at this time.");
-    $int11 = calc($int11 + ($int10 + 15));
+    $int11 = ~font_predict_text_height("Discounts for partially owned packages are not supported at this time.", if_getwidth(marketplace_preview:description_layer), $fontmetrics10, 0);
+    ~cc_add_text(marketplace_preview:description_layer, if_getnextsubid(marketplace_preview:description_layer), 0, calc($int12 + 15), ^setpos_abs_left, ^setpos_abs_top, 0, $int11, ^setsize_minus, ^setsize_abs, text_body_default, "Discounts for partially owned packages are not supported at this time.");
+    $int12 = calc($int12 + ($int11 + 15));
 }
-def_int $int12 = 0;
-def_string $string5 = "";
-def_graphic $graphic13 = null;
-if ($int3 = 0) {
+def_int $int13 = 0;
+def_string $string8 = "";
+def_graphic $graphic14 = null;
+if ($int3 = 0 & $int9 = 0) {
     if (~marketplace_player_is_member_now = true) {
         switch_struct ($struct0) {
             case mtx_batch2_bank_space_item6, mtx54_bank_space_item12, mtx54_bank_space_item13, mtx54_bank_space_item14 :
-                $string5 = "As you're a member, this item is free for you!";
+                $string8 = "As you're a member, this item is free for you!";
             case prem25_pack :
-                $string5 = "As you're a 12-month member, this item is free for you!";
+                $string8 = "As you're a 12-month member, this item is free for you!";
             case default :
                 if ($int6 > 0) {
-                    $string5 = "As you're a member, this item is 10% cheaper for you! We've already added that discount to the price.";
+                    $string8 = "As you're a member, this item is 10% cheaper for you! We've already added that discount to the price.";
                 }
         }
-        $graphic13 = rs3_icon_members_102px;
+        $graphic14 = rs3_icon_members_102px;
     } else {
         switch_struct ($struct0) {
             case mtx_batch2_bank_space_item6, mtx54_bank_space_item12, mtx54_bank_space_item13, mtx54_bank_space_item14 :
-                $string5 = "If you were a member, this item would be free for you!";
+                $string8 = "If you were a member, this item would be free for you!";
             case default :
                 if ($int6 > 0) {
-                    $string5 = "If you were a member, this item would be 10% cheaper for you!";
+                    $string8 = "If you were a member, this item would be 10% cheaper for you!";
                 }
         }
-        $graphic13 = rs3_icon_non_members_102px;
+        $graphic14 = rs3_icon_non_members_102px;
     }
-    if (string_length($string5) > 0 & $graphic13 ! null) {
-        $int11 = ~marketplace_preview_draw_description_graphic_section($int11, $fontmetrics9, $graphic13, $string5);
+    if (string_length($string8) > 0 & $graphic14 ! null) {
+        $int12 = ~marketplace_preview_draw_description_graphic_section($int12, $fontmetrics10, $graphic14, $string8, marketplace_preview:description_layer);
     }
 }
-if ($int11 > if_getheight(marketplace_preview:description_layer)) {
-    if_setscrollsize(0, $int11, marketplace_preview:description_layer);
+if ($int12 > if_getheight(marketplace_preview:description_layer)) {
+    if_setscrollsize(0, $int12, marketplace_preview:description_layer);
     ~rs3_scrollbar_vertical(marketplace_preview:scrollbar_layer, marketplace_preview:description_layer);
 }

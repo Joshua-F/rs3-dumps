@@ -1,0 +1,22 @@
+// 10787
+[proc,toplevel_v2_combat_bar_mobile_auto_revolution_button]
+if (~if3_component_is_open(toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button) = false) {
+    return;
+}
+if (~combatv2_auto_revolution_active = true) {
+    if_sethide(false, toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button);
+    if_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top, toplevel_v2_combat_bar_mobile_buttons:swap_action_bars_layer);
+    if_setposition(0, 93, ^setpos_abs_centre, ^setpos_abs_top, toplevel_v2_combat_bar_mobile_buttons:action_bar_selection_layer);
+    if (%combatv2_auto_revolution_profile = 1) {
+        if_settext("M", toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button_text);
+        if_setop(1, "Switch to Single-target", toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button);
+    } else {
+        if_settext("S", toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button_text);
+        if_setop(1, "Switch to Multi-target", toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button);
+    }
+} else {
+    if_sethide(true, toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button);
+    if_clearops(toplevel_v2_combat_bar_mobile_buttons:auto_revolution_button);
+    if_setposition(0, 20, ^setpos_abs_centre, ^setpos_abs_top, toplevel_v2_combat_bar_mobile_buttons:swap_action_bars_layer);
+    if_setposition(0, 85, ^setpos_abs_centre, ^setpos_abs_top, toplevel_v2_combat_bar_mobile_buttons:action_bar_selection_layer);
+}

@@ -1,0 +1,28 @@
+// 19423
+[proc,toplevel_v2_minigame_update_previous_state]()(boolean)
+if (~toplevel_v2_minigame_window_has_content = true) {
+    if (%toplevel_v2_minigame_restore_state = 3) {
+        return(true);
+    }
+    if (~toplevel_v2_is_redraw_in_progress = true) {
+        return(true);
+    }
+    ~toplevel_v2_minigame_store_previous_state;
+    if (%toplevel_v2_minigame_restore_state = 1 & ~worldmap_is_open = false) {
+        if (~toplevel_v2_child_is_open(17) = 17) {
+            %toplevel_v2_minigame_restore_state = 2;
+        } else {
+            ~toplevel_v2_child_force_open(17);
+        }
+    }
+    return(true);
+}
+if (%toplevel_v2_minigame_restore_state = 3) {
+    %toplevel_v2_minigame_restore_state = 0;
+    return(true);
+}
+if (%toplevel_v2_minigame_restore_state ! 0) {
+    ~toplevel_v2_minigame_restore_previous_state(0);
+    return(true);
+}
+return(false);

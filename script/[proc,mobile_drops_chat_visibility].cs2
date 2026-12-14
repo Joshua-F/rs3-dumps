@@ -1,0 +1,18 @@
+// 9059
+[proc,mobile_drops_chat_visibility]
+def_component $component0 = struct_param(~toplevel_v2_window_get_data(18), toplevel_v2_window_layer);
+if ($component0 = null) {
+    return;
+}
+if (~toplevel_v2_child_is_open(29) ! -1 & if_gethide(toplevel_v2_mobile:chat_panel) = true) {
+    if (if_gethide($component0) = false) {
+        %mobile_drops_restore_small_chat = true;
+    }
+    if_sethide(true, $component0);
+} else if (%mobile_drops_restore_small_chat = true) {
+    %mobile_drops_restore_small_chat = false;
+    if (if_gethide(toplevel_v2_mobile:chat_panel) = true & %toplevel_v2_hud_hidden ! 1 & %cutscene_status_clientverify ! 1) {
+        if_sethide(false, $component0);
+        ~mobile_chatbox_chat_update;
+    }
+}

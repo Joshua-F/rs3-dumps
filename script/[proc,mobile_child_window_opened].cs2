@@ -1,16 +1,29 @@
 // 16576
 [proc,mobile_child_window_opened](struct $struct0, int $int1)
-if ($struct0 ! null & struct_param($struct0, toplevel_v2_window_primary_parent_id) ! -1 & $int1 ! 32 & ~script15851($int1) = false) {
-    if (%varclientbit_38843 > 0 & %varclientbit_38843 ! calc($int1 + 1)) {
-        ~toplevel_v2_close_window(calc(%varclientbit_38843 - 1), 1);
+if ($struct0 ! null & struct_param($struct0, toplevel_v2_window_primary_parent_id) ! -1) {
+    if ($int1 = 29) {
+        if (%varclientbit_38843 = calc($int1 + 1)) {
+            %varclientbit_38843 = 0;
+        }
+        if (if_gethide(toplevel_v2_mobile:chat_panel) = false) {
+            ~mobile_chatbox_toggle;
+        }
+        ~mobile_toggle_activity_tracker(0);
+        ~mobile_drops_update;
     }
-    %varclientbit_38843 = calc($int1 + 1);
-    if (%mobile_interface_mode = 1 & %toplevel_v2_mobile_toggle_right_action_buttons = 1 & if_getheight(toplevel_v2_combat_bar_mobile_buttons:button_layer_right) > calc(if_getheight(toplevel_v2:game_area) - 410 - if_getheight(toplevel_v2_mobile:settings_mobile) - 10)) {
-        if_setsize(250, calc(if_getheight(toplevel_v2:game_area) - if_getheight(toplevel_v2_combat_bar_mobile_buttons:button_layer_right)), ^setsize_abs, ^setsize_minus, struct_param($struct0, toplevel_v2_window_layer));
-    } else if (calc(if_getheight(toplevel_v2:game_area) - if_getheight(toplevel_v2_mobile:settings_mobile)) < 410) {
-        if_setsize(250, if_getheight(toplevel_v2_mobile:settings_mobile), ^setsize_abs, ^setsize_minus, struct_param($struct0, toplevel_v2_window_layer));
-    } else {
-        if_setsize(250, 410, ^setsize_abs, ^setsize_abs, struct_param($struct0, toplevel_v2_window_layer));
+    if ($int1 ! 32 & $int1 ! 29 & ~script15851($int1) = false) {
+        if (%varclientbit_38843 > 0 & %varclientbit_38843 ! calc($int1 + 1)) {
+            ~toplevel_v2_close_window(calc(%varclientbit_38843 - 1), 1);
+        }
+        %varclientbit_38843 = calc($int1 + 1);
+        ~toplevel_v2_minigame_remember_selection($int1);
+        if (%mobile_interface_mode = 1 & %toplevel_v2_mobile_toggle_right_action_buttons = 1 & if_getheight(toplevel_v2_combat_bar_mobile_buttons:button_layer_right) > calc(if_getheight(toplevel_v2:game_area) - 410 - if_getheight(toplevel_v2_mobile:settings_mobile) - 10)) {
+            if_setsize(250, calc(if_getheight(toplevel_v2:game_area) - if_getheight(toplevel_v2_combat_bar_mobile_buttons:button_layer_right)), ^setsize_abs, ^setsize_minus, struct_param($struct0, toplevel_v2_window_layer));
+        } else if (calc(if_getheight(toplevel_v2:game_area) - if_getheight(toplevel_v2_mobile:settings_mobile)) < 410) {
+            if_setsize(250, if_getheight(toplevel_v2_mobile:settings_mobile), ^setsize_abs, ^setsize_minus, struct_param($struct0, toplevel_v2_window_layer));
+        } else {
+            if_setsize(250, 410, ^setsize_abs, ^setsize_abs, struct_param($struct0, toplevel_v2_window_layer));
+        }
+        ~mobile_toggle_hide_combat_buttons;
     }
-    ~mobile_toggle_hide_combat_buttons;
 }
